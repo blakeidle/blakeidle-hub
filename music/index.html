@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song correlation — Blake Idle</title>
+<meta name="description" content="How Blake's songs come together, and a sourced timeline of AI music. Organized by Concepts.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#fafaf7;--paper:#fff;--ink:#1f2430;--muted:#5b6778;--line:#e4e6e1;--accent:#155eef;--chip:#eef2fb;
+  --bs-body-bg:var(--bg);--bs-body-color:var(--ink);--bs-primary:var(--accent);--bs-border-color:var(--line);
+  --bs-secondary-color:var(--muted);--bs-link-color:var(--accent);--bs-link-hover-color:var(--accent);
+  color-scheme:light
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121417;--paper:#1a1d21;--ink:#eceff3;--muted:#9aa4b2;--line:#2b2f35;--accent:#6b9bff;--chip:#1f2a40;
+    color-scheme:dark
+  }
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 72px}
+.crumb{margin:0 0 10px;font-size:14px}
+.crumb a{color:var(--accent);font-weight:600;text-decoration:none}
+.crumb a:hover,.crumb a:focus-visible{text-decoration:underline}
+h1{font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:22px;margin:36px 0 6px}
+.lede,.cap{color:var(--muted)}
+.lede{font-size:18px;max-width:680px;margin:0 0 8px}
+.cap{font-size:14px;margin:0 0 14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;padding:0;margin:0 0 16px}
+.flow li{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.flow .join{background:transparent;border:0;padding:0 2px;color:var(--muted)}
+.flow i{color:var(--accent);width:1.1em;text-align:center}
+.accordion{--bs-accordion-bg:var(--paper);--bs-accordion-color:var(--ink);--bs-accordion-border-color:var(--line);--bs-accordion-btn-color:var(--ink);--bs-accordion-btn-bg:var(--paper);--bs-accordion-active-bg:var(--chip);--bs-accordion-active-color:var(--ink);--bs-accordion-btn-focus-box-shadow:0 0 0 2px var(--accent);--bs-accordion-border-radius:14px}
+.accordion-item{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.accordion-button{font-weight:600;gap:8px}
+.accordion-button:not(.collapsed){box-shadow:none}
+.accordion-body{color:var(--ink)}
+.tag{display:inline-block;background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:600;margin:0 0 8px}
+.timeline-scroll{overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory}
+.timeline-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.timeline{display:flex;gap:14px;list-style:none;padding:0;margin:0}
+.milestone{flex:0 0 270px;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.milestone h3{font-size:16.5px;margin:8px 0 6px}
+.year{font-size:13.5px;color:var(--muted);margin:0}
+.milestone p{margin:0 0 10px}
+.marker{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.marker:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.voice p{max-width:680px}
+footer{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
+footer a{text-decoration:none}
+footer a:hover,footer a:focus-visible{text-decoration:underline}
+@media (max-width:560px){h1{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../">Blake Idle</a></p>
+<h1>Song correlation</h1>
+<p class="lede">How Blake's songs come together, and a sourced timeline of music made with computers.</p>
+<p class="cap">The music account below uses only what Blake has said. The AI-tool step is labeled where Concepts added the framing.</p>
+
+<section aria-labelledby="how">
+<h2 id="how">How the music comes together</h2>
+<p>Blake has been writing music for a while. He draws on conversations with people on the street, and on pieces he gathers from across the web.</p>
+<ol class="flow" aria-label="From street conversations and the web to a song">
+<li><i class="fa-solid fa-comments" aria-hidden="true"></i> Street conversations</li>
+<li class="join" aria-hidden="true"><i class="fa-solid fa-plus"></i></li>
+<li><i class="fa-solid fa-globe" aria-hidden="true"></i> Pieces from the web</li>
+<li class="join" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
+<li><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Blake's words and writing</li>
+<li class="join" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
+<li><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI tool, to sound</li>
+<li class="join" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
+<li><i class="fa-solid fa-music" aria-hidden="true"></i> A song</li>
+</ol>
+<div class="accordion" id="steps">
+<div class="accordion-item">
+<h3 class="accordion-header" id="h-street">
+<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-street" aria-expanded="false" aria-controls="c-street">
+<i class="fa-solid fa-comments" aria-hidden="true"></i> Street conversations
+</button>
+</h3>
+<div id="c-street" class="accordion-collapse collapse" aria-labelledby="h-street">
+<div class="accordion-body">Blake draws on conversations with people on the street.</div>
+</div>
+</div>
+<div class="accordion-item">
+<h3 class="accordion-header" id="h-web">
+<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-web" aria-expanded="false" aria-controls="c-web">
+<i class="fa-solid fa-globe" aria-hidden="true"></i> Pieces from the web
+</button>
+</h3>
+<div id="c-web" class="accordion-collapse collapse" aria-labelledby="h-web">
+<div class="accordion-body">He gathers pieces from across the web.</div>
+</div>
+</div>
+<div class="accordion-item">
+<h3 class="accordion-header" id="h-words">
+<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-words" aria-expanded="false" aria-controls="c-words">
+<i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Blake's words and writing
+</button>
+</h3>
+<div id="c-words" class="accordion-collapse collapse" aria-labelledby="h-words">
+<div class="accordion-body">He has been writing music for a while, drawing on those conversations and those pieces.</div>
+</div>
+</div>
+<div class="accordion-item">
+<h3 class="accordion-header" id="h-tool">
+<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-tool" aria-expanded="false" aria-controls="c-tool">
+<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> An AI music tool
+</button>
+</h3>
+<div id="c-tool" class="accordion-collapse collapse" aria-labelledby="h-tool">
+<div class="accordion-body">
+<p class="tag">organized by Concepts</p>
+<p>This step is our framing, not Blake's account. An AI music tool turns his words and writing into sound. Blake has a suno folder on his Mac.</p>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<h3 class="accordion-header" id="h-song">
+<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-song" aria-expanded="false" aria-controls="c-song">
+<i class="fa-solid fa-music" aria-hidden="true"></i> A song
+</button>
+</h3>
+<div id="c-song" class="accordion-collapse collapse" aria-labelledby="h-song">
+<div class="accordion-body">
+<p class="tag">organized by Concepts</p>
+<p>In that same framing, the sound is the song.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="voice" aria-labelledby="why">
+<h2 id="why">Why AI music isn't something to fear</h2>
+<p class="cap">Written by Concepts in Blake's voice, for his review</p>
+<p>The words, the stories, and the feelings still come from people. I have been writing music for a while, from conversations on the street and from pieces I gather across the web. A tool does not live that. I do.</p>
+<p>The tool is like an instrument. A piano does not write the prayer, and this does not either. It helps the writing become sound I can share.</p>
+<p>It lets more people make music. You do not need a studio, or years with an instrument, to have a song. I want that door open.</p>
+<p>Listening and kindness are still the heart of it. I believe in loving each other ❤️. Faith, for me, is staying close enough to hear someone. I am not afraid of a tool that helps us do that.</p>
+</section>
+
+<section aria-labelledby="time">
+<h2 id="time">AI music over time</h2>
+<p class="cap"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Scroll sideways. Each year comes from the linked source. The marker tip repeats the short note.</p>
+<div class="timeline-scroll" tabindex="0" role="region" aria-label="AI music milestones. Scroll horizontally.">
+<ol class="timeline">
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Hiller and Isaacson composed the Illiac Suite with the ILLIAC I. A 1956 performance of the first three movements is recorded; the score is widely dated 1957." aria-label="Note on the Illiac Suite, 1956 to 1957"><i class="fa-solid fa-computer" aria-hidden="true"></i></button>
+<p class="year">1956–1957</p>
+<h3>Illiac Suite</h3>
+<p>Lejaren Hiller and Leonard Isaacson’s string quartet, made with the ILLIAC I at the University of Illinois.</p>
+<p><a href="https://distributedmuseum.illinois.edu/exhibit/illiac-suite/">Illinois Distributed Museum</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Cope wrote that he began Experiments in Musical Intelligence in 1981, after a stretch of composer’s block." aria-label="Note on Experiments in Musical Intelligence, 1981"><i class="fa-solid fa-brain" aria-hidden="true"></i></button>
+<p class="year">1981</p>
+<h3>Experiments in Musical Intelligence</h3>
+<p>David Cope began EMI in 1981, a program meant to compose in a musical style.</p>
+<p><a href="https://web.archive.org/web/20140802071849/http://artsites.ucsc.edu/faculty/cope/experiments.htm">David Cope’s account</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Flow Machines learned a style from existing songs. Benoît Carré arranged Daddy’s Car and wrote the lyrics." aria-label="Note on Daddy’s Car, 2016"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i></button>
+<p class="year">2016</p>
+<h3>Daddy’s Car</h3>
+<p>Sony CSL Paris and François Pachet released this Flow Machines song in the style of the Beatles.</p>
+<p><a href="https://www.francoispachet.fr/daddys-car/">François Pachet</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="OpenAI introduced Jukebox on April 30, 2020: a neural net that generates music, including rudimentary singing, as raw audio." aria-label="Note on Jukebox, 2020"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></button>
+<p class="year">2020</p>
+<h3>Jukebox</h3>
+<p>OpenAI introduced a neural net that generates music, including rudimentary singing, as raw audio.</p>
+<p><a href="https://openai.com/index/jukebox/">OpenAI</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="The MusicLM paper is dated January 26, 2023. It generates music from a text description." aria-label="Note on MusicLM, 2023"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></button>
+<p class="year">2023</p>
+<h3>MusicLM</h3>
+<p>Google researchers introduced MusicLM, a model that generates music from text.</p>
+<p><a href="https://arxiv.org/abs/2301.11325">arXiv</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Axios reported on December 20, 2023 that Suno came out of stealth, with a Microsoft Copilot integration the same day." aria-label="Note on Suno, 2023"><i class="fa-solid fa-headphones" aria-hidden="true"></i></button>
+<p class="year">2023</p>
+<h3>Suno</h3>
+<p>Suno came out of stealth on December 20, 2023, as an app for making songs from a prompt.</p>
+<p><a href="https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft">Axios</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Udio announced the public launch of its app on April 10, 2024." aria-label="Note on Udio, 2024"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+<p class="year">2024</p>
+<h3>Udio</h3>
+<p>Udio launched its public app on April 10, 2024, for making music from a written prompt.</p>
+<p><a href="https://www.prnewswire.com/news-releases/former-google-deepmind-researchers-assemble-luminaries-across-music-and-tech-to-launch-udio-a-new-ai-powered-app-that-allows-anyone-to-create-extraordinary-music-in-an-instant-302113166.html">Udio, via PR Newswire</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="On June 24, 2024, major labels sued Suno in Massachusetts and Udio in New York. The RIAA announced the cases." aria-label="Note on the 2024 lawsuits against Suno and Udio"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></button>
+<p class="year">2024</p>
+<h3>Lawsuits against Suno and Udio</h3>
+<p>On June 24, 2024, the RIAA announced copyright suits by major record labels against Suno and Udio.</p>
+<p><a href="https://www.reuters.com/technology/artificial-intelligence/music-labels-sue-ai-companies-suno-udio-us-copyright-infringement-2024-06-24/">Reuters</a></p>
+</li>
+</ol>
+</div>
+</section>
+
+<footer><a href="../">Blake Idle</a> · organized by Concepts</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+  new bootstrap.Tooltip(el);
+});
+</script>
+</body>
+</html>
