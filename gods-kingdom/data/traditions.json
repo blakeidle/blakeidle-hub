@@ -1,0 +1,127 @@
+{
+ "traditions": [
+  {
+   "id": "bible",
+   "name": "Bible",
+   "short": "Bible (Christian)",
+   "icon": "fa-book-bible",
+   "color": "#7a1f1f",
+   "blurb": "In this draft the Bible tradition uses New Testament passages. The Hebrew Bible is shown under Tanakh.",
+   "translations": [
+    {
+     "id": "kjv",
+     "name": "King James Version (KJV)",
+     "year": "1611 (1769 text)",
+     "status": "Public domain",
+     "statusNote": "The KJV is in the public domain in the United States. In the United Kingdom the Crown holds a perpetual letters-patent right to print it, which does not limit reading or quoting it here.",
+     "sourceName": "eBible.org (eng-kjv USFM)",
+     "sourceUrl": "https://ebible.org/find/details.php?id=eng-kjv"
+    },
+    {
+     "id": "web",
+     "name": "World English Bible (WEB)",
+     "year": "modern English, based on the 1901 ASV",
+     "status": "Public domain",
+     "statusNote": "The World English Bible is dedicated to the public domain by its editors.",
+     "sourceName": "eBible.org (eng-web USFM)",
+     "sourceUrl": "https://ebible.org/find/details.php?id=eng-web"
+    }
+   ]
+  },
+  {
+   "id": "tanakh",
+   "name": "Tanakh",
+   "short": "Tanakh (Hebrew Bible)",
+   "icon": "fa-star-of-david",
+   "color": "#1d4e89",
+   "blurb": "The Hebrew Bible, in the Jewish Publication Society translation of 1917.",
+   "translations": [
+    {
+     "id": "jps",
+     "name": "JPS Tanakh 1917",
+     "year": "1917",
+     "status": "Public domain",
+     "statusNote": "Published in 1917 by the Jewish Publication Society; public domain in the United States (published before 1931).",
+     "sourceName": "Sefaria (The Holy Scriptures: A New Translation, JPS 1917)",
+     "sourceUrl": "https://www.sefaria.org/versions/The_Holy_Scriptures:_A_New_Translation_(JPS_1917)"
+    }
+   ]
+  },
+  {
+   "id": "quran",
+   "name": "Quran",
+   "short": "Quran",
+   "icon": "fa-book-quran",
+   "color": "#0b6b4f",
+   "blurb": "The Quran in English, by Mohammed Marmaduke Pickthall (1930).",
+   "translations": [
+    {
+     "id": "pickthall",
+     "name": "Pickthall, The Meaning of the Glorious Koran",
+     "year": "1930",
+     "status": "Public domain",
+     "statusNote": "Pickthall published this translation in 1930 and died in 1936, so it is public domain in the United States (published before 1931) and in life-plus-70 countries (since 2007). Text here comes from the Quran.com API (translation 19, \"M. Pickthall\"), whose spelling or punctuation may differ slightly from a printed copy. Yusuf Ali (1934) was not used because its copyright status is less clear.",
+     "sourceName": "Quran.com (Pickthall)",
+     "sourceUrl": "https://quran.com/"
+    }
+   ]
+  },
+  {
+   "id": "gita",
+   "name": "Bhagavad Gita",
+   "short": "Bhagavad Gita",
+   "icon": "fa-om",
+   "color": "#a14a00",
+   "blurb": "The Bhagavad Gita in Sir Edwin Arnold's verse rendering, \"The Song Celestial\" (1885).",
+   "translations": [
+    {
+     "id": "arnold",
+     "name": "Edwin Arnold, The Song Celestial",
+     "year": "1885",
+     "status": "Public domain",
+     "statusNote": "Published in 1885; Arnold died in 1904. Project Gutenberg eBook #2388. Arnold's verse version is not numbered verse by verse, so passages are cited by chapter.",
+     "sourceName": "Project Gutenberg #2388",
+     "sourceUrl": "https://www.gutenberg.org/ebooks/2388"
+    }
+   ]
+  },
+  {
+   "id": "dhammapada",
+   "name": "Dhammapada",
+   "short": "Dhammapada",
+   "icon": "fa-dharmachakra",
+   "color": "#8a5a00",
+   "blurb": "Buddhist verses, in F. Max Müller's translation (1881).",
+   "translations": [
+    {
+     "id": "muller",
+     "name": "F. Max Müller, The Dhammapada",
+     "year": "1881",
+     "status": "Public domain",
+     "statusNote": "Published in 1881 in the Sacred Books of the East; Müller died in 1900. Project Gutenberg eBook #2017.",
+     "sourceName": "Project Gutenberg #2017",
+     "sourceUrl": "https://www.gutenberg.org/ebooks/2017"
+    }
+   ]
+  },
+  {
+   "id": "tao",
+   "name": "Tao Te Ching",
+   "short": "Tao Te Ching",
+   "icon": "fa-yin-yang",
+   "color": "#35505f",
+   "blurb": "The Tao Te Ching in James Legge's translation (1891).",
+   "translations": [
+    {
+     "id": "legge",
+     "name": "James Legge, The Tao Teh King",
+     "year": "1891",
+     "status": "Public domain",
+     "statusNote": "Published in 1891 in the Sacred Books of the East; Legge died in 1897. Project Gutenberg eBook #216.",
+     "sourceName": "Project Gutenberg #216",
+     "sourceUrl": "https://www.gutenberg.org/ebooks/216"
+    }
+   ]
+  }
+ ]
+}
