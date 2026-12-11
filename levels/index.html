@@ -14,7 +14,7 @@
 .glyph-wrap svg { width: 4rem; height: 4rem; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
 .actions button { min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--line); background: var(--bg); white-space: nowrap; }
-.step, .mem { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; min-height: var(--tap); }
+.step, .mem { display: grid; grid-template-columns: minmax(4.5rem, 7.5rem) minmax(0, 1fr) auto; gap: var(--space-1); align-items: center; min-height: var(--tap); }
 .step { grid-template-columns: 8.5rem minmax(0, 1fr); }
 .who { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
 label { font-weight: var(--one-semibold); line-height: 1.25; }
@@ -24,15 +24,15 @@ output, .step b { font-variant-numeric: tabular-nums; font-weight: var(--one-sem
 .mem.low output { background: var(--gold); padding: 0 var(--space-1); }
 .members { display: flex; flex-direction: column; gap: var(--space-1); }
 .ladder { display: flex; flex-direction: column; gap: var(--space-1); }
-.lvl { display: grid; grid-template-columns: 7.5rem repeat(4, minmax(0, 1fr)); gap: var(--space-1); align-items: stretch; }
+.lvl { display: grid; grid-template-columns: minmax(3.4rem, 6.5rem) repeat(4, minmax(0, 1fr)); gap: var(--space-1); align-items: stretch; }
 .lvl .name { display: flex; flex-direction: column; justify-content: center; font-weight: var(--one-semibold); line-height: 1.25; }
 .lvl .name span { font-weight: var(--one-regular); color: var(--muted); }
 .q {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-1);
-  min-height: var(--tap); padding: var(--space-1) var(--space-2); border: 1px solid var(--line);
-  background-color: var(--bg);
+  min-height: var(--tap); min-width: 0; padding: var(--cell) var(--space-1); border: 1px solid var(--line);
+  background-color: var(--harbour-2);
   background-image: linear-gradient(var(--q, var(--gold)), var(--q, var(--gold)));
-  background-size: var(--w, 0%) 4px; background-repeat: no-repeat; background-position: left bottom;
+  background-size: var(--w, 0%) 3px; background-repeat: no-repeat; background-position: left bottom;
   text-align: left;
 }
 .q .ql { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--muted); }
@@ -45,45 +45,47 @@ output, .step b { font-variant-numeric: tabular-nums; font-weight: var(--one-sem
 .bar { position: relative; height: 16px; background: var(--soft); border: 1px solid var(--line); margin-top: var(--space-2); }
 .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--green); }
 .gate { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--ink); }
-.resp { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2); }
-.resp div { border: 1px solid var(--line); background: var(--bg); padding: var(--space-2) var(--space-1); text-align: center; min-height: var(--tap); }
+.resp { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); }
+.resp div { border: 1px solid var(--line); background: var(--harbour-2); padding: var(--cell); text-align: center; min-height: var(--tap); min-width: 0; }
 .resp b { display: block; font-size: 1.35em; line-height: 1.2; font-weight: var(--one-bold); }
 .resp span { display: block; margin-top: var(--space-1); color: var(--muted); }
 .forever { margin-top: var(--space-2); font-size: var(--h2); font-weight: var(--one-bold); line-height: 1.25; }
 .shell-panel footer { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--line); color: var(--muted); }
 body.shell { grid-template-rows: minmax(0, 1fr) auto; }
+.shell-side { grid-row: 1 / -1; }
 .site-foot {
-  grid-column: 1 / -1;
+  grid-column: 1;
   grid-row: 2;
   margin: 0;
-  padding: 0.6rem 0.9rem 0.8rem;
-  border-top: 2px solid #0E7C7B;
-  background: #fff;
-  color: #101418;
-  font-size: 0.78rem;
+  padding: var(--space-1) var(--space-2);
+  border-top: 1px solid var(--line);
+  background: var(--harbour-2);
+  color: var(--ink);
+  font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
   line-height: 1.45;
   font-style: normal;
-  font-weight: 400;
-  max-height: 9.5rem;
+  font-weight: var(--one-regular);
+  max-height: 7.5rem;
   overflow: auto;
+  min-width: 0;
 }
-.site-foot p { margin: 0 0 0.35rem; }
-.site-foot a { color: #0E7C7B; }
+.site-foot p { margin: 0 0 var(--space-1); }
+.site-foot a { color: var(--ink); }
 .site-foot .flbl {
   display: block;
-  margin: 0.35rem 0 0.15rem;
-  color: #0E7C7B;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: var(--one-semibold);
 }
-.site-foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; }
-@media (max-width: 799px) {
+.site-foot .fnote { color: var(--muted); }
+.site-foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+@media (max-width: 1023px) {
   body.shell { grid-template-rows: auto minmax(0, 1fr) auto; }
-  .site-foot { grid-row: 3; max-height: 7.5rem; }
+  .shell-side { grid-row: 1; }
+  .site-foot { grid-column: 1; grid-row: 3; max-height: 6.5rem; }
 }
-@media (max-width: 799px) {
+@media (max-width: 1023px) {
   .glyph-wrap { width: 44px; height: 44px; }
   .glyph-wrap svg { width: 36px; height: 36px; }
   .lvl { grid-template-columns: 4.25rem repeat(4, minmax(44px, 1fr)); }
@@ -96,7 +98,13 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
 </head>
 <body class="shell">
 <aside class="shell-side">
-  <div class="shell-brand"><span class="mark circle" aria-hidden="true"></span> One spark</div>
+  <input id="shell-open" class="shell-sr" type="checkbox">
+  <div class="shell-bar">
+    <div class="shell-brand"><span class="mark circle" aria-hidden="true"></span> One spark</div>
+    <p class="shell-mini" id="shell-mini">0000 0000 0000 · gate 0.120 · H 0.328</p>
+    <label class="shell-toggle" for="shell-open">Readout</label>
+  </div>
+  <div class="shell-drawer" id="shell-drawer">
   <div class="shell-readouts" aria-label="Readouts">
     <div class="group g-spark" id="sparkLive" aria-live="polite">
       <div class="glyph-wrap"><svg id="glyph" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
@@ -122,8 +130,9 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
     <button type="button" data-go="3">R.E.S.P.E.C.T.</button>
     <span class="shell-where" id="where" aria-live="polite">1 / 4</span>
     <button type="button" id="back">Back</button>
-    <button type="button" class="gold" id="next">Next</button>
+    <button type="button" class="jelly" id="next">Next</button>
   </nav>
+  </div>
 </aside>
 
 <main class="shell-stage">
@@ -132,10 +141,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
       <div class="shell-north">
         <p class="kicker">One spark · every name</p>
         <h1 id="spark-title"><span class="mark circle" aria-hidden="true"></span> Each of us gets one spark.</h1>
-        <p class="lede">Your full name, your date of birth and your time of birth make one spark, yours alone, with endless opportunities. Every spark joins one shared energy of love and R.E.S.P.E.C.T. 4evr(t), different at each level of the learning curve.</p>
-      </div>
-      <div class="shell-east">
-        <p class="lede">The same three answers always make the same spark, and no two sets of answers make the same one.</p>
+        <p class="lede">Your full name, your date of birth and your time of birth make one spark, yours alone, with endless opportunities. Every spark joins one shared energy of love and R.E.S.P.E.C.T. 4evr(t), different at each level of the learning curve. The same three answers always make the same spark, and no two sets of answers make the same one.</p>
       </div>
       <div class="shell-south">
         <p class="privacy">Everything you type stays in this browser tab. Your name, date and time are never sent anywhere and never stored. Close the tab and they are gone.</p>
@@ -165,7 +171,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
       </div>
       <div class="shell-west">
         <div class="actions">
-          <button type="button" class="gold" id="lift">Lift the weakest link</button>
+          <button type="button" class="jelly" id="lift">Lift the weakest link</button>
           <button type="button" id="reset">Reset</button>
         </div>
       </div>
@@ -204,8 +210,8 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
     <div class="shell-chat-log" id="shell-chat-log" aria-live="polite"></div>
     <div class="shell-chat-row">
       <label class="shell-sr" for="shell-chat-input">Message</label>
-      <input id="shell-chat-input" type="text" autocomplete="off" placeholder="Name, date, time, command">
-      <button type="button" class="gold" id="shell-chat-send">Send</button>
+      <input id="shell-chat-input" type="text" autocomplete="off" placeholder="Message">
+      <button type="button" class="jelly" id="shell-chat-send">Send</button>
     </div>
   </div>
 </main>
@@ -215,10 +221,10 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   <span class="flbl">Related sites and collaboration</span>
   <ul>
     <li><a href="https://techjelly.com/">techjelly.com</a></li>
-    <li><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span style="color:#4B5868">root not serving; this hub is the live home</span></li>
-    <li><a href="https://axonstewardship.com/">axonstewardship.com</a> <span style="color:#4B5868">Axon Stewardship, LLC — page being rebuilt</span></li>
-    <li><a href="https://axonolgy.com/">axonolgy.com</a> <span style="color:#4B5868">Launching soon</span></li>
-    <li>g2busa.com <span style="color:#4B5868">not available right now</span></li>
+    <li><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="fnote">root not serving; this hub is the live home</span></li>
+    <li><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="fnote">Axon Stewardship, LLC — page being rebuilt</span></li>
+    <li><a href="https://axonolgy.com/">axonolgy.com</a> <span class="fnote">Launching soon</span></li>
+    <li>g2busa.com <span class="fnote">not available right now</span></li>
   </ul>
   <span class="flbl">Collaboration on X</span>
   <p><a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p>
@@ -288,6 +294,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
     $("aNum").textContent = digits(s.w);
     $("aCode").textContent = code(s.w);
     $("aNote").textContent = "One spark, yours alone. It never left this tab.";
+    paintMini();
     var you = document.querySelector("#members .mem.you .mark");
     if (you) you.style.background = "hsl(" + (s.w[1] % 360) + ",70%,52%)";
     return "Your spark is " + digits(s.w) + ". Code " + code(s.w) + ". It never left this tab.";
@@ -363,6 +370,12 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
     });
     $("tVal").textContent = "Level " + sel.l + " · Q" + sel.q;
     $("tNote").textContent = "Same love and R.E.S.P.E.C.T., a different (t) at each level. Right now: Level " + sel.l + ", Q" + sel.q + ".";
+    paintMini();
+  }
+  function paintMini() {
+    var el = $("shell-mini");
+    if (!el || !$("aNum")) return;
+    el.textContent = $("aNum").textContent + " · gate " + $("aGate").textContent + " · H " + $("aHm").textContent;
   }
   function liftWeak() {
     var i = vals.indexOf(Math.min.apply(null, vals));

@@ -18,6 +18,10 @@ The hub home is the live beta. Concept Impact is hosted at /beta/ (the connectio
 
 Added /act-react/, a probability lab. Three nodes — past, action, reaction — with conditional rates, a trial count, animation speed, reset, and a live histogram of the eight joint outcomes against the theoretical probabilities. The hub index links to the page. Draws stay in the browser. Nothing is stored or sent.
 
+## 2026-12-11 — Levels layout
+
+The levels page and the shared shell were reworked for every screen width. Type and spacing scale with the viewport. From 1024px up the readout and the navigation stay in a full-height sidebar on the right. Below that they collapse into a compact top bar with a readout drawer. The chat stays in the center. Surfaces use a light harbour gray-blue, and the main controls use a translucent blue. Inputs still stay in the browser.
+
 ## 2026-12-11 — Equal credit
 
 Credit is equal. Page titles, the home hero, and the footers no longer name one person as the owner. A Contributors block sits with Collaboration on X: built together by many contributors, known and not yet known, including @blakeidle and @elonmusk, with equal credit to all. Blake is a contributor, not the owner. The collabs page lists Blake Idle and Elon Musk in the same style, with no ranking.
