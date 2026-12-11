@@ -13,3 +13,7 @@ The levels page now uses a shared shell. A sidebar on the right holds the readou
 ## 2026-12-11
 
 The hub home is the live beta. Concept Impact is hosted at /beta/ (the connection map, 62 concepts, 77 links, and five Pearson correlations). The 14 Pages that were not loading are listed as being restored, without links. The app list points at this hub, /levels/, brief.blakeidle.com, apply.blakeidle.com, the two Amendment plates, techjelly.com, /beta/, /gods-kingdom/, /music/, and /files/. Consultations are stated as $0 (free). The launch works are coming soon, with no pre-order wording. Every page has the related-sites footer, both X profiles under Collaboration on X, and the free-to-use line. CNAME is unchanged. The levels page still keeps its inputs in the browser. The Christmas thank-you, God's Kingdom app, song correlation page, and counts-only files page that landed on main the same day stay on the hub.
+
+## 2026-12-11 — Act–React
+
+Added /act-react/, a probability lab. Three nodes — past, action, reaction — with conditional rates, a trial count, animation speed, reset, and a live histogram of the eight joint outcomes against the theoretical probabilities. The hub index links to the page. Draws stay in the browser. Nothing is stored or sent.

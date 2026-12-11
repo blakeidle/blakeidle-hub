@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Act–React — Blake Idle</title>
+<meta name="description" content="A probability lab. Past, action, and reaction nodes, configurable trials, and a live histogram against the theoretical odds. Free to use.">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+a{color:var(--teal)}
+header.top{background:var(--navy);color:#fff;padding:1.25rem 1rem 1.4rem}
+header.top a{color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:0 1rem}
+.lbl{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#7fd6d4}
+h1{font-size:2rem;line-height:1.05;margin:.35rem 0 .6rem;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:0 0 .4rem}
+main{padding:1.25rem 0 3rem}
+.card{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;margin:0 0 1rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+button,input[type="number"]{font:inherit}
+button{min-height:44px;border-radius:4px;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:.4rem .75rem;font-weight:700;cursor:pointer}
+button.on,button.primary{background:var(--teal);color:#fff}
+button.primary{border-color:var(--teal)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.nodes{display:flex;flex-direction:column;gap:.75rem}
+.node{flex:1;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.75rem}
+.node h3{margin:0 0 .4rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.face{border:1px solid var(--rule);border-radius:4px;padding:.45rem .55rem;margin:.25rem 0;background:#fff}
+.face.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+label.rate{display:block;margin-top:.35rem;font-size:.85rem;color:var(--slate)}
+label.rate span{display:flex;justify-content:space-between;gap:.5rem}
+input[type="range"]{width:100%;height:44px;accent-color:var(--teal)}
+input[type="number"]{width:5.5rem;min-height:44px;border:1px solid var(--rule);border-radius:4px;padding:.3rem .45rem;font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}
+.hist{display:grid;grid-template-columns:1fr;gap:.75rem}
+.plot{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.bar{position:relative;height:8.5rem;background:#fff;border-bottom:2px solid var(--navy)}
+.fill{position:absolute;left:0;right:0;bottom:0;background:var(--navy)}
+.line{position:absolute;left:2px;right:2px;height:3px;background:var(--teal);z-index:1}
+.cap{font-size:.68rem;text-align:center;color:var(--slate);line-height:1.2;margin:.25rem 0 0}
+.count{text-align:center;font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{text-align:left;padding:.4rem .35rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--teal);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--slate);font-size:.92rem}
+footer{border-top:2px solid var(--teal);padding:1.25rem 0 2rem;color:var(--slate);font-size:.9rem}
+@media (min-width:800px){
+  .nodes{flex-direction:row;align-items:stretch}
+  .hist{grid-template-columns:1fr 1fr}
+  h1{font-size:2.6rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="lbl">Blake Idle · hub</div>
+  <h1>Act–React</h1>
+  <p>Yesterday does not touch tomorrow by itself. It changes what you do, and what you do changes what happens next. The bars are the trials. The teal line is the theory.</p>
+  <p><a href="/">← Back to the hub</a></p>
+ </div>
+</header>
+<main class="wrap">
+ <section class="card" aria-labelledby="stories">
+  <h2 id="stories">Pick a story</h2>
+  <div class="row" id="presets" role="radiogroup" aria-label="Probability story"></div>
+  <p id="blurb"></p>
+  <p class="note" id="try"></p>
+ </section>
+
+ <section class="card">
+  <h2>Run the trials</h2>
+  <div class="controls">
+   <label>Trials this run<br><input id="batch" type="number" min="1" max="5000" value="100"></label>
+   <div class="row" id="batches"></div>
+  </div>
+  <div class="row" style="margin-top:.6rem" id="speeds" role="radiogroup" aria-label="Animation speed"></div>
+  <div class="row" style="margin-top:.7rem">
+   <button class="primary" id="run" type="button">Run 100</button>
+   <button id="step" type="button">Step</button>
+   <button id="reset" type="button">Reset</button>
+  </div>
+  <p id="note" class="note">Run a trial. One draw is a story. Many draws are a probability.</p>
+ </section>
+
+ <section class="card" aria-labelledby="nodehead">
+  <h2 id="nodehead">Past, action, reaction</h2>
+  <p class="note">The reaction never reads the past directly. The only path from yesterday to tomorrow is through the action.</p>
+  <div class="nodes" id="nodebox"></div>
+ </section>
+
+ <section class="card" aria-labelledby="histhead">
+  <h2 id="histhead">Live histogram</h2>
+  <p class="note">Navy is what the trials did. The teal line is the theoretical probability. It does not move just because you ran more trials. <span id="nlab">n = 0</span></p>
+  <div class="hist" id="histbox"></div>
+ </section>
+
+ <section class="card">
+  <h2>Theory beside the trials</h2>
+  <div id="compare"></div>
+  <div id="lessons"></div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <p>Free to use. Cost is $0. Draws stay in this browser. Nothing is stored or sent.</p>
+  <p>Collaboration on X. Open sharing of information. <a href="https://x.com/blakeidle">@blakeidle</a></p>
+  <p><a href="/">Hub</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/levels/">One spark, every name</a></p>
+ </div>
+</footer>
+<script>
+var PRESETS = [
+  {id:"practice", name:"Practice chain", blurb:"Yesterday’s practice makes today’s practice likelier, and today’s practice is what makes the skill land.", try:"Move the two action rates apart. Watch how far yesterday still reaches the skill.", past:["Practiced yesterday","Rested yesterday"], action:["Practice today","Skip today"], reaction:["Skill lands","Skill misses"], pPast:0.45, a:[0.22,0.82], r:[0.18,0.74]},
+  {id:"coins", name:"Three coins", blurb:"Nothing remembers anything. Each toss is a fresh 50–50.", try:"Run 1 trial, then 20, then 500. The first bar looks certain. It is not.", past:["Heads, first toss","Tails, first toss"], action:["Heads, second toss","Tails, second toss"], reaction:["Heads, third toss","Tails, third toss"], pPast:0.5, a:[0.5,0.5], r:[0.5,0.5]},
+  {id:"broken", name:"Broken link", blurb:"The past steers the action. The reaction ignores the action, so the future does not remember.", try:"Run a few hundred trials. The reach from past to reaction should sit near zero.", past:["Studied the map","Skimmed the map"], action:["Take the long road","Take the short road"], reaction:["Fair weather","Foul weather"], pPast:0.55, a:[0.12,0.88], r:[0.6,0.6]},
+  {id:"echo", name:"Strong echo", blurb:"Each yes almost forces the next yes. The past shows up again in the future, through the action.", try:"Soften either link and watch the past–future correlation fall. Both links have to hold.", past:["Yes yesterday","No yesterday"], action:["Yes today","No today"], reaction:["Yes next","No next"], pPast:0.5, a:[0.08,0.92], r:[0.08,0.92]},
+  {id:"rare", name:"Rare signal", blurb:"The condition is uncommon. A test that usually catches it still lights up for many healthy cases.", try:"Run 500. Compare lights when the condition is absent with when it is present.", past:["Condition present","Condition absent"], action:["Test lights up","Test stays dark"], reaction:["Treat","Wait"], pPast:0.06, a:[0.08,0.94], r:[0.05,0.86]}
+];
+var model = JSON.parse(JSON.stringify(PRESETS[0]));
+var presetId = "practice";
+var edited = false;
+var counts = [0,0,0,0,0,0,0,0];
+var total = 0;
+var batch = 100;
+var speed = "teach";
+var running = false;
+var raf = 0;
+var last = null;
+var stale = false;
+var speeds = {study:980, teach:380, run:55, burst:0};
+
+function clamp(n){ n = Math.round(Number(n)); if(!isFinite(n)) return 100; return Math.max(1, Math.min(5000, n)); }
+function pct(n){ if(n==null || !isFinite(n)) return "—"; return (n*100).toFixed(1)+"%"; }
+function pts(n){ if(n==null || !isFinite(n)) return "—"; var v=n*100; return (v>0?"+":"")+v.toFixed(1)+" pts"; }
+function idx(p,a,r){ return p*4+a*2+r; }
+function joints(m){
+  var out=[0,0,0,0,0,0,0,0];
+  for(var p=0;p<2;p++) for(var a=0;a<2;a++) for(var r=0;r<2;r++){
+    var pP = p? m.pPast : 1-m.pPast;
+    var pA = a? m.a[p] : 1-m.a[p];
+    var pR = r? m.r[a] : 1-m.r[a];
+    out[idx(p,a,r)] = pP*pA*pR;
+  }
+  return out;
+}
+function rates(m){
+  var pA = m.pPast*m.a[1] + (1-m.pPast)*m.a[0];
+  var pR = pA*m.r[1] + (1-pA)*m.r[0];
+  var g0 = m.a[0]*m.r[1] + (1-m.a[0])*m.r[0];
+  var g1 = m.a[1]*m.r[1] + (1-m.a[1])*m.r[0];
+  return {pA:pA, pR:pR, g0:g0, g1:g1, reach:g1-g0};
+}
+function sample(m){
+  var p = Math.random()<m.pPast?1:0;
+  var a = Math.random()<m.a[p]?1:0;
+  var r = Math.random()<m.r[a]?1:0;
+  return {p:p,a:a,r:r};
+}
+function add(t){ counts[idx(t.p,t.a,t.r)]++; total++; last=t; }
+function emp(){
+  if(!total) return {pR:null,g0:null,g1:null,reach:null};
+  var py=0,pyr=0,pn=0,pnr=0,rc=0;
+  for(var i=0;i<8;i++){
+    var c=counts[i], p=(i>>2)&1, r=i&1;
+    if(p){ py+=c; if(r) pyr+=c; } else { pn+=c; if(r) pnr+=c; }
+    if(r) rc+=c;
+  }
+  var g1=py?pyr/py:null, g0=pn?pnr/pn:null;
+  return {pR:rc/total, g0:g0, g1:g1, reach:(g0!=null&&g1!=null)?g1-g0:null};
+}
+function phi(j, xs, ys){
+  var pxy=0,px=0,py=0,s=0;
+  for(var i=0;i<8;i++) s+=j[i];
+  if(s<=0) return null;
+  for(var k=0;k<8;k++){
+    var x=(k>>xs)&1, y=(k>>ys)&1, v=j[k]/s;
+    if(x&&y) pxy+=v; if(x) px+=v; if(y) py+=v;
+  }
+  var vx=px*(1-px), vy=py*(1-py);
+  if(vx<1e-8||vy<1e-8) return null;
+  return (pxy-px*py)/Math.sqrt(vx*vy);
+}
+function lessons(m){
+  var j=joints(m), rt=rates(m);
+  var pa=phi(j,2,1), ar=phi(j,1,0);
+  function tie(v,a,b){
+    if(v==null) return a+" and "+b+" have no correlation to measure.";
+    var mag=Math.abs(v), shown=v.toFixed(2);
+    if(mag<0.08) return a+" and "+b+" are nearly independent (correlation "+shown+").";
+    if(v>0) return a+" and "+b+" tend to happen together (correlation "+shown+").";
+    return a+" and "+b+" tend to trade off (correlation "+shown+").";
+  }
+  var lines=[tie(pa,m.past[0],m.action[0]), tie(ar,m.action[0],m.reaction[0])];
+  var pastSteers=pa!=null && Math.abs(pa)>=0.08;
+  var actionSteers=ar!=null && Math.abs(ar)>=0.08;
+  if(pastSteers && !actionSteers) lines.push("The past still steers the action, but the action does not steer the reaction. Correlation stops at that break, so the future does not remember the past.");
+  else if(!pastSteers && actionSteers) lines.push("The action changes what happens next, and the past is not steering the action. The future hangs on the choice in front of you.");
+  else if(!pastSteers && !actionSteers) lines.push("With both links loose, the future is mostly a fresh draw. Yesterday is not a forecast.");
+  else if(Math.abs(rt.reach)>=0.05) lines.push(m.past[0]+" never sets "+m.reaction[0]+" directly. It still shifts those odds by "+Math.round(rt.reach*100)+" points, because it changes the action first.");
+  else lines.push("The two links are real, but they pull in ways that cancel. The past barely reaches the future.");
+  var falsePos=(1-m.pPast)*m.a[0], truePos=m.pPast*m.a[1];
+  if(m.pPast<0.15 && falsePos>truePos*1.2 && m.a[1]>0.8) lines.push("The condition is rare, so most lights are false alarms. A mostly-accurate test can still be wrong more often than right.");
+  return lines;
+}
+function note(){
+  var rt=rates(model), e=emp();
+  if(!total) return "Run a trial. One draw is a story. Many draws are a probability.";
+  if(stale) return "The rates changed mid-run. The line is the new model. The fill still includes earlier trials. Reset for a clean comparison.";
+  var gap=Math.abs((e.pR||0)-rt.pR);
+  if(total<30 && gap>0.05) return "Small samples wander. The fill will not sit on the line yet — that swing is the point.";
+  if(total>=200 && gap<0.03) return "The fill has settled on the line. More trials let the noise average out. That is the law of large numbers.";
+  if(gap>0.08) return "The fill and the line still disagree. Keep the trials going.";
+  return "The fill is walking toward the line. That approach is the law of large numbers.";
+}
+
+function stop(){ running=false; if(raf) cancelAnimationFrame(raf); raf=0; }
+function reset(){
+  stop(); counts=[0,0,0,0,0,0,0,0]; total=0; last=null; stale=false; render();
+}
+function paintTrial(t, left){
+  add(t);
+  if(left<=0){ running=false; render(); return; }
+  render();
+}
+function loop(left, lastT){
+  if(!running) return;
+  var delay = speeds[speed];
+  var now = performance.now();
+  if(delay===0 || now-lastT>=delay){
+    var n = delay===0 ? Math.min(left, 40) : 1;
+    var t=null;
+    for(var i=0;i<n;i++) t=sample(model), add(t);
+    left -= n;
+    if(left<=0){ running=false; render(); return; }
+    render();
+    lastT = now;
+  }
+  raf = requestAnimationFrame(function(){ loop(left, lastT); });
+}
+function run(){
+  if(running){ stop(); render(); return; }
+  running = true;
+  loop(clamp(batch), 0);
+}
+function step(){
+  stop();
+  add(sample(model));
+  render();
+}
+
+function setRate(key, value){
+  var v=Math.max(0, Math.min(1, value));
+  if(key==="p") model.pPast=v;
+  if(key==="a1") model.a[1]=v;
+  if(key==="a0") model.a[0]=v;
+  if(key==="r1") model.r[1]=v;
+  if(key==="r0") model.r[0]=v;
+  edited=true; if(total) stale=true;
+  render();
+}
+function applyPreset(id){
+  var found=PRESETS.filter(function(p){return p.id===id;})[0];
+  if(!found) return;
+  model=JSON.parse(JSON.stringify(found));
+  presetId=id; edited=false;
+  reset();
+}
+
+function face(on, text){ return '<div class="face'+(on?' on':'')+'">'+text+'</div>'; }
+function slider(key, label, value){
+  var pctv=Math.round(value*100);
+  return '<label class="rate"><span><span>'+label+'</span><span>'+pctv+'%</span></span><input type="range" min="0" max="100" value="'+pctv+'" data-key="'+key+'"></label>';
+}
+function render(){
+  document.getElementById("blurb").textContent=model.blurb;
+  document.getElementById("try").textContent="Try this. "+model.try;
+  document.getElementById("presets").innerHTML=PRESETS.map(function(p){
+    var on=p.id===presetId;
+    return '<button type="button" class="'+(on?'on':'')+'" data-preset="'+p.id+'">'+(p.name+(on&&edited?' · edited':''))+'</button>';
+  }).join("");
+  var shown = last;
+  document.getElementById("nodebox").innerHTML=
+    '<article class="node"><h3>01 · Past</h3>'+face(shown&&shown.p===1, model.past[0])+face(shown&&shown.p===0, model.past[1])+slider("p","How often this is true", model.pPast)+'</article>'+
+    '<article class="node"><h3>02 · Action</h3>'+face(shown&&shown.a===1, model.action[0])+face(shown&&shown.a===0, model.action[1])+slider("a1","If past was yes", model.a[1])+slider("a0","If past was no", model.a[0])+'</article>'+
+    '<article class="node"><h3>03 · Reaction</h3>'+face(shown&&shown.r===1, model.reaction[0])+face(shown&&shown.r===0, model.reaction[1])+slider("r1","If action was yes", model.r[1])+slider("r0","If action was no", model.r[0])+'</article>';
+  document.getElementById("run").textContent = running ? "Pause" : "Run "+clamp(batch);
+  document.getElementById("note").textContent = note();
+  document.getElementById("nlab").textContent = "n = "+total;
+  var thy=joints(model);
+  function group(past){
+    var html='<div><h3>'+(past?model.past[0]:model.past[1])+'</h3><div class="plot">';
+    [1,0].forEach(function(a){ [1,0].forEach(function(r){
+      var i=idx(past,a,r), n=counts[i], share=total?n/total:0, th=thy[i];
+      html+='<div><div class="bar"><div class="fill" style="height:'+(share*100)+'%"></div><div class="line" style="bottom:'+(th*100)+'%"></div></div><div class="cap">'+(a?'Act yes':'Act no')+'<br>'+(r?'Then yes':'Then no')+'</div><div class="count">'+n+'</div></div>';
+    }); });
+    return html+'</div></div>';
+  }
+  document.getElementById("histbox").innerHTML = group(1)+group(0);
+  var rt=rates(model), e=emp();
+  function row(label, t, s, asPts){
+    var f=asPts?pts:pct;
+    return '<p><strong>'+label+'</strong><br>Theory '+f(t)+' · Trials '+f(s)+'</p>';
+  }
+  document.getElementById("compare").innerHTML =
+    row(model.reaction[0], rt.pR, e.pR)+
+    row(model.reaction[0]+", if "+model.past[0], rt.g1, e.g1)+
+    row(model.reaction[0]+", if "+model.past[1], rt.g0, e.g0)+
+    row("Reach — past still predicts the future", rt.reach, e.reach, true);
+  var j=joints(model);
+  var shares = total? counts.map(function(c){return c/total;}) : null;
+  function showPhi(label, a, b){
+    var t=phi(j,a,b), s=shares?phi(shares.map(function(x){return x;}).concat(), a, b):null;
+    if(shares) s=phi(counts, a, b);
+    return '<p>'+label+': theory '+(t==null?'—':t.toFixed(2))+' · trials '+(s==null?'—':s.toFixed(2))+'</p>';
+  }
+  document.getElementById("lessons").innerHTML =
+    showPhi("Past → action", 2, 1)+
+    showPhi("Action → reaction", 1, 0)+
+    showPhi("Past → reaction, through the action", 2, 0)+
+    lessons(model).map(function(line){return '<p>'+line+'</p>';}).join("");
+  document.querySelectorAll("#speeds button").forEach(function(b){ b.classList.toggle("on", b.dataset.speed===speed); });
+  document.querySelectorAll("#batches button").forEach(function(b){ b.classList.toggle("on", Number(b.dataset.n)===batch); });
+}
+
+document.getElementById("presets").addEventListener("click", function(e){
+  var id=e.target && e.target.dataset && e.target.dataset.preset;
+  if(id) applyPreset(id);
+});
+document.getElementById("nodebox").addEventListener("input", function(e){
+  var key=e.target && e.target.dataset && e.target.dataset.key;
+  if(!key) return;
+  stop();
+  setRate(key, Number(e.target.value)/100);
+});
+document.getElementById("nodebox").addEventListener("pointerdown", function(e){
+  if(e.target && e.target.dataset && e.target.dataset.key) stop();
+});
+document.getElementById("run").addEventListener("click", run);
+document.getElementById("step").addEventListener("click", step);
+document.getElementById("reset").addEventListener("click", reset);
+document.getElementById("batch").addEventListener("input", function(e){ batch=clamp(e.target.value); e.target.value=batch; render(); });
+document.getElementById("batches").innerHTML=[1,20,100,500,2000].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("");
+document.getElementById("batches").addEventListener("click", function(e){
+  var n=e.target && e.target.dataset && e.target.dataset.n;
+  if(!n) return; batch=clamp(n); document.getElementById("batch").value=batch; render();
+});
+document.getElementById("speeds").innerHTML=["study","teach","run","burst"].map(function(s){
+  return '<button type="button" data-speed="'+s+'">'+s[0].toUpperCase()+s.slice(1)+'</button>';
+}).join("");
+document.getElementById("speeds").addEventListener("click", function(e){
+  var s=e.target && e.target.dataset && e.target.dataset.speed;
+  if(!s) return; speed=s; render();
+});
+render();
+</script>
+</body>
+</html>
