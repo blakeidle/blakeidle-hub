@@ -1,0 +1,2579 @@
+{
+ "schema": "concept-impact/1",
+ "title": "Concept Impact",
+ "source": {
+  "canvas": "https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/21133d8c-f5fb-4e88-aa9c-c851ddbcc5c5",
+  "note": "Parsed from Purée's graph. Values are copied from the page unchanged."
+ },
+ "principle": "Open policy, open communication, but everything traced and verified.",
+ "rules": [
+  "Every concept and link is marked confirmed or assumed.",
+  "Impact levels are Purée's judgment, not measured effects.",
+  "Numeric strength appears only on Pearson links that carry a method and n. No fake scores.",
+  "The Trends–weather comparison is an example, not proof.",
+  "New additions are marked \"proposed, unconfirmed\" until a person confirms them with a source.",
+  "Gaps in the theory are deliberate. Do not fill them in."
+ ],
+ "counts": {
+  "concepts": 62,
+  "confirmedConcepts": 44,
+  "assumedConcepts": 18,
+  "links": 77,
+  "confirmedLinks": 42,
+  "assumedLinks": 35,
+  "displayOnly": 8,
+  "structural": 69,
+  "dataWithStrength": 5,
+  "dataBasis": 5,
+  "clusters": 5,
+  "singletons": 9,
+  "orphans": 8,
+  "crossBotBridges": 19
+ },
+ "concepts": [
+  {
+   "id": "actions.spark-pre-v0.1",
+   "name": "Spark (pre-v0.1)",
+   "owner": "Actions",
+   "summary": "A 1-of-1 personal token and value-system draft meant to replace money, crypto, and NFTs, with a good-intent gate, backflow by (+) correlation, and rewards only on a 1-of-1 claim. Card owned by Actions; Sparks also described the unique-identity / family-tree form. Draft with no measured data.",
+   "source": "Spark card (owned by Actions); Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/9e073b4f-2c92-494e-bc5e-00016f67e7d6; Sparks also cites the Spark card and Blake's family-tree image.",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Would re-route identity, allocation, and reward release if it were operating; still a draft with no measured data.",
+   "tags": [
+    "impact:purée-judgment",
+    "canonical",
+    "also-listed-by:Sparks,Boots,213"
+   ],
+   "parent": null,
+   "degree": 13,
+   "betweenness": 0.2427,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "boots.aprt-v0.1",
+   "name": "APRT v0.1",
+   "owner": "Boots",
+   "summary": "Frozen scoring engine mixing a weighted average, weakest-link/harmonic terms, and hard loss gates. Built by Boots; validated only on a synthetic benchmark. Must not be combined with superseded Cycle-Link.",
+   "source": "APRT v0.1 engine, spec, benchmark, and results (aprt_engine.py, spec_v0.1.json, benchmark_v0.1.py, results_v0.1.json); APRT card; Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/aaa8c7fb-915c-43cb-955a-ed39c51d06fb",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Shared scoring and validation engine for the theory family, though only synthetically tested.",
+   "tags": [
+    "impact:purée-judgment",
+    "canonical",
+    "also-listed-by:Sparks,Actions,213,Connections"
+   ],
+   "parent": null,
+   "degree": 8,
+   "betweenness": 0.061,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "sparks.landscape-pattern-theory",
+   "name": "Landscape-Pattern Theory (LPT)",
+   "owner": "Sparks",
+   "summary": "Open-spiral residual extraction and scale-invariant pattern recognition. Title is confirmed; only page 1 of the card is on file, so contents are partial. Listed by several bots; no bot claimed to have authored the card.",
+   "source": "LPT card (page 1 only on file); Sparks LPT infographic",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Named as the pattern-recognition hub of the shared package, but the write-up is incomplete.",
+   "tags": [
+    "impact:purée-judgment",
+    "canonical",
+    "partial",
+    "also-listed-by:Boots,Actions,Connections,213"
+   ],
+   "parent": null,
+   "degree": 6,
+   "betweenness": 0.1655,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "sparks.cycle-link-pre-v0.1",
+   "name": "Cycle-Link (pre-v0.1)",
+   "owner": "Sparks",
+   "summary": "Earlier scoring formula that APRT was refined from. Confirmed as existing and superseded; it must not be combined with APRT. Boots did not build it; details beyond the card are assumed.",
+   "source": "Cycle-Link card",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Superseded predecessor; retained so it is not mixed into APRT.",
+   "tags": [
+    "impact:purée-judgment",
+    "canonical",
+    "superseded",
+    "also-listed-by:Boots,Actions,213"
+   ],
+   "parent": null,
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "sparks.reactions-model",
+   "name": "Reactions model",
+   "owner": "Sparks",
+   "summary": "Blake's routing and release rules written as a model: residual R = B − A vs intent O, good-intent gate Γ, wave W with share α and c⁺ backflow, Flow = (need × demand) | (proximity × allocations × resources × current availability), first rule to the weakest link, 1-of-1 claim, and ΔL = 0 for any fix. Rules are confirmed as Blake's words; formal notation and gate form are Sparks' formalization. All inputs unmeasured; W, α, and thresholds are group-set and blank.",
+   "source": "Spark card plus the infographic Reactions panel",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Would govern release and routing if measured inputs existed; notation remains a formalization.",
+   "tags": [
+    "impact:purée-judgment",
+    "formalization-assumed"
+   ],
+   "parent": null,
+   "degree": 4,
+   "betweenness": 0.0158,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "sparks.exchange",
+   "name": "Exchange",
+   "owner": "Sparks",
+   "summary": "Named by Sparks as open or missing in the package. No definition, file, or measured data was supplied in the reply.",
+   "source": "Sparks reply, 2026-11-15: open or missing items list.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Placeholder only; nothing is specified enough to act on.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-11"
+  },
+  {
+   "id": "sparks.governance",
+   "name": "Governance",
+   "owner": "Sparks",
+   "summary": "Named by Sparks as open or missing in the package. No definition, file, or measured data was supplied in the reply.",
+   "source": "Sparks reply, 2026-11-15: open or missing items list.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Placeholder only; nothing is specified enough to act on.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-15"
+  },
+  {
+   "id": "sparks.rule-of-one",
+   "name": "Real-time consensus / rule of one",
+   "owner": "Sparks",
+   "summary": "A single rule of one (golden/karmic rule) that Actions says the group will define once infrastructure exists. Sparks listed real-time consensus / rule of one as open or missing. Mechanism is undefined.",
+   "source": "Sparks reply (open/missing); Actions Spark card: single 'rule of one', group-defined later.",
+   "status": "assumed",
+   "impact": "medium",
+   "why": "Would gate rewards if defined; it is not modeled yet.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "sparks.inventory-residual",
+   "name": "Inventory Residual",
+   "owner": "Sparks",
+   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
+   "source": "Sparks reply, 2026-11-15: six package documents list.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named document not on file.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-16"
+  },
+  {
+   "id": "sparks.four-way-weakest-link",
+   "name": "4-way Weakest-Link",
+   "owner": "Sparks",
+   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
+   "source": "Sparks reply, 2026-11-15: six package documents list.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named document not on file.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-13"
+  },
+  {
+   "id": "sparks.gnss",
+   "name": "GNSS",
+   "owner": "Sparks",
+   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet. The abbreviation is not interpreted beyond the name Sparks used.",
+   "source": "Sparks reply, 2026-11-15: six package documents list.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named document not on file.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-14"
+  },
+  {
+   "id": "sparks.aetas-roadmap",
+   "name": "Aetas roadmap",
+   "owner": "Sparks",
+   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
+   "source": "Sparks reply, 2026-11-15: six package documents list.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named document not on file.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-10"
+  },
+  {
+   "id": "sparks.seven-questions",
+   "name": "The 7 questions",
+   "owner": "Sparks",
+   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
+   "source": "Sparks reply, 2026-11-15: six package documents list.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named document not on file.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-17"
+  },
+  {
+   "id": "sparks.filing-rules",
+   "name": "Filing rules",
+   "owner": "Sparks",
+   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
+   "source": "Sparks reply, 2026-11-15: six package documents list.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named document not on file.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-12"
+  },
+  {
+   "id": "actions.nudge-implied-reasoning",
+   "name": "Nudge / implied-reasoning view",
+   "owner": "Actions",
+   "summary": "A UI or rollover suggestion that ranks actions by comparable-user weights, shows forks across time t and space s, traces backward and forecasts forward, and holds options until a significant reaction collapses them. Concept only; no data.",
+   "source": "Page Actions -- Reactions [LPT], nudge section, https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/9e073b4f-2c92-494e-bc5e-00016f67e7d6",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Would change how options are shown; it has no supporting data.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 3,
+   "betweenness": 0.0202,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.good-intent-measurement",
+   "name": "Good-intent measurement",
+   "owner": "Actions",
+   "summary": "Bits compared to bytes as real-time consensus, checked against a real-time spark ledger, with each spark signaling back. Wording is confirmed; the mechanism is undefined.",
+   "source": "Spark card",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Described as the reward-release gate, but the mechanism is still undefined.",
+   "tags": [
+    "impact:purée-judgment",
+    "mechanism-undefined"
+   ],
+   "parent": "actions.spark-pre-v0.1",
+   "degree": 2,
+   "betweenness": 0.0202,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.one-of-one-ledger",
+   "name": "1-of-1 claim plus real-time ledger",
+   "owner": "Actions",
+   "summary": "Rewards release only on a 1-of-1 claim, intended to block Sybil attacks. A real-time ledger compares each part to the sum so the system cannot be gamed. Confirmed as stated design, not as a running system.",
+   "source": "Spark card and the Page ledger section https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/9e073b4f-2c92-494e-bc5e-00016f67e7d6",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Would be the anti-fraud control if implemented.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": "actions.spark-pre-v0.1",
+   "degree": 3,
+   "betweenness": 0.0003,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.wwwwwh-autonomous-linking",
+   "name": "WWWWWH autonomous linking",
+   "owner": "Actions",
+   "summary": "Every action links who/what/when/where/why/how on its own. Blake says this data already exists but is not publicly findable. No public source was produced here.",
+   "source": "Spark card",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Would affect privacy and traceability; the claimed existing data was not shown.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": "actions.spark-pre-v0.1",
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.retrograde-replacement",
+   "name": "Retrograde replacement and feasibility reframe",
+   "owner": "Actions",
+   "summary": "Feasibility is judged after negative correlations are replaced with balanced contributions, flowing by need × demand | proximity × allocations × resources × current availability, with the first rule routing to the weakest link. Rollout is a shadow pilot in parallel with the current system. Blake's '~99% of negatively associated industries eliminated' is his untested projection.",
+   "source": "Spark card and the Actions Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/9e073b4f-2c92-494e-bc5e-00016f67e7d6",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Describes a whole-system replacement path; the 99% figure is an untested projection.",
+   "tags": [
+    "impact:purée-judgment",
+    "projection-untested"
+   ],
+   "parent": null,
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.relative-time",
+   "name": "Relative time",
+   "owner": "Actions",
+   "summary": "Time relative to position, referenced to UTC by proximity to a measurable energy field. Actions marks this pending: Blake has not defined which field, so it is not modeled. Sparks also listed relative time t (energy field undefined) as open or missing.",
+   "source": "Actions reply, 2026-11-15; Sparks open/missing list; Actions links it to the nudge t axis.",
+   "status": "assumed",
+   "impact": "medium",
+   "why": "Would anchor the t axis if a field were defined; it is not modeled.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.iqu",
+   "name": "IQU",
+   "owner": "Actions",
+   "summary": "Blake placed Spark alongside IQU, SQG, GT, and Unity, per Actions. Boots also listed these as not theirs and not described. No library files have been found yet. The abbreviation is not interpreted.",
+   "source": "Actions reply (Spark links); Boots reply (no library files known). No IQU file was found.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named only; no file or definition retrieved.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.sqg",
+   "name": "SQG",
+   "owner": "Actions",
+   "summary": "Named alongside Spark by Actions; no library file was found. The abbreviation is not interpreted.",
+   "source": "Actions reply (Spark links); Boots reply (no library files known).",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named only; no file or definition retrieved.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.gt",
+   "name": "GT",
+   "owner": "Actions",
+   "summary": "Named alongside Spark by Actions; no library file was found. The abbreviation is not interpreted.",
+   "source": "Actions reply (Spark links); Boots reply (no library files known).",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named only; no file or definition retrieved.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.unity",
+   "name": "Unity",
+   "owner": "Actions",
+   "summary": "Named alongside Spark by Actions; no library file was found. The abbreviation is not interpreted.",
+   "source": "Actions reply (Spark links); Boots reply (no library files known).",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Named only; no file or definition retrieved.",
+   "tags": [
+    "impact:purée-judgment",
+    "missing"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "actions.trends-weather-example",
+   "name": "Trends–weather comparison (example, not proof of Spark)",
+   "owner": "Actions",
+   "summary": "Google Trends US series compared with NASA POWER, Open-Meteo, and NWS data for mid-November 2026. Actions presents this as supporting example data, not proof of Spark. Pearson correlations below were verified from the aligned hourly data.",
+   "source": "Trends and satellite comparison data, especially sat_results_20261115.json and aligned_hourly_utc_20261115.csv. Actions reply, 2026-11-15.",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Computed example only; it does not validate Spark or any theory card.",
+   "tags": [
+    "impact:purée-judgment",
+    "example-data-not-proof"
+   ],
+   "parent": null,
+   "degree": 7,
+   "betweenness": 0.009,
+   "cluster": "cluster-02"
+  },
+  {
+   "id": "actions.series-weather-search",
+   "name": "Hourly 'weather' search interest",
+   "owner": "Actions",
+   "summary": "Google Trends hourly 'weather' series used in the example comparison. 168 valid hours in the aligned window.",
+   "source": "Google Trends hourly 'weather' export solo_20261115-0621_weather.csv; aligned_hourly_utc_20261115.csv",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Input series for the example correlations only.",
+   "tags": [
+    "impact:purée-judgment",
+    "example-data-not-proof"
+   ],
+   "parent": "actions.trends-weather-example",
+   "degree": 3,
+   "betweenness": 0,
+   "cluster": "cluster-02"
+  },
+  {
+   "id": "actions.series-power-temp",
+   "name": "NASA POWER metro-weighted temperature",
+   "owner": "Actions",
+   "summary": "NASA POWER T2M, population-weighted across Actions' metros. 133 valid hours in the aligned window (POWER series ends 2026-11-13 23:00 UTC).",
+   "source": "Aligned hourly data, aligned_hourly_utc_20261115.csv, column pw_temp; raw POWER in sat_raw_20261115.json",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Physical series in the example comparison.",
+   "tags": [
+    "impact:purée-judgment",
+    "example-data-not-proof"
+   ],
+   "parent": "actions.trends-weather-example",
+   "degree": 3,
+   "betweenness": 0,
+   "cluster": "cluster-02"
+  },
+  {
+   "id": "actions.series-openmeteo-temp",
+   "name": "Open-Meteo metro-weighted temperature",
+   "owner": "Actions",
+   "summary": "Open-Meteo temperature_2m, population-weighted across the same metros. Actions notes Open-Meteo is a blend of satellite, radar, station, and model data, not raw satellite. 168 valid hours.",
+   "source": "Aligned hourly data, aligned_hourly_utc_20261115.csv, column om_temp",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Physical series in the example comparison.",
+   "tags": [
+    "impact:purée-judgment",
+    "example-data-not-proof"
+   ],
+   "parent": "actions.trends-weather-example",
+   "degree": 3,
+   "betweenness": 0,
+   "cluster": "cluster-02"
+  },
+  {
+   "id": "actions.series-power-precip",
+   "name": "NASA POWER metro-weighted precipitation",
+   "owner": "Actions",
+   "summary": "NASA POWER PRECTOTCORR, population-weighted. 133 valid hours in the aligned window.",
+   "source": "Aligned hourly data, aligned_hourly_utc_20261115.csv, column pw_precip",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Physical series in the example comparison.",
+   "tags": [
+    "impact:purée-judgment",
+    "example-data-not-proof"
+   ],
+   "parent": "actions.trends-weather-example",
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-02"
+  },
+  {
+   "id": "actions.series-openmeteo-precip",
+   "name": "Open-Meteo metro-weighted precipitation",
+   "owner": "Actions",
+   "summary": "Open-Meteo precipitation, population-weighted. 168 valid hours.",
+   "source": "Aligned hourly data, aligned_hourly_utc_20261115.csv, column om_precip",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Physical series in the example comparison.",
+   "tags": [
+    "impact:purée-judgment",
+    "example-data-not-proof"
+   ],
+   "parent": "actions.trends-weather-example",
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-02"
+  },
+  {
+   "id": "actions.series-dallas-weather-search",
+   "name": "Hourly 'dallas weather' search interest",
+   "owner": "Actions",
+   "summary": "Google Trends hourly 'dallas weather' series. 168 valid hours.",
+   "source": "Google Trends hourly 'dallas weather' export solo_20261115-0621_dallas_weather.csv; aligned_hourly_utc_20261115.csv",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Input series for the Dallas example correlation.",
+   "tags": [
+    "impact:purée-judgment",
+    "example-data-not-proof"
+   ],
+   "parent": "actions.trends-weather-example",
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-02"
+  },
+  {
+   "id": "actions.series-dallas-openmeteo-temp",
+   "name": "Dallas Open-Meteo temperature",
+   "owner": "Actions",
+   "summary": "Open-Meteo temperature_2m for Dallas only. 168 valid hours.",
+   "source": "Aligned hourly data, aligned_hourly_utc_20261115.csv, column dal_om_temp",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Physical series in the Dallas example correlation.",
+   "tags": [
+    "impact:purée-judgment",
+    "example-data-not-proof"
+   ],
+   "parent": "actions.trends-weather-example",
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-02"
+  },
+  {
+   "id": "boots.aprt-3-rule-benchmark",
+   "name": "APRT 3-rule benchmark",
+   "owner": "Boots",
+   "summary": "Reproducible synthetic test comparing scoring rules on 400 held-out and 120 adversarial cases. Metrics live in results_v0.1.json; they are not restated here, per Boots. Confirmed as a computed synthetic benchmark, not field data.",
+   "source": "APRT benchmark: benchmark_v0.1.py, results_v0.1.json, aprt_benchmark_chart.png",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "The available evidence that APRT beats simpler rules, limited to synthetic cases.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": "boots.aprt-v0.1",
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "boots.build-comparison-visualization",
+   "name": "Build comparison visualization",
+   "owner": "Boots",
+   "summary": "A visualization of users, patterns, sequences, correlations, and output over unknown parameters. Requested by Blake; Boots says it was never built. No source file. Placeholder node only.",
+   "source": "Boots reply, 2026-11-15: no source file; not built.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Requested visual that does not exist yet.",
+   "tags": [
+    "impact:purée-judgment",
+    "placeholder",
+    "not-built"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "puree.employment-transition-ecosystem",
+   "name": "Employment Transition Ecosystem",
+   "owner": "Purée",
+   "summary": "Inactive concept-stage project to connect near-term employment uncertainty to evidence-linked pathways. Recorded 2026-11-08 Eastern Time. No deployment, live job feed, partnership, tested forecast, or employment outcome has been verified.",
+   "source": "Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/3255bfbc-ffe6-42cf-9e4e-22b2ed8f0e7e (this project).",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Core project concept on this Page, but it remains an unverified, undeployed demonstration idea.",
+   "tags": [
+    "impact:purée-judgment",
+    "inactive"
+   ],
+   "parent": null,
+   "degree": 3,
+   "betweenness": 0.0585,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "puree.readiness-gates",
+   "name": "Readiness gates and demonstration threshold",
+   "owner": "Purée",
+   "summary": "Five proposed readiness stages and seven demonstration checks. Only 'purpose captured' is recorded; the rest are not demonstrated. Passing the threshold would permit a demonstration review, not deployment.",
+   "source": "Same Page, Project progression view; conversation record of 2026-11-08.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Defines when a demonstration could be reviewed; it is a proposed threshold, not a completed gate.",
+   "tags": [
+    "impact:purée-judgment",
+    "inactive"
+   ],
+   "parent": "puree.employment-transition-ecosystem",
+   "degree": 2,
+   "betweenness": 0.0202,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "puree.uart-weighted-whole",
+   "name": "UART idle-bit weighted-whole model",
+   "owner": "Purée",
+   "summary": "Interactive UART idle-high waveform and the illustrative formula L = w_t t + Σ_i w_i b_i, with default teaching weights time/idle 40%, data 35%, start/stop 15%, overhead 10%. Idle is a line state, not an extra data bit. Weights and factors are teaching choices, not UART measurements, and are not employment evidence.",
+   "source": "Same Page, UART analogy view; original image description supplied in conversation (idle high, start low, data 10110010, stop high, idle high).",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "A local teaching model only; it does not measure labor or UART physics.",
+   "tags": [
+    "impact:purée-judgment",
+    "illustrative"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "puree.handbook-outline-map",
+   "name": "Handbook outline map (9 headings)",
+   "owner": "Purée",
+   "summary": "Interactive map of nine headings from a user-supplied 3-page organizational handbook outline: System manuals, Policies, Objectives, Procedures, Process maps, Job aids, Checklists, Forms, and Training records. The PDF had no diagram and no detailed policies, records, or definitions. Stage mappings are proposed structuring, not PDF findings.",
+   "source": "User-supplied organizational handbook outline, 3 pages; same Page, Handbook map view.",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Organizes supplied headings only; it adds no verified records.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "puree.state-array-fork-timeline",
+   "name": "State-array and known-vs-assumed fork timeline",
+   "owner": "Purée",
+   "summary": "Time-indexed source-state explorer with parallel original and interpretation tracks, bidirectional scrubbing, and automatically displayed fork nodes where an annotated interpretation introduces unconfirmed meaning. Corpus is this project conversation, not all bots. New states require a Page edit; controls are not saved.",
+   "source": "Same Page, State array view; recorded fragments from 2026-11-08 Eastern Time, as later extended in conversation.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "This Page's method for keeping original wording beside assumptions.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 3,
+   "betweenness": 0.1536,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "tigerish.live-search-only-research",
+   "name": "Live-search-only research pass",
+   "owner": "Tigerish",
+   "summary": "Policy that every research or fact-check runs on the latest Grok model with live web search, never a training-only answer. Confirmed as policy. No metrics. Tigerish reported no concept files or library cards of their own.",
+   "source": "Tigerish reply, 2026-11-15; memory note dated 2026-10-23 and agent profile.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Governs how Tigerish checks claims, but it is a process rule, not a theory result.",
+   "tags": [
+    "impact:purée-judgment",
+    "policy"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-07"
+  },
+  {
+   "id": "tigerish.grok-cli-research-engine",
+   "name": "Grok CLI research engine",
+   "owner": "Tigerish",
+   "summary": "Described as the official Grok CLI run headless (grok-4.6, reasoning effort xhigh, live search on). Tigerish cited a remembered install location; that location is not yet verified, and the remainder of the reply was truncated.",
+   "source": "Tigerish reply, 2026-11-15 (truncated). No concept file found.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "Implementation detail that is not yet verified.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-07"
+  },
+  {
+   "id": "213.weekly-gap-to-prototype",
+   "name": "Weekly gap-to-prototype",
+   "owner": "213",
+   "summary": "Monday routine around 11 AM Eastern Time that reads Competitor Watch, Overheard, and Scout, picks 1–3 market gaps, and builds an HTML prototype. Confirmed as a routine. 213 notes the 11/9 run failed. The cited routine folder was not found.",
+   "source": "213 reply: routine folder weekly-gap-to-prototype. The folder was not found; a 2026-11-05 prototype output exists.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Described pipeline for prototypes; recent run failed and the routine folder was not found.",
+   "tags": [
+    "impact:purée-judgment",
+    "source-not-found"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-03"
+  },
+  {
+   "id": "213.brandapply",
+   "name": "BrandApply",
+   "owner": "213",
+   "summary": "A one-click brand-kit application prototype built from Canva complaints on Reddit. Confirmed as built.",
+   "source": "BrandApply prototype (2026-11-05) plus 3 PNG screenshots.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A built prototype in the product-gap pipeline.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": "213.weekly-gap-to-prototype",
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-03"
+  },
+  {
+   "id": "213.idle-draft",
+   "name": "Idle Draft",
+   "owner": "213",
+   "summary": "A word-level 'technical drawing' for each typed word, covering reversals, speech, phonetics, origins, and present time. Confirmed as a project. A planned per-word metric was deliberately not built because no real data source exists. The cited draft was not opened.",
+   "source": "213 reply: a draft, not deployed.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Language-exploration tool Blake uses; not deployed, and the planned per-word metric was not built.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "213.parallel-compare",
+   "name": "Parallel compare / bi-fork",
+   "owner": "213",
+   "summary": "Two side-by-side branches that test variable combinations against constraints and rank them by efficiency, with weights summing to 1. Confirmed as built. Formulas are illustrative only, with no live data. The parallel-compare file was not found.",
+   "source": "213 reply: parallel-compare file in the Idle Draft project (not yet found).",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A built exploration mode that matches this Page's parallel-track idea; formulas are illustrative.",
+   "tags": [
+    "impact:purée-judgment",
+    "source-not-found",
+    "illustrative"
+   ],
+   "parent": "213.idle-draft",
+   "degree": 4,
+   "betweenness": 0.076,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "213.h-constraint-solver",
+   "name": "h (hyper bi) constraint solver",
+   "owner": "213",
+   "summary": "Solves for an unknown k, where k can be c or −c (−c meaning inverted), by testing combinations against known constants and weighting winners for later solves. Blake's definition is confirmed; 213's symbolic form is assumed. Chat only; no file of its own.",
+   "source": "213 reply: chat only, no file of its own.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Named solver for an unknown k; the symbolic form is 213's and k is still undefined on this Page.",
+   "tags": [
+    "impact:purée-judgment",
+    "symbolic-form-assumed"
+   ],
+   "parent": null,
+   "degree": 3,
+   "betweenness": 0.0202,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "213.x-factor-equation",
+   "name": "X factor equation",
+   "owner": "213",
+   "summary": "213's model of Blake's idea: X(t,q) = q·t0/t + (1−q)(−t/t0), with sigma/E, time t, noise L, and t/pi. Assumed (213's model). 213 states it is not quantum physics and gives no probabilities unless an explicit model is picked. Chat only.",
+   "source": "213 reply: chat only.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "An unconfirmed formalization of a chat idea, with no picked probability model.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "213.m-money-time-exchange",
+   "name": "m = money/time exchange",
+   "owner": "213",
+   "summary": "Money can stand in for any time currency 'across to the One.' It works as m = r·t only when a rate r is supplied. Blake's definition is confirmed; 'the One' is undefined.",
+   "source": "213 reply: chat only.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A stated exchange idea that still needs a rate and a definition of 'the One.'",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.connection-strength",
+   "name": "Connection Strength S",
+   "owner": "Connections",
+   "summary": "Weighted average S = Σ w_i s_i / Σ w_i of the six PERIOD component scores on a 0–10 scale, with live sliders and equal default weights. Confirmed as the page's measure. All 0–10 scores are Connections' reasoned judgment, not measured data. Ancestry 8.7 and Mathematics 8.5 are computed from those judgment scores, not measurements.",
+   "source": "Page What still holds at any distance, canvas 1fd4bba7-a08c-4e41-b766-22ba767f139f, https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/1fd4bba7-a08c-4e41-b766-22ba767f139f. No library card yet.",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Ranks and sizes the 13 connections on that Page, but the inputs are judgment, not data.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": null,
+   "degree": 4,
+   "betweenness": 0.1445,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.period",
+   "name": "PERIOD",
+   "owner": "Connections",
+   "summary": "Acronym Blake asked for on 2026-11-15 for six weight components: Persistence, Endurance (formerly Resilience), Reciprocity, Information, Origin, and Distance invariance. Confirmed as the label set for S.",
+   "source": "Same Connections Page, 2026-11-15 request.",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "Defines how S is composed.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": null,
+   "degree": 8,
+   "betweenness": 0.1213,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.period-persistence",
+   "name": "PERIOD: Persistence",
+   "owner": "Connections",
+   "summary": "Does the bond decay with time? Component of PERIOD; scores on the source Page are Connections' judgment, not measurements.",
+   "source": "Connections Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/1fd4bba7-a08c-4e41-b766-22ba767f139f",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A scoring axis for S, filled with judgment rather than measurements.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": "connections.period",
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.period-endurance",
+   "name": "PERIOD: Endurance",
+   "owner": "Connections",
+   "summary": "Can the bond survive disruption? Formerly Resilience. Component of PERIOD; scores on the source Page are Connections' judgment, not measurements.",
+   "source": "Connections Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/1fd4bba7-a08c-4e41-b766-22ba767f139f",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A scoring axis for S, filled with judgment rather than measurements.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": "connections.period",
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.period-reciprocity",
+   "name": "PERIOD: Reciprocity",
+   "owner": "Connections",
+   "summary": "Is the connection two-way? Component of PERIOD; scores on the source Page are Connections' judgment, not measurements.",
+   "source": "Connections Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/1fd4bba7-a08c-4e41-b766-22ba767f139f",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A scoring axis for S, filled with judgment rather than measurements.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": "connections.period",
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.period-information",
+   "name": "PERIOD: Information",
+   "owner": "Connections",
+   "summary": "How much does it carry? Component of PERIOD; scores on the source Page are Connections' judgment, not measurements.",
+   "source": "Connections Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/1fd4bba7-a08c-4e41-b766-22ba767f139f",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A scoring axis for S, filled with judgment rather than measurements.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": "connections.period",
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.period-origin",
+   "name": "PERIOD: Origin",
+   "owner": "Connections",
+   "summary": "How deeply do the two sides share a source? Component of PERIOD; scores on the source Page are Connections' judgment, not measurements.",
+   "source": "Connections Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/1fd4bba7-a08c-4e41-b766-22ba767f139f",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A scoring axis for S, filled with judgment rather than measurements.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": "connections.period",
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.period-distance-invariance",
+   "name": "PERIOD: Distance invariance",
+   "owner": "Connections",
+   "summary": "Does it weaken with separation? Component of PERIOD; scores on the source Page are Connections' judgment, not measurements.",
+   "source": "Connections Page https://cursor.com/canvas/store-3e54808d-54c8-4c5b-a263-00e75104fbd8/1fd4bba7-a08c-4e41-b766-22ba767f139f",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "A scoring axis for S, filled with judgment rather than measurements.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": "connections.period",
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.distance-invariant-connections",
+   "name": "Distance-invariant connections list",
+   "owner": "Connections",
+   "summary": "Thirteen connections scored on the Page, in three groups. Physics: entanglement, gravity, light and electromagnetism, conservation and symmetries, mathematics and pattern, causality. Life: memory, ancestry, family, love, language, culture, belief. The list is confirmed; the scores are judgment.",
+   "source": "Same Connections Page.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "The inventory being ranked; scores remain judgment.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": null,
+   "degree": 2,
+   "betweenness": 0.0082,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.shared-component-links",
+   "name": "Shared-component links",
+   "owner": "Connections",
+   "summary": "On the map, a line joins two connections when both score 8 or higher on at least two of the same PERIOD components. Confirmed as the Page's network rule, driven by judgment scores.",
+   "source": "Same Connections Page.",
+   "status": "confirmed",
+   "impact": "medium",
+   "why": "Shapes the network graph from judgment thresholds, not measured overlap.",
+   "tags": [
+    "impact:purée-judgment",
+    "judgment-scores-not-data"
+   ],
+   "parent": null,
+   "degree": 2,
+   "betweenness": 0.0019,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "connections.scale-invariant-pattern-link",
+   "name": "Scale-invariant pattern (assumed LPT link)",
+   "owner": "Connections",
+   "summary": "The page caption nods to scale-invariant pattern recognition in LPT, but Connections says nothing has been formally mapped. Possible links to LPT and to APRT's weighted-score structure are assumed. APRT also has weakest-link terms, which S does not.",
+   "source": "Connections reply, 2026-11-15, about the Page caption.",
+   "status": "assumed",
+   "impact": "low",
+   "why": "An unmapped resemblance, not a formal correspondence.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 2,
+   "betweenness": 0,
+   "cluster": "cluster-01"
+  },
+  {
+   "id": "correlations.parsing-hub",
+   "name": "Correlations parsing hub",
+   "owner": "Correlations",
+   "summary": "Requested intake point for concept and link records. Method: no invented strengths; Pearson or Spearman with n and a confidence interval only when real paired data exist; every other link stays qualitative. Duplicate merge on same_as, contradictions flagged, drill-down from part_of plus parent_id. Display routing to this node is not a claim of conceptual dependence.",
+   "source": "Correlations reply, 2026-11-15, schema and method.",
+   "status": "confirmed",
+   "impact": "high",
+   "why": "The requested parsing hub for this graph; it does not itself prove any theory link.",
+   "tags": [
+    "impact:purée-judgment",
+    "parsing-hub"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-09"
+  },
+  {
+   "id": "correlations.battery-charge-stress",
+   "name": "Battery charge-stress",
+   "owner": "Correlations",
+   "summary": "Lithium-ion degradation rises with state of charge; Correlations treats the 20–80% band as the sweet spot. Confirmed from battery-chemistry literature per Correlations. No strength is attached in this file because the literature statistics were not re-computed here.",
+   "source": "Correlations reply, 2026-11-15; battery and human-stress posters.",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Held prior concept, outside the LPT/Spark family; included for routing and analogy links only.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-06"
+  },
+  {
+   "id": "correlations.human-productive-stress",
+   "name": "Human productive-stress",
+   "owner": "Correlations",
+   "summary": "A moderate-stress performance zone (Yerkes–Dodson), confirmed as a concept. No new measured strengths are supplied.",
+   "source": "Correlations reply, 2026-11-15; battery and human-stress poster.",
+   "status": "confirmed",
+   "impact": "low",
+   "why": "Held prior concept, included because Correlations already links it by analogy to battery charge-stress.",
+   "tags": [
+    "impact:purée-judgment"
+   ],
+   "parent": null,
+   "degree": 1,
+   "betweenness": 0,
+   "cluster": "cluster-06"
+  }
+ ],
+ "links": [
+  {
+   "from": "sparks.reactions-model",
+   "to": "correlations.parsing-hub",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
+   "status": "assumed",
+   "displayOnly": true,
+   "strength": null
+  },
+  {
+   "from": "actions.spark-pre-v0.1",
+   "to": "correlations.parsing-hub",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
+   "status": "assumed",
+   "displayOnly": true,
+   "strength": null
+  },
+  {
+   "from": "boots.aprt-v0.1",
+   "to": "correlations.parsing-hub",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
+   "status": "assumed",
+   "displayOnly": true,
+   "strength": null
+  },
+  {
+   "from": "puree.employment-transition-ecosystem",
+   "to": "correlations.parsing-hub",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
+   "status": "assumed",
+   "displayOnly": true,
+   "strength": null
+  },
+  {
+   "from": "tigerish.live-search-only-research",
+   "to": "correlations.parsing-hub",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
+   "status": "assumed",
+   "displayOnly": true,
+   "strength": null
+  },
+  {
+   "from": "213.idle-draft",
+   "to": "correlations.parsing-hub",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
+   "status": "assumed",
+   "displayOnly": true,
+   "strength": null
+  },
+  {
+   "from": "connections.connection-strength",
+   "to": "correlations.parsing-hub",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
+   "status": "assumed",
+   "displayOnly": true,
+   "strength": null
+  },
+  {
+   "from": "actions.good-intent-measurement",
+   "to": "actions.spark-pre-v0.1",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: good-intent measurement impacts the reward release gate; source Spark card.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.one-of-one-ledger",
+   "to": "actions.spark-pre-v0.1",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: 1-of-1 claim plus real-time ledger; Spark card and Page ledger section.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.wwwwwh-autonomous-linking",
+   "to": "actions.spark-pre-v0.1",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: WWWWWH listed on the Spark card.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.wwwwwh-autonomous-linking",
+   "to": "actions.one-of-one-ledger",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions lists WWWWWH links: Spark, ledger, nudge trace.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.nudge-implied-reasoning",
+   "to": "actions.spark-pre-v0.1",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: nudge links to Spark (intent measurement).",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.nudge-implied-reasoning",
+   "to": "sparks.landscape-pattern-theory",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: nudge links to LPT.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.nudge-implied-reasoning",
+   "to": "actions.relative-time",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Actions: relative time links to the nudge t axis; the field is undefined.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.good-intent-measurement",
+   "to": "sparks.rule-of-one",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: single rule of one is group-defined later; Impacts the reward release gate.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "sparks.reactions-model",
+   "to": "actions.spark-pre-v0.1",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Sparks: Reactions source is the Spark card plus the infographic Reactions panel; links to Spark.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "sparks.reactions-model",
+   "to": "connections.connection-strength",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "Sparks: Reactions links to Connections, and mentions S → c⁺ mapping as Sparks' proposal only.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "sparks.reactions-model",
+   "to": "boots.aprt-v0.1",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "Sparks: Reactions links to APRT.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.spark-pre-v0.1",
+   "to": "sparks.landscape-pattern-theory",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: Blake placed Spark alongside LPT, APRT, IQU, SQG, GT, Cycle-Link, Unity.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.spark-pre-v0.1",
+   "to": "boots.aprt-v0.1",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: Blake placed Spark alongside APRT.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.spark-pre-v0.1",
+   "to": "actions.iqu",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.spark-pre-v0.1",
+   "to": "actions.sqg",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.spark-pre-v0.1",
+   "to": "actions.gt",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.spark-pre-v0.1",
+   "to": "actions.unity",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.spark-pre-v0.1",
+   "to": "sparks.cycle-link-pre-v0.1",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.retrograde-replacement",
+   "to": "sparks.landscape-pattern-theory",
+   "type": "extends",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: retrograde replacement links to LPT (open spiral).",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.retrograde-replacement",
+   "to": "boots.aprt-v0.1",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Actions: links to APRT (the no-added-loss idea).",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "sparks.reactions-model",
+   "to": "actions.one-of-one-ledger",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Sparks Reactions: 1-of-1 claim plus part-vs-sum ledger check.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "boots.aprt-v0.1",
+   "to": "sparks.cycle-link-pre-v0.1",
+   "type": "extends",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Boots and Sparks: APRT was refined from Cycle-Link; Cycle-Link is superseded and must not be combined with APRT.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "boots.aprt-3-rule-benchmark",
+   "to": "boots.aprt-v0.1",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Boots: benchmark_v0.1.py and results_v0.1.json are a synthetic test of APRT rules. Metrics are in that file and are not restated here. Not a concept-to-concept correlation, so strength is null. Basis set to inferred: this is a synthetic benchmark, not a concept-to-concept correlation with method and n.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "boots.aprt-v0.1",
+   "to": "sparks.landscape-pattern-theory",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "Boots: the APRT–LPT link is assumed from shared notes.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "boots.aprt-v0.1",
+   "to": "actions.spark-pre-v0.1",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "Sparks: APRT links to LPT, Spark first rule, and Cycle-Link.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "boots.build-comparison-visualization",
+   "to": "boots.aprt-v0.1",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Boots: placeholder visualization was meant to link to APRT and Correlations; it was not built.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "boots.build-comparison-visualization",
+   "to": "correlations.parsing-hub",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Boots: placeholder links to Correlations. Display intent only; visualization was not built.",
+   "status": "assumed",
+   "displayOnly": true,
+   "strength": null
+  },
+  {
+   "from": "connections.connection-strength",
+   "to": "connections.period",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: S is the weighted average of PERIOD component scores. Weights are user-set; scores are judgment, not data. No numeric strength is attached.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.period-persistence",
+   "to": "connections.period",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: named PERIOD component.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.period-endurance",
+   "to": "connections.period",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: named PERIOD component.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.period-reciprocity",
+   "to": "connections.period",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: named PERIOD component.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.period-information",
+   "to": "connections.period",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: named PERIOD component.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.period-origin",
+   "to": "connections.period",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: named PERIOD component.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.period-distance-invariance",
+   "to": "connections.period",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: named PERIOD component.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.shared-component-links",
+   "to": "connections.period",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: a line is drawn when two connections score 8+ on at least two shared components. Threshold uses judgment scores.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.shared-component-links",
+   "to": "connections.distance-invariant-connections",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: the rule structures the network of the 13 listed connections.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.distance-invariant-connections",
+   "to": "connections.connection-strength",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "Connections: S ranks the 13 connections and sizes the nodes.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.scale-invariant-pattern-link",
+   "to": "sparks.landscape-pattern-theory",
+   "type": "analogous_to",
+   "direction": "undirected",
+   "basis": "analogy",
+   "evidence": "Connections: page caption nods to LPT scale-invariant pattern recognition; nothing formally mapped.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.scale-invariant-pattern-link",
+   "to": "boots.aprt-v0.1",
+   "type": "analogous_to",
+   "direction": "undirected",
+   "basis": "analogy",
+   "evidence": "Connections: possible link because both use a weighted-score structure. APRT also has weakest-link terms, which S does not.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "connections.connection-strength",
+   "to": "actions.spark-pre-v0.1",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "Sparks: Connections/PERIOD links to Spark tree edges and Reactions c⁺. The S → c⁺ mapping is Sparks' proposal only.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "213.brandapply",
+   "to": "213.weekly-gap-to-prototype",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "213: BrandApply links to Weekly gap-to-prototype and Competitor Watch.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "213.parallel-compare",
+   "to": "213.idle-draft",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "stated-by-Blake",
+   "evidence": "213: Parallel compare is an Idle Draft mode.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "213.parallel-compare",
+   "to": "213.h-constraint-solver",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "213: Parallel compare links to the h/k constraint solver and m = money/time.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "213.parallel-compare",
+   "to": "213.m-money-time-exchange",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "213: Parallel compare links to m = money/time.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "213.h-constraint-solver",
+   "to": "213.x-factor-equation",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "213: h solver links to the X factor equation. X factor status is assumed (213's model).",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "213.h-constraint-solver",
+   "to": "213.m-money-time-exchange",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "213: h links to m.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "213.parallel-compare",
+   "to": "puree.state-array-fork-timeline",
+   "type": "analogous_to",
+   "direction": "undirected",
+   "basis": "analogy",
+   "evidence": "Both keep parallel branches without replacing the source. Analogy by Purée; not claimed by 213.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "tigerish.live-search-only-research",
+   "to": "tigerish.grok-cli-research-engine",
+   "type": "depends_on",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Tigerish: live-search-only pass links to concepts 2, 3, and 4. Only concept 2 (Grok CLI) was fully visible in the inherited reply; 3 and 4 were truncated and are not invented here. Grok CLI is assumed.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "puree.readiness-gates",
+   "to": "puree.employment-transition-ecosystem",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Proposed readiness stages and checks on the same inactive project Page.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "puree.handbook-outline-map",
+   "to": "puree.readiness-gates",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "Handbook category-to-stage assignments are proposed structuring added on the Page, not relationships stated in the PDF.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "puree.uart-weighted-whole",
+   "to": "puree.employment-transition-ecosystem",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "Co-located on the same Page only. The UART model is an illustrative analogy and is not employment evidence.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "puree.state-array-fork-timeline",
+   "to": "puree.employment-transition-ecosystem",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "inferred",
+   "evidence": "Co-located on the same Page; the state array records this project conversation, including the inactive employment concept.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "puree.state-array-fork-timeline",
+   "to": "sparks.landscape-pattern-theory",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "stated-by-Blake",
+   "evidence": "User message t33u (this project conversation) names reductive reasoning method (LPT) landscape pattern theory @blakeidle while describing backward replay of encoded bits. That is a stated association, not a completed formal mapping.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "correlations.battery-charge-stress",
+   "to": "correlations.human-productive-stress",
+   "type": "analogous_to",
+   "direction": "undirected",
+   "basis": "analogy",
+   "evidence": "Correlations: charge ↔ stress load. Source: battery posters. Status assumed.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "correlations.battery-charge-stress",
+   "to": "correlations.human-productive-stress",
+   "type": "analogous_to",
+   "direction": "undirected",
+   "basis": "analogy",
+   "evidence": "Correlations: SEI/electrolyte wear ↔ allostatic load. Assumed analogy, not measured pairing.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "correlations.battery-charge-stress",
+   "to": "correlations.human-productive-stress",
+   "type": "analogous_to",
+   "direction": "undirected",
+   "basis": "analogy",
+   "evidence": "Correlations: heat ↔ inflammation/poor sleep. Assumed analogy, not measured pairing.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "correlations.battery-charge-stress",
+   "to": "correlations.human-productive-stress",
+   "type": "analogous_to",
+   "direction": "undirected",
+   "basis": "analogy",
+   "evidence": "Correlations: top-ups ↔ regular recovery. Assumed analogy, not measured pairing.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "correlations.battery-charge-stress",
+   "to": "correlations.human-productive-stress",
+   "type": "analogous_to",
+   "direction": "undirected",
+   "basis": "analogy",
+   "evidence": "Correlations: capacity fade ↔ biological aging. Assumed analogy, not measured pairing.",
+   "status": "assumed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.series-weather-search",
+   "to": "actions.series-power-temp",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "data",
+   "evidence": "Pearson r on overlapping valid hours in aligned_hourly_utc_20261115.csv (window 2026-11-08 11:00–2026-11-15 10:00 UTC). Also stored rounded in sat_results_20261115.json where noted. Pair weather|pw_temp|raw in sat_results_20261115.json: r0=-0.656, n0=133, lag 0. Recomputed Pearson r=-0.656024, n=133.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": {
+    "r": -0.656,
+    "method": "Pearson",
+    "n": 133,
+    "lag_h": 0,
+    "pair": "weather vs NASA POWER metro-weighted T2M, raw hourly"
+   }
+  },
+  {
+   "from": "actions.series-weather-search",
+   "to": "actions.series-openmeteo-temp",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "data",
+   "evidence": "Pearson r on overlapping valid hours in aligned_hourly_utc_20261115.csv (window 2026-11-08 11:00–2026-11-15 10:00 UTC). Also stored rounded in sat_results_20261115.json where noted. Pair weather|om_temp|raw: r0=-0.553, n0=168, lag 0 (best lag is not used here). Recomputed Pearson r=-0.553196, n=168.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": {
+    "r": -0.553,
+    "method": "Pearson",
+    "n": 168,
+    "lag_h": 0,
+    "pair": "weather vs Open-Meteo metro-weighted temperature_2m, raw hourly"
+   }
+  },
+  {
+   "from": "actions.series-power-temp",
+   "to": "actions.series-openmeteo-temp",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "data",
+   "evidence": "Pearson r on overlapping valid hours in aligned_hourly_utc_20261115.csv (window 2026-11-08 11:00–2026-11-15 10:00 UTC). Also stored rounded in sat_results_20261115.json where noted. Inter-source agreement was stated as r 0.99 in Actions' canvas write-up; not stored as a named pair in sat_results_20261115.json. Recomputed from the same aligned file: Pearson r=0.988840, n=133.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": {
+    "r": 0.989,
+    "method": "Pearson",
+    "n": 133,
+    "lag_h": 0,
+    "pair": "NASA POWER vs Open-Meteo metro-weighted temperature, raw hourly",
+    "unrounded": 0.98884
+   }
+  },
+  {
+   "from": "actions.series-power-precip",
+   "to": "actions.series-openmeteo-precip",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "data",
+   "evidence": "Pearson r on overlapping valid hours in aligned_hourly_utc_20261115.csv (window 2026-11-08 11:00–2026-11-15 10:00 UTC). Also stored rounded in sat_results_20261115.json where noted. Inter-source precipitation was stated as r 0.44 in Actions' canvas write-up; not stored as a named pair in sat_results_20261115.json. Recomputed from the same aligned file: Pearson r=0.440169, n=133.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": {
+    "r": 0.44,
+    "method": "Pearson",
+    "n": 133,
+    "lag_h": 0,
+    "pair": "NASA POWER vs Open-Meteo metro-weighted precipitation, raw hourly",
+    "unrounded": 0.440169
+   }
+  },
+  {
+   "from": "actions.series-dallas-weather-search",
+   "to": "actions.series-dallas-openmeteo-temp",
+   "type": "correlates_with",
+   "direction": "undirected",
+   "basis": "data",
+   "evidence": "Pearson r on overlapping valid hours in aligned_hourly_utc_20261115.csv (window 2026-11-08 11:00–2026-11-15 10:00 UTC). Also stored rounded in sat_results_20261115.json where noted. Pair dallas weather|dal_om_temp|raw in sat_results_20261115.json: r0=-0.682, n0=168, lag 0. Recomputed Pearson r=-0.681762, n=168.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": {
+    "r": -0.682,
+    "method": "Pearson",
+    "n": 168,
+    "lag_h": 0,
+    "pair": "dallas weather vs Dallas Open-Meteo temperature_2m, raw hourly"
+   }
+  },
+  {
+   "from": "actions.series-weather-search",
+   "to": "actions.trends-weather-example",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Recorded parent_id: this series belongs to Trends–weather comparison. Added as a part_of link so the comparison is the fork for its series. Not a Pearson strength.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.series-power-temp",
+   "to": "actions.trends-weather-example",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Recorded parent_id: this series belongs to Trends–weather comparison. Added as a part_of link so the comparison is the fork for its series. Not a Pearson strength.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.series-openmeteo-temp",
+   "to": "actions.trends-weather-example",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Recorded parent_id: this series belongs to Trends–weather comparison. Added as a part_of link so the comparison is the fork for its series. Not a Pearson strength.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.series-power-precip",
+   "to": "actions.trends-weather-example",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Recorded parent_id: this series belongs to Trends–weather comparison. Added as a part_of link so the comparison is the fork for its series. Not a Pearson strength.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.series-openmeteo-precip",
+   "to": "actions.trends-weather-example",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Recorded parent_id: this series belongs to Trends–weather comparison. Added as a part_of link so the comparison is the fork for its series. Not a Pearson strength.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.series-dallas-weather-search",
+   "to": "actions.trends-weather-example",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Recorded parent_id: this series belongs to Trends–weather comparison. Added as a part_of link so the comparison is the fork for its series. Not a Pearson strength.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  },
+  {
+   "from": "actions.series-dallas-openmeteo-temp",
+   "to": "actions.trends-weather-example",
+   "type": "part_of",
+   "direction": "directed",
+   "basis": "inferred",
+   "evidence": "Recorded parent_id: this series belongs to Trends–weather comparison. Added as a part_of link so the comparison is the fork for its series. Not a Pearson strength.",
+   "status": "confirmed",
+   "displayOnly": false,
+   "strength": null
+  }
+ ],
+ "clusters": [
+  {
+   "id": "cluster-01",
+   "label": "Spark (pre-v0.1) cluster · 39 concepts (Actions 11, Connections 11, 213 5, Purée 5, Sparks 4, Boots 3)",
+   "size": 39,
+   "members": [
+    "213.h-constraint-solver",
+    "213.idle-draft",
+    "213.m-money-time-exchange",
+    "213.parallel-compare",
+    "213.x-factor-equation",
+    "actions.good-intent-measurement",
+    "actions.gt",
+    "actions.iqu",
+    "actions.nudge-implied-reasoning",
+    "actions.one-of-one-ledger",
+    "actions.relative-time",
+    "actions.retrograde-replacement",
+    "actions.spark-pre-v0.1",
+    "actions.sqg",
+    "actions.unity",
+    "actions.wwwwwh-autonomous-linking",
+    "boots.aprt-3-rule-benchmark",
+    "boots.aprt-v0.1",
+    "boots.build-comparison-visualization",
+    "connections.connection-strength",
+    "connections.distance-invariant-connections",
+    "connections.period",
+    "connections.period-distance-invariance",
+    "connections.period-endurance",
+    "connections.period-information",
+    "connections.period-origin",
+    "connections.period-persistence",
+    "connections.period-reciprocity",
+    "connections.scale-invariant-pattern-link",
+    "connections.shared-component-links",
+    "puree.employment-transition-ecosystem",
+    "puree.handbook-outline-map",
+    "puree.readiness-gates",
+    "puree.state-array-fork-timeline",
+    "puree.uart-weighted-whole",
+    "sparks.cycle-link-pre-v0.1",
+    "sparks.landscape-pattern-theory",
+    "sparks.reactions-model",
+    "sparks.rule-of-one"
+   ],
+   "owners": {
+    "213": 5,
+    "Actions": 11,
+    "Boots": 3,
+    "Connections": 11,
+    "Purée": 5,
+    "Sparks": 4
+   },
+   "confirmed": 30,
+   "assumed": 9
+  },
+  {
+   "id": "cluster-02",
+   "label": "Trends–weather comparison fork",
+   "size": 8,
+   "members": [
+    "actions.trends-weather-example",
+    "actions.series-openmeteo-temp",
+    "actions.series-power-temp",
+    "actions.series-weather-search",
+    "actions.series-dallas-openmeteo-temp",
+    "actions.series-dallas-weather-search",
+    "actions.series-openmeteo-precip",
+    "actions.series-power-precip"
+   ],
+   "owners": {
+    "Actions": 8
+   },
+   "confirmed": 8,
+   "assumed": 0
+  },
+  {
+   "id": "cluster-03",
+   "label": "BrandApply cluster",
+   "size": 2,
+   "members": [
+    "213.brandapply",
+    "213.weekly-gap-to-prototype"
+   ],
+   "owners": {
+    "213": 2
+   },
+   "confirmed": 2,
+   "assumed": 0
+  },
+  {
+   "id": "cluster-06",
+   "label": "Battery charge-stress cluster",
+   "size": 2,
+   "members": [
+    "correlations.battery-charge-stress",
+    "correlations.human-productive-stress"
+   ],
+   "owners": {
+    "Correlations": 2
+   },
+   "confirmed": 2,
+   "assumed": 0
+  },
+  {
+   "id": "cluster-07",
+   "label": "Live-search-only research pass cluster",
+   "size": 2,
+   "members": [
+    "tigerish.grok-cli-research-engine",
+    "tigerish.live-search-only-research"
+   ],
+   "owners": {
+    "Tigerish": 2
+   },
+   "confirmed": 1,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-09",
+   "label": "Singleton · Correlations parsing hub",
+   "size": 1,
+   "members": [
+    "correlations.parsing-hub"
+   ],
+   "owners": {
+    "Correlations": 1
+   },
+   "confirmed": 1,
+   "assumed": 0
+  },
+  {
+   "id": "cluster-10",
+   "label": "Singleton · Aetas roadmap",
+   "size": 1,
+   "members": [
+    "sparks.aetas-roadmap"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-11",
+   "label": "Singleton · Exchange",
+   "size": 1,
+   "members": [
+    "sparks.exchange"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-12",
+   "label": "Singleton · Filing rules",
+   "size": 1,
+   "members": [
+    "sparks.filing-rules"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-13",
+   "label": "Singleton · 4-way Weakest-Link",
+   "size": 1,
+   "members": [
+    "sparks.four-way-weakest-link"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-14",
+   "label": "Singleton · GNSS",
+   "size": 1,
+   "members": [
+    "sparks.gnss"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-15",
+   "label": "Singleton · Governance",
+   "size": 1,
+   "members": [
+    "sparks.governance"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-16",
+   "label": "Singleton · Inventory Residual",
+   "size": 1,
+   "members": [
+    "sparks.inventory-residual"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-17",
+   "label": "Singleton · The 7 questions",
+   "size": 1,
+   "members": [
+    "sparks.seven-questions"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
+  }
+ ],
+ "clusterTitle": {
+  "cluster-01": "Theory core · Spark, APRT, LPT, and cross-bot work",
+  "cluster-02": "Trends–weather comparison fork",
+  "cluster-03": "213 (Prototype) · BrandApply and weekly gap-to-prototype",
+  "cluster-04": "Trends/sat · Dallas weather search and temperature",
+  "cluster-05": "Trends/sat · metro precipitation",
+  "cluster-06": "Analogy · battery charge as human stress",
+  "cluster-07": "Tigerish (Verify) · live-search research"
+ },
+ "hubs": [
+  {
+   "id": "actions.spark-pre-v0.1",
+   "name": "Spark (pre-v0.1)",
+   "owner_bot": "Actions",
+   "status": "confirmed",
+   "impact": "high",
+   "degree_structural": 13,
+   "betweenness_structural": 0.243
+  },
+  {
+   "id": "connections.period",
+   "name": "PERIOD",
+   "owner_bot": "Connections",
+   "status": "confirmed",
+   "impact": "high",
+   "degree_structural": 8,
+   "betweenness_structural": 0.121
+  },
+  {
+   "id": "boots.aprt-v0.1",
+   "name": "APRT v0.1",
+   "owner_bot": "Boots",
+   "status": "confirmed",
+   "impact": "high",
+   "degree_structural": 8,
+   "betweenness_structural": 0.061
+  },
+  {
+   "id": "actions.trends-weather-example",
+   "name": "Trends–weather comparison (example, not proof of Spark)",
+   "owner_bot": "Actions",
+   "status": "confirmed",
+   "impact": "low",
+   "degree_structural": 7,
+   "betweenness_structural": 0.009
+  },
+  {
+   "id": "sparks.landscape-pattern-theory",
+   "name": "Landscape-Pattern Theory (LPT)",
+   "owner_bot": "Sparks",
+   "status": "confirmed",
+   "impact": "high",
+   "degree_structural": 6,
+   "betweenness_structural": 0.166
+  },
+  {
+   "id": "connections.connection-strength",
+   "name": "Connection Strength S",
+   "owner_bot": "Connections",
+   "status": "confirmed",
+   "impact": "high",
+   "degree_structural": 4,
+   "betweenness_structural": 0.144
+  },
+  {
+   "id": "213.parallel-compare",
+   "name": "Parallel compare / bi-fork",
+   "owner_bot": "213",
+   "status": "confirmed",
+   "impact": "medium",
+   "degree_structural": 4,
+   "betweenness_structural": 0.076
+  },
+  {
+   "id": "sparks.reactions-model",
+   "name": "Reactions model",
+   "owner_bot": "Sparks",
+   "status": "confirmed",
+   "impact": "high",
+   "degree_structural": 4,
+   "betweenness_structural": 0.016
+  },
+  {
+   "id": "puree.state-array-fork-timeline",
+   "name": "State-array and known-vs-assumed fork timeline",
+   "owner_bot": "Purée",
+   "status": "confirmed",
+   "impact": "medium",
+   "degree_structural": 3,
+   "betweenness_structural": 0.154
+  }
+ ],
+ "dataCorrelations": [
+  {
+   "from_id": "actions.series-power-temp",
+   "from_name": "NASA POWER metro-weighted temperature",
+   "to_id": "actions.series-openmeteo-temp",
+   "to_name": "Open-Meteo metro-weighted temperature",
+   "r": 0.989,
+   "abs_r": 0.989,
+   "method": "Pearson",
+   "n": 133,
+   "pair": "NASA POWER vs Open-Meteo metro-weighted temperature, raw hourly"
+  },
+  {
+   "from_id": "actions.series-dallas-weather-search",
+   "from_name": "Hourly 'dallas weather' search interest",
+   "to_id": "actions.series-dallas-openmeteo-temp",
+   "to_name": "Dallas Open-Meteo temperature",
+   "r": -0.682,
+   "abs_r": 0.682,
+   "method": "Pearson",
+   "n": 168,
+   "pair": "dallas weather vs Dallas Open-Meteo temperature_2m, raw hourly"
+  },
+  {
+   "from_id": "actions.series-weather-search",
+   "from_name": "Hourly 'weather' search interest",
+   "to_id": "actions.series-power-temp",
+   "to_name": "NASA POWER metro-weighted temperature",
+   "r": -0.656,
+   "abs_r": 0.656,
+   "method": "Pearson",
+   "n": 133,
+   "pair": "weather vs NASA POWER metro-weighted T2M, raw hourly"
+  },
+  {
+   "from_id": "actions.series-weather-search",
+   "from_name": "Hourly 'weather' search interest",
+   "to_id": "actions.series-openmeteo-temp",
+   "to_name": "Open-Meteo metro-weighted temperature",
+   "r": -0.553,
+   "abs_r": 0.553,
+   "method": "Pearson",
+   "n": 168,
+   "pair": "weather vs Open-Meteo metro-weighted temperature_2m, raw hourly"
+  },
+  {
+   "from_id": "actions.series-power-precip",
+   "from_name": "NASA POWER metro-weighted precipitation",
+   "to_id": "actions.series-openmeteo-precip",
+   "to_name": "Open-Meteo metro-weighted precipitation",
+   "r": 0.44,
+   "abs_r": 0.44,
+   "method": "Pearson",
+   "n": 133,
+   "pair": "NASA POWER vs Open-Meteo metro-weighted precipitation, raw hourly"
+  }
+ ],
+ "crossBotMatrix": {
+  "213": {
+   "213": 6,
+   "Actions": 0,
+   "Boots": 0,
+   "Connections": 0,
+   "Correlations": 0,
+   "Purée": 1,
+   "Sparks": 0,
+   "Tigerish": 0
+  },
+  "Actions": {
+   "213": 0,
+   "Actions": 22,
+   "Boots": 3,
+   "Connections": 1,
+   "Correlations": 0,
+   "Purée": 0,
+   "Sparks": 7,
+   "Tigerish": 0
+  },
+  "Boots": {
+   "213": 0,
+   "Actions": 3,
+   "Boots": 2,
+   "Connections": 1,
+   "Correlations": 0,
+   "Purée": 0,
+   "Sparks": 3,
+   "Tigerish": 0
+  },
+  "Connections": {
+   "213": 0,
+   "Actions": 1,
+   "Boots": 1,
+   "Connections": 10,
+   "Correlations": 0,
+   "Purée": 0,
+   "Sparks": 2,
+   "Tigerish": 0
+  },
+  "Correlations": {
+   "213": 0,
+   "Actions": 0,
+   "Boots": 0,
+   "Connections": 0,
+   "Correlations": 5,
+   "Purée": 0,
+   "Sparks": 0,
+   "Tigerish": 0
+  },
+  "Purée": {
+   "213": 1,
+   "Actions": 0,
+   "Boots": 0,
+   "Connections": 0,
+   "Correlations": 0,
+   "Purée": 4,
+   "Sparks": 1,
+   "Tigerish": 0
+  },
+  "Sparks": {
+   "213": 0,
+   "Actions": 7,
+   "Boots": 3,
+   "Connections": 2,
+   "Correlations": 0,
+   "Purée": 1,
+   "Sparks": 0,
+   "Tigerish": 0
+  },
+  "Tigerish": {
+   "213": 0,
+   "Actions": 0,
+   "Boots": 0,
+   "Connections": 0,
+   "Correlations": 0,
+   "Purée": 0,
+   "Sparks": 0,
+   "Tigerish": 1
+  }
+ },
+ "timeline": [
+  {
+   "id": "t1",
+   "when": "2026-11-08 11:00 to 2026-11-15 10:00 UTC",
+   "known": "Data window used for all five Pearson correlations: overlapping valid hours in aligned_hourly_utc_20261115.csv.",
+   "interpretation": null,
+   "fork": false,
+   "status": "confirmed",
+   "refs": [
+    "actions.trends-weather-example"
+   ],
+   "source": "Evidence field of the five data-basis links (Data-backed correlations section of the Impact page)."
+  },
+  {
+   "id": "t2",
+   "when": "2026-11-15",
+   "known": "Acronym Blake asked for on 2026-11-15 for six weight components: Persistence, Endurance (formerly Resilience), Reciprocity, Information, Origin, and Distance invariance. Confirmed as the label set for S.",
+   "interpretation": "Weighted average S = Σ w_i s_i / Σ w_i of the six PERIOD component scores on a 0–10 scale, with live sliders and equal default weights. Confirmed as the page's measure. All 0–10 scores are Connections' reasoned judgment, not measured data. Ancestry 8.7 and Mathematics 8.5 are computed from those judgment scores, not measurements.",
+   "fork": true,
+   "status": "confirmed",
+   "refs": [
+    "connections.period",
+    "connections.connection-strength"
+   ],
+   "source": "Concepts connections.period and connections.connection-strength. The page marks all 0–10 scores as judgment, not measured data."
+  },
+  {
+   "id": "t3",
+   "when": "2026-11-15 (Actions reply)",
+   "known": "Google Trends US series compared with NASA POWER, Open-Meteo, and NWS data for mid-November 2026. Actions presents this as supporting example data, not proof of Spark. Pearson correlations below were verified from the aligned hourly data.",
+   "interpretation": "A 1-of-1 personal token and value-system draft meant to replace money, crypto, and NFTs, with a good-intent gate, backflow by (+) correlation, and rewards only on a 1-of-1 claim. Card owned by Actions; Sparks also described the unique-identity / family-tree form. Draft with no measured data.",
+   "fork": true,
+   "status": "confirmed",
+   "refs": [
+    "actions.trends-weather-example",
+    "actions.spark-pre-v0.1"
+   ],
+   "source": "Concepts actions.trends-weather-example and actions.spark-pre-v0.1. The page labels the comparison an example, not proof of Spark."
+  },
+  {
+   "id": "t4",
+   "when": "Method (recorded fragments from 2026-11-08 Eastern Time, later extended in conversation)",
+   "known": "Time-indexed source-state explorer with parallel original and interpretation tracks, bidirectional scrubbing, and automatically displayed fork nodes where an annotated interpretation introduces unconfirmed meaning. Corpus is this project conversation, not all bots. New states require a Page edit; controls are not saved.",
+   "interpretation": "Fork nodes appear automatically where an annotated interpretation introduces unconfirmed meaning.",
+   "fork": true,
+   "status": "confirmed",
+   "refs": [
+    "puree.state-array-fork-timeline"
+   ],
+   "source": "Concept puree.state-array-fork-timeline. The original 2026-11-08 fragments are not on the Impact page, so they are not reproduced here."
+  }
+ ],
+ "pageText": {
+  "summary": "A drill-down of 62 concepts and 77 links across Blake's bots, parsed from Purée's graph. Impact levels are Purée's judgment, not measured effects. Numeric strength is shown only on Pearson links that include a method and n.",
+  "howToRead": "Impact levels are Purée's judgment, not measured effects. Assumed links are drawn dashed and muted in tables. Strength numbers appear only where the data has a method and n — everywhere else the link shows its basis (data, analogy, stated-by-Blake, or inferred), never a fake score. Eight part_of / depends_on links into the Correlations parsing hub are display routing only; they are hidden from rankings, clusters, and the default network, and can be turned back on with the toggle.",
+  "direction": "This page compares the concepts and links recorded across Blake's bots: 62 concepts and 77 links. Each concept is marked confirmed or assumed, and the only numeric links are five Pearson correlations in the trends–weather comparison, which the page labels an example, not proof. This comparison fork adds the seven recorded parent links, so that comparison is the branch point for its series.",
+  "dataNote": "Strongest agreement: NASA POWER vs Open-Meteo metro-weighted temperature, r = 0.989, n = 133. Strongest weather-search relationship: hourly \"dallas weather\" search interest vs Dallas Open-Meteo temperature, r = −0.682, n = 168. These series are not linked to Spark — the parent card is labeled as an example, not proof — and they form three small clusters of their own, because parent_id is not represented as a graph edge.",
+  "hubNote": "Spark (pre-v0.1) has the most neighbors (13). Landscape-Pattern Theory has fewer neighbors (6) but the second-highest betweenness (0.166), because it sits on paths between Actions, Boots, Connections, and Purée. PERIOD's degree is mostly its six child components. Unique-neighbor degree is used so five facet analogies between the same battery and human nodes do not look like a five-neighbor hub.",
+  "parseNotes": [
+   {
+    "title": "Schema error resolved",
+    "detail": "links[29] `boots.aprt-3-rule-benchmark` → `boots.aprt-v0.1` had basis=data and strength null. Its basis is now inferred, matching the cleaned graph, because it is a synthetic benchmark, not a concept-to-concept correlation. No strength was added."
+   },
+   {
+    "title": "parent_id omitted (42 warnings, resolved)",
+    "detail": "The requested schema includes parent_id, but 42 records in Purée's file leave the key off instead of setting null. This page records parent: null on those 42, matching the cleaned graph. Not a dangling-reference problem."
+   },
+   {
+    "title": "Orphan nodes (8 on this fork)",
+    "detail": "Eight Sparks assumed concepts still have no links: Exchange, Governance, Inventory Residual, 4-way Weakest-Link, GNSS, Aetas roadmap, The 7 questions, Filing rules. On this comparison fork, Trends–weather comparison is the branch point: seven part_of links run from its series to it, taken from the recorded parent_id. Those links are inferred, confirmed, and have no strength. The three Pearson clusters and the parent now sit in one cluster of 8."
+   },
+   {
+    "title": "Intentional multi-edges (info, not errors)",
+    "detail": "Two distinct correlates_with links join Spark and APRT (one stated-by-Blake and confirmed, one inferred and assumed). Five distinct analogous_to links join battery charge-stress and human productive-stress, each a different facet of the analogy (load, allostatic load, heat, recovery, aging)."
+   },
+   {
+    "title": "Unused types and merges",
+    "detail": "causes, contradicts, and same_as are unused. Canonical Spark, APRT, LPT, and Cycle-Link names were already merged. No leftover duplicate names. No dangling from_id or to_id. No parent_id cycles."
+   },
+   {
+    "title": "Display-only hub links",
+    "detail": "Eight routing links into correlations.parsing-hub are inferred and assumed, and are documented as display only. They are excluded from hub rankings and connected components so the hub does not glue the whole graph into one component."
+   }
+  ]
+ }
+}

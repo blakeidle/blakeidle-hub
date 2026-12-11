@@ -51,6 +51,38 @@ output, .step b { font-variant-numeric: tabular-nums; font-weight: var(--one-sem
 .resp span { display: block; margin-top: var(--space-1); color: var(--muted); }
 .forever { margin-top: var(--space-2); font-size: var(--h2); font-weight: var(--one-bold); line-height: 1.25; }
 .shell-panel footer { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--line); color: var(--muted); }
+body.shell { grid-template-rows: minmax(0, 1fr) auto; }
+.site-foot {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  padding: 0.6rem 0.9rem 0.8rem;
+  border-top: 2px solid #0E7C7B;
+  background: #fff;
+  color: #101418;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  font-style: normal;
+  font-weight: 400;
+  max-height: 9.5rem;
+  overflow: auto;
+}
+.site-foot p { margin: 0 0 0.35rem; }
+.site-foot a { color: #0E7C7B; }
+.site-foot .flbl {
+  display: block;
+  margin: 0.35rem 0 0.15rem;
+  color: #0E7C7B;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.site-foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; }
+@media (max-width: 799px) {
+  body.shell { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .site-foot { grid-row: 3; max-height: 7.5rem; }
+}
 @media (max-width: 799px) {
   .glyph-wrap { width: 44px; height: 44px; }
   .glyph-wrap svg { width: 36px; height: 36px; }
@@ -177,6 +209,21 @@ output, .step b { font-variant-numeric: tabular-nums; font-weight: var(--one-sem
     </div>
   </div>
 </main>
+
+<footer class="site-foot" id="collaboration">
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <span class="flbl">Related sites and collaboration</span>
+  <ul>
+    <li><a href="https://techjelly.com/">techjelly.com</a></li>
+    <li><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span style="color:#4B5868">root not serving; this hub is the live home</span></li>
+    <li><a href="https://axonstewardship.com/">axonstewardship.com</a> <span style="color:#4B5868">Axon Stewardship, LLC — page being rebuilt</span></li>
+    <li><a href="https://axonolgy.com/">axonolgy.com</a> <span style="color:#4B5868">Launching soon</span></li>
+    <li>g2busa.com <span style="color:#4B5868">not available right now</span></li>
+  </ul>
+  <span class="flbl">Collaboration on X</span>
+  <p><a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p>
+  <p>Shared work for learning and education, and a shared vision of a free economy.</p>
+</footer>
 
 <noscript><p>This page runs in your browser. Turn on JavaScript for the spark, the ladder, and the chat. Nothing is downloaded.</p></noscript>
 

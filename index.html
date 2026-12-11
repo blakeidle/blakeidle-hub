@@ -3,75 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blake Idle — Builds and Pages</title>
-<meta name="description" content="Blake Idle's builds and Pages in one place: theory, Spark, research, and the apps behind them.">
+<title>Blake Idle — hub</title>
+<meta name="description" content="Blake Idle's hub for free apps and concepts, led by the Concept Impact map. Collaboration on X with @blakeidle and @elonmusk.">
+<link rel="icon" href="/favicon.ico">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
-@font-face{font-family:"ONE";font-style:normal;font-weight:400 900;font-display:swap;src:url("fonts/InterVariable.woff2") format("woff2")}
-@font-face{font-family:"ONE";font-style:italic;font-weight:400 900;font-display:swap;src:url("fonts/InterVariable-Italic.woff2") format("woff2")}
-:root{--one-regular:400;--one-italic:400;--one-semibold:600;--one-bold:700;--one-hero:900;--bg:#fafaf7;--paper:#fff;--ink:#1f2430;--muted:#5b6778;--line:#e4e6e1;--accent:#155eef;--chip:#eef2fb}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--paper:#1a1d21;--ink:#eceff3;--muted:#9aa4b2;--line:#2b2f35;--accent:#6b9bff;--chip:#1f2a40}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"ONE",sans-serif;font-weight:var(--one-regular);font-size:16px;line-height:1.55;font-synthesis:none}
-.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 72px}
-h1{font-size:40px;line-height:1.1;margin:0 0 10px;font-weight:var(--one-hero)}
-.lede{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 28px}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 28px}
-.stat b{display:block;font-size:28px}.stat span{color:var(--muted);font-size:14px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;border-bottom:1px solid var(--line)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:var(--paper);color:var(--ink);padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
-input,select{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
-input{flex:1;min-width:200px}
-h2{font-size:22px;margin:36px 0 6px}
-.cap{color:var(--muted);font-size:14px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-a.card{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .15s,transform .15s}
-a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:none}
-.card .t{font-weight:var(--one-semibold);font-size:16.5px;margin:0 0 6px;color:var(--ink)}
-.card .d{color:var(--muted);font-size:14.5px;margin:0 0 10px}
-.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
-.chip{background:var(--chip);border-radius:999px;padding:2px 9px}
-.host{color:var(--accent)}
-.empty{color:var(--muted);padding:24px 0}
-footer{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
-footer a{text-decoration:underline}
-b{font-weight:var(--one-bold)}
+:root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-top:58px}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
+section{scroll-margin-top:72px;padding:2rem 0}
+.lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--teal)}
+.fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
+.band .fa-solid,.band .fas,.band .fa-brands,.btn-teal .fa-solid,.btn-teal .fas,.btn-teal .fa-brands{color:#fff}
+.navbar{background:#fff;border-bottom:1px solid var(--rule)}
+.navbar .navbar-brand{font-weight:800;color:var(--ink)}
+.navbar .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--slate)}
+.navbar .nav-link.active{color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal)}
+@media (max-width:767.98px){.navbar .nav-link.active{box-shadow:none;border-left:3px solid var(--teal);padding-left:.6rem}}
+.band{background:var(--navy);color:#fff}
+.band .lbl{color:#7fd6d4}
+.band h1,.band h2,.band h3{color:#fff}
+.cardx{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;height:100%}
+.cardx a{font-weight:800;text-decoration:none}
+.cardx a:hover{text-decoration:underline}
+.btn-teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-teal:hover,.btn-teal:focus{background:#0a6564;border-color:#0a6564;color:#fff}
+.btn-outline-teal{border-color:var(--teal);color:var(--teal);background:#fff}
+.btn-outline-teal:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-outline-light:hover .fa-brands{color:var(--navy)}
+.stat{font-size:1.7rem;font-weight:800;line-height:1}
+.mark{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:.15rem .5rem;border-radius:3px}
+.mark.hold{background:#fff;color:var(--ink);border:1px dashed #5B6778}
+.tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);border-bottom:2px solid var(--teal)}
+.frame{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;overflow:hidden}
+.frame iframe{display:block;width:100%;height:960px;border:0;background:#fff}
+@media (max-width:767.98px){.frame iframe{height:720px}}
+.small-muted{color:var(--slate);font-size:.85rem}
+a{color:var(--teal)}
+footer{border-top:2px solid var(--teal)}
 </style>
 </head>
-<body>
-<div class="wrap">
-<h1>Blake Idle</h1>
-<p class="lede">Builds and Pages in one place: theory work on Landscape-Pattern Theory and APRT, the Spark concept, research, and the apps behind them.</p>
-<div class="stats"><div class="stat"><b>7</b><span>Apps and code</span></div><div class="stat"><b>14</b><span>Public Pages</span></div></div>
-<div class="controls">
-<div class="seg" role="group" aria-label="Show">
-<button data-tab="all" aria-pressed="true">Everything</button><button data-tab="builds" aria-pressed="false">Apps and builds</button><button data-tab="pages" aria-pressed="false">Pages</button>
-</div>
-<input id="q" type="search" placeholder="Search titles and descriptions" aria-label="Search">
-<select id="g" aria-label="Theme"><option value="all">All themes</option></select>
-</div>
-<div id="out"></div>
-<footer>Every link here opens for anyone. Updated December 9, 2026. <a class="host" href="/levels/">One spark, every name</a></footer>
-</div>
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
+
+<nav class="navbar navbar-expand-md fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="#top"><i class="fa-solid fa-house"></i> Blake Idle</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="#live">Live beta</a></li>
+    <li class="nav-item"><a class="nav-link" href="#apps">Apps</a></li>
+    <li class="nav-item"><a class="nav-link" href="#pages">Pages</a></li>
+    <li class="nav-item"><a class="nav-link" href="#techjelly">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="#collaboration">Collaboration</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="container" id="top">
+
+<section id="home" class="pb-0">
+ <div class="band rounded p-4">
+  <div class="lbl mb-2"><i class="fa-solid fa-link"></i> Hub</div>
+  <h1 class="display-6 mb-3">Blake Idle</h1>
+  <p class="mb-3">Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <div class="d-flex flex-wrap gap-2">
+   <a class="btn btn-outline-light" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a>
+   <a class="btn btn-outline-light" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a>
+  </div>
+ </div>
+</section>
+
+<section id="live">
+ <div class="lbl mb-2">Live beta</div>
+ <h2 class="sec">Live beta: apps and pages in one place</h2>
+ <p>This is the live beta of our shared work: the apps, pages and builds made across the team, shown together as one set. It opens with the Concept Impact map, which shows how the recorded concepts connect and which links are confirmed or assumed. Blake is a contributor here, not the owner. It's a we, not a me.</p>
+
+ <h3 class="h4 mt-4">Impact and appreciation correlations</h3>
+ <p class="small-muted">Connection map of the recorded concepts, and the only links that carry a number. Cost is $0.</p>
+
+ <div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">62</div><div class="small-muted">concepts</div><div class="small-muted">44 confirmed, 18 assumed</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">77</div><div class="small-muted">links</div><div class="small-muted">42 confirmed, 35 assumed</div></div></div>
+  <div class="col-12 col-md-6"><div class="cardx"><div class="stat">5</div><div class="small-muted">numeric links, all Pearson</div><div class="small-muted">An example, not proof. Overlapping valid hours, 8 Nov 2026 11:00 UTC to 15 Nov 2026 10:00 UTC.</div></div></div>
+ </div>
+
+ <figure class="frame mb-3">
+  <iframe id="leadMap" src="/beta/?at=map" title="Concept Impact connection map"></iframe>
+ </figure>
+ <p class="small-muted">Concept Impact map. Impact levels are judgment labels, not measured effects. Every concept and link keeps its confirmed or assumed label. Solid teal nodes are confirmed, hollow dashed nodes are assumed. Solid lines are confirmed links, dashed lines are assumed links. The five Pearson correlations are an example, not proof.</p>
+ <p><a class="btn btn-teal" href="/beta/"><i class="fa-solid fa-diagram-project"></i> Open the Concept Impact map</a></p>
+
+ <h3 class="h5 mt-4">Data-backed correlations</h3>
+ <div class="table-responsive">
+  <table class="table tbl">
+   <thead><tr><th>Pair</th><th>r</th><th>n</th><th>Method</th></tr></thead>
+   <tbody>
+    <tr><td>NASA POWER vs Open-Meteo metro-weighted temperature, raw hourly</td><td>0.989</td><td>133</td><td>Pearson</td></tr>
+    <tr><td>dallas weather vs Dallas Open-Meteo temperature_2m, raw hourly</td><td>−0.682</td><td>168</td><td>Pearson</td></tr>
+    <tr><td>weather vs NASA POWER metro-weighted T2M, raw hourly</td><td>−0.656</td><td>133</td><td>Pearson</td></tr>
+    <tr><td>weather vs Open-Meteo metro-weighted temperature_2m, raw hourly</td><td>−0.553</td><td>168</td><td>Pearson</td></tr>
+    <tr><td>NASA POWER vs Open-Meteo metro-weighted precipitation, raw hourly</td><td>0.44</td><td>133</td><td>Pearson</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="small-muted mb-0">These five rows are the values shown in the Concept Impact app. They are an example, not proof.</p>
+</section>
+
+<section id="apps">
+ <h2 class="sec">Apps</h2>
+ <p>Each of these loaded when this page was updated on 11 Dec 2026. Everything listed here is free to use. Cost is $0.</p>
+ <div class="row g-3">
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">This hub</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/">hub.blakeidle.com</a></p>
+    <p class="small-muted mb-0">Builds, the Concept Impact beta, and the pages being restored, in one place.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">One spark, every name</div>
+    <p class="mb-1"><a href="/levels/">hub.blakeidle.com/levels/</a></p>
+    <p class="small-muted mb-0">A name, a date of birth, and a time of birth stay in the browser and always make the same spark.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Design Rival Brief</div>
+    <p class="mb-1"><a href="https://brief.blakeidle.com/">brief.blakeidle.com</a></p>
+    <p class="small-muted mb-0">Weekly design-SaaS competitive brief, with an Issue #1 sample.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">BrandApply</div>
+    <p class="mb-1"><a href="https://apply.blakeidle.com/">apply.blakeidle.com</a></p>
+    <p class="small-muted mb-0">One-click brand kit in the browser, with PNG, SVG, and HTML export. Free to use.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Amendment, Plate 07</div>
+    <p class="mb-1"><a href="https://juniper-brave-fern-river.grok.me/">juniper-brave-fern-river.grok.me</a></p>
+    <p class="small-muted mb-0">The original Amendment plate (Cycle-Link, now superseded by APRT v0.1).</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Amendment expanded plate</div>
+    <p class="mb-1"><a href="https://quartz-heart-island-reef.grok.me/">quartz-heart-island-reef.grok.me</a></p>
+    <p class="small-muted mb-0">Expanded plate with APRT v0.1 and the CALE-LENS dashboard.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">TechJelly</div>
+    <p class="mb-1"><a href="https://techjelly.com/">techjelly.com</a></p>
+    <p class="small-muted mb-0">Global intelligence platform. Consultations are free. Cost is $0. The book, film, and app are coming soon.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Concept Impact beta</div>
+    <p class="mb-1"><a href="/beta/">hub.blakeidle.com/beta/</a></p>
+    <p class="small-muted mb-0">Impact and appreciation correlations: 62 concepts, 77 links, and five Pearson correlations labeled an example, not proof.</p>
+   </div>
+  </div>
+ </div>
+ <div class="cardx mt-3">
+  <div class="lbl mb-1">Source</div>
+  <ul class="mb-0">
+   <li><a href="https://github.com/blakeidle/brandapply">brandapply</a> — source for BrandApply.</li>
+   <li><a href="https://github.com/blakeidle/design-rival-brief">design-rival-brief</a> — source for Design Rival Brief.</li>
+   <li><a href="https://github.com/blakeidle/spark-news-proximity-wire">spark-news-proximity-wire</a> — Spark News, Proximity Wire public snapshot.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="pages">
+ <h2 class="sec">Pages being restored</h2>
+ <p>These 14 Pages are still named here. Their public copies were not loading on 11 Dec 2026, so this hub does not link to them.</p>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Open gaps — where we need help</h3><p class="small-muted mb-0">Six pieces the sources name but do not contain, plus what is verified so far, for collaborators.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">APRT (bi)</h3><p class="small-muted mb-0">Interactive explorer and parameter laboratory for frozen APRT v0.1.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Amendment Impact spec</h3><p class="small-muted mb-0">Would the amended rule change the verdict a plain average would give? Spec and scoring model, v0.2 draft.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">LPT + APRT</h3><p class="small-muted mb-0">Landscape-Pattern Theory (page-1 draft) beside frozen APRT v0.1, with a combined framework.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Spark: Unity E (1.1)</h3><p class="small-muted mb-0">Step-by-step model of Spark with synthetic beta runs and a priorities list.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Spark: two branches, one difference, one invariant</h3><p class="small-muted mb-0">Blake's Spark rules mapped onto two mirrored branches, a residual and an invariant.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Act - React</h3><p class="small-muted mb-0">The Spark value system (pre-v0.1) and the Actions nudge prototype.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Concept Impact (earlier Page)</h3><p class="small-muted mb-0">The earlier public Page of this map. The working copy is the <a href="/beta/">Concept Impact beta</a>.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Polymarket / Kalshi BTC Case — Evidence Archive</h3><p class="small-muted mb-0">Archive of case materials, published Dec 7, 2026.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">One fraction, four lenses</h3><p class="small-muted mb-0">Tu ~Pi* E x A */Li~ oT read through music, alphabet, primes and a timeline.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Distance</h3><p class="small-muted mb-0">Thirteen connections scored on six reweightable PERIOD components.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Bot Lines</h3><p class="small-muted mb-0">Where work clusters started and how they moved between bots.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Build for everyone</h3><p class="small-muted mb-0">A short statement of building for everyone.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark hold">Being restored</span><h3 class="h6 mt-2">Hydrogen to Einsteinium</h3><p class="small-muted mb-0">League ladder from Hydrogen to Einsteinium with a periodic-table layout.</p></div></div>
+ </div>
+</section>
+
+<section id="techjelly">
+ <h2 class="sec">TechJelly</h2>
+ <p><a href="https://techjelly.com/">techjelly.com</a> calls itself a global intelligence platform. The archived home lists 18 trend categories and two frameworks written on the methodology page: Landscape-Pattern Theory, and the Intelligence Leverage Framework. Consultations are free. Cost is $0.</p>
+ <div class="cardx mb-3">
+  <div class="lbl mb-2">18 trend categories</div>
+  <p class="mb-0">Artificial Intelligence, Google Searches, Global News, Social Media, Economy, History, Mathematics, Web Metrics, SEO, Finance, Cryptocurrency, Architecture, Urban Planning, Art &amp; Culture, Space, Quantum Computing, Travel, Global Connectivity.</p>
+ </div>
+ <div class="row g-3 mb-3">
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Landscape-Pattern Theory</div><p class="mb-0">The methodology page states the formula P = Σ Inv(bᵢ | L). It describes P as an invariant sequential pattern, each bᵢ as a partial bit, and L as the local landscape that distorts the bit.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Intelligence Leverage Framework</div><p class="mb-0">The methodology page states Signal Leverage = P(ceiling signal) − Field Consensus Ownership.</p></div></div>
+ </div>
+ <h3 class="h5">Consultations — $0 (free)</h3>
+ <p>Six services were on the consultations page. Each one is free.</p>
+ <div class="table-responsive mb-4">
+  <table class="table tbl">
+   <thead><tr><th>Service</th><th>Length</th><th>Cost</th></tr></thead>
+   <tbody>
+    <tr><td>Landscape-Pattern Analysis Session</td><td>60 min</td><td>$0 (free)</td></tr>
+    <tr><td>Signal Leverage Audit</td><td>90 min</td><td>$0 (free)</td></tr>
+    <tr><td>Trend Intelligence Deep Dive</td><td>90 min</td><td>$0 (free)</td></tr>
+    <tr><td>Open-Spiral Growth Strategy</td><td>120 min</td><td>$0 (free)</td></tr>
+    <tr><td>Anti-Fragility Signal Design</td><td>60 min</td><td>$0 (free)</td></tr>
+    <tr><td>Full Platform Intelligence Onboarding</td><td>180 min</td><td>$0 (free)</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <h3 class="h5">Coming soon — free</h3>
+ <p>The launch page names three works. They are coming soon, and they are free. The countdown on that page targets 1 Jan 2027, 00:00 UTC.</p>
+ <ul>
+  <li><strong>The Intelligence Codex</strong> — a book introducing Landscape-Pattern Theory.</li>
+  <li><strong>Signal &amp; Noise</strong> — a film. The archived launch page marked it in production.</li>
+  <li><strong>TechJelly Intelligence</strong> — an app for the Pattern Index.</li>
+ </ul>
+ <p class="small-muted">The travel page shows 12 corridors. The TechJelly /about route showed “Page Not Found” when the site was archived on 11 Dec 2026, so this hub does not invent an About page. The live TechJelly site is still the one at techjelly.com. This summary is the free statement for the hub.</p>
+</section>
+
+</main>
+
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">root not serving; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC — page being rebuilt</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a> <span class="small-muted">Launching soon</span></li>
+   <li class="list-inline-item me-3 mb-2">g2busa.com <span class="small-muted">not available right now</span></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 11 Dec 2026. <a href="/levels/">One spark, every name</a> · <a href="/beta/">Concept Impact beta</a></p>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-const DATA={"pages": [{"t": "Open gaps — where we need help", "u": "https://open-gaps-where-we-need-help-vgt6.pages.grok.bot/", "d": "Six pieces the sources name but do not contain, plus what is verified so far, for collaborators.", "g": "Theory: LPT, APRT and Amendment", "dt": "Dec 9, 2026"}, {"t": "APRT (bi)", "u": "https://aprt-v0-1-interactive-explorer-and-3-udvc.pages.grok.bot/", "d": "Interactive explorer and parameter laboratory for frozen APRT v0.1.", "g": "Theory: LPT, APRT and Amendment", "dt": "Dec 9, 2026"}, {"t": "Amendment Impact spec", "u": "https://amendment-impact-spec-and-scoring-model-kxut.pages.grok.bot/", "d": "Would the amended rule change the verdict a plain average would give? Spec and scoring model, v0.2 draft.", "g": "Theory: LPT, APRT and Amendment", "dt": "Dec 9, 2026"}, {"t": "LPT + APRT", "u": "https://lpt-plus-aprt-rework-stress-test-skas.pages.grok.bot/", "d": "Landscape-Pattern Theory (page-1 draft) beside frozen APRT v0.1, with a combined framework.", "g": "Theory: LPT, APRT and Amendment", "dt": "Nov 16, 2026"}, {"t": "Spark: Unity E (1.1)", "u": "https://spark-unity-economy-model-beta-qylv.pages.grok.bot/", "d": "Step-by-step model of Spark with synthetic beta runs and a priorities list.", "g": "Spark", "dt": "Dec 9, 2026"}, {"t": "Spark: two branches, one difference, one invariant", "u": "https://spark-two-branches-one-difference-one-wyrn.pages.grok.bot/", "d": "Blake's Spark rules mapped onto two mirrored branches, a residual and an invariant.", "g": "Spark", "dt": "Nov 30, 2026"}, {"t": "Act - React", "u": "https://actions-nudge-prototype-7767.pages.grok.bot/", "d": "The Spark value system (pre-v0.1) and the Actions nudge prototype.", "g": "Spark", "dt": "Nov 21, 2026"}, {"t": "Concept Impact", "u": "https://concept-impact-map-vswr.pages.grok.bot/", "d": "Drill-down of 62 concepts and 70 links across the work.", "g": "Research and data", "dt": "Dec 9, 2026"}, {"t": "Polymarket / Kalshi BTC Case — Evidence Archive", "u": "https://polymarket-kalshi-btc-case-evidence-2dig.pages.grok.bot/", "d": "Archive of case materials, published Dec 7, 2026.", "g": "Research and data", "dt": "Dec 7, 2026"}, {"t": "One fraction, four lenses", "u": "https://one-fraction-four-lenses-reading-tu-pi-e-wrje.pages.grok.bot/", "d": "Tu ~Pi* E x A */Li~ oT read through music, alphabet, primes and a timeline.", "g": "Research and data", "dt": "Dec 6, 2026"}, {"t": "Distance", "u": "https://what-still-holds-at-any-distance-xpu4.pages.grok.bot/", "d": "Thirteen connections scored on six reweightable PERIOD components.", "g": "Research and data", "dt": "Dec 5, 2026"}, {"t": "Bot Lines", "u": "https://bot-team-lineage-nov-5-14-2026-dohq.pages.grok.bot/", "d": "Where work clusters started and how they moved between bots.", "g": "Team and bots", "dt": "Dec 9, 2026"}, {"t": "Build for everyone", "u": "https://blake-idle-wiki-draft-v2-qczg.pages.grok.bot/", "d": "A short statement of building for everyone.", "g": "About Blake", "dt": "Dec 7, 2026"}, {"t": "Hydrogen to Einsteinium", "u": "https://hydrogen-to-einsteinium-ytur.pages.cursorusercontent.com/", "d": "League ladder from Hydrogen to Einsteinium with a periodic-table layout.", "g": "Design and other", "dt": "Nov 10, 2026"}], "builds": [{"t": "Design Rival Brief", "u": "https://brief.blakeidle.com", "d": "Design Rival Brief web app.", "g": "Web app", "dt": "Nov 2026"}, {"t": "BrandApply", "u": "https://apply.blakeidle.com", "d": "BrandApply web app.", "g": "Web app", "dt": "Nov 2026"}, {"t": "Amendment, Plate 07", "u": "https://juniper-brave-fern-river.grok.me/", "d": "The original Amendment plate (Cycle-Link, now superseded by APRT v0.1).", "g": "Web app", "dt": "Oct 2026"}, {"t": "Amendment expanded plate", "u": "https://quartz-heart-island-reef.grok.me/", "d": "Expanded plate with APRT v0.1 and the CALE-LENS dashboard.", "g": "Web app", "dt": "Nov 2026"}, {"t": "brandapply (source)", "u": "https://github.com/blakeidle/brandapply", "d": "Source code for BrandApply on GitHub.", "g": "Code", "dt": "Dec 2026"}, {"t": "design-rival-brief (source)", "u": "https://github.com/blakeidle/design-rival-brief", "d": "Source code for Design Rival Brief on GitHub.", "g": "Code", "dt": "Dec 2026"}, {"t": "spark-news-proximity-wire (source)", "u": "https://github.com/blakeidle/spark-news-proximity-wire", "d": "Spark News, Proximity Wire public snapshot on GitHub.", "g": "Code", "dt": "Dec 2026"}]};
-let tab="all";
-const out=document.getElementById("out"),q=document.getElementById("q"),g=document.getElementById("g");
-const themes=[...new Set(DATA.pages.map(p=>p.g))];
-const kinds=[...new Set(DATA.builds.map(b=>b.g))];
-[...kinds,...themes].forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;g.appendChild(o)});
-function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function host(u){try{return new URL(u).host}catch(e){return ""}}
-function card(i){return `<a class="card" href="${esc(i.u)}" target="_blank" rel="noopener"><p class="t">${esc(i.t)}</p><p class="d">${esc(i.d)}</p><div class="meta"><span class="chip">${esc(i.g)}</span><span>${esc(i.dt)}</span><span class="host">${esc(host(i.u))}</span></div></a>`}
-function match(i){const s=q.value.trim().toLowerCase();if(g.value!=="all"&&i.g!==g.value)return false;return !s||(i.t+" "+i.d+" "+i.g).toLowerCase().includes(s)}
-function section(title,cap,items){return items.length?`<h2>${title}</h2><p class="cap">${cap}</p><div class="grid">${items.map(card).join("")}</div>`:""}
-function render(){let h="";
-if(tab!=="pages"){const b=DATA.builds.filter(match);h+=section("Apps and builds",b.length+" shown",b)}
-if(tab!=="builds"){themes.forEach(t=>{const p=DATA.pages.filter(x=>x.g===t&&match(x));h+=section(esc(t),p.length+(p.length===1?" Page":" Pages"),p)})}
-out.innerHTML=h||'<p class="empty">Nothing matches that search.</p>'}
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
-q.oninput=render;g.onchange=render;render();
+(function(){
+ var frame=document.getElementById('leadMap');
+ var pinned=true;
+ function release(){pinned=false}
+ window.addEventListener('wheel', release, {passive:true, once:true});
+ window.addEventListener('touchstart', release, {passive:true, once:true});
+ window.addEventListener('keydown', release, {once:true});
+ function pin(){ if(pinned && !location.hash) window.scrollTo(0,0); }
+ frame.addEventListener('load', function(){ pin(); setTimeout(pin, 80); setTimeout(pin, 500); });
+})();
 </script>
 </body>
 </html>
