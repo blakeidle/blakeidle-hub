@@ -44,9 +44,13 @@
   --space-1: clamp(0.35rem, 0.28rem + 0.25vw, 0.5rem);
   --space-2: clamp(0.5rem, 0.4rem + 0.35vw, 0.75rem);
   --space-3: clamp(0.7rem, 0.55rem + 0.45vw, 1rem);
+  --gutter: clamp(1rem, 0.65rem + 1.5vw, 1.75rem);
   --cell: clamp(0.2rem, 0.12rem + 0.25vw, 0.45rem);
+  --radius: 6px;
+  --border: 1px;
   --lh: 1.6;
   --measure: 65ch;
+  --text-sm: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
   --tap: max(44px, 2.75rem);
   --bar: var(--tap);
   --rail: clamp(18rem, 20vw, 22rem);
@@ -58,7 +62,7 @@
 }
 
 * { box-sizing: border-box; }
-html { height: 100%; overflow: hidden; max-width: 100%; }
+html:has(body.shell) { height: 100%; overflow: hidden; max-width: 100%; }
 body.shell {
   margin: 0;
   height: 100vh;
@@ -107,7 +111,8 @@ h1 .mark, h2 .mark { margin-top: 0.28em; }
 .jelly {
   color: var(--ink);
   font-weight: var(--one-bold);
-  border: 1px solid #2f6fd6;
+  border: var(--border) solid #2f6fd6;
+  border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(59, 130, 246, 0.34) 46%, rgba(47, 111, 214, 0.55) 100%);
 }
 button:disabled { color: var(--muted); background: var(--harbour-2); border-color: var(--line); cursor: default; }
@@ -121,15 +126,17 @@ button:hover:not(:disabled) { border-color: var(--ink); }
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--gutter);
   border-left: 1px solid var(--line);
   background: var(--harbour-2);
   overflow: hidden;
 }
 .shell-bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-1);
+  height: var(--bar);
   min-height: var(--bar);
   min-width: 0;
 }
@@ -142,7 +149,7 @@ button:hover:not(:disabled) { border-color: var(--ink); }
   white-space: nowrap;
 }
 .shell-mini { display: none; }
-.shell-toggle { display: none; }
+.shell-toggle { display: none; border-radius: var(--radius); }
 .shell-drawer {
   display: flex;
   flex-direction: column;
@@ -171,7 +178,8 @@ button:hover:not(:disabled) { border-color: var(--ink); }
   min-height: var(--bar);
   min-width: 0;
   padding: 0 var(--space-1);
-  border: 1px solid var(--line);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
   background: var(--harbour-2);
   display: inline-flex;
   align-items: center;
@@ -210,8 +218,8 @@ button:hover:not(:disabled) { border-color: var(--ink); }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, var(--shell-chat-w)) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) minmax(0, var(--shell-chat-h)) minmax(0, 1fr);
-  gap: var(--space-1);
-  padding: var(--space-1);
+  gap: var(--space-2);
+  padding: var(--space-2) var(--gutter);
 }
 .shell-north,
 .shell-west,
@@ -224,7 +232,7 @@ button:hover:not(:disabled) { border-color: var(--ink); }
 .shell-south { grid-column: 1 / -1; grid-row: 3; align-self: stretch; }
 .lede, .note, .privacy { max-width: var(--measure); overflow-wrap: break-word; }
 .note, .privacy { color: var(--muted); font-style: italic; font-weight: var(--one-italic); }
-.privacy { border-left: 1px solid var(--blue); padding-left: var(--space-2); }
+.privacy { font-size: var(--text); }
 
 .shell-chat {
   position: absolute;
@@ -238,8 +246,9 @@ button:hover:not(:disabled) { border-color: var(--ink); }
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-1);
-  border: 1px solid #9eb6d8;
+  padding: var(--space-2);
+  border: var(--border) solid #9eb6d8;
+  border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), var(--harbour-2) 40%);
   overflow: hidden;
 }
@@ -261,14 +270,17 @@ button:hover:not(:disabled) { border-color: var(--ink); }
   min-width: 0;
   min-height: var(--bar);
   padding: 0 var(--space-1);
-  border: 1px solid var(--line);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
   background: var(--harbour-2);
   color: var(--ink);
 }
 .shell-chat-row input::placeholder { color: var(--muted); opacity: 1; }
 .shell-chat-row button {
   min-height: var(--bar);
+  min-width: var(--bar);
   padding: 0 var(--space-2);
+  border-radius: var(--radius);
   white-space: nowrap;
 }
 .shell-sr {
@@ -306,10 +318,14 @@ button:hover:not(:disabled) { border-color: var(--ink); }
     overflow: visible;
   }
   .shell-bar {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    min-height: var(--bar);
+    padding: 0 var(--gutter);
+  }
+  :root { --shell-chat-h: 14rem; }
+  .shell-chat {
+    width: calc(100% - (2 * var(--gutter)));
+    height: var(--shell-chat-h);
+    min-height: 0;
+    max-height: var(--shell-chat-h);
   }
   .shell-mini {
     display: block;
@@ -324,12 +340,9 @@ button:hover:not(:disabled) { border-color: var(--ink); }
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    height: var(--bar);
     min-height: var(--bar);
-    min-width: var(--bar);
-    padding: 0 var(--space-1);
-    border: 1px solid #2f6fd6;
-    background: var(--jelly);
-    font-weight: var(--one-semibold);
+    padding: 0 var(--space-2);
     white-space: nowrap;
   }
   .shell-drawer {
@@ -361,11 +374,11 @@ button:hover:not(:disabled) { border-color: var(--ink); }
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(0, var(--shell-chat-h)) minmax(0, 1fr);
   }
-  .shell-north { grid-column: 1; grid-row: 1; width: 100%; align-self: end; }
+  .shell-north { grid-column: 1; grid-row: 1; width: 100%; align-self: stretch; height: 100%; overflow: auto; }
   .shell-west {
     position: absolute;
-    left: var(--space-1);
-    right: var(--space-1);
+    left: var(--gutter);
+    right: var(--gutter);
     top: calc(50% + (var(--shell-chat-h) / 2) + var(--space-1));
     width: auto;
     max-height: 3.5rem;
