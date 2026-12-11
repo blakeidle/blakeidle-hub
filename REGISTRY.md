@@ -17,3 +17,7 @@ The hub home is the live beta. Concept Impact is hosted at /beta/ (the connectio
 ## 2026-12-11 — Act–React
 
 Added /act-react/, a probability lab. Three nodes — past, action, reaction — with conditional rates, a trial count, animation speed, reset, and a live histogram of the eight joint outcomes against the theoretical probabilities. The hub index links to the page. Draws stay in the browser. Nothing is stored or sent.
+
+## 2026-12-11 — Equal credit
+
+Credit is equal. Page titles, the home hero, and the footers no longer name one person as the owner. A Contributors block sits with Collaboration on X: built together by many contributors, known and not yet known, including @blakeidle and @elonmusk, with equal credit to all. Blake is a contributor, not the owner. The collabs page lists Blake Idle and Elon Musk in the same style, with no ranking.
