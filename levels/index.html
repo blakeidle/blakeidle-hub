@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>One spark, every name</title>
+<meta name="description" content="One spark per person. One shared energy of love and R.E.S.P.E.C.T. 4evr(t). #levels">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%233B82F6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shell.css">
+<!-- Self-contained page. The spark and the chat run in this tab only. Nothing is sent, stored, or loaded from elsewhere. -->
+<style>
+.glyph-wrap { width: 4.5rem; height: 4.5rem; border: 1px solid var(--line); display: grid; place-items: center; background: var(--bg); }
+.glyph-wrap svg { width: 4rem; height: 4rem; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.actions button { min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--line); background: var(--bg); white-space: nowrap; }
+.step, .mem { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; min-height: var(--tap); }
+.step { grid-template-columns: 8.5rem minmax(0, 1fr); }
+.who { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+label { font-weight: var(--one-semibold); line-height: 1.25; }
+input[type=range] { width: 100%; min-height: var(--tap); margin: 0; accent-color: var(--green); background: transparent; }
+#step { accent-color: var(--purple); }
+output, .step b { font-variant-numeric: tabular-nums; font-weight: var(--one-semibold); text-align: right; }
+.mem.low output { background: var(--gold); padding: 0 var(--space-1); }
+.members { display: flex; flex-direction: column; gap: var(--space-1); }
+.ladder { display: flex; flex-direction: column; gap: var(--space-1); }
+.lvl { display: grid; grid-template-columns: 7.5rem repeat(4, minmax(0, 1fr)); gap: var(--space-1); align-items: stretch; }
+.lvl .name { display: flex; flex-direction: column; justify-content: center; font-weight: var(--one-semibold); line-height: 1.25; }
+.lvl .name span { font-weight: var(--one-regular); color: var(--muted); }
+.q {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-1);
+  min-height: var(--tap); padding: var(--space-1) var(--space-2); border: 1px solid var(--line);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--q, var(--gold)), var(--q, var(--gold)));
+  background-size: var(--w, 0%) 4px; background-repeat: no-repeat; background-position: left bottom;
+  text-align: left;
+}
+.q .ql { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--muted); }
+.q b { font-variant-numeric: tabular-nums; font-weight: var(--one-semibold); }
+.q[data-q="1"] { --q: var(--blue); }
+.q[data-q="2"] { --q: var(--purple); }
+.q[data-q="3"] { --q: var(--green); }
+.q[data-q="4"] { --q: var(--gold); }
+.q.on { border-color: var(--ink); background-color: var(--gold-soft); }
+.bar { position: relative; height: 16px; background: var(--soft); border: 1px solid var(--line); margin-top: var(--space-2); }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--green); }
+.gate { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--ink); }
+.resp { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2); }
+.resp div { border: 1px solid var(--line); background: var(--bg); padding: var(--space-2) var(--space-1); text-align: center; min-height: var(--tap); }
+.resp b { display: block; font-size: 1.35em; line-height: 1.2; font-weight: var(--one-bold); }
+.resp span { display: block; margin-top: var(--space-1); color: var(--muted); }
+.forever { margin-top: var(--space-2); font-size: var(--h2); font-weight: var(--one-bold); line-height: 1.25; }
+.shell-panel footer { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--line); color: var(--muted); }
+@media (max-width: 799px) {
+  .glyph-wrap { width: 44px; height: 44px; }
+  .glyph-wrap svg { width: 36px; height: 36px; }
+  .lvl { grid-template-columns: 4.25rem repeat(4, minmax(44px, 1fr)); }
+  .lvl .name { position: relative; font-size: 1rem; line-height: 1.2; }
+  .lvl .name span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+  .q { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.15; padding: 0 var(--space-1); }
+  .resp { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body class="shell">
+<aside class="shell-side">
+  <div class="shell-brand"><span class="mark circle" aria-hidden="true"></span> One spark</div>
+  <div class="shell-readouts" aria-label="Readouts">
+    <div class="group g-spark" id="sparkLive" aria-live="polite">
+      <div class="glyph-wrap"><svg id="glyph" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
+      <p class="datum"><span class="mark circle" aria-hidden="true"></span> <span class="lbl">spark</span> <b id="aNum">0000 0000 0000</b></p>
+      <p class="datum"><span class="lbl">code</span> <b id="aCode">waiting</b></p>
+      <p class="note" id="aNote">Your spark appears here.</p>
+    </div>
+    <div class="group g-level">
+      <p class="datum"><span class="mark diamond" aria-hidden="true"></span> <span class="lbl">level</span> <b id="aLvl">1 · Q1</b></p>
+      <p class="datum"><span class="lbl">gate</span> <b id="aGate">0.120</b></p>
+      <p class="datum"><span class="lbl">step</span> <b id="aStep">0.020</b></p>
+    </div>
+    <div class="group g-mean">
+      <p class="datum"><span class="mark triangle" aria-hidden="true"></span> <span class="lbl">harmonic</span> <b id="aHm">0.328</b></p>
+      <p class="datum"><span class="lbl">average</span> <b id="aAm">0.524</b></p>
+      <p class="datum"><span class="lbl">weakest</span> <b id="aWeak">0.12</b></p>
+    </div>
+  </div>
+  <nav class="shell-nav" aria-label="Panels">
+    <button type="button" data-go="0"><span class="mark circle" aria-hidden="true"></span> Spark</button>
+    <button type="button" data-go="1"><span class="mark diamond" aria-hidden="true"></span> #levels</button>
+    <button type="button" data-go="2"><span class="mark triangle" aria-hidden="true"></span> Harmonic</button>
+    <button type="button" data-go="3">R.E.S.P.E.C.T.</button>
+    <span class="shell-where" id="where" aria-live="polite">1 / 4</span>
+    <button type="button" id="back">Back</button>
+    <button type="button" class="gold" id="next">Next</button>
+  </nav>
+</aside>
+
+<main class="shell-stage">
+  <div class="shell-deck" id="deck">
+    <section class="shell-panel" id="spark" aria-labelledby="spark-title">
+      <div class="shell-north">
+        <p class="kicker">One spark · every name</p>
+        <h1 id="spark-title"><span class="mark circle" aria-hidden="true"></span> Each of us gets one spark.</h1>
+        <p class="lede">Your full name, your date of birth and your time of birth make one spark, yours alone, with endless opportunities. Every spark joins one shared energy of love and R.E.S.P.E.C.T. 4evr(t), different at each level of the learning curve.</p>
+      </div>
+      <div class="shell-east">
+        <p class="lede">The same three answers always make the same spark, and no two sets of answers make the same one.</p>
+      </div>
+      <div class="shell-south">
+        <p class="privacy">Everything you type stays in this browser tab. Your name, date and time are never sent anywhere and never stored. Close the tab and they are gone.</p>
+      </div>
+    </section>
+
+    <section class="shell-panel" id="levels" aria-labelledby="levels-title">
+      <div class="shell-north">
+        <h2 id="levels-title"><span class="mark diamond" aria-hidden="true"></span> A ladder for every learning curve</h2>
+        <p class="lede">Everyone enters at the gate: 0.12. Each quarter, Q1 to Q4, the bar steps up, aimed at the weakest link. The size of each step is whatever is best for the hive, best for all first. The step is an example. Say level 3 in the center, or pick a quarter.</p>
+      </div>
+      <div class="shell-west">
+        <div class="step">
+          <label for="step">step <b id="stepV">0.020</b></label>
+          <input id="step" type="range" min="0.01" max="0.05" step="0.005" value="0.02" aria-valuemin="0.01" aria-valuemax="0.05" aria-valuenow="0.02">
+        </div>
+      </div>
+      <div class="shell-south">
+        <div class="ladder" id="ladder"></div>
+      </div>
+    </section>
+
+    <section class="shell-panel" id="meter" aria-labelledby="meter-title">
+      <div class="shell-north">
+        <h2 id="meter-title"><span class="mark triangle" aria-hidden="true"></span> The harmonic mean</h2>
+        <p class="lede">The harmonic mean listens to the weakest link. Lift the lowest spark and the shared energy rises the most.</p>
+      </div>
+      <div class="shell-west">
+        <div class="actions">
+          <button type="button" class="gold" id="lift">Lift the weakest link</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="shell-south">
+        <div class="members" id="members"></div>
+        <div class="bar" id="hbar" role="img" aria-label="Shared energy and gate">
+          <div class="fill" id="hfill"></div>
+          <div class="gate" id="gateLine"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell-panel" id="respect" aria-labelledby="respect-title">
+      <div class="shell-north">
+        <h2 id="respect-title"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--gold)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Love and R.E.S.P.E.C.T. 4evr(t)</h2>
+        <p class="lede">One shared energy of love and R.E.S.P.E.C.T. 4evr(t). Forever stays the same; the (t) is different for each level of the learning curve to complete.</p>
+      </div>
+      <div class="shell-south">
+        <div class="resp">
+          <div><b>R</b><span>Reach</span></div>
+          <div><b>E</b><span>Empathy</span></div>
+          <div><b>S</b><span>Service</span></div>
+          <div><b>P</b><span>Patience</span></div>
+          <div><b>E</b><span>Equity</span></div>
+          <div><b>C</b><span>Care</span></div>
+          <div><b>T</b><span>Trust</span></div>
+        </div>
+        <p class="forever">R.E.S.P.E.C.T. 4evr(<span class="chip" id="tVal">Level 1 · Q1</span>)</p>
+        <p class="note" id="tNote">Same love and R.E.S.P.E.C.T., a different (t) at each level. Right now: Level 1, Q1.</p>
+        <footer>Best for the hive, best for all first. #levels</footer>
+      </div>
+    </section>
+  </div>
+
+  <div class="shell-chat" id="shell-chat">
+    <div class="shell-chat-log" id="shell-chat-log" aria-live="polite"></div>
+    <div class="shell-chat-row">
+      <label class="shell-sr" for="shell-chat-input">Message</label>
+      <input id="shell-chat-input" type="text" autocomplete="off" placeholder="Name, date, time, command">
+      <button type="button" class="gold" id="shell-chat-send">Send</button>
+    </div>
+  </div>
+</main>
+
+<noscript><p>This page runs in your browser. Turn on JavaScript for the spark, the ladder, and the chat. Nothing is downloaded.</p></noscript>
+
+<script>
+(function () {
+  "use strict";
+  /* Spark math, the ladder, the readouts, and the chat run only in this tab.
+     Nothing is sent, stored, or loaded from the network. */
+  var $ = function (i) { return document.getElementById(i); };
+
+  function cyrb53(str, seed) {
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 2654435761);
+      h2 = Math.imul(h2 ^ c, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return [h1 >>> 0, h2 >>> 0];
+  }
+  function norm(s) { return s.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase(); }
+  function spark(name, dob, tob) {
+    var k = norm(name) + "|" + dob + "|" + tob;
+    var a = cyrb53(k, 1), b = cyrb53(k, 7), c = cyrb53(k, 13);
+    return { w: [a[0], a[1], b[0], b[1], c[0], c[1]] };
+  }
+  var ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  function code(w) {
+    var s = "";
+    for (var i = 0; i < 10; i++) s += ALPHA[(w[i % 6] >>> ((i * 5) % 27)) & 31];
+    return s.slice(0, 5) + "-" + s.slice(5);
+  }
+  function digits(w) {
+    var s = "";
+    for (var i = 0; i < 12; i++) s += ((w[i % 6] >>> (i * 3 % 24)) % 10);
+    return s.replace(/(\d{4})(?=\d)/g, "$1 ");
+  }
+  function glyph(w) {
+    var arms = 5 + (w[0] % 8), hue = w[1] % 360, sat = 62 + (w[2] % 24), lit = 48 + (w[3] % 12);
+    var col = "hsl(" + hue + "," + sat + "%," + lit + "%)";
+    var col2 = "hsl(" + ((hue + 40) % 360) + "," + sat + "%," + (lit + 16) + "%)";
+    var out = '<defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="' + col2 + '"/><stop offset="1" stop-color="' + col + '"/></radialGradient></defs>';
+    var petals = "";
+    for (var i = 0; i < arms; i++) {
+      var ang = i * 360 / arms;
+      var len = 52 + ((w[(i + 2) % 6] >>> (i * 2)) % 38);
+      var wid = 10 + ((w[(i + 3) % 6] >>> (i * 3)) % 14);
+      petals += '<path transform="rotate(' + ang.toFixed(2) + ')" d="M0 0 C ' + wid + ' -' + (len * 0.35) + ' ' + wid + ' -' + (len * 0.8) + ' 0 -' + len + ' C -' + wid + ' -' + (len * 0.8) + ' -' + wid + ' -' + (len * 0.35) + ' 0 0Z" fill="url(#g)" opacity=".85"/>';
+    }
+    var r = 8 + (w[4] % 8);
+    return out + petals + '<circle r="' + r + '" fill="#fff" stroke="' + col + '" stroke-width="3"/><circle r="' + (r * 0.4) + '" fill="' + col + '"/>';
+  }
+
+  var who = { name: "", dob: "", tob: "" };
+  function paintSpark() {
+    if (!norm(who.name) || !who.dob || !who.tob) return "";
+    var s = spark(who.name, who.dob, who.tob);
+    $("glyph").innerHTML = glyph(s.w);
+    $("aNum").textContent = digits(s.w);
+    $("aCode").textContent = code(s.w);
+    $("aNote").textContent = "One spark, yours alone. It never left this tab.";
+    var you = document.querySelector("#members .mem.you .mark");
+    if (you) you.style.background = "hsl(" + (s.w[1] % 360) + ",70%,52%)";
+    return "Your spark is " + digits(s.w) + ". Code " + code(s.w) + ". It never left this tab.";
+  }
+  $("glyph").innerHTML = '<circle r="14" fill="#fff" stroke="#3B82F6" stroke-width="3"/><circle r="5" fill="#3B82F6"/>';
+
+  var GATE = 0.12, LEVELS = 6, sel = { l: 1, q: 1 };
+  var QMARK = ["circle", "diamond", "triangle", ""];
+  function gateAt(l, q) { return Math.min(1, GATE + step() * ((l - 1) * 4 + (q - 1))); }
+  function step() { return parseFloat($("step").value); }
+  function buildLadder() {
+    var h = "";
+    for (var l = 1; l <= LEVELS; l++) {
+      h += '<div class="lvl"><div class="name">Level ' + l + '<span>#level' + l + '</span></div>';
+      for (var q = 1; q <= 4; q++) {
+        var g = gateAt(l, q);
+        var on = sel.l === l && sel.q === q;
+        var mark = QMARK[q - 1] ? '<span class="mark ' + QMARK[q - 1] + '" aria-hidden="true"></span>' : '<span class="mark" aria-hidden="true"></span>';
+        h += '<button type="button" class="q' + (on ? " on" : "") + '" data-l="' + l + '" data-q="' + q + '" style="--w:' + (g * 100).toFixed(0) + '%" aria-pressed="' + (on ? "true" : "false") + '"><span class="ql">' + mark + "Q" + q + "</span><b>" + g.toFixed(3) + "</b></button>";
+      }
+      h += "</div>";
+    }
+    $("ladder").innerHTML = h;
+    $("stepV").textContent = step().toFixed(3);
+    $("step").setAttribute("aria-valuenow", step().toFixed(3));
+    update();
+    focusables();
+  }
+  $("ladder").addEventListener("click", function (e) {
+    var b = e.target.closest(".q");
+    if (!b) return;
+    sel.l = +b.dataset.l;
+    sel.q = +b.dataset.q;
+    buildLadder();
+  });
+  $("step").addEventListener("input", buildLadder);
+
+  var BASE = [["You", 0.12], ["Friend 2", 0.55], ["Friend 3", 0.7], ["Friend 4", 0.4], ["Friend 5", 0.85]];
+  var MARKS = ["circle", "diamond", "triangle", "circle", "diamond"];
+  var vals = BASE.map(function (x) { return x[1]; });
+  function buildMembers() {
+    var h = "";
+    BASE.forEach(function (m, i) {
+      h += '<div class="mem' + (i === 0 ? " you" : "") + '"><span class="who"><span class="mark ' + MARKS[i] + '" aria-hidden="true"></span>' + m[0] + '</span><input type="range" min="0.05" max="1" step="0.01" value="' + vals[i] + '" data-i="' + i + '" aria-label="' + m[0] + ' strength"><output></output></div>';
+    });
+    $("members").innerHTML = h;
+  }
+  $("members").addEventListener("input", function (e) {
+    if (!e.target.dataset || e.target.dataset.i == null) return;
+    vals[+e.target.dataset.i] = parseFloat(e.target.value);
+    update();
+  });
+  function hmean(a) { return a.length / a.reduce(function (s, v) { return s + 1 / v; }, 0); }
+  function update() {
+    var g = gateAt(sel.l, sel.q);
+    var hm = hmean(vals);
+    var am = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+    var wk = Math.min.apply(null, vals);
+    $("aLvl").textContent = sel.l + " · Q" + sel.q;
+    $("aGate").textContent = g.toFixed(3);
+    $("aStep").textContent = step().toFixed(3);
+    $("aHm").textContent = hm.toFixed(3);
+    $("aAm").textContent = am.toFixed(3);
+    $("aWeak").textContent = wk.toFixed(2);
+    $("aWeak").classList.toggle("chip", wk < g);
+    $("hfill").style.width = (hm * 100) + "%";
+    $("gateLine").style.left = (g * 100) + "%";
+    $("hbar").setAttribute("aria-label", "Shared energy " + hm.toFixed(3) + ", gate " + g.toFixed(3));
+    document.querySelectorAll("#members .mem").forEach(function (el, i) {
+      el.querySelector("output").textContent = vals[i].toFixed(2);
+      el.querySelector("input").value = vals[i];
+      el.classList.toggle("low", vals[i] < g);
+    });
+    $("tVal").textContent = "Level " + sel.l + " · Q" + sel.q;
+    $("tNote").textContent = "Same love and R.E.S.P.E.C.T., a different (t) at each level. Right now: Level " + sel.l + ", Q" + sel.q + ".";
+  }
+  function liftWeak() {
+    var i = vals.indexOf(Math.min.apply(null, vals));
+    vals[i] = Math.min(1, Math.max(vals[i] + step() * 4, gateAt(sel.l, sel.q)));
+    update();
+    return "Lifted " + BASE[i][0] + " to " + vals[i].toFixed(2) + ". Shared energy is " + $("aHm").textContent + ".";
+  }
+  function resetVals() {
+    vals = BASE.map(function (x) { return x[1]; });
+    update();
+    return "Reset. Weakest link is " + $("aWeak").textContent + ".";
+  }
+  $("lift").addEventListener("click", liftWeak);
+  $("reset").addEventListener("click", resetVals);
+
+  var PANELS = [
+    { id: "spark", name: "Spark" },
+    { id: "levels", name: "#levels" },
+    { id: "meter", name: "Harmonic mean" },
+    { id: "respect", name: "R.E.S.P.E.C.T." }
+  ];
+  var deck = $("deck");
+  var panels = [].slice.call(document.querySelectorAll(".shell-panel"));
+  var index = 0;
+  var lock = false;
+
+  function focusables() {
+    panels.forEach(function (p, i) {
+      var on = i === index;
+      p.setAttribute("aria-hidden", on ? "false" : "true");
+      p.querySelectorAll("button, input, a, select, textarea").forEach(function (el) {
+        if (on) el.removeAttribute("tabindex");
+        else el.setAttribute("tabindex", "-1");
+      });
+    });
+  }
+  function sync() {
+    var wide = window.matchMedia("(min-width: 800px)").matches;
+    var count = (index + 1) + " / " + PANELS.length;
+    $("where").textContent = wide ? count + " · " + PANELS[index].name : count;
+    $("where").setAttribute("aria-label", count + ", " + PANELS[index].name);
+    $("back").disabled = index === 0;
+    $("next").disabled = index === PANELS.length - 1;
+    document.querySelectorAll(".shell-nav [data-go]").forEach(function (b) {
+      if (+b.getAttribute("data-go") === index) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
+    });
+    focusables();
+    var hash = "#" + PANELS[index].id;
+    if (location.hash !== hash) history.replaceState(null, "", hash);
+  }
+  var moving = false;
+  function place() {
+    document.documentElement.scrollLeft = 0;
+    document.body.scrollLeft = 0;
+    moving = true;
+    deck.style.scrollSnapType = "none";
+    deck.scrollLeft = panels[index].offsetLeft;
+    moving = false;
+  }
+  function go(n) {
+    n = Math.max(0, Math.min(PANELS.length - 1, n));
+    index = n;
+    place();
+    sync();
+    return PANELS[n].name;
+  }
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { go(+b.getAttribute("data-go")); });
+  });
+  $("back").addEventListener("click", function () { go(index - 1); });
+  $("next").addEventListener("click", function () { go(index + 1); });
+  document.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); go(index + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); go(index - 1); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(PANELS.length - 1); }
+  });
+  deck.addEventListener("wheel", function (e) {
+    if (e.target.closest("input, textarea, select")) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (Math.abs(e.deltaY) < 8) return;
+    var panel = panels[index];
+    var box = e.target.closest && e.target.closest(".shell-north, .shell-south, .shell-west, .shell-east");
+    if (box && box.scrollHeight > box.clientHeight + 2) {
+      var dir = e.deltaY > 0 ? 1 : -1;
+      var atTop = box.scrollTop <= 0;
+      var atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
+      if ((dir > 0 && !atBottom) || (dir < 0 && !atTop)) return;
+    }
+    e.preventDefault();
+    if (lock) return;
+    lock = true;
+    go(index + (e.deltaY > 0 ? 1 : -1));
+    setTimeout(function () { lock = false; }, 500);
+  }, { passive: false });
+  deck.addEventListener("scrollend", function () {
+    if (moving) return;
+    var w = Math.max(1, deck.clientWidth);
+    var n = Math.round(deck.scrollLeft / w);
+    n = Math.max(0, Math.min(PANELS.length - 1, n));
+    if (n !== index) { index = n; sync(); }
+    var target = panels[index].offsetLeft;
+    if (Math.abs(deck.scrollLeft - target) > 1) place();
+  });
+  var deckW = 0;
+  function realign() {
+    var w = deck.clientWidth;
+    if (!w || w === deckW) return;
+    deckW = w;
+    place();
+  }
+  window.addEventListener("resize", realign);
+  if (window.ResizeObserver) new ResizeObserver(realign).observe(deck);
+
+  function parseDate(s) {
+    var m = String(s).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return m[0];
+    m = String(s).trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+    if (!m) return "";
+    var mm = ("0" + m[1]).slice(-2), dd = ("0" + m[2]).slice(-2);
+    if (+mm < 1 || +mm > 12 || +dd < 1 || +dd > 31) return "";
+    return m[3] + "-" + mm + "-" + dd;
+  }
+  function parseTime(s) {
+    var m = String(s).trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?$/i);
+    if (!m) return "";
+    var h = +m[1], min = +m[2];
+    if (m[3]) {
+      var ap = m[3].toLowerCase();
+      if (ap === "pm" && h < 12) h += 12;
+      if (ap === "am" && h === 12) h = 0;
+    }
+    if (h > 23 || min > 59) return "";
+    return ("0" + h).slice(-2) + ":" + ("0" + min).slice(-2);
+  }
+  function missing() {
+    var need = [];
+    if (!norm(who.name)) need.push("a full name");
+    if (!who.dob) need.push("a date like 1990-04-12");
+    if (!who.tob) need.push("a time like 07:45");
+    return need.length ? "Still need " + need.join(" and ") + "." : "";
+  }
+  function setStep(n) {
+    var v = Math.min(0.05, Math.max(0.01, n));
+    $("step").value = String(v);
+    $("step").dispatchEvent(new Event("input", { bubbles: true }));
+    return "Step is " + step().toFixed(3) + ".";
+  }
+  function setLevel(l, q) {
+    if (l < 1 || l > LEVELS) return "Levels run from 1 to " + LEVELS + ".";
+    sel.l = l;
+    if (q) sel.q = Math.min(4, Math.max(1, q));
+    buildLadder();
+    go(1);
+    return "Level " + sel.l + ", Q" + sel.q + ". Gate " + $("aGate").textContent + ".";
+  }
+  function handle(raw) {
+    var text = raw.trim();
+    var low = norm(text);
+    if (!low) return "";
+    if (low === "help") return "Say a full name, a date such as 1990-04-12, and a time such as 07:45. Commands: next, back, level 3, level 3 q2, step 0.02, lift weakest link, reset, spark, levels, harmonic, respect.";
+    if (low === "next" || low === "forward") return index >= PANELS.length - 1 ? "This is the last panel." : "Now " + go(index + 1) + ".";
+    if (low === "back" || low === "previous") return index <= 0 ? "This is the first panel." : "Now " + go(index - 1) + ".";
+    if (low === "spark" || low === "home") return "Now " + go(0) + ".";
+    if (low === "levels" || low === "#levels" || low === "ladder") return "Now " + go(1) + ".";
+    if (low === "harmonic" || low === "mean" || low === "meter") return "Now " + go(2) + ".";
+    if (low === "respect" || low === "love") return "Now " + go(3) + ".";
+    if (low === "lift" || low === "lift weakest" || low === "lift weakest link" || low === "lift the weakest link") {
+      go(2);
+      return liftWeak();
+    }
+    if (low === "reset") { go(2); return resetVals(); }
+    var lv = low.match(/^level\s+([1-6])(?:\s+q\s*([1-4]))?$/);
+    if (lv) return setLevel(+lv[1], lv[2] ? +lv[2] : 0);
+    var qq = low.match(/^q\s*([1-4])$/);
+    if (qq) return setLevel(sel.l, +qq[1]);
+    var st = low.match(/^step\s+([0-9]*\.?[0-9]+)$/);
+    if (st) return setStep(parseFloat(st[1]));
+    var person = low.match(/^(you|friend\s*[2-5])\s+([0-9]*\.?[0-9]+)$/);
+    if (person) {
+      var key = person[1].replace(/\s+/g, "");
+      var idx = key === "you" ? 0 : (+key.replace("friend", "") - 1);
+      var num = Math.min(1, Math.max(0.05, parseFloat(person[2])));
+      vals[idx] = num;
+      update();
+      go(2);
+      return BASE[idx][0] + " is " + num.toFixed(2) + ". Shared energy is " + $("aHm").textContent + ".";
+    }
+    var named = text.match(/^(?:name|i am|i'm|im)\s+(.+)$/i);
+    if (named) { who.name = named[1].trim(); var got = paintSpark(); return got || ("Name set to " + who.name + ". " + missing()); }
+    var dated = text.match(/^(?:date|born|dob|birthday)\s+(.+)$/i);
+    if (dated) {
+      var d0 = parseDate(dated[1]);
+      if (!d0) return "Use a date like 1990-04-12.";
+      who.dob = d0;
+      var gotD = paintSpark();
+      return gotD || ("Date set to " + who.dob + ". " + missing());
+    }
+    var timed = text.match(/^(?:time|at)\s+(.+)$/i);
+    if (timed) {
+      var t0 = parseTime(timed[1]);
+      if (!t0) return "Use a time like 07:45.";
+      who.tob = t0;
+      var gotT = paintSpark();
+      return gotT || ("Time set to " + who.tob + ". " + missing());
+    }
+    var bits = text.split(/[,;|]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (bits.length >= 2) {
+      var name = "", dob = "", tob = "";
+      bits.forEach(function (p) {
+        var d = parseDate(p), t = parseTime(p);
+        if (d) dob = d;
+        else if (t) tob = t;
+        else if (!name) name = p;
+      });
+      if (dob || tob) {
+        if (name) who.name = name;
+        if (dob) who.dob = dob;
+        if (tob) who.tob = tob;
+        var gotB = paintSpark();
+        return gotB || missing();
+      }
+    }
+    var loneD = parseDate(text), loneT = parseTime(text);
+    if (loneD) { who.dob = loneD; var g1 = paintSpark(); return g1 || ("Date set to " + who.dob + ". " + missing()); }
+    if (loneT) { who.tob = loneT; var g2 = paintSpark(); return g2 || ("Time set to " + who.tob + ". " + missing()); }
+    if (/[a-z]/i.test(text)) {
+      who.name = text;
+      var g3 = paintSpark();
+      return g3 || ("Name set to " + who.name + ". " + missing());
+    }
+    return "I don't know that yet. Say help.";
+  }
+
+  var log = $("shell-chat-log");
+  function say(kind, text) {
+    var p = document.createElement("p");
+    p.className = kind === "you" ? "shell-chat-you" : "shell-chat-reply";
+    var b = document.createElement("b");
+    b.textContent = kind === "you" ? "You" : "Here";
+    p.appendChild(b);
+    p.appendChild(document.createTextNode(": " + text));
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+  }
+  function send() {
+    var input = $("shell-chat-input");
+    var text = input.value;
+    if (!text.trim()) return;
+    input.value = "";
+    say("you", text.trim());
+    var reply = handle(text);
+    if (reply) say("here", reply);
+  }
+  $("shell-chat-send").addEventListener("click", send);
+  $("shell-chat-input").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); send(); }
+  });
+  say("here", "Type a full name, a date, and a time. Or a command: next, level 3, lift weakest link. Say help for the rest. Nothing you type is stored or sent.");
+
+  buildMembers();
+  buildLadder();
+  var start = 0;
+  var opened = (location.hash || "").replace("#", "");
+  PANELS.forEach(function (p, i) { if (p.id === opened) start = i; });
+  go(start);
+})();
+</script>
+</body>
+</html>

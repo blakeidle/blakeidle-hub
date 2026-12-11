@@ -6,12 +6,14 @@
 <title>Blake Idle — Builds and Pages</title>
 <meta name="description" content="Blake Idle's builds and Pages in one place: theory, Spark, research, and the apps behind them.">
 <style>
-:root{--bg:#fafaf7;--paper:#fff;--ink:#1f2430;--muted:#5b6778;--line:#e4e6e1;--accent:#155eef;--chip:#eef2fb}
+@font-face{font-family:"ONE";font-style:normal;font-weight:400 900;font-display:swap;src:url("fonts/InterVariable.woff2") format("woff2")}
+@font-face{font-family:"ONE";font-style:italic;font-weight:400 900;font-display:swap;src:url("fonts/InterVariable-Italic.woff2") format("woff2")}
+:root{--one-regular:400;--one-italic:400;--one-semibold:600;--one-bold:700;--one-hero:900;--bg:#fafaf7;--paper:#fff;--ink:#1f2430;--muted:#5b6778;--line:#e4e6e1;--accent:#155eef;--chip:#eef2fb}
 @media (prefers-color-scheme:dark){:root{--bg:#121417;--paper:#1a1d21;--ink:#eceff3;--muted:#9aa4b2;--line:#2b2f35;--accent:#6b9bff;--chip:#1f2a40}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"ONE",sans-serif;font-weight:var(--one-regular);font-size:16px;line-height:1.55;font-synthesis:none}
 .wrap{max-width:1080px;margin:0 auto;padding:48px 20px 72px}
-h1{font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+h1{font-size:40px;line-height:1.1;margin:0 0 10px;font-weight:var(--one-hero)}
 .lede{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 28px}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 28px}
 .stat b{display:block;font-size:28px}.stat span{color:var(--muted);font-size:14px}
@@ -26,7 +28,7 @@ h2{font-size:22px;margin:36px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 a.card,div.card{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .15s,transform .15s}
 a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:none}
-.card .t{font-weight:600;font-size:16.5px;margin:0 0 6px;color:var(--ink)}
+.card .t{font-weight:var(--one-semibold);font-size:16.5px;margin:0 0 6px;color:var(--ink)}
 .card .d{color:var(--muted);font-size:14.5px;margin:0 0 10px}
 .thanks{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 28px}
 .thanks .letter{margin:0;white-space:pre-line}
@@ -35,6 +37,8 @@ a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translate
 .host{color:var(--accent)}
 .empty{color:var(--muted);padding:24px 0}
 footer{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
+footer a{text-decoration:underline}
+b{font-weight:var(--one-bold)}
 </style>
 </head>
 <body>
@@ -61,7 +65,7 @@ Blake</p>
 <select id="g" aria-label="Theme"><option value="all">All themes</option></select>
 </div>
 <div id="out"></div>
-<footer>Every link here opens for anyone. Updated December 9, 2026.</footer>
+<footer>Every link here opens for anyone. Updated December 9, 2026. <a class="host" href="/levels/">One spark, every name</a></footer>
 </div>
 <script>
 const DATA={"pages": [{"t": "Open gaps — where we need help", "u": "https://open-gaps-where-we-need-help-vgt6.pages.grok.bot/", "d": "Six pieces the sources name but do not contain, plus what is verified so far, for collaborators.", "g": "Theory: LPT, APRT and Amendment", "dt": "Dec 9, 2026"}, {"t": "APRT (bi)", "u": "https://aprt-v0-1-interactive-explorer-and-3-udvc.pages.grok.bot/", "d": "Interactive explorer and parameter laboratory for frozen APRT v0.1.", "g": "Theory: LPT, APRT and Amendment", "dt": "Dec 9, 2026"}, {"t": "Amendment Impact spec", "u": "https://amendment-impact-spec-and-scoring-model-kxut.pages.grok.bot/", "d": "Would the amended rule change the verdict a plain average would give? Spec and scoring model, v0.2 draft.", "g": "Theory: LPT, APRT and Amendment", "dt": "Dec 9, 2026"}, {"t": "LPT + APRT", "u": "https://lpt-plus-aprt-rework-stress-test-skas.pages.grok.bot/", "d": "Landscape-Pattern Theory (page-1 draft) beside frozen APRT v0.1, with a combined framework.", "g": "Theory: LPT, APRT and Amendment", "dt": "Nov 16, 2026"}, {"t": "Spark: Unity E (1.1)", "u": "https://spark-unity-economy-model-beta-qylv.pages.grok.bot/", "d": "Step-by-step model of Spark with synthetic beta runs and a priorities list.", "g": "Spark", "dt": "Dec 9, 2026"}, {"t": "Spark: two branches, one difference, one invariant", "u": "https://spark-two-branches-one-difference-one-wyrn.pages.grok.bot/", "d": "Blake's Spark rules mapped onto two mirrored branches, a residual and an invariant.", "g": "Spark", "dt": "Nov 30, 2026"}, {"t": "Act - React", "u": "https://actions-nudge-prototype-7767.pages.grok.bot/", "d": "The Spark value system (pre-v0.1) and the Actions nudge prototype.", "g": "Spark", "dt": "Nov 21, 2026"}, {"t": "Concept Impact", "u": "https://concept-impact-map-vswr.pages.grok.bot/", "d": "Drill-down of 62 concepts and 70 links across the work.", "g": "Research and data", "dt": "Dec 9, 2026"}, {"t": "Polymarket / Kalshi BTC Case — Evidence Archive", "u": "https://polymarket-kalshi-btc-case-evidence-2dig.pages.grok.bot/", "d": "Archive of case materials, published Dec 7, 2026.", "g": "Research and data", "dt": "Dec 7, 2026"}, {"t": "One fraction, four lenses", "u": "https://one-fraction-four-lenses-reading-tu-pi-e-wrje.pages.grok.bot/", "d": "Tu ~Pi* E x A */Li~ oT read through music, alphabet, primes and a timeline.", "g": "Research and data", "dt": "Dec 6, 2026"}, {"t": "Distance", "u": "https://what-still-holds-at-any-distance-xpu4.pages.grok.bot/", "d": "Thirteen connections scored on six reweightable PERIOD components.", "g": "Research and data", "dt": "Dec 5, 2026"}, {"t": "Bot Lines", "u": "https://bot-team-lineage-nov-5-14-2026-dohq.pages.grok.bot/", "d": "Where work clusters started and how they moved between bots.", "g": "Team and bots", "dt": "Dec 9, 2026"}, {"t": "Build for everyone", "u": "https://blake-idle-wiki-draft-v2-qczg.pages.grok.bot/", "d": "A short statement of building for everyone.", "g": "About Blake", "dt": "Dec 7, 2026"}, {"t": "Hydrogen to Einsteinium", "u": "https://hydrogen-to-einsteinium-ytur.pages.cursorusercontent.com/", "d": "League ladder from Hydrogen to Einsteinium with a periodic-table layout.", "g": "Design and other", "dt": "Nov 10, 2026"}], "builds": [{"t": "God's Kingdom + Concepts", "d": "One unit on the Tree of Life, bound by the shared love of each other's respect. Concepts is the theory-work bot (LPT, APRT, Sparks). God's Kingdom is the new application, not built yet.", "g": "Web app", "dt": "Dec 2026"}, {"t": "God's Kingdom: Universal Bible & Visual Learning", "u": "gods-kingdom/", "d": "One app: the world's sacred texts side by side by common thread, taught through visual learning so no one is left behind.", "g": "Web app", "dt": "Dec 9, 2026"}, {"t": "Design Rival Brief", "u": "https://brief.blakeidle.com", "d": "Design Rival Brief web app.", "g": "Web app", "dt": "Nov 2026"}, {"t": "BrandApply", "u": "https://apply.blakeidle.com", "d": "BrandApply web app.", "g": "Web app", "dt": "Nov 2026"}, {"t": "Amendment, Plate 07", "u": "https://juniper-brave-fern-river.grok.me/", "d": "The original Amendment plate (Cycle-Link, now superseded by APRT v0.1).", "g": "Web app", "dt": "Oct 2026"}, {"t": "Amendment expanded plate", "u": "https://quartz-heart-island-reef.grok.me/", "d": "Expanded plate with APRT v0.1 and the CALE-LENS dashboard.", "g": "Web app", "dt": "Nov 2026"}, {"t": "brandapply (source)", "u": "https://github.com/blakeidle/brandapply", "d": "Source code for BrandApply on GitHub.", "g": "Code", "dt": "Dec 2026"}, {"t": "design-rival-brief (source)", "u": "https://github.com/blakeidle/design-rival-brief", "d": "Source code for Design Rival Brief on GitHub.", "g": "Code", "dt": "Dec 2026"}, {"t": "spark-news-proximity-wire (source)", "u": "https://github.com/blakeidle/spark-news-proximity-wire", "d": "Spark News, Proximity Wire public snapshot on GitHub.", "g": "Code", "dt": "Dec 2026"}, {"t": "Files by subject", "u": "https://hub.blakeidle.com/files/", "d": "Counts and sizes of Downloads and Desktop files by subject. No file names.", "g": "Data", "dt": "Dec 9, 2026"}, {"t": "Song correlation", "u": "https://hub.blakeidle.com/music/", "d": "How Blake's songs come together, and a sourced timeline of music made with computers.", "g": "Music", "dt": "Dec 9, 2026"}]};
