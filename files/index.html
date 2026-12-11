@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files by subject — Blake Idle</title>
+<meta name="description" content="Counts and sizes of Blake Idle's files by subject. Counts only, from a December 9, 2026 read-only scan. No file names.">
+<style>
+:root{--bg:#fafaf7;--paper:#fff;--ink:#1f2430;--muted:#5b6778;--line:#e4e6e1;--accent:#155eef;--chip:#eef2fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--paper:#1a1d21;--ink:#eceff3;--muted:#9aa4b2;--line:#2b2f35;--accent:#6b9bff;--chip:#1f2a40;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 72px}
+.crumb{margin:0 0 10px;font-size:14px}
+.crumb a{color:var(--accent);font-weight:600;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.lede{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 8px}
+.note{color:var(--muted);font-size:15px;max-width:680px;margin:0 0 28px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 28px}
+.stat b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--paper);color:var(--ink);padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+.seg button:hover{background:var(--chip)}
+.seg button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);flex:1;min-width:200px}
+h2{font-size:22px;margin:0 0 6px}
+.cap{color:var(--muted);font-size:14px;margin:0 0 14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px;margin:0 0 28px}
+.year{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 6px}
+.yl{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.yc{font-size:13.5px;font-variant-numeric:tabular-nums;font-weight:600;min-width:4.6rem;text-align:right}
+.bar{width:100%;height:10px;display:block;background:var(--line);border-radius:999px;overflow:hidden}
+.bar .fill{fill:var(--accent)}
+.l1{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin:0 0 10px}
+.l1:hover{border-color:var(--accent)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.row,summary{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 0}
+.nm{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
+.l1 > .row .nm,.l1 > summary .nm{font-weight:600}
+.chev{width:14px;flex:none;display:inline-flex;justify-content:center;position:relative;top:-1px}
+.chev::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg)}
+.leaf .chev::before{visibility:hidden}
+details[open] > summary .chev::before{transform:rotate(45deg);position:relative;top:-2px}
+.meta{flex:none;display:flex;gap:14px;align-items:baseline;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:600;min-width:7.6rem;text-align:right}
+.sz{min-width:5.4rem;text-align:right}
+.kids{margin:0 0 8px 8px;padding-left:12px;border-left:1px solid var(--line)}
+.kids .row,.kids summary{padding:7px 0}
+.empty{color:var(--muted);padding:24px 0}
+.err{color:#9b2c2c;font-weight:600}
+footer{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:560px){
+  h1{font-size:32px}
+  .row,summary{flex-wrap:wrap}
+  .meta{width:100%;justify-content:flex-end}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../">Blake Idle</a></p>
+<h1>Files by subject</h1>
+<p class="lede">Counts of files from Downloads and Desktop, grouped by subject.</p>
+<p class="note">Counts only, organized by Concepts from a Dec 9, 2026 read-only scan.</p>
+<div class="stats" id="stats"></div>
+<h2>Files by year</h2>
+<p class="cap" id="yearcap"></p>
+<div class="panel" id="chart" role="group" aria-label="Files by year"></div>
+<div class="controls">
+<div class="seg" role="group" aria-label="Tree">
+<button type="button" id="expand">Expand all</button>
+<button type="button" id="collapse">Collapse all</button>
+</div>
+<input id="q" type="search" placeholder="Search subjects" aria-label="Search subjects" autocomplete="off">
+</div>
+<h2>Subjects</h2>
+<p class="cap" id="treecap"></p>
+<div id="tree"></div>
+<p id="err" class="err" hidden></p>
+<footer><a href="../">Blake Idle</a> · Updated December 9, 2026.</footer>
+</div>
+<noscript><p class="empty">This page draws the subject tree with JavaScript. It does not load anything else.</p></noscript>
+<script>
+const TREE = {
+  "name": "All files",
+  "count": 55662,
+  "size_bytes": 27034533215,
+  "by_year": {
+    "2008": 1,
+    "2010": 1,
+    "2011": 5,
+    "2013": 64,
+    "2014": 17,
+    "2015": 31,
+    "2016": 40,
+    "2017": 2,
+    "2019": 6,
+    "2021": 622,
+    "2022": 29,
+    "2023": 269,
+    "2024": 115,
+    "2025": 2154,
+    "2026": 52304,
+    "": 2
+  },
+  "children": [
+    {
+      "name": "Software & Code",
+      "count": 43075,
+      "size_bytes": 407397555,
+      "by_year": {
+        "2013": 40,
+        "2017": 2,
+        "2019": 6,
+        "2021": 621,
+        "2022": 20,
+        "2023": 257,
+        "2024": 112,
+        "2025": 1527,
+        "2026": 40488,
+        "": 2
+      },
+      "children": [
+        {
+          "name": "Grok app workspaces",
+          "count": 32517,
+          "size_bytes": 300076097,
+          "by_year": {
+            "2026": 32515,
+            "": 2
+          },
+          "children": [
+            {
+              "name": "Project workspace",
+              "count": 32517,
+              "size_bytes": 300076097,
+              "by_year": {
+                "2026": 32515,
+                "": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Web CMS (Joomla)",
+          "count": 9913,
+          "size_bytes": 90266895,
+          "by_year": {
+            "2017": 2,
+            "2019": 6,
+            "2021": 26,
+            "2022": 20,
+            "2023": 257,
+            "2024": 112,
+            "2025": 1527,
+            "2026": 7963
+          },
+          "children": [
+            {
+              "name": "Project files",
+              "count": 9913,
+              "size_bytes": 90266895,
+              "by_year": {
+                "2017": 2,
+                "2019": 6,
+                "2021": 26,
+                "2022": 20,
+                "2023": 257,
+                "2024": 112,
+                "2025": 1527,
+                "2026": 7963
+              }
+            }
+          ]
+        },
+        {
+          "name": "Web frameworks",
+          "count": 595,
+          "size_bytes": 13723044,
+          "by_year": {
+            "2021": 595
+          },
+          "children": [
+            {
+              "name": "Project files",
+              "count": 595,
+              "size_bytes": 13723044,
+              "by_year": {
+                "2021": 595
+              }
+            }
+          ]
+        },
+        {
+          "name": "Map tools",
+          "count": 40,
+          "size_bytes": 3323987,
+          "by_year": {
+            "2013": 40
+          },
+          "children": [
+            {
+              "name": "Project files",
+              "count": 40,
+              "size_bytes": 3323987,
+              "by_year": {
+                "2013": 40
+              }
+            }
+          ]
+        },
+        {
+          "name": "Xcode apps",
+          "count": 9,
+          "size_bytes": 4926,
+          "by_year": {
+            "2026": 9
+          },
+          "children": [
+            {
+              "name": "Project files",
+              "count": 9,
+              "size_bytes": 4926,
+              "by_year": {
+                "2026": 9
+              }
+            }
+          ]
+        },
+        {
+          "name": "Scripts & snippets",
+          "count": 1,
+          "size_bytes": 2606,
+          "by_year": {
+            "2026": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Design & Media",
+      "count": 11900,
+      "size_bytes": 17857881838,
+      "by_year": {
+        "2008": 1,
+        "2010": 1,
+        "2011": 5,
+        "2013": 24,
+        "2014": 16,
+        "2015": 31,
+        "2016": 40,
+        "2022": 7,
+        "2024": 1,
+        "2025": 604,
+        "2026": 11170
+      },
+      "children": [
+        {
+          "name": "Screenshots",
+          "count": 11233,
+          "size_bytes": 16513291059,
+          "by_year": {
+            "2025": 581,
+            "2026": 10652
+          }
+        },
+        {
+          "name": "Loose images",
+          "count": 405,
+          "size_bytes": 553650281,
+          "by_year": {
+            "2011": 2,
+            "2013": 5,
+            "2014": 3,
+            "2015": 11,
+            "2016": 17,
+            "2022": 4,
+            "2025": 19,
+            "2026": 344
+          }
+        },
+        {
+          "name": "Photos & loose images",
+          "count": 91,
+          "size_bytes": 42489014,
+          "by_year": {
+            "2008": 1,
+            "2010": 1,
+            "2011": 3,
+            "2013": 19,
+            "2014": 13,
+            "2015": 20,
+            "2016": 23,
+            "2022": 3,
+            "2024": 1,
+            "2025": 3,
+            "2026": 4
+          }
+        },
+        {
+          "name": "Explainer visuals",
+          "count": 83,
+          "size_bytes": 434042651,
+          "by_year": {
+            "2026": 83
+          },
+          "children": [
+            {
+              "name": "Inside a chip package",
+              "count": 83,
+              "size_bytes": 434042651,
+              "by_year": {
+                "2026": 83
+              }
+            }
+          ]
+        },
+        {
+          "name": "AI-generated images",
+          "count": 76,
+          "size_bytes": 73085531,
+          "by_year": {
+            "2026": 76
+          }
+        },
+        {
+          "name": "AI-generated / short videos",
+          "count": 6,
+          "size_bytes": 50695417,
+          "by_year": {
+            "2025": 1,
+            "2026": 5
+          }
+        },
+        {
+          "name": "Video",
+          "count": 6,
+          "size_bytes": 190627885,
+          "by_year": {
+            "2026": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI & Agents",
+      "count": 157,
+      "size_bytes": 242110330,
+      "by_year": {
+        "2025": 1,
+        "2026": 156
+      },
+      "children": [
+        {
+          "name": "Grok reports",
+          "count": 109,
+          "size_bytes": 219691342,
+          "by_year": {
+            "2026": 109
+          }
+        },
+        {
+          "name": "Agent tooling & AI projects",
+          "count": 33,
+          "size_bytes": 18452818,
+          "by_year": {
+            "2025": 1,
+            "2026": 32
+          }
+        },
+        {
+          "name": "Instruction plans & prompts",
+          "count": 8,
+          "size_bytes": 17828,
+          "by_year": {
+            "2026": 8
+          }
+        },
+        {
+          "name": "Agent identity files",
+          "count": 4,
+          "size_bytes": 3860,
+          "by_year": {
+            "2026": 4
+          }
+        },
+        {
+          "name": "Usage reports",
+          "count": 3,
+          "size_bytes": 3944482,
+          "by_year": {
+            "2026": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Other",
+      "count": 115,
+      "size_bytes": 286999434,
+      "by_year": {
+        "2014": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 1,
+        "2025": 8,
+        "2026": 103
+      },
+      "children": [
+        {
+          "name": "Documents (topic unclear)",
+          "count": 43,
+          "size_bytes": 84986021,
+          "by_year": {
+            "2022": 1,
+            "2023": 1,
+            "2024": 1,
+            "2025": 8,
+            "2026": 32
+          }
+        },
+        {
+          "name": "Unsorted",
+          "count": 22,
+          "size_bytes": 184604138,
+          "by_year": {
+            "2014": 1,
+            "2026": 21
+          }
+        },
+        {
+          "name": "Text & notes",
+          "count": 15,
+          "size_bytes": 537457,
+          "by_year": {
+            "2026": 15
+          }
+        },
+        {
+          "name": "Web pages / interactive pages",
+          "count": 13,
+          "size_bytes": 14032795,
+          "by_year": {
+            "2026": 13
+          }
+        },
+        {
+          "name": "Archives",
+          "count": 12,
+          "size_bytes": 2246143,
+          "by_year": {
+            "2026": 12
+          }
+        },
+        {
+          "name": "Data tables",
+          "count": 10,
+          "size_bytes": 592880,
+          "by_year": {
+            "2026": 10
+          }
+        }
+      ]
+    },
+    {
+      "name": "Theory & Research",
+      "count": 105,
+      "size_bytes": 99346998,
+      "by_year": {
+        "2025": 2,
+        "2026": 103
+      },
+      "children": [
+        {
+          "name": "Landscape-Pattern Theory (LPT/APRT)",
+          "count": 33,
+          "size_bytes": 61363520,
+          "by_year": {
+            "2026": 33
+          }
+        },
+        {
+          "name": "Diagrams & visuals",
+          "count": 28,
+          "size_bytes": 15158113,
+          "by_year": {
+            "2025": 1,
+            "2026": 27
+          }
+        },
+        {
+          "name": "Physics & information theory",
+          "count": 19,
+          "size_bytes": 4519416,
+          "by_year": {
+            "2025": 1,
+            "2026": 18
+          }
+        },
+        {
+          "name": "Math & patterns",
+          "count": 12,
+          "size_bytes": 411593,
+          "by_year": {
+            "2026": 12
+          }
+        },
+        {
+          "name": "Papers & citations",
+          "count": 9,
+          "size_bytes": 17859545,
+          "by_year": {
+            "2026": 9
+          }
+        },
+        {
+          "name": "Game theory & incentives",
+          "count": 4,
+          "size_bytes": 34811,
+          "by_year": {
+            "2026": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "count": 49,
+      "size_bytes": 36440351,
+      "by_year": {
+        "2023": 1,
+        "2026": 48
+      },
+      "children": [
+        {
+          "name": "Prediction markets",
+          "count": 43,
+          "size_bytes": 33175764,
+          "by_year": {
+            "2026": 43
+          },
+          "children": [
+            {
+              "name": "Polymarket",
+              "count": 43,
+              "size_bytes": 33175764,
+              "by_year": {
+                "2026": 43
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invoices & bills",
+          "count": 6,
+          "size_bytes": 3264587,
+          "by_year": {
+            "2023": 1,
+            "2026": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Music & Audio",
+      "count": 59,
+      "size_bytes": 509236694,
+      "by_year": {
+        "2025": 4,
+        "2026": 55
+      },
+      "children": [
+        {
+          "name": "Songs (Suno)",
+          "count": 59,
+          "size_bytes": 509236694,
+          "by_year": {
+            "2025": 4,
+            "2026": 55
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business",
+      "count": 43,
+      "size_bytes": 13817333,
+      "by_year": {
+        "2023": 8,
+        "2026": 35
+      },
+      "children": [
+        {
+          "name": "Axon Stewardship",
+          "count": 22,
+          "size_bytes": 6995738,
+          "by_year": {
+            "2026": 22
+          }
+        },
+        {
+          "name": "BrandApply",
+          "count": 13,
+          "size_bytes": 2498786,
+          "by_year": {
+            "2026": 13
+          }
+        },
+        {
+          "name": "Work: AE & newsletters",
+          "count": 8,
+          "size_bytes": 4322809,
+          "by_year": {
+            "2023": 8
+          }
+        }
+      ]
+    },
+    {
+      "name": "System & Installers",
+      "count": 26,
+      "size_bytes": 7369054267,
+      "by_year": {
+        "2024": 1,
+        "2025": 1,
+        "2026": 24
+      },
+      "children": [
+        {
+          "name": "App installers",
+          "count": 26,
+          "size_bytes": 7369054267,
+          "by_year": {
+            "2024": 1,
+            "2025": 1,
+            "2026": 24
+          },
+          "children": [
+            {
+              "name": "Installer",
+              "count": 26,
+              "size_bytes": 7369054267,
+              "by_year": {
+                "2024": 1,
+                "2025": 1,
+                "2026": 24
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Personal & Admin",
+      "count": 9,
+      "size_bytes": 41059468,
+      "by_year": {
+        "2026": 9
+      },
+      "children": [
+        {
+          "name": "Household & purchases",
+          "count": 7,
+          "size_bytes": 11093163,
+          "by_year": {
+            "2026": 7
+          }
+        },
+        {
+          "name": "Fitness",
+          "count": 2,
+          "size_bytes": 29966305,
+          "by_year": {
+            "2026": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Economy / Sparks",
+      "count": 19,
+      "size_bytes": 52332491,
+      "by_year": {
+        "2026": 19
+      },
+      "children": [
+        {
+          "name": "Sparks concept",
+          "count": 10,
+          "size_bytes": 24331457,
+          "by_year": {
+            "2026": 10
+          }
+        },
+        {
+          "name": "Sparks media & concept art",
+          "count": 7,
+          "size_bytes": 27989028,
+          "by_year": {
+            "2026": 7
+          }
+        },
+        {
+          "name": "Currency & value-system concepts",
+          "count": 2,
+          "size_bytes": 12006,
+          "by_year": {
+            "2026": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Faith & Philosophy",
+      "count": 14,
+      "size_bytes": 14083404,
+      "by_year": {
+        "2026": 14
+      },
+      "children": [
+        {
+          "name": "Scripture, faith & the \"One\" writings",
+          "count": 14,
+          "size_bytes": 14083404,
+          "by_year": {
+            "2026": 14
+          }
+        }
+      ]
+    },
+    {
+      "name": "Personal (private)",
+      "count": 81,
+      "size_bytes": 102673392,
+      "by_year": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 2,
+        "2025": 7,
+        "2026": 70
+      }
+    },
+    {
+      "name": "Hobbies & Interests",
+      "count": 9,
+      "size_bytes": 1572628,
+      "by_year": {
+        "2026": 9
+      },
+      "children": [
+        {
+          "name": "Knots",
+          "count": 9,
+          "size_bytes": 1572628,
+          "by_year": {
+            "2026": 9
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reading & Reference",
+      "count": 1,
+      "size_bytes": 527032,
+      "by_year": {
+        "2026": 1
+      },
+      "children": [
+        {
+          "name": "Saved web pages",
+          "count": 1,
+          "size_bytes": 527032,
+          "by_year": {
+            "2026": 1
+          }
+        }
+      ]
+    }
+  ]
+};
+const statsEl=document.getElementById("stats");
+const chartEl=document.getElementById("chart");
+const treeEl=document.getElementById("tree");
+const yearcap=document.getElementById("yearcap");
+const treecap=document.getElementById("treecap");
+const errEl=document.getElementById("err");
+const q=document.getElementById("q");
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmtCount(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function fmtSize(n){
+  if(n<1024) return fmtCount(n)+" B";
+  const units=["KB","MB","GB","TB"];
+  let v=n/1024,i=0;
+  while(v>=1024&&i<units.length-1){v/=1024;i++}
+  return v.toFixed(1)+" "+units[i];
+}
+function sumYears(node){return Object.values(node.by_year||{}).reduce((a,b)=>a+b,0)}
+function audit(node,errs,path){
+  const here=path?path+" / "+node.name:node.name;
+  if(sumYears(node)!==node.count) errs.push(here+": years do not add up to the count");
+  const kids=node.children||[];
+  if(!kids.length) return;
+  const count=kids.reduce((a,k)=>a+k.count,0);
+  const size=kids.reduce((a,k)=>a+k.size_bytes,0);
+  if(count!==node.count) errs.push(here+": child counts do not add up");
+  if(size!==node.size_bytes) errs.push(here+": child sizes do not add up");
+  const years={};
+  kids.forEach(k=>{Object.entries(k.by_year||{}).forEach(([y,c])=>{years[y]=(years[y]||0)+c})});
+  Object.entries(node.by_year||{}).forEach(([y,c])=>{if(years[y]!==c) errs.push(here+": year "+(y||"unknown")+" does not add up")});
+  Object.keys(years).forEach(y=>{if((node.by_year||{})[y]!==years[y]) errs.push(here+": year "+(y||"unknown")+" does not add up")});
+  kids.forEach(k=>audit(k,errs,here));
+}
+function meta(node){
+  const files=node.count===1?"file":"files";
+  return `<span class="meta"><b>${fmtCount(node.count)} ${files}</b><span class="sz" title="${fmtCount(node.size_bytes)} bytes">${fmtSize(node.size_bytes)}</span></span>`;
+}
+function keep(node,query){
+  if(!query) return node;
+  const kids=(node.children||[]).map(c=>keep(c,query)).filter(Boolean);
+  if(node.name.toLowerCase().includes(query)) return node;
+  if(!kids.length) return null;
+  return Object.assign({},node,{children:kids});
+}
+function row(node){
+  return `<span class="nm"><span class="chev" aria-hidden="true"></span>${esc(node.name)}</span>${meta(node)}`;
+}
+function nodeHtml(node,depth,forceOpen){
+  const kids=node.children||[];
+  if(!kids.length){
+    const body=`<div class="row leaf">${row(node)}</div>`;
+    return depth===0?`<section class="l1">${body}</section>`:body;
+  }
+  const open=forceOpen?" open":"";
+  const inner=kids.map(c=>nodeHtml(c,depth+1,forceOpen)).join("");
+  return `<details class="node${depth===0?" l1":""}"${open}><summary>${row(node)}</summary><div class="kids">${inner}</div></details>`;
+}
+function chart(byYear){
+  const rows=Object.entries(byYear).map(([y,c])=>({label:y===""?"Unknown":y,sort:y===""?10000:+y,count:c})).sort((a,b)=>a.sort-b.sort);
+  const max=Math.max(...rows.map(r=>r.count));
+  return rows.map(r=>{
+    const width=max?(r.count/max)*100:0;
+    return `<div class="year"><span class="yl">${esc(r.label)}</span><svg class="bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="fill" x="0" y="0" height="10" width="${width.toFixed(4)}"></rect></svg><span class="yc">${fmtCount(r.count)}</span></div>`;
+  }).join("");
+}
+function render(){
+  const query=q.value.trim().toLowerCase();
+  const view=keep(TREE,query);
+  const subjects=(view&&view.children)||[];
+  const forceOpen=query.length>0;
+  treeEl.innerHTML=subjects.length?subjects.map(s=>nodeHtml(s,0,forceOpen)).join(""):'<p class="empty">Nothing matches that search.</p>';
+  treecap.textContent=query?(subjects.length+" shown"):(subjects.length+(subjects.length===1?" subject":" subjects"));
+}
+function setAll(open){
+  document.querySelectorAll("#tree details").forEach(d=>{d.open=open});
+}
+const errs=[];
+audit(TREE,errs,"");
+if(errs.length){
+  errEl.hidden=false;
+  errEl.textContent=errs.join(" ");
+}else{
+  const sizeTitle=fmtCount(TREE.size_bytes)+" bytes";
+  statsEl.innerHTML=`<div class="stat"><b>${fmtCount(TREE.count)}</b><span>Files</span></div><div class="stat"><b title="${sizeTitle}">${fmtSize(TREE.size_bytes)}</b><span>Total size</span></div><div class="stat"><b>${fmtCount((TREE.children||[]).length)}</b><span>Subjects</span></div>`;
+  chartEl.innerHTML=chart(TREE.by_year||{});
+  const unknown=(TREE.by_year||{})[""]||0;
+  yearcap.textContent=unknown?`Each bar is a year from the scan. ${fmtCount(unknown)} ${unknown===1?"file has":"files have"} no year, shown as Unknown.`:"Each bar is a year from the scan.";
+  render();
+}
+q.addEventListener("input",render);
+document.getElementById("expand").addEventListener("click",()=>setAll(true));
+document.getElementById("collapse").addEventListener("click",()=>setAll(false));
+</script>
+</body>
+</html>

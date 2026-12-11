@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>God's Kingdom: Universal Bible &amp; Visual Learning</title>
+  <meta name="description" content="One app that teaches shared themes from the Bible, Tanakh, Quran, Bhagavad Gita, Dhammapada and Tao Te Ching through big pictures, plain words and exact public-domain quotes.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the lessons</a>
+
+  <header class="app-header" role="banner">
+    <div class="container-xl py-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-book-open-reader"></i></span>
+          <div>
+            <p class="eyebrow mb-0"><i class="fa-solid fa-crown" aria-hidden="true"></i> God's Kingdom</p>
+            <h1 class="app-title mb-0">God's Kingdom: Universal Bible &amp; Visual Learning</h1>
+            <p class="app-sub mb-0">One application, one device, one source ❤️</p>
+          </div>
+        </div>
+        <div class="toolbar" role="group" aria-label="Reading settings">
+          <button type="button" class="btn-tool" id="btn-large" aria-pressed="false" data-bs-toggle="tooltip" data-bs-title="Make all the words bigger">
+            <i class="fa-solid fa-text-height" aria-hidden="true"></i> <span>Large text</span>
+          </button>
+          <button type="button" class="btn-tool" id="btn-contrast" aria-pressed="false" data-bs-toggle="tooltip" data-bs-title="Black background, bright words">
+            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> <span>High contrast</span>
+          </button>
+        </div>
+      </div>
+      <p class="intro mt-3 mb-0" id="intro">
+        <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
+        This app honors each tradition on its own terms. Every quote is word for word from a public-domain translation, with its reference and source. The shared themes are <strong>organized by Concepts</strong>: a theme is a place to read side by side, not a claim that every tradition teaches the same thing.
+      </p>
+    </div>
+    <nav class="container-xl" aria-label="Sections">
+      <div class="app-tabs" role="tablist" aria-label="Sections of the app" id="tablist">
+        <button class="app-tab" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="true" data-tab="learn"><i class="fa-solid fa-eye" aria-hidden="true"></i><span>Learn by seeing</span></button>
+        <button class="app-tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1" data-tab="map"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span>Common threads</span></button>
+        <button class="app-tab" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="false" tabindex="-1" data-tab="read"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Read</span></button>
+        <button class="app-tab" role="tab" id="tab-add" aria-controls="panel-add" aria-selected="false" tabindex="-1" data-tab="add"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i><span>Add a text</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container-xl py-4" tabindex="-1">
+    <noscript><p class="alert alert-warning">This app needs JavaScript to show the lessons.</p></noscript>
+    <section id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" tabindex="0"></section>
+    <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0" hidden></section>
+    <section id="panel-read" role="tabpanel" aria-labelledby="tab-read" tabindex="0" hidden></section>
+    <section id="panel-add" role="tabpanel" aria-labelledby="tab-add" tabindex="0" hidden></section>
+  </main>
+
+  <dialog id="verse" aria-labelledby="verse-title" class="verse-dialog"></dialog>
+
+  <footer class="app-footer" role="contentinfo">
+    <div class="container-xl py-3 text-center">
+      <i class="fa-solid fa-sitemap" aria-hidden="true"></i> organized by Concepts
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" integrity="sha512-7Pi/otdlbbCR+LnW+F7PwFcSDJOuUJB3OxtEHbg4vSMvzvJjde4Po1v4BR9Gdc9aXNUNFVUY+SK51wWT8WF0Gg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

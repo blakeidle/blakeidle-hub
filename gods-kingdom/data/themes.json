@@ -1,0 +1,129 @@
+{
+ "themes": [
+  {
+   "id": "creation",
+   "title": "Creation",
+   "icon": "fa-earth-americas",
+   "picture": [
+    "fa-sun",
+    "fa-earth-americas",
+    "fa-seedling"
+   ],
+   "plain": "Many traditions speak of one source behind everything that is.",
+   "toFill": {
+    "dhammapada": "The Dhammapada does not teach a creator. It is left as \"to fill\" rather than forced into this theme."
+   }
+  },
+  {
+   "id": "neighbor",
+   "title": "Love of neighbor",
+   "icon": "fa-people-group",
+   "picture": [
+    "fa-person",
+    "fa-heart",
+    "fa-person"
+   ],
+   "plain": "Care for the people near you. Do not hate.",
+   "toFill": {}
+  },
+  {
+   "id": "golden",
+   "title": "The Golden Rule",
+   "icon": "fa-right-left",
+   "picture": [
+    "fa-person",
+    "fa-right-left",
+    "fa-person"
+   ],
+   "plain": "Treat other people the way you want to be treated.",
+   "toFill": {
+    "tanakh": "The best-known Jewish form of this saying is in the Talmud (Shabbat 31a), which is not in this draft's text set. Leviticus 19:18 is shown under Love of neighbor.",
+    "quran": "No verse in this translation states it in plain reciprocal form, so it is left as \"to fill\". Related sayings of the Prophet are in Hadith, which is not in this draft.",
+    "tao": "To fill. Tao Te Ching 49 (answering good and not-good alike) is shown under Love of neighbor."
+   }
+  },
+  {
+   "id": "mercy",
+   "title": "Mercy and forgiveness",
+   "icon": "fa-hand-holding-heart",
+   "picture": [
+    "fa-hand-holding-heart",
+    "fa-dove"
+   ],
+   "plain": "Forgive. Answer harm with kindness.",
+   "toFill": {
+    "gita": "To fill. The Gita passage on compassion is shown under Love of neighbor."
+   }
+  },
+  {
+   "id": "charity",
+   "title": "Charity to the poor",
+   "icon": "fa-bowl-food",
+   "picture": [
+    "fa-bowl-food",
+    "fa-hands-holding"
+   ],
+   "plain": "Share what you have with people in need.",
+   "toFill": {}
+  },
+  {
+   "id": "humility",
+   "title": "Humility",
+   "icon": "fa-seedling",
+   "picture": [
+    "fa-seedling",
+    "fa-person"
+   ],
+   "plain": "Stay small in your own eyes. Do not boast.",
+   "toFill": {}
+  },
+  {
+   "id": "peace",
+   "title": "Peace",
+   "icon": "fa-dove",
+   "picture": [
+    "fa-dove",
+    "fa-leaf"
+   ],
+   "plain": "Choose peace, not fighting.",
+   "toFill": {}
+  },
+  {
+   "id": "prayer",
+   "title": "Prayer",
+   "icon": "fa-person-praying",
+   "picture": [
+    "fa-person-praying",
+    "fa-cloud"
+   ],
+   "plain": "Turn to God in quiet. The texts say God is near.",
+   "toFill": {
+    "dhammapada": "To fill. The Dhammapada teaches meditation and mindfulness rather than prayer to a God.",
+    "tao": "To fill. No clear prayer passage has been chosen from the Tao Te Ching yet."
+   }
+  },
+  {
+   "id": "justice",
+   "title": "Justice",
+   "icon": "fa-scale-balanced",
+   "picture": [
+    "fa-scale-balanced"
+   ],
+   "plain": "Be fair. Do what is right for everyone.",
+   "toFill": {
+    "gita": "To fill. No clear parallel has been chosen from the Gita yet."
+   }
+  },
+  {
+   "id": "light",
+   "title": "Light",
+   "icon": "fa-lightbulb",
+   "picture": [
+    "fa-sun",
+    "fa-lightbulb"
+   ],
+   "plain": "Light means truth and hope that show the way.",
+   "toFill": {}
+  }
+ ]
+}
