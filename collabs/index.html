@@ -5,36 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collabs and credits</title>
 <meta name="description" content="Everyone who built this. It's a we, not a me.">
+<link rel="stylesheet" href="../shell.css">
 <style>
-:root{--panel:#E3EAF1;--line:#C7D4E1;--a1:#86BDD3;--a2:#5E93C9;--a3:#4F7FB0;--ink:#33404e;--page:#F4F7FA;--pad:8px}
-@media (min-width:576px){:root{--pad:12px}}
-@media (min-width:768px){:root{--pad:16px}}
-@media (min-width:992px){:root{--pad:20px}}
-@media (min-width:1200px){:root{--pad:24px}}
-*{box-sizing:border-box;text-shadow:none}
-body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-h1,h2,h3,p,li,span,a{font-weight:400}
-main{max-width:1100px;margin:0 auto;padding:var(--pad)}
-header,section,footer{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:var(--pad);margin:0 0 var(--pad)}
-header{border-top:4px solid var(--a2)}
-h1{font-size:1.6rem;margin:0 0 .4em}
-h2{font-size:1.2rem;margin:0 0 .4em;padding-bottom:.3em;border-bottom:2px solid var(--a1)}
-.lead{font-size:1.1rem;color:var(--a3);margin:0 0 .5em}
-.note{margin:.2em 0 var(--pad)}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:var(--pad)}
-@media (min-width:576px){ul{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:992px){ul{grid-template-columns:repeat(3,1fr)}}
-.card{background:#F4F7FA;border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:4px;padding:var(--pad);display:flex;flex-direction:column;gap:.2em}
-.n{color:var(--a3);font-size:1.05rem;overflow-wrap:anywhere}
-.d{font-size:.95rem}
-.tag{display:inline-block;border:1px solid var(--a2);border-radius:3px;padding:0 .4em;font-size:.85rem;color:var(--a3)}
-footer{font-size:.9rem}
+body{margin:0;background:var(--harbour);color:var(--ink);font-family:"ONE",sans-serif;font-size:var(--text);font-weight:var(--one-regular);line-height:var(--lh);font-synthesis:none}
+main{max-width:68rem;margin:0 auto;padding:var(--gutter)}
+header,section,footer{background:var(--harbour-2);border:var(--border) solid var(--line);border-radius:var(--radius);padding:var(--gutter);margin:0 0 var(--space-2)}
+header{border-top:3px solid var(--blue)}
+h1{font-size:var(--h1);font-weight:var(--one-hero);line-height:1.2;margin:0 0 var(--space-2);display:flex;align-items:center;gap:var(--space-1)}
+h2{font-size:var(--h2);font-weight:var(--one-bold);line-height:1.2;margin:0 0 var(--space-2);padding-bottom:var(--space-1);border-bottom:var(--border) solid var(--line)}
+.lead{font-size:var(--text);color:var(--muted);font-style:italic;font-weight:var(--one-italic);margin:0 0 var(--space-2)}
+.note{margin:0 0 var(--space-2);color:var(--muted);font-size:var(--text-sm)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:var(--space-2)}
+@media (min-width:768px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--harbour);border:var(--border) solid var(--line);border-left:3px solid var(--blue);border-radius:var(--radius);padding:var(--space-2);display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
+.n{font-weight:var(--one-semibold);overflow-wrap:anywhere}
+.d{font-size:var(--text-sm);color:var(--muted)}
+a{color:var(--ink)}
+footer{font-size:var(--text-sm)}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>Collabs and credits</h1>
+<h1><span class="mark circle" aria-hidden="true"></span> Collabs and credits</h1>
 <p class="lead">It's a we not a me.</p>
 <p>Everything here was built together. Every name below is credited equally, listed in alphabetical order, with no ranking. Open policy, open transfers, open communication, open voting, and everything traced and verified.</p>
 </header>

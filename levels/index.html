@@ -29,7 +29,7 @@ output, .step b { font-variant-numeric: tabular-nums; font-weight: var(--one-sem
 .lvl .name span { font-weight: var(--one-regular); color: var(--muted); }
 .q {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-1);
-  min-height: var(--tap); min-width: 0; padding: var(--cell) var(--space-1); border: 1px solid var(--line);
+  min-height: var(--tap); min-width: 0; padding: var(--cell) var(--space-1); border: var(--border) solid var(--line); border-radius: var(--radius);
   background-color: var(--harbour-2);
   background-image: linear-gradient(var(--q, var(--gold)), var(--q, var(--gold)));
   background-size: var(--w, 0%) 3px; background-repeat: no-repeat; background-position: left bottom;
@@ -46,7 +46,7 @@ output, .step b { font-variant-numeric: tabular-nums; font-weight: var(--one-sem
 .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--green); }
 .gate { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--ink); }
 .resp { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); }
-.resp div { border: 1px solid var(--line); background: var(--harbour-2); padding: var(--cell); text-align: center; min-height: var(--tap); min-width: 0; }
+.resp div { border: var(--border) solid var(--line); border-radius: var(--radius); background: var(--harbour-2); padding: var(--cell); text-align: center; min-height: var(--tap); min-width: 0; }
 .resp b { display: block; font-size: 1.35em; line-height: 1.2; font-weight: var(--one-bold); }
 .resp span { display: block; margin-top: var(--space-1); color: var(--muted); }
 .forever { margin-top: var(--space-2); font-size: var(--h2); font-weight: var(--one-bold); line-height: 1.25; }
@@ -57,12 +57,12 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   grid-column: 1;
   grid-row: 2;
   margin: 0;
-  padding: var(--space-1) var(--space-2);
-  border-top: 1px solid var(--line);
+  padding: var(--space-2) var(--gutter);
+  border-top: var(--border) solid var(--line);
   background: var(--harbour-2);
   color: var(--ink);
-  font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
-  line-height: 1.45;
+  font-size: var(--text-sm);
+  line-height: var(--lh);
   font-style: normal;
   font-weight: var(--one-regular);
   max-height: 7.5rem;
@@ -102,7 +102,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   <div class="shell-bar">
     <div class="shell-brand"><span class="mark circle" aria-hidden="true"></span> One spark</div>
     <p class="shell-mini" id="shell-mini">0000 0000 0000 · gate 0.120 · H 0.328</p>
-    <label class="shell-toggle" for="shell-open">Readout</label>
+    <label class="shell-toggle jelly" for="shell-open">Readout</label>
   </div>
   <div class="shell-drawer" id="shell-drawer">
   <div class="shell-readouts" aria-label="Readouts">
@@ -375,7 +375,8 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   function paintMini() {
     var el = $("shell-mini");
     if (!el || !$("aNum")) return;
-    el.textContent = $("aNum").textContent + " · gate " + $("aGate").textContent + " · H " + $("aHm").textContent;
+    var compact = $("aNum").textContent.replace(/\s+/g, "");
+    el.textContent = compact.length > 4 ? compact.slice(0, 4) + "\u2026" : $("aNum").textContent;
   }
   function liftWeak() {
     var i = vals.indexOf(Math.min.apply(null, vals));
@@ -622,7 +623,6 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
     p.appendChild(b);
     p.appendChild(document.createTextNode(": " + text));
     log.appendChild(p);
-    log.scrollTop = log.scrollHeight;
   }
   function send() {
     var input = $("shell-chat-input");
@@ -637,7 +637,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   $("shell-chat-input").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); send(); }
   });
-  say("here", "Type a full name, a date, and a time. Or a command: next, level 3, lift weakest link. Say help for the rest. Nothing you type is stored or sent.");
+  say("here", "Type a name, a date, and a time. Or next, level 3, lift weakest link. Nothing is stored or sent.");
 
   buildMembers();
   buildLadder();
