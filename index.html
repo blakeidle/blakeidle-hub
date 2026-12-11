@@ -54,6 +54,7 @@ footer{border-top:2px solid var(--teal)}
   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
   <div class="collapse navbar-collapse" id="navmenu">
    <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="#cascade-sample">Cascade sample</a></li>
     <li class="nav-item"><a class="nav-link" href="#live">Live beta</a></li>
     <li class="nav-item"><a class="nav-link" href="#apps">Apps</a></li>
     <li class="nav-item"><a class="nav-link" href="#pages">Pages</a></li>
@@ -87,6 +88,229 @@ footer{border-top:2px solid var(--teal)}
   <p class="mb-0">We are grateful for every one of you. Merry Christmas, and God bless.</p>
   <p class="mb-0">With love ❤️</p>
  </div>
+</section>
+
+<section id="cascade-sample" aria-labelledby="cs-title">
+<style>
+#cascade-sample{padding:0;margin:0 0 8px;color:#33404e;font-family:inherit}
+#cascade-sample *{box-sizing:border-box}
+#cascade-sample .cs-wrap{background:#f6f7f9;border:1px solid #b2c4d8;border-radius:6px;padding:8px;margin-top:16px}
+#cascade-sample .cs-lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#33404e;margin:0 0 4px}
+#cascade-sample h2{font-size:1.5rem;font-weight:800;color:#33404e;margin:0 0 8px;padding:0 0 6px;border-bottom:2px solid #b2c4d8}
+#cascade-sample p,#cascade-sample li{color:#33404e}
+#cascade-sample .cs-lines{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:8px}
+#cascade-sample .cs-lines li{background:#e9edf2;border-radius:6px;padding:8px;line-height:1.45}
+#cascade-sample .cs-quote{background:#dbe7f3;border:1px solid #b2c4d8;border-radius:6px;padding:8px;margin:0 0 12px;line-height:1.45}
+#cascade-sample .cs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#cascade-sample .cs-panel{background:#fff;border:1px solid #b2c4d8;border-radius:6px;padding:8px;min-width:0}
+#cascade-sample .cs-h{font-size:1rem;font-weight:700;margin:0 0 4px;color:#33404e}
+#cascade-sample .cs-note{font-size:.85rem;color:#33404e;margin:0 0 8px;line-height:1.4}
+#cascade-sample .cs-graph{position:relative}
+#cascade-sample svg{display:block;width:100%;height:auto;max-width:100%;background:#f6f7f9;border-radius:6px}
+#cascade-sample .cs-edge{stroke:#b2c4d8;stroke-width:2;fill:none;transition:stroke .25s}
+#cascade-sample .cs-edge.hit{stroke:#33404e;stroke-width:3}
+#cascade-sample .cs-node{cursor:pointer}
+#cascade-sample .cs-node rect{fill:#e9edf2;stroke:#b2c4d8;stroke-width:2;transition:fill .25s,stroke .25s}
+#cascade-sample .cs-node.hit rect{fill:#dbe7f3;stroke:#33404e}
+#cascade-sample .cs-node.start rect{fill:#b2c4d8;stroke:#33404e;stroke-width:3}
+#cascade-sample .cs-node text{fill:#33404e;font-size:14px;font-weight:400;text-anchor:middle;dominant-baseline:central;text-shadow:none;pointer-events:none;font-family:inherit}
+#cascade-sample .cs-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+#cascade-sample button{font:inherit;font-size:.95rem;color:#33404e;background:#dbe7f3;border:1px solid #b2c4d8;border-radius:6px;min-height:44px;padding:8px;cursor:pointer;text-align:center}
+#cascade-sample button:hover{background:#b2c4d8}
+#cascade-sample button:focus-visible{outline:3px solid #33404e;outline-offset:2px}
+#cascade-sample button[disabled],#cascade-sample button[aria-disabled="true"]{background:#e9edf2;color:#33404e;opacity:.6;cursor:not-allowed}
+#cascade-sample .cs-btns .cs-wide{grid-column:1 / -1}
+#cascade-sample .cs-tip{position:absolute;display:none;z-index:5;max-width:220px;padding:8px;font-size:.8rem;line-height:1.35;color:#33404e;background:rgba(246,247,249,.94);border:1px solid rgba(178,196,216,.85);border-radius:6px;pointer-events:none;text-shadow:none;font-weight:400}
+#cascade-sample .cs-log{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto;overflow-x:hidden;display:grid;gap:8px;align-content:start}
+#cascade-sample .cs-log li{background:#e9edf2;border-radius:6px;padding:8px;font-size:.85rem;line-height:1.4;overflow-wrap:anywhere;word-break:break-word}
+#cascade-sample .cs-log li.bad{background:#fff;border:1px dashed #33404e}
+#cascade-sample .cs-log .cs-head{font-weight:700}
+#cascade-sample .cs-log .cs-ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+#cascade-sample .cs-empty{background:#e9edf2;border-radius:6px;padding:8px;font-size:.85rem}
+#cascade-sample .cs-status{margin:8px 0 0;font-size:.85rem;min-height:1.3em}
+#cascade-sample .cs-more{margin:12px 0 0;font-size:.95rem}
+#cascade-sample .cs-more a{color:#33404e;font-weight:700;text-decoration:underline}
+#cascade-sample .cs-more a:focus-visible{outline:3px solid #33404e;outline-offset:2px}
+@media (min-width:576px){#cascade-sample .cs-wrap,#cascade-sample .cs-panel,#cascade-sample .cs-lines li,#cascade-sample .cs-quote,#cascade-sample .cs-log li,#cascade-sample .cs-empty{padding:12px}#cascade-sample .cs-btns{grid-template-columns:repeat(3,minmax(0,1fr))}#cascade-sample .cs-btns .cs-wide{grid-column:auto}}
+@media (min-width:768px){#cascade-sample .cs-wrap,#cascade-sample .cs-panel,#cascade-sample .cs-lines li,#cascade-sample .cs-quote,#cascade-sample .cs-log li,#cascade-sample .cs-empty{padding:16px}#cascade-sample .cs-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}#cascade-sample .cs-lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:992px){#cascade-sample .cs-wrap,#cascade-sample .cs-panel,#cascade-sample .cs-lines li,#cascade-sample .cs-quote,#cascade-sample .cs-log li,#cascade-sample .cs-empty{padding:20px}#cascade-sample .cs-grid{gap:20px}}
+@media (min-width:1200px){#cascade-sample .cs-wrap,#cascade-sample .cs-panel,#cascade-sample .cs-lines li,#cascade-sample .cs-quote,#cascade-sample .cs-log li,#cascade-sample .cs-empty{padding:24px}#cascade-sample .cs-grid{gap:24px}}
+@media (prefers-reduced-motion:reduce){#cascade-sample .cs-edge,#cascade-sample .cs-node rect{transition:none}}
+</style>
+<div class="cs-wrap">
+ <p class="cs-lbl">Cascade sample</p>
+ <h2 id="cs-title">See one action cascade, and be traced</h2>
+ <ul class="cs-lines">
+  <li>We are building a shared system where an action can be followed from its start to everyone it reaches.</li>
+  <li>In a cascade, one action moves through connected nodes, and each node passes it on.</li>
+  <li>Every step is written to a trace log and checked, so credit and responsibility stay visible.</li>
+  <li>It's a we, not a me. Credit goes to everyone who took part.</li>
+ </ul>
+ <p class="cs-quote">Open policy, open transfers, open communication, open voting, but everything is traced and verified.</p>
+ <div class="cs-grid">
+  <div class="cs-panel">
+   <h3 class="cs-h">Try it: pick a node to start an action</h3>
+   <p class="cs-note">This is a small example, not live data. Tap a node or a button and watch the action ripple through the connected nodes.</p>
+   <div class="cs-graph" id="cs-graph">
+    <svg viewBox="0 0 380 260" aria-hidden="true" focusable="false">
+     <g id="cs-edges"></g>
+     <g id="cs-nodes"></g>
+    </svg>
+    <div class="cs-tip" id="cs-tip" role="tooltip"></div>
+   </div>
+   <div class="cs-btns" id="cs-btns">
+    <button type="button" data-node="policy">Start: Policy</button>
+    <button type="button" data-node="transfers">Start: Transfers</button>
+    <button type="button" data-node="communication">Start: Communication</button>
+    <button type="button" data-node="voting">Start: Voting</button>
+    <button type="button" data-node="we" class="cs-wide">Start: We</button>
+   </div>
+   <p class="cs-status" id="cs-status" role="status" aria-live="polite">Pick a node to begin.</p>
+  </div>
+  <div class="cs-panel">
+   <h3 class="cs-h">Trace log</h3>
+   <p class="cs-note">Each step records the time on your device, the node, where it came from, and a reference linked to the step before it. The actions are examples.</p>
+   <ol class="cs-log" id="cs-log" role="log" aria-live="polite" aria-label="Trace log">
+    <li class="cs-empty" id="cs-empty">No steps yet. Start an action to fill the log.</li>
+   </ol>
+   <div class="cs-btns">
+    <button type="button" id="cs-verify" disabled>Verify trace</button>
+    <button type="button" id="cs-tamper" disabled>Edit step 2 (demo)</button>
+    <button type="button" id="cs-reset" disabled>Reset</button>
+   </div>
+  </div>
+ </div>
+ <p class="cs-more">See who is building this together: <a href="/collabs/">Collabs and credits</a></p>
+</div>
+<script>
+(function(){
+ var root=document.getElementById('cascade-sample');
+ if(!root||!document.createElementNS){return;}
+ var NS='http://www.w3.org/2000/svg';
+ var NODES={
+  policy:{label:'Policy',x:64,y:48,act:'propose a policy change',tip:'Policy: open to read. Any change is traced.'},
+  transfers:{label:'Transfers',x:316,y:48,act:'record a transfer',tip:'Transfers: open to see. Each one is traced and verified.'},
+  communication:{label:'Communication',x:316,y:212,act:'post an update',tip:'Communication: open to all. Every message is traced.'},
+  voting:{label:'Voting',x:64,y:212,act:'cast a vote',tip:'Voting: open to all. Each vote is traced and verified.'},
+  we:{label:'We',x:190,y:130,act:'credit everyone who took part',tip:'We: everyone who took part. Credit is shared.'}
+ };
+ var ORDER=['policy','transfers','communication','voting','we'];
+ var EDGES=[['policy','transfers'],['transfers','communication'],['communication','voting'],['voting','policy'],['we','policy'],['we','transfers'],['we','communication'],['we','voting']];
+ var W=116,H=46,MAXN=30;
+ var edgesG=document.getElementById('cs-edges'),nodesG=document.getElementById('cs-nodes');
+ var logEl=document.getElementById('cs-log'),emptyEl=document.getElementById('cs-empty');
+ var statusEl=document.getElementById('cs-status'),tip=document.getElementById('cs-tip'),graph=document.getElementById('cs-graph');
+ var bVerify=document.getElementById('cs-verify'),bTamper=document.getElementById('cs-tamper'),bReset=document.getElementById('cs-reset');
+ var startBtns=root.querySelectorAll('#cs-btns button');
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var edgeEls={},nodeEls={},entries=[],timers=[],running=false,tipTimer=null;
+ function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k]);}return e;}
+ function key(a,b){return a<b?a+'-'+b:b+'-'+a;}
+ EDGES.forEach(function(p){var a=NODES[p[0]],b=NODES[p[1]];var l=mk('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y});l.setAttribute('class','cs-edge');edgesG.appendChild(l);edgeEls[key(p[0],p[1])]=l;});
+ ORDER.forEach(function(id){
+  var n=NODES[id];var g=mk('g',{});g.setAttribute('class','cs-node');g.setAttribute('data-node',id);
+  g.appendChild(mk('rect',{x:n.x-W/2,y:n.y-H/2,width:W,height:H,rx:8,ry:8}));
+  var t=mk('text',{x:n.x,y:n.y});t.textContent=n.label;g.appendChild(t);
+  nodesG.appendChild(g);nodeEls[id]=g;
+  g.addEventListener('click',function(){start(id);});
+  g.addEventListener('mouseenter',function(){showTip(id,g);});
+  g.addEventListener('mouseleave',hideTip);
+ });
+ Array.prototype.forEach.call(startBtns,function(b){
+  var id=b.getAttribute('data-node');
+  b.addEventListener('click',function(){start(id);});
+  b.addEventListener('mouseenter',function(){showTip(id,nodeEls[id]);});
+  b.addEventListener('focus',function(){showTip(id,nodeEls[id]);});
+  b.addEventListener('mouseleave',hideTip);
+  b.addEventListener('blur',hideTip);
+ });
+ function showTip(id,el){
+  tip.textContent=NODES[id].tip;tip.style.display='block';
+  var gr=graph.getBoundingClientRect(),r=nodeEls[id].getBoundingClientRect();
+  var x=r.left-gr.left+r.width/2-tip.offsetWidth/2,y=r.top-gr.top-tip.offsetHeight-6;
+  if(y<0){y=r.bottom-gr.top+6;}
+  x=Math.max(0,Math.min(x,gr.width-tip.offsetWidth));
+  tip.style.left=x+'px';tip.style.top=y+'px';
+  clearTimeout(tipTimer);tipTimer=setTimeout(hideTip,3500);
+ }
+ function hideTip(){tip.style.display='none';clearTimeout(tipTimer);}
+ function pad(n){return n<10?'0'+n:''+n;}
+ function clock(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ('00000000'+(h>>>0).toString(16)).slice(-8);}
+ function body(e,prev){return [e.n,e.time,e.node,e.from,e.action,prev].join('|');}
+ function bfs(id){
+  var seen={},order=[{id:id,from:null}];seen[id]=true;var i=0;
+  while(i<order.length){
+   var cur=order[i++].id;
+   EDGES.forEach(function(p){var o=p[0]===cur?p[1]:(p[1]===cur?p[0]:null);if(o&&!seen[o]){seen[o]=true;order.push({id:o,from:cur});}});
+  }
+  return order;
+ }
+ function setStatus(t){statusEl.textContent=t;}
+ function clearMarks(){ORDER.forEach(function(id){nodeEls[id].setAttribute('class','cs-node');});Object.keys(edgeEls).forEach(function(k){edgeEls[k].setAttribute('class','cs-edge');});}
+ function lock(on){running=on;Array.prototype.forEach.call(startBtns,function(b){b.setAttribute('aria-disabled',on?'true':'false');});}
+ function start(id){
+  if(running){return;}
+  if(entries.length+5>MAXN){setStatus('The log is full for this demo. Press Reset to start again.');return;}
+  clearMarks();lock(true);
+  var order=bfs(id),action=NODES[id].act;
+  setStatus('Action started at '+NODES[id].label+': '+action+' (example).');
+  order.forEach(function(s,idx){
+   var f=function(){
+    nodeEls[s.id].setAttribute('class','cs-node '+(idx===0?'start':'hit'));
+    if(s.from){edgeEls[key(s.id,s.from)].setAttribute('class','cs-edge hit');}
+    addEntry(s.id,s.from,action);
+    if(idx===order.length-1){lock(false);setStatus('Done. '+order.length+' steps were traced. Press Verify trace to check them.');}
+   };
+   if(reduce||idx===0){f();}else{timers.push(setTimeout(f,idx*550));}
+  });
+ }
+ function addEntry(node,from,action){
+  var prev=entries.length?entries[entries.length-1].ref:'00000000';
+  var e={n:entries.length+1,time:clock(),node:NODES[node].label,from:from?NODES[from].label:'the start',action:action,prev:prev};
+  e.ref=hash(body(e,prev));
+  entries.push(e);
+  if(emptyEl.parentNode){logEl.removeChild(emptyEl);}
+  var li=document.createElement('li');li.id='cs-e'+e.n;
+  logEl.appendChild(li);render(e,true);
+  logEl.scrollTop=logEl.scrollHeight;
+  bVerify.disabled=false;bReset.disabled=false;bTamper.disabled=entries.length<2;
+ }
+ function render(e,ok){
+  var li=document.getElementById('cs-e'+e.n);if(!li){return;}
+  li.className=ok?'':'bad';
+  li.innerHTML='';
+  var a=document.createElement('div');a.className='cs-head';a.textContent='Step '+e.n+' at '+e.time+': '+e.node;
+  var b=document.createElement('div');b.textContent=(e.from==='the start'?'Started here: ':'Passed on from '+e.from+': ')+e.action+' (example action)';
+  var c=document.createElement('div');c.className='cs-ref';c.textContent='ref '+e.ref+' after '+e.prev+(ok?'  \u2713 verified':'  \u2717 does not match');
+  li.appendChild(a);li.appendChild(b);li.appendChild(c);
+ }
+ function verify(){
+  var bad=[];
+  entries.forEach(function(e,i){
+   var ok=hash(body(e,e.prev))===e.ref&&e.prev===(i?entries[i-1].ref:'00000000');
+   if(!ok){bad.push(e.n);}
+   render(e,ok);
+  });
+  if(bad.length){setStatus('Trace check: step '+bad.join(', ')+' does not match its reference. The change is caught and shown.');}
+  else{setStatus('Trace check: all '+entries.length+' steps match their references.');}
+ }
+ function tamper(){
+  if(entries.length<2){return;}
+  var e=entries[1];
+  if(e.action.indexOf('(edited)')<0){e.action=e.action+' (edited)';}
+  render(e,true);
+  setStatus('Step 2 was edited. Press Verify trace to see whether the log still checks out.');
+ }
+ function reset(){
+  timers.forEach(clearTimeout);timers=[];entries=[];lock(false);clearMarks();
+  logEl.innerHTML='';logEl.appendChild(emptyEl);
+  bVerify.disabled=true;bTamper.disabled=true;bReset.disabled=true;
+  setStatus('Pick a node to begin.');
+ }
+ bVerify.addEventListener('click',verify);bTamper.addEventListener('click',tamper);bReset.addEventListener('click',reset);
+})();
+</script>
 </section>
 
 <section id="live">
