@@ -7,7 +7,6 @@
   <meta name="description" content="One app that teaches shared themes from the Bible, Tanakh, Quran, Bhagavad Gita, Dhammapada and Tao Te Ching through big pictures, plain words and exact public-domain quotes.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -17,33 +16,24 @@
     <div class="container-xl py-3">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div class="d-flex align-items-center gap-3">
-          <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-book-open-reader"></i></span>
+          <span class="brand-mark" aria-hidden="true"><svg class="heart-glyph" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg></span>
           <div>
-            <p class="eyebrow mb-0"><i class="fa-solid fa-crown" aria-hidden="true"></i> God's Kingdom</p>
+            <p class="eyebrow mb-0">God's Kingdom</p>
             <h1 class="app-title mb-0">God's Kingdom: Universal Bible &amp; Visual Learning</h1>
             <p class="app-sub mb-0">One application, one device, one source ❤️</p>
           </div>
         </div>
-        <div class="toolbar" role="group" aria-label="Reading settings">
-          <button type="button" class="btn-tool" id="btn-large" aria-label="Large text" aria-pressed="false" data-bs-toggle="tooltip" data-bs-title="Make all the words bigger">
-            <i class="fa-solid fa-text-height" aria-hidden="true"></i> <span>Zoom</span>
-          </button>
-          <button type="button" class="btn-tool" id="btn-contrast" aria-label="High contrast" aria-pressed="false" data-bs-toggle="tooltip" data-bs-title="Black background, bright words">
-            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> <span>Bold</span>
-          </button>
-        </div>
       </div>
       <p class="intro mt-3 mb-0" id="intro">
-        <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
         This app honors each tradition on its own terms. Every quote is word for word from a public-domain translation, with its reference and source. The shared themes are <strong>organized by Concepts</strong>: a theme is a place to read side by side, not a claim that every tradition teaches the same thing.
       </p>
     </div>
     <nav class="container-xl" aria-label="Sections">
       <div class="app-tabs" role="tablist" aria-label="Sections of the app" id="tablist">
-        <button class="app-tab" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="true" data-tab="learn" aria-label="Learn by seeing" title="Learn by seeing"><i class="fa-solid fa-eye" aria-hidden="true"></i><span>View</span></button>
-        <button class="app-tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1" data-tab="map" aria-label="Common threads" title="Common threads"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span>Ties</span></button>
-        <button class="app-tab" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="false" tabindex="-1" data-tab="read" aria-label="Read" title="Read"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Read</span></button>
-        <button class="app-tab" role="tab" id="tab-add" aria-controls="panel-add" aria-selected="false" tabindex="-1" data-tab="add" aria-label="Add a text" title="Add a text"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i><span>Post</span></button>
+        <button class="app-tab" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="true" data-tab="learn" aria-label="Learn by seeing" title="Learn by seeing"><span>View</span></button>
+        <button class="app-tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1" data-tab="map" aria-label="Common threads" title="Common threads"><span>Ties</span></button>
+        <button class="app-tab" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="false" tabindex="-1" data-tab="read" aria-label="Read" title="Read"><span>Read</span></button>
+        <button class="app-tab" role="tab" id="tab-add" aria-controls="panel-add" aria-selected="false" tabindex="-1" data-tab="add" aria-label="Add a text" title="Add a text"><span>Post</span></button>
       </div>
     </nav>
   </header>
@@ -60,7 +50,7 @@
 
   <footer class="app-footer" role="contentinfo">
     <div class="container-xl py-3">
-      <p class="text-center mb-3"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> organized by Concepts</p>
+      <p class="text-center mb-3">organized by Concepts</p>
       <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
       <p class="eyebrow">Related sites and collaboration</p>
       <ul class="list-inline">
@@ -71,7 +61,7 @@
         <li class="list-inline-item me-3">g2busa.com <span class="text-secondary">not available right now</span></li>
       </ul>
       <p class="eyebrow">Collaboration on X</p>
-      <p><a href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> · <a href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+      <p><a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p>
       <p class="eyebrow">Contributors</p>
       <p>Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
       <p class="mb-0">Shared work for learning and education, and a shared vision of a free economy.</p>

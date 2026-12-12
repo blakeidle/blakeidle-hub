@@ -192,3 +192,18 @@ html[data-contrast="1"] .trad-badge,html[data-contrast="1"] .col-card header>spa
 .toolbar{gap:var(--gk-pad)}
 .btn-tool{padding:var(--gk-pad) calc(var(--gk-pad) * 1.5);white-space:nowrap}
 @media (min-width:768px){.app-tabs{gap:var(--gk-pad)}}
+
+/* Icons removed except hearts (inline SVG heart in the logo circle and the Neighbor picture) */
+.brand-mark .heart-glyph{width:1.6rem;height:1.6rem;display:block}
+.picture-card .heart-glyph{width:clamp(2.8rem,9vw,4.8rem);height:auto;display:block;color:var(--gk-teal)}
+.col-12:has(> .picture-card:empty){display:none}
+
+/* Square lesson tiles, same in portrait and landscape */
+.lesson-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--gk-pad);align-items:start}
+.lesson-grid>[role="listitem"]{display:block}
+.lesson-tile{width:100%;height:auto;aspect-ratio:1/1;min-height:0;padding:var(--gk-pad);gap:calc(var(--gk-pad) / 2);justify-content:center;align-items:center;text-align:center}
+.lesson-tile>span{white-space:nowrap;max-width:100%}
+
+/* Regular weight everywhere; hierarchy from size and spacing. High contrast colors unchanged. */
+html body, html body *{font-weight:400!important}
+html body b, html body strong{font-weight:400!important}
