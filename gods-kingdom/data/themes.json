@@ -10,9 +10,7 @@
     "fa-seedling"
    ],
    "plain": "Many traditions speak of one source behind everything that is.",
-   "toFill": {
-    "dhammapada": "The Dhammapada does not teach a creator. Its opening verses trace a person's life to thought, not the world to one source, so no passage is placed here."
-   }
+   "toFill": {}
   },
   {
    "id": "neighbor",

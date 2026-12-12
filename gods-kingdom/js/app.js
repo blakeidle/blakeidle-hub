@@ -103,7 +103,7 @@
         '<blockquote class="quote ' + (size || '') + '" lang="en">' + esc(v.text) + '</blockquote>' +
         '<div class="d-flex flex-wrap gap-2 align-items-center mt-2">' +
         speakBtn(p.ref + '. ' + v.text, p.ref + ', ' + tr.name) +
-        '<a class="btn-plain" href="' + esc(v.url) + '" target="_blank" rel="noopener" ' + tip('Open the source for ' + p.ref) + '>Source<span class="visually-hidden"> for ' + esc(p.ref) + ' (' + esc(tr.name) + '), opens in a new tab</span></a>' +
+        '<span class="text-body-secondary">Source: ' + esc(tr.name) + '</span>' +
         '</div></div>';
     });
     out += '<button type="button" class="btn-plain" data-act="verse" data-id="' + p.id + '" ' + tip('See this passage with its exact reference, translation and source') + '>Verse view<span class="visually-hidden">: ' + esc(p.ref) + '</span></button>';
@@ -201,7 +201,7 @@
     }).join('');
     var trInfo = DATA.traditions.map(function (tr) {
       return '<li class="mb-3"><strong>' + esc(tr.name) + '</strong><ul>' + tr.translations.map(function (x) {
-        return '<li><strong>' + esc(x.name) + '</strong> (' + esc(x.year) + '): <span class="badge-pd">' + esc(x.status) + '</span> ' + esc(x.statusNote) + ' Source: <a href="' + esc(x.sourceUrl) + '" target="_blank" rel="noopener">' + esc(x.sourceName) + '</a>.</li>';
+        return '<li><strong>' + esc(x.name) + '</strong> (' + esc(x.year) + '): <span class="badge-pd">' + esc(x.status) + '</span> ' + esc(x.statusNote) + ' Source: ' + esc(x.sourceName) + '.</li>';
       }).join('') + '</ul></li>';
     }).join('');
     el.innerHTML =
@@ -250,7 +250,7 @@
         return '<section class="mb-4" aria-label="' + esc(t.name) + '"><p class="mb-1"><strong>' + esc(t.name) + '</strong> <span class="badge-pd">' + esc(t.status) + '</span></p>' +
           '<blockquote class="quote" lang="en">' + esc(v.text) + '</blockquote>' +
           '<div class="d-flex flex-wrap gap-2 mt-2">' + speakBtn(p.ref + '. ' + v.text, p.ref) +
-          '<a class="btn-plain" href="' + esc(v.url) + '" target="_blank" rel="noopener">Source<span class="visually-hidden"> (opens in a new tab)</span></a></div>' +
+          '<span class="text-body-secondary">Source: ' + esc(t.name) + '</span></div>' +
           '<p class="small mt-2 mb-0 text-body-secondary">' + esc(t.statusNote) + '</p></section>';
       }).join('') + (p.note ? '<p class="small mb-0">' + esc(p.note) + '</p>' : '') + '</div>';
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');

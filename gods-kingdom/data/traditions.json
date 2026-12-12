@@ -14,8 +14,7 @@
      "year": "1611 (1769 text)",
      "status": "Public domain",
      "statusNote": "The KJV is in the public domain in the United States. In the United Kingdom the Crown holds a perpetual letters-patent right to print it, which does not limit reading or quoting it here.",
-     "sourceName": "eBible.org (eng-kjv USFM)",
-     "sourceUrl": "https://ebible.org/find/details.php?id=eng-kjv"
+     "sourceName": "eBible.org (eng-kjv USFM)"
     },
     {
      "id": "web",
@@ -23,8 +22,7 @@
      "year": "modern English, based on the 1901 ASV",
      "status": "Public domain",
      "statusNote": "The World English Bible is dedicated to the public domain by its editors.",
-     "sourceName": "eBible.org (eng-web USFM)",
-     "sourceUrl": "https://ebible.org/find/details.php?id=eng-web"
+     "sourceName": "eBible.org (eng-web USFM)"
     }
    ]
   },
@@ -42,8 +40,7 @@
      "year": "1917",
      "status": "Public domain",
      "statusNote": "Published in 1917 by the Jewish Publication Society; public domain in the United States (published before 1931).",
-     "sourceName": "Sefaria (The Holy Scriptures: A New Translation, JPS 1917)",
-     "sourceUrl": "https://www.sefaria.org/versions/The_Holy_Scriptures:_A_New_Translation_(JPS_1917)"
+     "sourceName": "Sefaria (The Holy Scriptures: A New Translation, JPS 1917)"
     }
    ]
   },
@@ -61,8 +58,7 @@
      "year": "1930",
      "status": "Public domain",
      "statusNote": "Pickthall published this translation in 1930 and died in 1936, so it is public domain in the United States (published before 1931) and in life-plus-70 countries (since 2007). Text here comes from the Quran.com API (translation 19, \"M. Pickthall\"), whose spelling or punctuation may differ slightly from a printed copy. Yusuf Ali (1934) was not used because its copyright status is less clear.",
-     "sourceName": "Quran.com (Pickthall)",
-     "sourceUrl": "https://quran.com/"
+     "sourceName": "Quran.com (Pickthall)"
     }
    ]
   },
@@ -80,8 +76,7 @@
      "year": "1885",
      "status": "Public domain",
      "statusNote": "Published in 1885; Arnold died in 1904. Project Gutenberg eBook #2388. Arnold's verse version is not numbered verse by verse, so passages are cited by chapter.",
-     "sourceName": "Project Gutenberg #2388",
-     "sourceUrl": "https://www.gutenberg.org/ebooks/2388"
+     "sourceName": "Project Gutenberg #2388"
     }
    ]
   },
@@ -99,8 +94,7 @@
      "year": "1881",
      "status": "Public domain",
      "statusNote": "Published in 1881 in the Sacred Books of the East; Müller died in 1900. Project Gutenberg eBook #2017.",
-     "sourceName": "Project Gutenberg #2017",
-     "sourceUrl": "https://www.gutenberg.org/ebooks/2017"
+     "sourceName": "F. Max Muller 1881, SBE vol. 10"
     }
    ]
   },
@@ -118,8 +112,7 @@
      "year": "1891",
      "status": "Public domain",
      "statusNote": "Published in 1891 in the Sacred Books of the East; Legge died in 1897. Project Gutenberg eBook #216.",
-     "sourceName": "Project Gutenberg #216",
-     "sourceUrl": "https://www.gutenberg.org/ebooks/216"
+     "sourceName": "Project Gutenberg #216"
     }
    ]
   }
