@@ -25,3 +25,7 @@ The levels page and the shared shell were reworked for every screen width. Type 
 ## 2026-12-11 — Equal credit
 
 Credit is equal. Page titles, the home hero, and the footers no longer name one person as the owner. A Contributors block sits with Collaboration on X: built together by many contributors, known and not yet known, including @blakeidle and @elonmusk, with equal credit to all. Blake is a contributor, not the owner. The collabs page lists Blake Idle and Elon Musk in the same style, with no ranking.
+
+## 2026-12-12
+
+Added /flow/. Definitions live in one file, glossary/glossary.json, and open on hover or tap. The chat sits at the bottom center of the page. It does not call a server. Each line is written to a ledger kept in this browser only, newest first, on the right. The diagram draws the hub pages and the links already on the site. A gold dashed line appears when one ledger line names two of those pages. The hub home and the levels page link to /flow/. CNAME is unchanged.

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Cross share</title>
+<meta name="description" content="Definitions, a local chat, a ledger, and a diagram of how the hub pages link.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%233B82F6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/share/terms.css">
+<link rel="stylesheet" href="/flow/flow.css">
+</head>
+<body class="shell flow">
+<aside class="shell-side">
+  <input id="shell-open" class="shell-sr" type="checkbox">
+  <div class="shell-bar">
+    <div class="shell-brand"><span class="mark circle" aria-hidden="true"></span> Ledger</div>
+    <p class="shell-mini" id="ledger-mini">0 lines</p>
+    <label class="shell-toggle jelly" for="shell-open">Ledger</label>
+  </div>
+  <div class="shell-drawer">
+    <div class="shell-readouts" id="ledger" aria-live="polite" aria-label="Artifact ledger">
+      <p class="note">Lines appear here as you use the page. They stay in this browser.</p>
+    </div>
+  </div>
+</aside>
+
+<main class="shell-stage">
+  <section class="flow-board">
+    <div class="flow-copy">
+      <h1><span class="mark circle" aria-hidden="true"></span> Cross share</h1>
+      <p class="lede">Hover a word, or tap it, for a short definition. This <button type="button" class="term" data-term="hub">hub</button> page maps each <button type="button" class="term" data-term="build-out">build-out</button>. A <button type="button" class="term" data-term="correlation">correlation</button> is a line on the diagram. The <button type="button" class="term" data-term="ledger">ledger</button> lists each <button type="button" class="term" data-term="artifact">artifact</button> as one line.</p>
+      <p class="note">The chat is local. Nothing on this page is sent to a server.</p>
+    </div>
+    <div class="flow-map" id="map"></div>
+  </section>
+
+  <div class="shell-chat" id="chat">
+    <div class="dock-bar">
+      <p>Local chat</p>
+      <button type="button" class="jelly" id="chat-toggle" aria-expanded="true" aria-controls="chat-body">Hide</button>
+    </div>
+    <div id="chat-body">
+      <p class="note" id="chat-note">This chat stays in this browser. Each line is written to the ledger on this device. Nothing is sent.</p>
+      <div class="shell-chat-log" id="chat-log" aria-live="polite"></div>
+      <form class="shell-chat-row" id="chat-form" action="#">
+        <input id="chat-input" type="text" maxlength="160" autocomplete="off" placeholder="Message" aria-label="Message">
+        <button type="submit" class="jelly">Send</button>
+      </form>
+    </div>
+  </div>
+</main>
+<script src="/share/terms.js"></script>
+<script src="/flow/flow.js"></script>
+</body>
+</html>

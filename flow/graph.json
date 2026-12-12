@@ -1,0 +1,34 @@
+{
+  "nodes": [
+    {"id": "hub", "label": "Hub", "shape": "circle", "color": "#3B82F6", "path": "/", "note": "The home page."},
+    {"id": "levels", "label": "Levels", "shape": "circle", "color": "#3B82F6", "path": "/levels/", "note": "One spark, every name."},
+    {"id": "act", "label": "Act-React", "shape": "triangle", "color": "#009E73", "path": "/act-react/", "note": "Past, action, and reaction."},
+    {"id": "beta", "label": "Concept Impact", "shape": "diamond", "color": "#8B63C9", "path": "/beta/", "note": "Concept map on this hub."},
+    {"id": "kingdom", "label": "Kingdom", "shape": "triangle", "color": "#009E73", "path": "/gods-kingdom/", "note": "Visual learning page."},
+    {"id": "music", "label": "Music", "shape": "diamond", "color": "#8B63C9", "path": "/music/", "note": "Song correlation page."},
+    {"id": "files", "label": "Files", "shape": "circle", "color": "#3B82F6", "path": "/files/", "note": "Counts and sizes by subject."},
+    {"id": "collabs", "label": "Collabs", "shape": "diamond", "color": "#8B63C9", "path": "/collabs/", "note": "Credits page."},
+    {"id": "techjelly", "label": "TechJelly", "shape": "circle", "color": "#E69F00", "path": "/techjelly/", "note": "The home page links to techjelly.com. This site also has a page at /techjelly/."},
+    {"id": "flow", "label": "Cross share", "shape": "diamond", "color": "#8B63C9", "path": "/flow/", "note": "This page."}
+  ],
+  "edges": [
+    {"from": "hub", "to": "levels", "source": "index.html", "href": "/levels/", "note": "Home links to /levels/"},
+    {"from": "hub", "to": "act", "source": "index.html", "href": "/act-react/", "note": "Home links to /act-react/"},
+    {"from": "hub", "to": "beta", "source": "index.html", "href": "/beta/", "note": "Home links to /beta/"},
+    {"from": "hub", "to": "kingdom", "source": "index.html", "href": "/gods-kingdom/", "note": "Home links to /gods-kingdom/"},
+    {"from": "hub", "to": "music", "source": "index.html", "href": "/music/", "note": "Home links to /music/"},
+    {"from": "hub", "to": "files", "source": "index.html", "href": "/files/", "note": "Home links to /files/"},
+    {"from": "hub", "to": "collabs", "source": "index.html", "href": "/collabs/", "note": "Home links to /collabs/"},
+    {"from": "hub", "to": "techjelly", "source": "index.html", "href": "https://techjelly.com/", "note": "Home links to techjelly.com"},
+    {"from": "hub", "to": "flow", "source": "index.html", "href": "/flow/", "note": "Home links to /flow/"},
+    {"from": "act", "to": "hub", "source": "act-react/index.html", "href": "/", "note": "Act-React links back to /"},
+    {"from": "act", "to": "beta", "source": "act-react/index.html", "href": "/beta/", "note": "Act-React links to /beta/"},
+    {"from": "act", "to": "levels", "source": "act-react/index.html", "href": "/levels/", "note": "Act-React links to /levels/"},
+    {"from": "beta", "to": "hub", "source": "beta/index.html", "href": "/", "note": "Concept Impact links to /"},
+    {"from": "music", "to": "hub", "source": "music/index.html", "href": "../", "note": "Music links back to the hub"},
+    {"from": "files", "to": "hub", "source": "files/index.html", "href": "../", "note": "Files links back to the hub"},
+    {"from": "levels", "to": "hub", "source": "levels/index.html", "href": "https://hub.blakeidle.com/", "note": "Levels footer links to the hub host"},
+    {"from": "levels", "to": "flow", "source": "levels/index.html", "href": "/flow/", "note": "Levels footer links to /flow/"},
+    {"from": "kingdom", "to": "hub", "source": "gods-kingdom/index.html", "href": "https://hub.blakeidle.com/", "note": "Kingdom footer links to the hub host"}
+  ]
+}
