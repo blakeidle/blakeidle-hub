@@ -83,16 +83,30 @@
     if (e.target.closest && e.target.closest("[data-term]")) return;
     hide();
   });
+  function wordVisible(el) {
+    if (!el || !el.isConnected) return false;
+    var r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return false;
+    if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) return false;
+    var node = el.parentElement;
+    while (node && node !== document.documentElement) {
+      var style = window.getComputedStyle(node);
+      if (style.display === "none" || style.visibility === "hidden") return false;
+      var clip = /auto|scroll|hidden|clip/.test(style.overflow + style.overflowX + style.overflowY);
+      if (clip) {
+        var box = node.getBoundingClientRect();
+        var seen = r.bottom > box.top && r.top < box.bottom && r.right > box.left && r.left < box.right;
+        if (!seen) return false;
+      }
+      node = node.parentElement;
+    }
+    return true;
+  }
+
   window.addEventListener("resize", hide);
   window.addEventListener("scroll", function () {
     if (pop.hidden || !anchor) return;
-    if (!pinned || !anchor.isConnected) {
-      hide();
-      return;
-    }
-    var r = anchor.getBoundingClientRect();
-    var gone = r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth;
-    if (gone) hide();
+    if (!pinned || !wordVisible(anchor)) hide();
     else place();
   }, true);
 

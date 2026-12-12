@@ -14,6 +14,7 @@
   var form = document.getElementById("chat-form");
   var toggle = document.getElementById("chat-toggle");
   var chat = document.getElementById("chat");
+  var pendingFocus = null;
 
   function readLedger() {
     try {
@@ -260,25 +261,35 @@
       var hit = svg("circle", { cx: node.x, cy: node.y, r: 22, fill: "transparent" });
       hit.setAttribute("aria-hidden", "true");
       g.appendChild(hit);
-      function openNode() {
-        addLine("Node: " + node.label + (node.path ? " " + node.path : ""), node.id);
+      function openNode(fromKey) {
+        addLine("Node: " + node.label + (node.path ? " " + node.path : ""), fromKey ? node.id : null);
+        if (fromKey) return;
+        var again = mapEl.querySelector('[data-node="' + node.id + '"]');
+        if (again) again.focus();
       }
-      g.addEventListener("click", openNode);
+      g.addEventListener("click", function () { openNode(false); });
       g.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openNode();
-        }
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        if (e.repeat) return;
+        openNode(true);
       });
       root.appendChild(g);
     });
 
     mapEl.textContent = "";
     mapEl.appendChild(root);
-    if (!focusId) return;
-    var again = root.querySelector('[data-node="' + focusId + '"]');
-    if (again) again.focus();
+    if (focusId) pendingFocus = focusId;
   }
+
+  document.addEventListener("keyup", function (e) {
+    if (!pendingFocus) return;
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var id = pendingFocus;
+    pendingFocus = null;
+    var again = mapEl.querySelector('[data-node="' + id + '"]');
+    if (again) again.focus();
+  });
 
   form.addEventListener("submit", onSend);
   toggle.addEventListener("click", function () {
