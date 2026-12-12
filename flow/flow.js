@@ -282,11 +282,22 @@
     if (focusId) pendingFocus = focusId;
   }
 
+  function focusLeftTheDiagram() {
+    var active = document.activeElement;
+    if (!active || active === document.body || active === document.documentElement) return false;
+    return !mapEl.contains(active);
+  }
+
+  document.addEventListener("pointerdown", function () {
+    pendingFocus = null;
+  });
+
   document.addEventListener("keyup", function (e) {
     if (!pendingFocus) return;
     if (e.key !== "Enter" && e.key !== " ") return;
     var id = pendingFocus;
     pendingFocus = null;
+    if (focusLeftTheDiagram()) return;
     var again = mapEl.querySelector('[data-node="' + id + '"]');
     if (again) again.focus();
   });
