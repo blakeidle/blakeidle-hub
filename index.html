@@ -45,6 +45,11 @@ section{scroll-margin-top:72px;padding:2rem 0}
 a{color:var(--teal)}
 footer{border-top:2px solid var(--teal)}
 </style>
+<style id="rules-fix">
+/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
+*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+@media (min-width: 768px) { .navbar .nav-link.active { box-shadow: none !important; border-bottom: 2px solid var(--teal); } }
+</style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
 

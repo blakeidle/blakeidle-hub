@@ -24,6 +24,10 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap
 a{color:var(--ink)}
 footer{font-size:var(--text-sm)}
 </style>
+<style id="rules-fix">
+/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
+*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+</style>
 </head>
 <body>
 <main>

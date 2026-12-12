@@ -95,6 +95,10 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   .resp { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 </style>
+<style id="rules-fix">
+/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
+*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+</style>
 </head>
 <body class="shell">
 <aside class="shell-side">
@@ -274,13 +278,13 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
     var arms = 5 + (w[0] % 8), hue = w[1] % 360, sat = 62 + (w[2] % 24), lit = 48 + (w[3] % 12);
     var col = "hsl(" + hue + "," + sat + "%," + lit + "%)";
     var col2 = "hsl(" + ((hue + 40) % 360) + "," + sat + "%," + (lit + 16) + "%)";
-    var out = '<defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="' + col2 + '"/><stop offset="1" stop-color="' + col + '"/></radialGradient></defs>';
+    var out = '';
     var petals = "";
     for (var i = 0; i < arms; i++) {
       var ang = i * 360 / arms;
       var len = 52 + ((w[(i + 2) % 6] >>> (i * 2)) % 38);
       var wid = 10 + ((w[(i + 3) % 6] >>> (i * 3)) % 14);
-      petals += '<path transform="rotate(' + ang.toFixed(2) + ')" d="M0 0 C ' + wid + ' -' + (len * 0.35) + ' ' + wid + ' -' + (len * 0.8) + ' 0 -' + len + ' C -' + wid + ' -' + (len * 0.8) + ' -' + wid + ' -' + (len * 0.35) + ' 0 0Z" fill="url(#g)" opacity=".85"/>';
+      petals += '<path transform="rotate(' + ang.toFixed(2) + ')" d="M0 0 C ' + wid + ' -' + (len * 0.35) + ' ' + wid + ' -' + (len * 0.8) + ' 0 -' + len + ' C -' + wid + ' -' + (len * 0.8) + ' -' + wid + ' -' + (len * 0.35) + ' 0 0Z" fill="' + col + '" opacity=".85"/>';
     }
     var r = 8 + (w[4] % 8);
     return out + petals + '<circle r="' + r + '" fill="#fff" stroke="' + col + '" stroke-width="3"/><circle r="' + (r * 0.4) + '" fill="' + col + '"/>';

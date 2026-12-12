@@ -24,9 +24,9 @@
 :root {
   --one-regular: 400;
   --one-italic: 400;
-  --one-semibold: 600;
-  --one-bold: 700;
-  --one-hero: 900;
+  --one-semibold: 400;
+  --one-bold: 400;
+  --one-hero: 400;
   --blue: #3B82F6;
   --purple: #8B63C9;
   --green: #009E73;
@@ -113,7 +113,7 @@ h1 .mark, h2 .mark { margin-top: 0.28em; }
   font-weight: var(--one-bold);
   border: var(--border) solid #2f6fd6;
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(59, 130, 246, 0.34) 46%, rgba(47, 111, 214, 0.55) 100%);
+  background: var(--soft);
 }
 button:disabled { color: var(--muted); background: var(--harbour-2); border-color: var(--line); cursor: default; }
 button:hover:not(:disabled) { border-color: var(--ink); }
@@ -249,7 +249,7 @@ button:hover:not(:disabled) { border-color: var(--ink); }
   padding: var(--space-2);
   border: var(--border) solid #9eb6d8;
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), var(--harbour-2) 40%);
+  background: var(--harbour-2);
   overflow: hidden;
 }
 .shell-chat-log {
