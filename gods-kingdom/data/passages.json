@@ -232,6 +232,45 @@
    "id": "p16"
   },
   {
+   "theme": "golden",
+   "tradition": "tanakh",
+   "ref": "Leviticus 19:34",
+   "versions": [
+    {
+     "translation": "jps",
+     "text": "The stranger that sojourneth with you shall be unto you as the home-born among you, and thou shalt love him as thyself; for ye were strangers in the land of Egypt: I am the LORD your God.",
+     "url": "https://www.sefaria.org/Leviticus.19.34?lang=bi&with=all&lang2=en&ven=The_Holy_Scriptures:_A_New_Translation_(JPS_1917)"
+    }
+   ],
+   "id": "p77"
+  },
+  {
+   "theme": "golden",
+   "tradition": "quran",
+   "ref": "Quran 4:9",
+   "versions": [
+    {
+     "translation": "pickthall",
+     "text": "And let those fear (in their behaviour toward orphans) who if they left behind them weak offspring would be afraid for them. So let them mind their duty to Allah, and speak justly.",
+     "url": "https://quran.com/4/9"
+    }
+   ],
+   "id": "p78"
+  },
+  {
+   "theme": "golden",
+   "tradition": "tao",
+   "ref": "Tao Te Ching 13:3",
+   "versions": [
+    {
+     "translation": "legge",
+     "text": "Therefore he who would administer the kingdom, honouring it as he honours his own person, may be employed to govern it, and he who would administer it with the love which he bears to his own person may be entrusted with it.",
+     "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt"
+    }
+   ],
+   "id": "p79"
+  },
+  {
    "theme": "mercy",
    "tradition": "bible",
    "ref": "Luke 6:36-37",
@@ -817,6 +856,19 @@
    ],
    "note": "Arnold's rendering is not numbered verse by verse, so this is cited by chapter.",
    "id": "p57"
+  },
+  {
+   "theme": "prayer",
+   "tradition": "dhammapada",
+   "ref": "Dhammapada 296",
+   "versions": [
+    {
+     "translation": "muller",
+     "text": "The disciples of Gotama (Buddha) are always well awake, and their thoughts day and night are always set on Buddha.",
+     "url": "https://www.gutenberg.org/cache/epub/2017/pg2017.txt"
+    }
+   ],
+   "id": "p80"
   },
   {
    "theme": "justice",
