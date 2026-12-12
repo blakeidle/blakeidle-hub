@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src https://techjelly.com https://hub.blakeidle.com https://en.wikipedia.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>TechJelly — theory in practice</title>
+<meta name="description" content="TechJelly, one page: Landscape-Pattern Theory and the sparks economy, shown with live measured data. Forever free, no tracking.">
+<style>
+:root{--bg:#f6f7f9;--card:#e9edf2;--line:#b7c5e1;--mist:#d5e3e3;--ink:#0a0f1f;--text:#33404e;--mute:#65758b;--cyan:#00809a;--teal:#0e7c7b;--sky:#86bdd3;--pad:8px}
+@media(min-width:576px){:root{--pad:12px}}@media(min-width:768px){:root{--pad:16px}}@media(min-width:992px){:root{--pad:20px}}@media(min-width:1200px){:root{--pad:24px}}
+*{box-sizing:border-box;margin:0;padding:0}
+*,*::before,*::after{font-weight:400!important;font-synthesis:none}
+.em{color:var(--ink)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-shadow:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.i{width:1em;height:1em;vertical-align:-.125em;fill:currentColor;color:var(--text);flex:none}
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.bar .wrap{display:flex;gap:var(--pad);align-items:center;justify-content:space-between;height:40px;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar .em{color:var(--sky)}.bar .i{color:var(--sky)}
+header{padding:var(--pad) 0}
+.god{font-size:14px;color:var(--mute);padding-bottom:var(--pad)}
+h1{color:var(--ink);font-weight:400;font-size:clamp(28px,6vw,44px);line-height:1.15}
+.lede{max-width:62ch;padding-top:var(--pad)}
+.grid{display:grid;gap:var(--pad);grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+.tile{display:flex;gap:8px;align-items:center;justify-content:center;height:44px;padding:0 8px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;overflow:hidden}
+a.tile:hover,a.tile:focus-visible{background:var(--mist);outline:2px solid var(--teal);outline-offset:0}
+nav{padding-bottom:var(--pad)}
+nav .grid{grid-template-columns:repeat(4,1fr)}@media(min-width:768px){nav .grid{grid-template-columns:repeat(8,1fr)}}
+nav .tile{padding:0 4px}
+section{padding:var(--pad) 0;border-top:1px solid var(--line);scroll-margin-top:48px}
+section>.wrap>*+*{margin-top:var(--pad)}
+h2{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:400;font-size:22px;line-height:1.2;padding-top:var(--pad)}
+h2 .i{color:var(--teal)}
+p{max-width:68ch}
+.note{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:10px;background:var(--mist);color:var(--ink);white-space:nowrap}
+.cats{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.cats .tile{font-size:15px}
+.cats .tile small{font-size:11px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:clip}
+.live{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:var(--pad);height:88px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.cell .k{font-size:14px;color:var(--teal);white-space:nowrap}
+.cell .v{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.big{font-variant-numeric:tabular-nums;color:var(--ink);font-size:clamp(28px,8vw,56px);line-height:1.1;white-space:nowrap}
+.big small{font-size:.4em;color:var(--mute)}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:0 var(--pad);font-size:13px}
+dl.key dt{color:var(--teal)}dl.key dd{color:var(--text)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:64px 1fr 116px;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.row .t{height:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.row .f{height:100%;width:0;background:var(--teal)}
+.row .n{text-align:right;white-space:nowrap;color:var(--ink)}
+.btn{font:inherit;font-size:15px;display:inline-flex;gap:8px;align-items:center;justify-content:center;width:88px;height:40px;background:var(--ink);color:var(--bg);border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
+.heart{color:var(--teal)}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.refs{display:grid;gap:var(--pad);grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:var(--pad);display:flex;flex-direction:column;gap:8px}
+.ref h3{font-size:16px;font-weight:400;color:var(--ink)}
+.ref p{font-size:14px}
+.ref .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.reader{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.reader .head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:var(--pad);background:var(--mist)}
+.reader .head span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.reader iframe{display:block;width:100%;height:min(70vh,640px);border:0;background:#fff}
+.reader .msg{padding:var(--pad)}
+.launch{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.credits{font-size:15px;color:var(--ink);word-spacing:4px}
+footer{padding:var(--pad) 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* squares: same look in portrait and landscape */
+.tile,.cell,.ref{aspect-ratio:1/1;height:auto!important}
+nav .grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))!important}
+.cats{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.live{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.live .cell{padding:8px 12px}
+.cell .v{font-size:15px}
+.launch{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.refs{grid-template-columns:repeat(auto-fill,minmax(288px,1fr))}
+.ref p{font-size:13px;line-height:1.45}
+.reader{width:min(100%,calc(100vh - 64px));aspect-ratio:1/1;display:flex;flex-direction:column}
+.reader iframe{flex:1;height:auto}
+.reader .msg{flex:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="bar" aria-label="Live readout"><div class="wrap"><span>Dwell <span class="em" id="barDwell">0.000 ms</span></span><span>Lead <span class="em" id="barLead">none yet</span></span></div></div>
+<header><div class="wrap">
+<div class="god">@god — the top nod</div>
+<h1>TechJelly. Theory in practice, live.</h1>
+<p class="lede">Landscape-Pattern Theory (LPT) and the sparks economy, shown with real numbers measured right here in your browser. Forever free. Shared power for all.</p>
+</div></header>
+<nav aria-label="Sections"><div class="wrap grid"><a class="tile" href="#theory" aria-label="Landscape-Pattern Theory"><span>Theory</span></a><a class="tile" href="#signal" aria-label="Intelligence Leverage Framework"><span>Signal</span></a><a class="tile" href="#sparks" aria-label="Sparks economy and your spark fractions"><span>Sparks</span></a><a class="tile" href="#intent" aria-label="IP means intent and purpose"><span>Intent</span></a><a class="tile" href="#strain" aria-label="Less strain, more possibility"><span>Strain</span></a><a class="tile" href="#timing" aria-label="Real-time data feed"><span>Timing</span></a><a class="tile" href="#source" aria-label="References, read in-frame"><span>Source</span></a><a class="tile" href="#thanks" aria-label="Credits"><span>Thanks</span></a></div></nav>
+<main>
+<section id="theory" data-spark="theory" aria-label="Landscape-Pattern Theory"><div class="wrap"><h2><span>Theory</span></h2><p>Every trend is a pattern shaped by a local landscape. Landscape-Pattern Theory (LPT) reads past the landscape that distorts a pattern to recover the invariant, sequential signal underneath, the part that stays true wherever you measure it.</p>
+<p>The Pattern Index reads 18 categories through the same lens:</p>
+<div class="grid cats"><div class="tile" role="listitem" aria-label="Artificial Intelligence"><span>Neural</span></div><div class="tile" role="listitem" aria-label="Google Searches"><span>Google</span></div><div class="tile" role="listitem" aria-label="Global News"><span>Report</span></div><div class="tile" role="listitem" aria-label="Social Media"><span>Social</span></div><div class="tile" role="listitem" aria-label="Economy"><span>Market</span></div><div class="tile" role="listitem" aria-label="History"><span>Annals</span></div><div class="tile" role="listitem" aria-label="Mathematics"><span>Proofs</span></div><div class="tile" role="listitem" aria-label="Web Metrics"><span>Metric</span></div><div class="tile" role="listitem" aria-label="SEO (search engine optimization)"><span>Ranker</span></div><div class="tile" role="listitem" aria-label="Finance"><span>Fiscal</span></div><div class="tile" role="listitem" aria-label="Cryptocurrency"><span>Crypto</span></div><div class="tile" role="listitem" aria-label="Architecture"><span>Builds</span></div><div class="tile" role="listitem" aria-label="Urban Planning"><span>Cities</span></div><div class="tile" role="listitem" aria-label="Art and Culture"><span>Studio</span></div><div class="tile" role="listitem" aria-label="Space"><span>Cosmos</span></div><div class="tile" role="listitem" aria-label="Quantum Computing"><span>Qubits</span></div><div class="tile" role="listitem" aria-label="Travel"><span>Travel</span></div><div class="tile" role="listitem" aria-label="Global Connectivity"><span>Global</span></div></div><dl class="key"><dt>Neural</dt><dd>Artificial Intelligence</dd><dt>Google</dt><dd>Google Searches</dd><dt>Report</dt><dd>Global News</dd><dt>Social</dt><dd>Social Media</dd><dt>Market</dt><dd>Economy</dd><dt>Annals</dt><dd>History</dd><dt>Proofs</dt><dd>Mathematics</dd><dt>Metric</dt><dd>Web Metrics</dd><dt>Ranker</dt><dd>SEO</dd><dt>Fiscal</dt><dd>Finance</dd><dt>Crypto</dt><dd>Cryptocurrency</dd><dt>Builds</dt><dd>Architecture</dd><dt>Cities</dt><dd>Urban Planning</dd><dt>Studio</dt><dd>Art and Culture</dd><dt>Cosmos</dt><dd>Space</dd><dt>Qubits</dt><dd>Quantum Computing</dd><dt>Travel</dt><dd>Travel</dd><dt>Global</dt><dd>Global Connectivity</dd></dl></div></section>
+<section id="signal" data-spark="signal" aria-label="Intelligence Leverage Framework"><div class="wrap"><h2><span>Signal</span></h2><p>The Intelligence Leverage Framework compares how high a signal can reach with how much of the field already holds it. Signals with a high ceiling and low ownership show up first, so they can be shared before anyone corners them.</p></div></section>
+<section id="sparks" data-spark="sparks" aria-label="Sparks economy and your spark fractions"><div class="wrap"><h2><span>Sparks</span></h2><p>This page runs on sparks. As your pointer or finger comes near a section, that section earns sparks: right on it earns the most, and the share fades with distance. Your spark fractions below are measured live, kept only in this tab's memory, and gone when you close it. No cookies, no storage, nothing sent anywhere.</p>
+<div class="rows" id="sparkRows" aria-live="off"><div class="row" aria-label="Landscape-Pattern Theory"><span>Theory</span><div class="t"><div class="f" id="f-theory"></div></div><span class="n" id="n-theory">0.0% (0/0)</span></div><div class="row" aria-label="Intelligence Leverage Framework"><span>Signal</span><div class="t"><div class="f" id="f-signal"></div></div><span class="n" id="n-signal">0.0% (0/0)</span></div><div class="row" aria-label="Sparks economy and your spark fractions"><span>Sparks</span><div class="t"><div class="f" id="f-sparks"></div></div><span class="n" id="n-sparks">0.0% (0/0)</span></div><div class="row" aria-label="IP means intent and purpose"><span>Intent</span><div class="t"><div class="f" id="f-intent"></div></div><span class="n" id="n-intent">0.0% (0/0)</span></div><div class="row" aria-label="Less strain, more possibility"><span>Strain</span><div class="t"><div class="f" id="f-strain"></div></div><span class="n" id="n-strain">0.0% (0/0)</span></div><div class="row" aria-label="Real-time data feed"><span>Timing</span><div class="t"><div class="f" id="f-timing"></div></div><span class="n" id="n-timing">0.0% (0/0)</span></div><div class="row" aria-label="References, read in-frame"><span>Source</span><div class="t"><div class="f" id="f-source"></div></div><span class="n" id="n-source">0.0% (0/0)</span></div><div class="row" aria-label="Credits"><span>Thanks</span><div class="t"><div class="f" id="f-thanks"></div></div><span class="n" id="n-thanks">0.0% (0/0)</span></div></div>
+<p class="note">1 spark = 100 ms of full proximity. Weight = 1 ÷ (1 + (distance ÷ 120 px)²), counted every frame while your pointer is on the page or your finger is down.</p>
+<button class="btn" id="zero" type="button" aria-label="Reset sparks to zero">Zero</button></div></section>
+<section id="intent" data-spark="intent" aria-label="IP means intent and purpose"><div class="wrap"><h2><span>Intent</span></h2><p>In the sparks economy, IP means intent and purpose. Every design here is built free of IP traps: no added scrolling or clicks, no hidden information, nothing that wastes your time. It works via the process, not the predictions.</p>
+<p>Coming, all forever free:</p>
+<div class="grid launch">
+<div class="cell" aria-label="Book: The Intelligence Codex"><span class="k">Book</span><span>The Intelligence Codex, an introduction to LPT.</span></div>
+<div class="cell" aria-label="Film: Signal and Noise"><span class="k">Film</span><span>Signal & Noise, LPT brought to life.</span></div>
+<div class="cell" aria-label="Application: TechJelly Intelligence"><span class="k">Apps</span><span>TechJelly Intelligence, the Pattern Index in your hand.</span></div>
+</div></div></section>
+<section id="strain" data-spark="strain" aria-label="Less strain, more possibility"><div class="wrap"><h2><span>Strain</span></h2><p>When a system is strained, everything gets slower, noisier and shallower: messages arrive late, information goes missing, energy burns as friction. Loosen the strain and the same people, on the same plate, hold far more.</p>
+<p>In practice, on this page right now: each frame takes <span class="em" id="strainFrame">measuring…</span> to draw, and the page went from request to readable in <span class="em" id="strainPaint">measuring…</span>. Lighter pages mean less strain for everyone.</p></div></section>
+<section id="timing" data-spark="timing" aria-label="Real-time data feed"><div class="wrap"><h2><span>Timing</span></h2><div class="big" id="bigDwell" aria-label="Time on page in milliseconds">0.000<small> ms</small></div>
+<p class="note">Time on this page, redrawn every frame from performance.now(). Every value below is measured in your browser; none are examples.</p>
+<div class="grid live"><div class="cell" aria-label="time on page"><span class="k">Dwell</span><span class="v" id="v-dwell">…</span></div><div class="cell" aria-label="smallest timer step this browser allows"><span class="k">Grain</span><span class="v" id="v-grain">…</span></div><div class="cell" aria-label="average frame time, last 60 frames"><span class="k">Frame</span><span class="v" id="v-frame">…</span></div><div class="cell" aria-label="frames per second"><span class="k">Pulse</span><span class="v" id="v-pulse">…</span></div><div class="cell" aria-label="DNS lookup"><span class="k">Names</span><span class="v" id="v-names">…</span></div><div class="cell" aria-label="request to first byte"><span class="k">First</span><span class="v" id="v-first">…</span></div><div class="cell" aria-label="first contentful paint"><span class="k">Paint</span><span class="v" id="v-paint">…</span></div><div class="cell" aria-label="DOM content loaded"><span class="k">Ready</span><span class="v" id="v-ready">…</span></div><div class="cell" aria-label="load event finished"><span class="k">Final</span><span class="v" id="v-final">…</span></div><div class="cell" aria-label="bytes transferred for this page"><span class="k">Bytes</span><span class="v" id="v-bytes">…</span></div></div>
+<dl class="key"><dt>Dwell</dt><dd>time on page</dd><dt>Grain</dt><dd>smallest timer step this browser allows</dd><dt>Frame</dt><dd>average frame time, last 60 frames</dd><dt>Pulse</dt><dd>frames per second</dd><dt>Names</dt><dd>DNS lookup</dd><dt>First</dt><dd>request to first byte</dd><dt>Paint</dt><dd>first contentful paint</dd><dt>Ready</dt><dd>DOM content loaded</dd><dt>Final</dt><dd>load event finished</dd><dt>Bytes</dt><dd>bytes transferred for this page</dd></dl>
+<p class="note">Browsers round the clock to protect privacy, so Grain shows the real smallest step here (often 0.1 ms, or 5 µs on isolated pages). A Bytes value of 0 means the page came from cache.</p></div></section>
+<section id="source" data-spark="source" aria-label="References, read in-frame"><div class="wrap"><h2><span>Source</span></h2><p>Every reference opens right here in the reader below. Sites that refuse to be shown inside another page get a summary instead.</p>
+<div class="refs"><article class="ref"><h3>techjelly.com</h3><span class="tag">The original TechJelly site</span><p>The current TechJelly home: Landscape-Pattern Theory, the Intelligence Leverage Framework, the 18-category Pattern Index, the strain dial and the six-view sample data.</p><div class="foot"><span class="note">Opens in-frame</span><button class="btn" type="button" data-ref="0" aria-label="Open techjelly.com in the reader">Open</button></div></article><article class="ref"><h3>God's Kingdom</h3><span class="tag">Hub page, same theme family</span><p>Blake Idle's hub page in the teal, soft gray and light blue theme this page shares.</p><div class="foot"><span class="note">Opens in-frame</span><button class="btn" type="button" data-ref="1" aria-label="Open God's Kingdom in the reader">Open</button></div></article><article class="ref"><h3>Gift economy</h3><span class="tag">Wikipedia</span><p>Encyclopedia entry on economies where goods and services are given without an explicit agreement for immediate or future reward.</p><div class="foot"><span class="note">Opens in-frame</span><button class="btn" type="button" data-ref="2" aria-label="Open Gift economy in the reader">Open</button></div></article><article class="ref"><h3>Pattern recognition</h3><span class="tag">Wikipedia</span><p>Encyclopedia entry on the automated recognition of patterns and regularities in data.</p><div class="foot"><span class="note">Opens in-frame</span><button class="btn" type="button" data-ref="3" aria-label="Open Pattern recognition in the reader">Open</button></div></article><article class="ref"><h3>performance.now()</h3><span class="tag">MDN Web Docs</span><p>Summary: performance.now() returns a high-resolution timestamp in milliseconds, measured from the page's time origin. Browsers coarsen its precision to protect privacy, so the smallest step depends on the browser and on whether the page is cross-origin isolated.</p><div class="foot"><span class="note">Summary only</span><button class="btn" type="button" data-ref="4" aria-label="Open performance.now() in the reader">Open</button></div></article><article class="ref"><h3>requestAnimationFrame()</h3><span class="tag">MDN Web Docs</span><p>Summary: requestAnimationFrame() asks the browser to call a function before the next repaint, usually matching the display's refresh rate. This page uses it to redraw the live counter every frame.</p><div class="foot"><span class="note">Summary only</span><button class="btn" type="button" data-ref="5" aria-label="Open requestAnimationFrame() in the reader">Open</button></div></article><article class="ref"><h3>High Resolution Time</h3><span class="tag">W3C</span><p>Summary: the W3C standard that defines the time origin and the high-resolution clock behind performance.now(), including the rules for coarsening timer precision.</p><div class="foot"><span class="note">Summary only</span><button class="btn" type="button" data-ref="6" aria-label="Open High Resolution Time in the reader">Open</button></div></article><article class="ref"><h3>Navigation Timing Level 2</h3><span class="tag">W3C</span><p>Summary: the W3C standard behind the page-load timings shown under Timing: DNS lookup, first byte, DOM content loaded, load event and bytes transferred.</p><div class="foot"><span class="note">Summary only</span><button class="btn" type="button" data-ref="7" aria-label="Open Navigation Timing Level 2 in the reader">Open</button></div></article><article class="ref"><h3>Font Awesome Free License</h3><span class="tag">Font Awesome</span><p>Summary: Font Awesome Free icons are licensed CC BY 4.0, free to use with attribution. The icons on this page are drawn inline from that free set.</p><div class="foot"><span class="note">Summary only</span><button class="btn" type="button" data-ref="8" aria-label="Open Font Awesome Free License in the reader">Open</button></div></article></div>
+<div class="reader" id="reader" aria-label="In-page reader"><div class="head"><span id="readerTitle">Reader</span><button class="btn" id="done" type="button" aria-label="Close the reader">Done</button></div><div class="msg" id="readerMsg">Press Open on any reference to read it here.</div><iframe id="frame" title="Reference reader" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" loading="lazy" hidden></iframe></div></div></section>
+<section id="thanks" data-spark="thanks" aria-label="Credits"><div class="wrap"><h2><svg class="i heart" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M241 87.1l15 20.7 15-20.7C296 52.5 336.2 32 378.9 32 452.4 32 512 91.6 512 165.1l0 2.6c0 112.2-139.9 242.5-212.9 298.2-12.4 9.4-27.6 14.1-43.1 14.1s-30.8-4.6-43.1-14.1C139.9 410.2 0 279.9 0 167.7l0-2.6C0 91.6 59.6 32 133.1 32 175.8 32 216 52.5 241 87.1z"/></svg><span>Thanks</span></h2><p class="credits">@god — the top nod</p>
+<p class="credits">@X @elonmusk @worlds @blakeidle @suno @claude @chatGPT @muse @facebook @instagram @tiktok @others_tbd and everyone who helped bring it together</p>
+<p class="note">Heart: Font Awesome Free (CC BY 4.0), drawn inline. Scope: local: earth galaxy: mas</p></div></section>
+</main>
+<footer><div class="wrap">TechJelly, Co. Forever free. Shared power for all. No tracking: this page makes no network calls of its own.</div></footer>
+<script>
+(function(){
+"use strict";
+var REFS=[{"t":"techjelly.com","u":"https://techjelly.com/","f":true,"s":"The current TechJelly home: Landscape-Pattern Theory, the Intelligence Leverage Framework, the 18-category Pattern Index, the strain dial and the six-view sample data."},{"t":"God's Kingdom","u":"https://hub.blakeidle.com/gods-kingdom/","f":true,"s":"Blake Idle's hub page in the teal, soft gray and light blue theme this page shares."},{"t":"Gift economy","u":"https://en.wikipedia.org/wiki/Gift_economy","f":true,"s":"Encyclopedia entry on economies where goods and services are given without an explicit agreement for immediate or future reward."},{"t":"Pattern recognition","u":"https://en.wikipedia.org/wiki/Pattern_recognition","f":true,"s":"Encyclopedia entry on the automated recognition of patterns and regularities in data."},{"t":"performance.now()","u":"https://developer.mozilla.org/en-US/docs/Web/API/Performance/now","f":false,"s":"Summary: performance.now() returns a high-resolution timestamp in milliseconds, measured from the page's time origin. Browsers coarsen its precision to protect privacy, so the smallest step depends on the browser and on whether the page is cross-origin isolated."},{"t":"requestAnimationFrame()","u":"https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame","f":false,"s":"Summary: requestAnimationFrame() asks the browser to call a function before the next repaint, usually matching the display's refresh rate. This page uses it to redraw the live counter every frame."},{"t":"High Resolution Time","u":"https://www.w3.org/TR/hr-time-3/","f":false,"s":"Summary: the W3C standard that defines the time origin and the high-resolution clock behind performance.now(), including the rules for coarsening timer precision."},{"t":"Navigation Timing Level 2","u":"https://www.w3.org/TR/navigation-timing-2/","f":false,"s":"Summary: the W3C standard behind the page-load timings shown under Timing: DNS lookup, first byte, DOM content loaded, load event and bytes transferred."},{"t":"Font Awesome Free License","u":"https://fontawesome.com/license/free","f":false,"s":"Summary: Font Awesome Free icons are licensed CC BY 4.0, free to use with attribution. The icons on this page are drawn inline from that free set."}];
+var IDS=["theory","signal","sparks","intent","strain","timing","source","thanks"];
+var NAMES={"theory":"Theory","signal":"Signal","sparks":"Sparks","intent":"Intent","strain":"Strain","timing":"Timing","source":"Source","thanks":"Thanks"};
+var $=function(id){return document.getElementById(id);};
+function ms(x,d){return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})+" ms";}
+// grain: smallest nonzero step of performance.now()
+var grain=Infinity,a=performance.now(),i,b;
+for(i=0;i<200000&&grain>0.0005;i++){b=performance.now();if(b>a){if(b-a<grain)grain=b-a;a=b;}}
+var dec=grain<0.001?4:grain<0.01?3:grain<0.1?3:3;
+$("v-grain").textContent=grain===Infinity?"n/a":(grain<0.1?(grain*1000).toFixed(1)+" µs":ms(grain,3));
+// navigation timing
+function navTimes(){
+ var n=performance.getEntriesByType("navigation")[0];
+ var p=performance.getEntriesByType("paint").filter(function(e){return e.name==="first-contentful-paint";})[0];
+ if(n){
+  $("v-names").textContent=ms(n.domainLookupEnd-n.domainLookupStart,1);
+  $("v-first").textContent=ms(n.responseStart-n.requestStart,1);
+  $("v-ready").textContent=ms(n.domContentLoadedEventEnd,1);
+  $("v-final").textContent=n.loadEventEnd>0?ms(n.loadEventEnd,1):"waiting";
+  $("v-bytes").textContent=(n.transferSize||0).toLocaleString("en-US")+" B";
+ } else {["names","first","ready","final","bytes"].forEach(function(k){$("v-"+k).textContent="n/a";});}
+ if(p){$("v-paint").textContent=ms(p.startTime,1);$("strainPaint").textContent=ms(p.startTime,1);} else {$("v-paint").textContent="n/a";$("strainPaint").textContent="n/a";}
+}
+navTimes();
+window.addEventListener("load",function(){setTimeout(navTimes,0);});
+// sparks by proximity, memory only
+var acc={};IDS.forEach(function(k){acc[k]=0;});
+var pt=null,els=IDS.map(function(k){return $(k);});
+function setPt(x,y){pt={x:x,y:y};}
+document.addEventListener("pointermove",function(e){setPt(e.clientX,e.clientY);},{passive:true});
+document.addEventListener("pointerdown",function(e){setPt(e.clientX,e.clientY);},{passive:true});
+document.addEventListener("touchstart",function(e){var t=e.touches[0];if(t)setPt(t.clientX,t.clientY);},{passive:true});
+document.addEventListener("touchmove",function(e){var t=e.touches[0];if(t)setPt(t.clientX,t.clientY);},{passive:true});
+document.addEventListener("touchend",function(e){if(!e.touches.length)pt=null;},{passive:true});
+document.documentElement.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")pt=null;});
+$("zero").addEventListener("click",function(){IDS.forEach(function(k){acc[k]=0;});drawSparks();});
+function drawSparks(){
+ var nums={},den=0;
+ IDS.forEach(function(k){nums[k]=Math.round(acc[k]/100);den+=nums[k];});
+ var lead=null;
+ IDS.forEach(function(k){
+  var pct=den?nums[k]/den*100:0;
+  $("f-"+k).style.width=pct.toFixed(1)+"%";
+  $("n-"+k).textContent=pct.toFixed(1)+"% ("+nums[k]+"/"+den+")";
+  if(den&&(!lead||nums[k]>nums[lead]))lead=k;
+ });
+ $("barLead").textContent=lead?NAMES[lead]+" "+(nums[lead]/den*100).toFixed(1)+"%":"none yet";
+}
+// frame loop
+var last=performance.now(),deltas=[],tick=0;
+function frame(now){
+ var dt=now-last;last=now;
+ if(dt>0&&dt<1000){deltas.push(dt);if(deltas.length>60)deltas.shift();}
+ if(pt&&document.visibilityState==="visible"&&dt<250){
+  for(var j=0;j<els.length;j++){
+   var r=els[j].getBoundingClientRect();
+   var dx=Math.max(r.left-pt.x,0,pt.x-r.right),dy=Math.max(r.top-pt.y,0,pt.y-r.bottom);
+   var d=Math.sqrt(dx*dx+dy*dy)/120;
+   acc[IDS[j]]+=dt/(1+d*d);
+  }
+ }
+ var t=performance.now();
+ $("bigDwell").firstChild.nodeValue=t.toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3});
+ $("barDwell").textContent=ms(t,3);
+ $("v-dwell").textContent=(t/1000).toFixed(3)+" s";
+ if(tick%60===0&&document.getElementById("v-paint").textContent==="n/a")navTimes();
+ if(++tick%6===0){
+  var avg=deltas.reduce(function(s,v){return s+v;},0)/(deltas.length||1);
+  $("v-frame").textContent=ms(avg,2);$("strainFrame").textContent=ms(avg,2);
+  $("v-pulse").textContent=(1000/avg).toFixed(1)+" fps";
+  drawSparks();
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+// in-frame reader, no pop-outs
+var frameEl=$("frame");
+document.querySelectorAll("[data-ref]").forEach(function(btn){btn.addEventListener("click",function(){
+ var r=REFS[+btn.getAttribute("data-ref")];
+ $("readerTitle").textContent=r.t;
+ if(r.f){frameEl.hidden=false;frameEl.src=r.u;$("readerMsg").textContent=r.u;}
+ else{frameEl.hidden=true;frameEl.removeAttribute("src");$("readerMsg").textContent=r.u+" does not allow being shown inside other pages. "+r.s;}
+ $("reader").scrollIntoView({block:"start"});
+});});
+$("done").addEventListener("click",function(){frameEl.hidden=true;frameEl.removeAttribute("src");$("readerTitle").textContent="Reader";$("readerMsg").textContent="Press Open on any reference to read it here.";});
+})();
+</script>
+</body></html>
