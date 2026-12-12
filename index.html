@@ -6,6 +6,7 @@
 <title>Hub</title>
 <meta name="description" content="Shared apps and concepts. Free to use.">
 <link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/share/terms.css">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
@@ -338,7 +339,7 @@ footer{border-top:2px solid var(--teal)}
  <p class="small-muted">Concept Impact map. Impact levels are judgment labels, not measured effects. Every concept and link keeps its confirmed or assumed label. Solid teal nodes are confirmed, hollow dashed nodes are assumed. Solid lines are confirmed links, dashed lines are assumed links. The five Pearson correlations are an example, not proof.</p>
  <p><a class="btn btn-teal" href="/beta/"><i class="fa-solid fa-diagram-project"></i> Open the Concept Impact map</a></p>
 
- <h3 class="h5 mt-4">Data-backed correlations</h3>
+ <h3 class="h5 mt-4">Data-backed <button type="button" class="term" data-term="correlation">correlations</button></h3>
  <div class="table-responsive">
   <table class="table tbl">
    <thead><tr><th>Pair</th><th>r</th><th>n</th><th>Method</th></tr></thead>
@@ -437,6 +438,13 @@ footer{border-top:2px solid var(--teal)}
   </div>
   <div class="col-md-6">
    <div class="cardx">
+    <div class="lbl mb-1">Cross share</div>
+    <p class="mb-1"><a href="/flow/">hub.blakeidle.com/flow/</a></p>
+    <p class="small-muted mb-0">Definitions on hover, a chat that stays in the browser, a ledger of one line per action, and a diagram of which hub pages link to each other.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
     <div class="lbl mb-1">Files by subject</div>
     <p class="mb-1"><a href="/files/">hub.blakeidle.com/files/</a></p>
     <p class="small-muted mb-0">Counts and sizes of Downloads and Desktop files by subject. No file names.</p>
@@ -529,10 +537,11 @@ footer{border-top:2px solid var(--teal)}
   <p class="lbl mb-2">Contributors</p>
   <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
   <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
-  <p class="small-muted mb-0">Updated 11 Dec 2026. <a href="/act-react/">Act–React</a> · <a href="/levels/">One spark, every name</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/collabs/">Collabs</a></p>
+  <p class="small-muted mb-0">Updated 12 Dec 2026. <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/">One spark, every name</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/collabs/">Collabs</a></p>
  </div>
 </footer>
 
+<script src="/share/terms.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 (function(){

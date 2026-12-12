@@ -1,0 +1,116 @@
+body.flow {
+  --one-semibold: 600;
+  --one-bold: 700;
+  --one-hero: 900;
+  --dock: calc(18rem + var(--gutter));
+}
+
+.flow-board {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--gutter) calc(var(--dock) + var(--space-2));
+}
+.flow-copy {
+  width: min(100%, var(--measure));
+  min-height: 0;
+}
+.flow-copy h1 { font-weight: 900; }
+.flow-copy .lede { margin-top: var(--space-1); }
+.flow-copy .note { margin-top: var(--space-1); font-style: italic; }
+.flow-map {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(100%, 52rem);
+}
+.flow-map svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  font-family: "ONE", sans-serif;
+}
+
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.ledger li {
+  display: block;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.ledger time {
+  color: var(--muted);
+  font-style: italic;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  margin-right: var(--space-1);
+}
+.ledger span { overflow-wrap: anywhere; }
+
+body.flow .shell-chat {
+  top: auto;
+  bottom: var(--gutter);
+  transform: translateX(-50%);
+  width: min(28rem, calc(100% - (2 * var(--gutter))));
+  height: auto;
+  max-height: min(18rem, 48vh);
+  overflow: hidden;
+}
+#chat-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--space-1);
+  overflow: hidden;
+}
+.dock-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-height: var(--bar);
+}
+.dock-bar p { font-weight: 600; }
+.dock-bar button {
+  min-height: var(--bar);
+  min-width: var(--bar);
+  padding: 0 var(--space-2);
+}
+body.flow .shell-chat.is-shut {
+  max-height: none;
+}
+body.flow .shell-chat.is-shut #chat-body { display: none; }
+body.flow .shell-chat-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+}
+body.flow .shell-chat-row { flex: none; }
+#chat-note { flex: none; margin: 0; }
+body.flow.chat-shut { --dock: 4.25rem; }
+
+@media (max-width: 1023px) {
+  body.flow .shell-chat {
+    width: calc(100% - (2 * var(--gutter)));
+    height: auto;
+    max-height: min(18rem, 48vh);
+  }
+}
+@media (max-height: 640px) {
+  body.flow.chat-shut { --dock: 4.25rem; }
+  body.flow:not(.chat-shut) { --dock: calc(min(16rem, 46vh) + var(--gutter)); }
+  body.flow .shell-chat { max-height: min(16rem, 46vh); }
+  body.flow .shell-chat.is-shut { max-height: none; }
+}

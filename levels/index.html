@@ -8,7 +8,7 @@
 <meta name="description" content="One spark per person. One shared energy of love and R.E.S.P.E.C.T. 4evr(t). #levels">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%233B82F6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../shell.css">
-<!-- Self-contained page. The spark and the chat run in this tab only. Nothing is sent, stored, or loaded from elsewhere. -->
+<!-- The spark and the chat run in this tab only. Name, date, and time are not stored or sent. Definitions are read from a file on this same site. -->
 <style>
 .glyph-wrap { width: 4.5rem; height: 4.5rem; border: 1px solid var(--line); display: grid; place-items: center; background: var(--bg); }
 .glyph-wrap svg { width: 4rem; height: 4rem; }
@@ -99,6 +99,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
 /* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
 *, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
 </style>
+<link rel="stylesheet" href="/share/terms.css">
 </head>
 <body class="shell">
 <aside class="shell-side">
@@ -112,17 +113,17 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   <div class="shell-readouts" aria-label="Readouts">
     <div class="group g-spark" id="sparkLive" aria-live="polite">
       <div class="glyph-wrap"><svg id="glyph" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
-      <p class="datum"><span class="mark circle" aria-hidden="true"></span> <span class="lbl">spark</span> <b id="aNum">0000 0000 0000</b></p>
+      <p class="datum"><span class="mark circle" aria-hidden="true"></span> <span class="lbl"><button type="button" class="term" data-term="spark">spark</button></span> <b id="aNum">0000 0000 0000</b></p>
       <p class="datum"><span class="lbl">code</span> <b id="aCode">waiting</b></p>
       <p class="note" id="aNote">Your spark appears here.</p>
     </div>
     <div class="group g-level">
-      <p class="datum"><span class="mark diamond" aria-hidden="true"></span> <span class="lbl">level</span> <b id="aLvl">1 · Q1</b></p>
-      <p class="datum"><span class="lbl">gate</span> <b id="aGate">0.120</b></p>
+      <p class="datum"><span class="mark diamond" aria-hidden="true"></span> <span class="lbl"><button type="button" class="term" data-term="level">level</button></span> <b id="aLvl">1 · Q1</b></p>
+      <p class="datum"><span class="lbl"><button type="button" class="term" data-term="gate">gate</button></span> <b id="aGate">0.120</b></p>
       <p class="datum"><span class="lbl">step</span> <b id="aStep">0.020</b></p>
     </div>
     <div class="group g-mean">
-      <p class="datum"><span class="mark triangle" aria-hidden="true"></span> <span class="lbl">harmonic</span> <b id="aHm">0.328</b></p>
+      <p class="datum"><span class="mark triangle" aria-hidden="true"></span> <span class="lbl"><button type="button" class="term" data-term="harmonic-mean">harmonic</button></span> <b id="aHm">0.328</b></p>
       <p class="datum"><span class="lbl">average</span> <b id="aAm">0.524</b></p>
       <p class="datum"><span class="lbl">weakest</span> <b id="aWeak">0.12</b></p>
     </div>
@@ -145,7 +146,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
       <div class="shell-north">
         <p class="kicker">One spark · every name</p>
         <h1 id="spark-title"><span class="mark circle" aria-hidden="true"></span> Each of us gets one spark.</h1>
-        <p class="lede">Your full name, your date of birth and your time of birth make one spark, yours alone, with endless opportunities. Every spark joins one shared energy of love and R.E.S.P.E.C.T. 4evr(t), different at each level of the learning curve. The same three answers always make the same spark, and no two sets of answers make the same one.</p>
+        <p class="lede">Your full name, your date of birth and your time of birth make one <button type="button" class="term" data-term="spark">spark</button>, yours alone, with endless opportunities. Every spark joins one shared energy of love and <button type="button" class="term" data-term="respect">R.E.S.P.E.C.T.</button> 4evr(t), different at each <button type="button" class="term" data-term="level">level</button> of the learning curve. The same three answers always make the same spark, and no two sets of answers make the same one.</p>
       </div>
       <div class="shell-south">
         <p class="privacy">Everything you type stays in this browser tab. Your name, date and time are never sent anywhere and never stored. Close the tab and they are gone.</p>
@@ -155,7 +156,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
     <section class="shell-panel" id="levels" aria-labelledby="levels-title">
       <div class="shell-north">
         <h2 id="levels-title"><span class="mark diamond" aria-hidden="true"></span> A ladder for every learning curve</h2>
-        <p class="lede">Everyone enters at the gate: 0.12. Each quarter, Q1 to Q4, the bar steps up, aimed at the weakest link. The size of each step is whatever is best for the hive, best for all first. The step is an example. Say level 3 in the center, or pick a quarter.</p>
+        <p class="lede">Everyone enters at the <button type="button" class="term" data-term="gate">gate</button>: 0.12. Each <button type="button" class="term" data-term="quarter">quarter</button>, Q1 to Q4, the bar steps up, aimed at the weakest link. The size of each step is whatever is best for the hive, best for all first. The step is an example. Say level 3 in the center, or pick a quarter.</p>
       </div>
       <div class="shell-west">
         <div class="step">
@@ -170,7 +171,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
 
     <section class="shell-panel" id="meter" aria-labelledby="meter-title">
       <div class="shell-north">
-        <h2 id="meter-title"><span class="mark triangle" aria-hidden="true"></span> The harmonic mean</h2>
+        <h2 id="meter-title"><span class="mark triangle" aria-hidden="true"></span> The <button type="button" class="term" data-term="harmonic-mean">harmonic mean</button></h2>
         <p class="lede">The harmonic mean listens to the weakest link. Lift the lowest spark and the shared energy rises the most.</p>
       </div>
       <div class="shell-west">
@@ -224,6 +225,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
   <span class="flbl">Related sites and collaboration</span>
   <ul>
+    <li><a href="/flow/">Cross share</a></li>
     <li><a href="https://techjelly.com/">techjelly.com</a></li>
     <li><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="fnote">root not serving; this hub is the live home</span></li>
     <li><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="fnote">Axon Stewardship, LLC — page being rebuilt</span></li>
@@ -243,7 +245,7 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
 (function () {
   "use strict";
   /* Spark math, the ladder, the readouts, and the chat run only in this tab.
-     Nothing is sent, stored, or loaded from the network. */
+     Name, date, and time are not stored or sent. */
   var $ = function (i) { return document.getElementById(i); };
 
   function cyrb53(str, seed) {
@@ -651,5 +653,6 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
   go(start);
 })();
 </script>
+<script src="/share/terms.js"></script>
 </body>
 </html>
