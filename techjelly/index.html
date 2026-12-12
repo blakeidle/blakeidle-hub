@@ -6,7 +6,7 @@
 <title>TechJelly — theory in practice</title>
 <meta name="description" content="TechJelly, one page: Landscape-Pattern Theory and the sparks economy, shown with live measured data. Forever free, no tracking.">
 <style>
-:root{--bg:#fafbfc;--card:#e9edf2;--line:#b7c5e1;--mist:#d5e3e3;--ink:#0a0f1f;--text:#33404e;--mute:#65758b;--cyan:#00809a;--teal:#0e7c7b;--sky:#86bdd3;--pad:8px}
+:root{--bg:#fafbfc;--card:#f1f4f7;--slate:#5a6673;--egg:#f0ead6;--line:#b7c5e1;--mist:#d5e3e3;--ink:#0a0f1f;--text:#33404e;--mute:#65758b;--cyan:#00809a;--teal:#0e7c7b;--sky:#86bdd3;--pad:8px}
 @media(min-width:576px){:root{--pad:12px}}@media(min-width:768px){:root{--pad:16px}}@media(min-width:992px){:root{--pad:20px}}@media(min-width:1200px){:root{--pad:24px}}
 *{box-sizing:border-box;margin:0;padding:0}
 *,*::before,*::after{font-weight:400!important;font-synthesis:none}
@@ -15,9 +15,10 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-shadow:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
 .i{width:1em;height:1em;vertical-align:-.125em;fill:currentColor;color:var(--text);flex:none}
-.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.bar{position:sticky;top:0;z-index:5;background:var(--slate);color:var(--egg);font-family:"Avenir Next","Avenir","Nunito Sans",system-ui,sans-serif}
+.bar,.bar *{font-weight:600!important;color:var(--egg)}
 .bar .wrap{display:flex;gap:var(--pad);align-items:center;justify-content:space-between;height:40px;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bar .em{color:var(--sky)}.bar .i{color:var(--sky)}
+.bar .em{color:var(--egg)}
 header{padding:var(--pad) 0}
 .god{font-size:14px;color:var(--mute);padding-bottom:var(--pad)}
 h1{color:var(--ink);font-weight:400;font-size:clamp(28px,6vw,44px);line-height:1.15}
@@ -51,7 +52,7 @@ dl.key dt{color:var(--teal)}dl.key dd{color:var(--text)}
 .row .t{height:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .row .f{height:100%;width:0;background:var(--teal)}
 .row .n{text-align:right;white-space:nowrap;color:var(--ink)}
-.btn{font:inherit;font-size:15px;display:inline-flex;gap:8px;align-items:center;justify-content:center;width:88px;height:40px;background:var(--ink);color:var(--bg);border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn{font:inherit;font-size:15px;display:inline-flex;gap:8px;align-items:center;justify-content:center;width:88px;height:40px;background:var(--slate);color:var(--egg);border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
 .heart{color:var(--teal)}
 .btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .refs{display:grid;gap:var(--pad);grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
