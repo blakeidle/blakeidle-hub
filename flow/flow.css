@@ -2,7 +2,7 @@ body.flow {
   --one-semibold: 600;
   --one-bold: 700;
   --one-hero: 900;
-  --dock: 15rem;
+  --dock: calc(18rem + var(--gutter));
 }
 
 .flow-board {
@@ -62,10 +62,20 @@ body.flow .shell-chat {
   transform: translateX(-50%);
   width: min(28rem, calc(100% - (2 * var(--gutter))));
   height: auto;
-  max-height: min(14rem, 40vh);
+  max-height: min(18rem, 48vh);
+  overflow: hidden;
+}
+#chat-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--space-1);
+  overflow: hidden;
 }
 .dock-bar {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-1);
@@ -81,20 +91,26 @@ body.flow .shell-chat.is-shut {
   max-height: none;
 }
 body.flow .shell-chat.is-shut #chat-body { display: none; }
-body.flow .shell-chat-log { max-height: 4.5rem; }
-#chat-note { margin: 0 0 var(--space-1); }
+body.flow .shell-chat-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+}
+body.flow .shell-chat-row { flex: none; }
+#chat-note { flex: none; margin: 0; }
 body.flow.chat-shut { --dock: 4.25rem; }
 
 @media (max-width: 1023px) {
   body.flow .shell-chat {
     width: calc(100% - (2 * var(--gutter)));
     height: auto;
-    max-height: min(12rem, 36vh);
+    max-height: min(18rem, 48vh);
   }
 }
 @media (max-height: 640px) {
   body.flow.chat-shut { --dock: 4.25rem; }
-  body.flow:not(.chat-shut) { --dock: 11rem; }
-  body.flow .shell-chat { max-height: min(10rem, 34vh); }
+  body.flow:not(.chat-shut) { --dock: calc(min(16rem, 46vh) + var(--gutter)); }
+  body.flow .shell-chat { max-height: min(16rem, 46vh); }
   body.flow .shell-chat.is-shut { max-height: none; }
 }

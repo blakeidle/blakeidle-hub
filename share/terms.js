@@ -84,6 +84,17 @@
     hide();
   });
   window.addEventListener("resize", hide);
+  window.addEventListener("scroll", function () {
+    if (pop.hidden || !anchor) return;
+    if (!pinned || !anchor.isConnected) {
+      hide();
+      return;
+    }
+    var r = anchor.getBoundingClientRect();
+    var gone = r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth;
+    if (gone) hide();
+    else place();
+  }, true);
 
   window.hubGlossary = fetch("/glossary/glossary.json", { credentials: "same-origin" })
     .then(function (res) {

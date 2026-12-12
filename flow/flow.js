@@ -67,12 +67,12 @@
     if (mini) mini.textContent = list.length + (list.length === 1 ? " line" : " lines");
   }
 
-  function addLine(text) {
+  function addLine(text, focusId) {
     var list = readLedger();
     list.unshift({ t: new Date().toISOString(), line: text });
     var kept = writeLedger(list);
     renderLedger(readLedger());
-    draw();
+    draw(focusId);
     if (!kept) {
       var warn = document.createElement("p");
       warn.className = "note";
@@ -186,22 +186,25 @@
   }
 
   function addShape(parent, node) {
+    var shape;
     if (node.shape === "diamond") {
-      parent.appendChild(svg("polygon", { points: diamond(node.x, node.y, 11), fill: node.color }));
+      shape = svg("polygon", { points: diamond(node.x, node.y, 11), fill: node.color });
     } else if (node.shape === "triangle") {
-      parent.appendChild(svg("polygon", { points: triangle(node.x, node.y, 12), fill: node.color }));
+      shape = svg("polygon", { points: triangle(node.x, node.y, 12), fill: node.color });
     } else {
-      parent.appendChild(svg("circle", { cx: node.x, cy: node.y, r: 10, fill: node.color }));
+      shape = svg("circle", { cx: node.x, cy: node.y, r: 10, fill: node.color });
     }
+    shape.setAttribute("aria-hidden", "true");
+    parent.appendChild(shape);
   }
 
-  function draw() {
+  function draw(focusId) {
     if (!graph.nodes.length) return;
     layout();
     var list = readLedger();
     var root = svg("svg", {
       viewBox: "0 0 640 430",
-      role: "img",
+      role: "group",
       "aria-label": "Hub pages and the links between them"
     });
     var title = svg("title", {});
@@ -212,13 +215,15 @@
       var a = nodeById(edge.from);
       var b = nodeById(edge.to);
       if (!a || !b) return;
-      root.appendChild(svg("line", {
+      var stroke = svg("line", {
         x1: a.x, y1: a.y, x2: b.x, y2: b.y,
         stroke: dashed ? "#E69F00" : "#3e5168",
         "stroke-width": dashed ? "2" : "1.5",
         "stroke-dasharray": dashed ? "5 4" : "0",
         fill: "none"
-      }));
+      });
+      stroke.setAttribute("aria-hidden", "true");
+      root.appendChild(stroke);
     }
 
     graph.edges.forEach(function (edge) { line(edge, false); });
@@ -226,6 +231,7 @@
 
     graph.nodes.forEach(function (node) {
       var g = svg("g", { tabindex: "0", role: "button" });
+      g.setAttribute("data-node", node.id);
       g.setAttribute("aria-label", node.label + ". " + (node.note || ""));
       addShape(g, node);
       var text = svg("text", {
@@ -238,20 +244,24 @@
         "font-weight": node.id === "hub" ? "700" : "600"
       });
       text.textContent = node.label;
+      text.setAttribute("aria-hidden", "true");
       if (node.id === "hub") {
-        g.appendChild(svg("rect", {
+        var plate = svg("rect", {
           x: node.x - 24,
           y: node.y + 14,
           width: 48,
           height: 16,
           fill: "#e8eef6"
-        }));
+        });
+        plate.setAttribute("aria-hidden", "true");
+        g.appendChild(plate);
       }
       g.appendChild(text);
       var hit = svg("circle", { cx: node.x, cy: node.y, r: 22, fill: "transparent" });
+      hit.setAttribute("aria-hidden", "true");
       g.appendChild(hit);
       function openNode() {
-        addLine("Node: " + node.label + (node.path ? " " + node.path : ""));
+        addLine("Node: " + node.label + (node.path ? " " + node.path : ""), node.id);
       }
       g.addEventListener("click", openNode);
       g.addEventListener("keydown", function (e) {
@@ -265,6 +275,9 @@
 
     mapEl.textContent = "";
     mapEl.appendChild(root);
+    if (!focusId) return;
+    var again = root.querySelector('[data-node="' + focusId + '"]');
+    if (again) again.focus();
   }
 
   form.addEventListener("submit", onSend);
