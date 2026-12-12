@@ -1046,6 +1046,45 @@
     }
    ],
    "id": "p73"
+  },
+  {
+   "theme": "prayer",
+   "tradition": "tao",
+   "ref": "Tao Te Ching 62:4",
+   "versions": [
+    {
+     "translation": "legge",
+     "text": "Why was it that the ancients prized this Tao so much? Was it not because it could be got by seeking for it, and the guilty could escape (from the stain of their guilt) by it? This is the reason why all under heaven consider it the most valuable thing.",
+     "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt"
+    }
+   ],
+   "id": "p74"
+  },
+  {
+   "theme": "justice",
+   "tradition": "gita",
+   "ref": "Bhagavad Gita, Chapter IX (\"Rajavidyarajaguhyayog\")",
+   "versions": [
+    {
+     "translation": "arnold",
+     "text": "I am alike for all! I know not hate,\nI know not favour! What is made is Mine!\nBut them that worship Me with love, I love;\nThey are in Me, and I in them!",
+     "url": "https://www.gutenberg.org/cache/epub/2388/pg2388.txt"
+    }
+   ],
+   "id": "p75"
+  },
+  {
+   "theme": "mercy",
+   "tradition": "gita",
+   "ref": "Bhagavad Gita, Chapter XVI",
+   "versions": [
+    {
+     "translation": "arnold",
+     "text": "And equanimity, and charity\nWhich spieth no man's faults; and tenderness\nTowards all that suffer; a contented heart,\nFluttered by no desires; a bearing mild,\nModest, and grave, with manhood nobly mixed,\nWith patience, fortitude, and purity;\nAn unrevengeful spirit, never given\nTo rate itself too high",
+     "url": "https://www.gutenberg.org/cache/epub/2388/pg2388.txt"
+    }
+   ],
+   "id": "p76"
   }
  ]
 }

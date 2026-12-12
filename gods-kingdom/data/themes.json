@@ -51,9 +51,7 @@
     "fa-dove"
    ],
    "plain": "Forgive. Answer harm with kindness.",
-   "toFill": {
-    "gita": "To fill. The Gita passage on compassion is shown under Love of neighbor."
-   }
+   "toFill": {}
   },
   {
    "id": "charity",
@@ -98,8 +96,7 @@
    ],
    "plain": "Turn to God in quiet. The texts say God is near.",
    "toFill": {
-    "dhammapada": "To fill. The Dhammapada teaches meditation and mindfulness rather than prayer to a God.",
-    "tao": "To fill. No clear prayer passage has been chosen from the Tao Te Ching yet."
+    "dhammapada": "To fill. The Dhammapada teaches meditation and mindfulness rather than prayer to a God."
    }
   },
   {
@@ -110,9 +107,7 @@
     "fa-scale-balanced"
    ],
    "plain": "Be fair. Do what is right for everyone.",
-   "toFill": {
-    "gita": "To fill. No clear parallel has been chosen from the Gita yet."
-   }
+   "toFill": {}
   },
   {
    "id": "light",
