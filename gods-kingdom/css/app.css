@@ -143,3 +143,52 @@ details.tr-info summary{font-weight:700;cursor:pointer}
 @media print{.toolbar,.app-tabs,.step-nav,.btn-speak{display:none!important}}
 
 html[data-contrast="1"] .trad-badge,html[data-contrast="1"] .col-card header>span,html[data-contrast="1"] .map-table thead th{color:#fff!important}
+/* PROPOSAL for hub.blakeidle.com/gods-kingdom/css/app.css - not applied.
+   Append after the existing rules. Colors only + gradient/shadow/padding fixes. No content text changes. */
+:root{
+  --gk-teal:#0E7C7B;        /* primary: measured from hub.blakeidle.com --teal */
+  --gk-teal-deep:#0a6564;   /* measured from hub hover */
+  --gk-gray:#e9edf2;        /* secondary soft gray: measured from hub */
+  --gk-gray-soft:#f6f7f9;   /* measured from hub */
+  --gk-card:#F1F6F6;        /* measured from hub --card */
+  --gk-rule:#D5E3E3;        /* measured from hub --rule */
+  --gk-blue:#86BDD3;        /* tertiary light TechJelly blue: from the established Pages palette, NOT measured from the old logo */
+  --gk-blue-soft:#dbe7f3;   /* measured from hub */
+  --gk-blue-line:#b2c4d8;   /* measured from hub */
+  --gk-blue-deep:#3F6FA3;   /* established Pages palette, for links/icons that need contrast */
+  --gk-ink:#33404e;         /* overlay/body text, flat, regular weight */
+
+  --ub-bg:var(--gk-gray-soft); --ub-surface:#ffffff; --ub-text:var(--gk-ink); --ub-muted:#4B5868;
+  --ub-border:var(--gk-blue-line); --ub-accent:var(--gk-teal); --ub-accent-text:#ffffff;
+  --ub-link:var(--gk-blue-deep); --ub-soft:var(--gk-gray); --ub-focus:var(--gk-blue-deep);
+  --ub-ok:var(--gk-teal-deep); --ub-fill:#4B5868;
+}
+.app-header,.app-footer{background:var(--gk-card)}
+.brand-mark{background:var(--gk-teal);color:#ffffff}
+.intro,.quote{background:var(--gk-blue-soft)}
+.app-tab[aria-selected="true"]{background:var(--gk-gray-soft)}
+.picture-card{background:var(--gk-blue-soft);color:var(--gk-ink)}   /* replaces the 3-color gradient */
+.btn-big:hover:not(:disabled){background:var(--gk-teal-deep);filter:none}
+.col-card.focus-hit{box-shadow:none;outline:3px solid var(--gk-blue-deep)}  /* no shadow */
+
+/* responsive cell padding 8/12/16/20/24px at 576/768/992/1200 */
+:root{--gk-pad:8px}
+@media (min-width:576px){:root{--gk-pad:12px}}
+@media (min-width:768px){:root{--gk-pad:16px}}
+@media (min-width:992px){:root{--gk-pad:20px}}
+@media (min-width:1200px){:root{--gk-pad:24px}}
+.ub-card,.step-card,.lesson-tile,.intro,.quote,.slot,.verse-dialog .dlg-body,
+.map-table th,.map-table td{padding:var(--gk-pad)}
+
+/* High contrast mode stays as it is (kept for accessibility). */
+
+/* One-word, same-length labels: equal tiles, consistent spacing, no wrapping on phones and tablets */
+.lesson-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--gk-pad)}
+.lesson-grid>[role="listitem"]{display:flex}
+.lesson-tile{width:100%;height:100%;padding:var(--gk-pad);gap:var(--gk-pad)}
+.lesson-tile>span,.app-tab>span,.btn-tool>span{white-space:nowrap}
+.app-tabs{grid-template-columns:repeat(4,1fr);gap:var(--gk-pad)}
+.app-tab{padding:var(--gk-pad)}
+.toolbar{gap:var(--gk-pad)}
+.btn-tool{padding:var(--gk-pad) calc(var(--gk-pad) * 1.5);white-space:nowrap}
+@media (min-width:768px){.app-tabs{gap:var(--gk-pad)}}

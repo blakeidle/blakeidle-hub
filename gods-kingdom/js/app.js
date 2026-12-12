@@ -2,6 +2,7 @@
    One static app. Data: data/*.json (canonical) or js/data.js (embedded copy, used when opened as a local file). */
 (function () {
   'use strict';
+  var TILE_WORD = { creation: 'Origin', neighbor: 'Fellow', golden: 'Golden', mercy: 'Pardon', charity: 'Giving', humility: 'Humble', peace: 'Accord', prayer: 'Prayer', justice: 'Equity', light: 'Beacon' }; /* one-word, 6-letter tile labels; full names kept in aria-label/title */
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -122,7 +123,7 @@
         '<h2 class="page-title" tabindex="-1"><i class="fa-solid fa-eye" aria-hidden="true"></i> Learn by seeing</h2>' +
         '<p class="lead-s fs-5">Pick a lesson. Each one is a big picture, a few plain words, and then the real words from each tradition, one at a time. Go at your own pace. There is no wrong place to start.</p>' +
         '<div class="lesson-grid" role="list">' + DATA.themes.map(function (t, i) {
-          return '<div role="listitem"><button type="button" class="lesson-tile w-100" data-act="lesson" data-id="' + t.id + '"><span class="num">Lesson ' + (i + 1) + '</span><i class="fa-solid ' + t.icon + '" aria-hidden="true"></i><span>' + esc(t.title) + '</span></button></div>';
+          return '<div role="listitem"><button type="button" class="lesson-tile w-100" data-act="lesson" data-id="' + t.id + '" aria-label="' + esc(t.title) + '" title="' + esc(t.title) + '"><span class="num">Lesson ' + (i + 1) + '</span><i class="fa-solid ' + t.icon + '" aria-hidden="true"></i><span>' + esc(TILE_WORD[t.id] || t.title) + '</span></button></div>';
         }).join('') + '</div>' +
         '<p class="mt-4 small text-body-secondary"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Every lesson has a Read aloud button that speaks the words for you.</p>';
       return;
