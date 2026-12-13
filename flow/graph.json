@@ -9,7 +9,8 @@
     {"id": "files", "label": "Files", "shape": "circle", "color": "#3B82F6", "path": "/files/", "note": "Counts and sizes by subject."},
     {"id": "collabs", "label": "Collabs", "shape": "diamond", "color": "#8B63C9", "path": "/collabs/", "note": "Credits page."},
     {"id": "techjelly", "label": "TechJelly", "shape": "circle", "color": "#E69F00", "path": "/techjelly/", "note": "The home page links to techjelly.com. This site also has a page at /techjelly/."},
-    {"id": "flow", "label": "Cross share", "shape": "diamond", "color": "#8B63C9", "path": "/flow/", "note": "This page."}
+    {"id": "flow", "label": "Cross share", "shape": "diamond", "color": "#8B63C9", "path": "/flow/", "note": "This page."},
+    {"id": "sparkshare", "label": "Spark share", "shape": "circle", "color": "#3B82F6", "path": "/beta/spark-share/", "note": "One spark split by closeness, as a concept illustration."}
   ],
   "edges": [
     {"from": "hub", "to": "levels", "source": "index.html", "href": "/levels/", "note": "Home links to /levels/"},
@@ -25,6 +26,10 @@
     {"from": "act", "to": "beta", "source": "act-react/index.html", "href": "/beta/", "note": "Act-React links to /beta/"},
     {"from": "act", "to": "levels", "source": "act-react/index.html", "href": "/levels/", "note": "Act-React links to /levels/"},
     {"from": "beta", "to": "hub", "source": "beta/index.html", "href": "/", "note": "Concept Impact links to /"},
+    {"from": "hub", "to": "sparkshare", "source": "index.html", "href": "/beta/spark-share/", "note": "Home links to the spark share picture"},
+    {"from": "beta", "to": "sparkshare", "source": "beta/index.html", "href": "/beta/spark-share/", "note": "Concept Impact links to the spark share picture"},
+    {"from": "sparkshare", "to": "hub", "source": "beta/spark-share/index.html", "href": "/", "note": "Spark share links back to the hub"},
+    {"from": "sparkshare", "to": "beta", "source": "beta/spark-share/index.html", "href": "/beta/", "note": "Spark share links to Concept Impact"},
     {"from": "music", "to": "hub", "source": "music/index.html", "href": "../", "note": "Music links back to the hub"},
     {"from": "files", "to": "hub", "source": "files/index.html", "href": "../", "note": "Files links back to the hub"},
     {"from": "levels", "to": "hub", "source": "levels/index.html", "href": "https://hub.blakeidle.com/", "note": "Levels footer links to the hub host"},
