@@ -688,7 +688,7 @@ footer li{margin:.25rem 0}
       rest += 1;
       paint(states[rest], null, 1);
       announce(rest, null);
-      if (playing && !pauseAfter && rest < RINGS) timerId = setTimeout(function () { beginHop(false); }, 1600);
+      if (playing && !pauseAfter && rest < RINGS) timerId = setTimeout(function () { if (playing) beginHop(false); }, 1600);
       else playing = false;
       syncButtons();
       return;
@@ -714,7 +714,7 @@ footer li{margin:.25rem 0}
     rafId = 0;
     paint(states[rest], null, 1);
     announce(rest, null);
-    if (playing && !pauseAfter && rest < RINGS) timerId = setTimeout(function () { beginHop(false); }, 650);
+    if (playing && !pauseAfter && rest < RINGS) timerId = setTimeout(function () { if (playing) beginHop(false); }, 650);
     else playing = false;
     syncButtons();
   }
@@ -722,6 +722,8 @@ footer li{margin:.25rem 0}
   playBtn.addEventListener("click", function () {
     if (playing || anim) {
       playing = false;
+      clearTimeout(timerId);
+      timerId = 0;
       if (anim) anim.pauseAfter = true;
       syncButtons();
       return;
