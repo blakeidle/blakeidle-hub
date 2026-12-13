@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A concept illustration of one spark splitting by closeness and spiraling outward. The shares always add up to 1. A thought, not an established fact.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>How one spark is shared · Concept Impact</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{
+  --bg:#fafbfc;
+  --card:#f4f7fb;
+  --teal:#0E7C7B;
+  --deep:#0a6564;
+  --blue:#3F6FA3;
+  --line:#5d87b0;
+  --track:#e4eef6;
+  --ink:#0a6564;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--blue);
+  font:400 1.05rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{font-weight:400 !important;text-shadow:none !important}
+a{color:var(--deep)}
+a:hover{text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid var(--deep);
+  outline-offset:2px;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1rem 2.5rem}
+.topbar{
+  position:sticky;top:0;z-index:2;
+  display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;
+  padding:.75rem 0;
+  background:var(--bg);
+  border-bottom:2px solid var(--teal);
+}
+.topbar a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.topbar [aria-current="page"]{color:var(--blue)}
+.kicker{
+  margin:1.1rem 0 .35rem;
+  color:var(--teal);
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+h1,h2{color:var(--ink);line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(1.7rem,4vw,2.35rem);letter-spacing:-.02em}
+h2{font-size:1.15rem;margin-top:0}
+.banner{
+  margin:0 0 1rem;
+  padding:.75rem .9rem;
+  background:#e7f0fa;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--deep);
+}
+.layout{
+  display:grid;gap:1rem;
+  grid-template-areas:"stage" "controls" "story" "now" "hold";
+}
+.stage{grid-area:stage}
+.story{grid-area:story}
+.now{grid-area:now}
+.controls{grid-area:controls}
+.hold{grid-area:hold}
+.stage,.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:3px solid var(--teal);
+  border-radius:8px;
+  padding:.85rem;
+  min-width:0;
+}
+.stage{margin:0}
+.stage svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:6px}
+.caption{margin:.65rem 0 0;color:var(--blue)}
+.story p,.now p,.hold p{margin:.5rem 0}
+.story p:first-of-type{margin-top:0}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+button{
+  width:100%;
+  min-height:44px;
+  padding:.5rem .8rem;
+  border-radius:6px;
+  border:1px solid var(--teal);
+  background:#fff;
+  color:var(--deep);
+  font:inherit;
+  cursor:pointer;
+}
+button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.primary:hover,button.primary:focus-visible{background:var(--deep);border-color:var(--deep)}
+button:hover{background:#e7f3f3}
+button[disabled]{background:#e7eef3;color:#3d4a57;border-color:#6a8eae;cursor:not-allowed}
+.status{min-height:1.5em;margin:.7rem 0 0;color:var(--deep)}
+.pieces{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.35rem}
+.pieces li{
+  display:flex;justify-content:space-between;gap:.75rem;
+  padding:.45rem .6rem;
+  background:var(--bg);
+  border:1px solid #6a8eae;
+  border-radius:6px;
+  color:var(--deep);
+}
+.pieces .amt{font-variant-numeric:tabular-nums;color:var(--blue)}
+.tally{display:grid;gap:.45rem;margin:.4rem 0 .6rem}
+.row{display:grid;grid-template-columns:6.4rem 1fr 4.2rem;gap:.5rem;align-items:center}
+.row .name{color:var(--deep)}
+.row.on .name{color:var(--ink)}
+.track{height:18px;background:var(--track);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.track > span{display:block;height:100%;background:var(--teal);width:0}
+.row .num{font-variant-numeric:tabular-nums;text-align:right;color:var(--blue)}
+.sumline{color:var(--deep);font-variant-numeric:tabular-nums}
+.sr{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+details{margin-top:.8rem}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--deep)}
+footer{
+  margin-top:1.5rem;
+  padding-top:1.1rem;
+  border-top:2px solid var(--teal);
+  color:var(--blue);
+}
+footer p,footer li{color:var(--blue)}
+footer .lbl{
+  margin:1rem 0 .3rem;
+  color:var(--teal);
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:.25rem 0}
+@media (min-width:900px){
+  .layout{
+    grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);
+    grid-template-areas:
+      "stage story"
+      "stage controls"
+      "stage now"
+      "stage hold";
+    align-items:start;
+  }
+  .stage{position:sticky;top:4.2rem}
+}
+@media (max-width:700px){
+  #fig .labs{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #fig .flow,#fig .dots{display:none}
+}
+@media (forced-colors:active){
+  button,.stage,.panel,.banner{border:1px solid ButtonText}
+}
+</style>
+<style id="rules-fix">
+/* Regular weight, no text shadows, flat fills, matching the other hub pages. */
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topbar" aria-label="Hub">
+ <a href="/">Hub</a>
+ <a href="/beta/">Concept Impact</a>
+ <span aria-current="page">Spark share</span>
+</nav>
+
+<p class="kicker">Beta · concept illustration</p>
+<h1>How one spark is shared</h1>
+<p class="banner">This is a picture of an idea we are exploring. It is about our thoughts and possibilities. It is not an established fact.</p>
+
+<div class="layout">
+ <figure class="stage">
+  <svg id="fig" viewBox="-380 -380 760 760" role="img" aria-labelledby="figTitle figDesc">
+   <title id="figTitle">One spark splitting and spiraling outward</title>
+   <desc id="figDesc">A single spark starts at the center. It splits into smaller shares. Closer points receive more. The shares move outward in a spiral until every ring holds part of the original spark. The shares add up to 1.</desc>
+   <g id="guides"></g>
+   <g id="arms"></g>
+   <g id="flows" class="flow"></g>
+   <g id="dots" class="dots"></g>
+   <g id="nodes"></g>
+   <g id="labs" class="labs"></g>
+  </svg>
+  <p class="caption">The center is the start. Each circle out from it is the next ring. A thicker line carries a larger share. The picture stays on this page.</p>
+ </figure>
+
+ <section class="panel story" aria-labelledby="plain">
+  <h2 id="plain">In plain words</h2>
+  <p>One spark starts in the center. That spark is the whole thing, so its number is 1.</p>
+  <p>It splits. A part stays put. The rest is a residual, the piece left to pass on. The residual moves out to nearby points. Nothing new is made, and nothing is thrown away.</p>
+  <p>From the center, the six nearby points are the same distance away, so they share the residual equally.</p>
+  <p>After that, distance matters. A closer point receives a larger share. A farther point receives a smaller share. Each point keeps a part and passes the rest on again.</p>
+  <p>The larger shares turn the same way, so the flow spirals upward and outward, ring by ring, until it has reached the whole picture.</p>
+  <p>The tally is how much of the original spark each ring holds. Add the rings and you get 1.</p>
+ </section>
+
+ <section class="panel now" aria-labelledby="stephead">
+  <h2 id="stephead">This step</h2>
+  <p id="status" class="status" role="status">The whole spark is in the center.</p>
+  <ul class="pieces" id="pieces"></ul>
+ </section>
+
+ <div class="panel controls" role="group" aria-label="Playback">
+  <button type="button" id="replay">Replay</button>
+  <button type="button" id="step">Step</button>
+  <button type="button" class="primary" id="play" aria-pressed="false">Play</button>
+ </div>
+
+ <section class="panel hold" aria-labelledby="tallyhead">
+  <h2 id="tallyhead">How much each ring holds</h2>
+  <div class="tally" id="tally"></div>
+  <p class="sumline" id="sumline" aria-live="polite"></p>
+  <p id="live" class="sr"></p>
+  <details>
+   <summary>How the shares are chosen</summary>
+   <p>Each point that passes a residual looks at the points on the next ring. A nearer point gets a larger part. A farther point gets a smaller part. The parts are pieces of the original spark. They are counted so they add up, with nothing left over and nothing added. The outer ring keeps what it receives, because there is no further ring.</p>
+  </details>
+ </section>
+</div>
+
+<footer>
+ <p>Free to use. The picture runs in this browser. Nothing is stored or sent.</p>
+ <p class="lbl">Related sites and collaboration</p>
+ <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+ <ul>
+  <li><a href="https://techjelly.com/">techjelly.com</a></li>
+  <li><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span>root not serving; this hub is the live home</span></li>
+  <li><a href="https://axonstewardship.com/">axonstewardship.com</a> <span>Axon Stewardship, LLC — page being rebuilt</span></li>
+  <li><a href="https://axonolgy.com/">axonolgy.com</a> <span>Launching soon</span></li>
+  <li>g2busa.com <span>not available right now</span></li>
+ </ul>
+ <p class="lbl">Collaboration on X</p>
+ <p><a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p>
+ <p class="lbl">Contributors</p>
+ <p>Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all. It's a we, not a me.</p>
+ <p>Shared work for learning and education, and a shared vision of a free economy.</p>
+ <p><a href="/">Hub</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/beta/spark-share/">Spark share</a></p>
+</footer>
+</div>
+<noscript><p>This picture runs in the browser. Turn on JavaScript to see the spark move. Nothing is downloaded from anywhere else.</p></noscript>
+<script>
+(function () {
+  "use strict";
+  var ARMS = 6;
+  var RINGS = 4;
+  var SPIN = 24 * Math.PI / 180;
+  var GAP = 78;
+  var PASS_NUM = 70;
+  var PASS_DEN = 100;
+  var UNIT = 1000000;
+  var NS = "http://www.w3.org/2000/svg";
+  var NAMES = ["Center", "Ring 1", "Ring 2", "Ring 3", "Outer ring"];
+  var RANKS = ["Closer point", "Next point", "Farther point", "Farthest point"];
+  var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function idOf(ring, arm) { return 1 + (ring - 1) * ARMS + arm; }
+  function angle(arm, ring) {
+    return -Math.PI / 2 + arm * (2 * Math.PI / ARMS) - (RINGS - ring) * SPIN;
+  }
+  function xy(arm, ring) {
+    var a = angle(arm, ring);
+    return { x: Math.cos(a) * ring * GAP, y: Math.sin(a) * ring * GAP, a: a };
+  }
+
+  var pos = [{ x: 0, y: 0, a: -Math.PI / 2, ring: 0, arm: -1 }];
+  var ring, arm;
+  for (ring = 1; ring <= RINGS; ring++) {
+    for (arm = 0; arm < ARMS; arm++) {
+      var p = xy(arm, ring);
+      p.ring = ring;
+      p.arm = arm;
+      pos.push(p);
+    }
+  }
+
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+  function weightsFrom(armIndex, ringIndex) {
+    var src = xy(armIndex, ringIndex);
+    var list = [];
+    var t;
+    for (t = 0; t < ARMS; t++) {
+      var q = xy(t, ringIndex + 1);
+      var d = dist(src, q);
+      var scale = 1.15 * GAP;
+      var qn = d / scale;
+      list.push({ arm: t, d: d, w: 1 / (1 + qn * qn) });
+    }
+    return list;
+  }
+  function splitInt(send, weights) {
+    var sumW = 0;
+    var i;
+    for (i = 0; i < weights.length; i++) sumW += weights[i];
+    var raw = weights.map(function (w) { return send * w / sumW; });
+    var floors = raw.map(function (v) { return Math.floor(v + 1e-9); });
+    var used = floors.reduce(function (a, b) { return a + b; }, 0);
+    var rem = send - used;
+    var order = raw.map(function (v, idx) { return { i: idx, f: v - floors[idx] }; });
+    order.sort(function (a, b) { return b.f - a.f || a.i - b.i; });
+    for (i = 0; i < rem; i++) floors[order[i].i] += 1;
+    return floors;
+  }
+
+  var states = [];
+  var hops = [];
+  var amt = pos.map(function () { return 0; });
+  amt[0] = UNIT;
+  states.push(amt.slice());
+
+  function passFrom(hold) {
+    var keep = Math.floor(hold * (PASS_DEN - PASS_NUM) / PASS_DEN);
+    return { keep: keep, send: hold - keep };
+  }
+
+  for (ring = 0; ring < RINGS; ring++) {
+    var next = amt.slice();
+    var edges = [];
+    if (ring === 0) {
+      var parts0 = passFrom(amt[0]);
+      next[0] = parts0.keep;
+      var equalW = [];
+      var ei;
+      for (ei = 0; ei < ARMS; ei++) equalW.push(1);
+      var bits = splitInt(parts0.send, equalW);
+      for (arm = 0; arm < ARMS; arm++) {
+        next[idOf(1, arm)] += bits[arm];
+        edges.push({ from: 0, to: idOf(1, arm), amount: bits[arm] });
+      }
+    } else {
+      for (arm = 0; arm < ARMS; arm++) {
+        var srcId = idOf(ring, arm);
+        var parts = passFrom(amt[srcId]);
+        next[srcId] = next[srcId] - amt[srcId] + parts.keep;
+        var ws = weightsFrom(arm, ring);
+        ws.sort(function (a, b) { return a.d - b.d; });
+        ws = ws.slice(0, 3);
+        var bitsR = splitInt(parts.send, ws.map(function (item) { return item.w; }));
+        var tArm;
+        for (tArm = 0; tArm < ws.length; tArm++) {
+          next[idOf(ring + 1, ws[tArm].arm)] += bitsR[tArm];
+          edges.push({ from: srcId, to: idOf(ring + 1, ws[tArm].arm), amount: bitsR[tArm] });
+        }
+      }
+    }
+    amt = next;
+    states.push(amt.slice());
+    hops.push(edges);
+  }
+
+  function curve(a, b, bend) {
+    var mx = (a.x + b.x) / 2;
+    var my = (a.y + b.y) / 2;
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    var len = Math.hypot(dx, dy) || 1;
+    var px = -dy / len;
+    var py = dx / len;
+    var bow = Math.min(34, len * 0.13) * (bend == null ? 1 : bend);
+    return "M " + a.x + " " + a.y + " Q " + (mx + px * bow) + " " + (my + py * bow) + " " + b.x + " " + b.y;
+  }
+
+  function el(name, attrs) {
+    var node = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    return node;
+  }
+
+  var guides = document.getElementById("guides");
+  var armG = document.getElementById("arms");
+  var flowG = document.getElementById("flows");
+  var dotG = document.getElementById("dots");
+  var nodeG = document.getElementById("nodes");
+  var labG = document.getElementById("labs");
+
+  for (ring = 1; ring <= RINGS; ring++) {
+    guides.appendChild(el("circle", {
+      cx: 0, cy: 0, r: ring * GAP,
+      fill: "none", stroke: "#5d87b0", "stroke-width": 1.25
+    }));
+  }
+  for (arm = 0; arm < ARMS; arm++) {
+    var d = curve(pos[0], pos[idOf(1, arm)]);
+    for (ring = 2; ring <= RINGS; ring++) {
+      var seg = curve(pos[idOf(ring - 1, arm)], pos[idOf(ring, arm)]);
+      d += " " + seg.replace(/^M\s+\S+\s+\S+\s+/, "");
+    }
+    armG.appendChild(el("path", {
+      d: d, fill: "none", stroke: "#5d87b0", "stroke-width": 2
+    }));
+  }
+
+  var nodeEls = [];
+  var labEls = [];
+  pos.forEach(function (p, index) {
+    var c = el("circle", {
+      cx: p.x, cy: p.y, r: index === 0 ? 22 : 13,
+      fill: "#fafbfc", stroke: "#5d87b0", "stroke-width": 2
+    });
+    var title = el("title", {});
+    title.textContent = NAMES[p.ring];
+    c.appendChild(title);
+    nodeG.appendChild(c);
+    nodeEls.push(c);
+    var outward = index === 0 ? { x: 0, y: 36 } : { x: Math.cos(p.a) * 28, y: Math.sin(p.a) * 28 };
+    var text = el("text", {
+      x: p.x + outward.x,
+      y: p.y + outward.y,
+      "text-anchor": "middle",
+      "dominant-baseline": "middle",
+      fill: "#0a6564",
+      "font-size": index === 0 ? 16 : 14,
+      "font-family": "system-ui, sans-serif"
+    });
+    labG.appendChild(text);
+    labEls.push(text);
+  });
+
+  var flowEls = hops.map(function (edges) {
+    var byFrom = {};
+    edges.forEach(function (edge) {
+      var key = String(edge.from);
+      (byFrom[key] = byFrom[key] || []).push(edge);
+    });
+    Object.keys(byFrom).forEach(function (key) {
+      var group = byFrom[key].slice().sort(function (a, b) { return b.amount - a.amount; });
+      var top = group[0].amount || 1;
+      group.forEach(function (edge, index) {
+        var nearTop = edge.amount * 100 >= top * 98;
+        edge.bend = index === 0 || nearTop ? 1 : 0.35;
+        edge.draw = index < 2 || nearTop;
+      });
+    });
+    return edges.map(function (edge) {
+      if (!edge.draw) return edge;
+      var path = el("path", {
+        d: curve(pos[edge.from], pos[edge.to], edge.bend),
+        fill: "none",
+        stroke: "#0E7C7B",
+        "stroke-width": 2,
+        "stroke-linecap": "round"
+      });
+      path.style.display = "none";
+      flowG.appendChild(path);
+      var dot = el("circle", { r: 4, fill: "#0a6564", stroke: "#fafbfc", "stroke-width": 2 });
+      dot.style.display = "none";
+      dotG.appendChild(dot);
+      edge.path = path;
+      edge.dot = dot;
+      return edge;
+    });
+  });
+
+  var tally = document.getElementById("tally");
+  var rows = NAMES.map(function (name) {
+    var row = document.createElement("div");
+    row.className = "row";
+    var nameEl = document.createElement("span");
+    nameEl.className = "name";
+    nameEl.textContent = name;
+    var track = document.createElement("div");
+    track.className = "track";
+    var bar = document.createElement("span");
+    track.appendChild(bar);
+    var num = document.createElement("span");
+    num.className = "num";
+    row.appendChild(nameEl);
+    row.appendChild(track);
+    row.appendChild(num);
+    tally.appendChild(row);
+    return { row: row, bar: bar, num: num };
+  });
+
+  var statusEl = document.getElementById("status");
+  var piecesEl = document.getElementById("pieces");
+  var sumEl = document.getElementById("sumline");
+  var liveEl = document.getElementById("live");
+  var playBtn = document.getElementById("play");
+  var stepBtn = document.getElementById("step");
+  var replayBtn = document.getElementById("replay");
+  var figDesc = document.getElementById("figDesc");
+
+  function asInts(vals) {
+    var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+    var scaled = vals.map(function (v) { return sum ? v * UNIT / sum : 0; });
+    var floors = scaled.map(function (v) { return Math.floor(v + 1e-8); });
+    var used = floors.reduce(function (a, b) { return a + b; }, 0);
+    var rem = UNIT - used;
+    var order = scaled.map(function (v, i) { return { i: i, f: v - floors[i] }; });
+    order.sort(function (a, b) { return b.f - a.f || a.i - b.i; });
+    var k;
+    for (k = 0; k < rem; k++) floors[order[k].i] += 1;
+    return floors;
+  }
+  function thousandths(ints) {
+    var total = ints.reduce(function (a, b) { return a + b; }, 0);
+    var raw = ints.map(function (v) { return total ? v * 1000 / total : 0; });
+    var floors = raw.map(function (v) { return Math.floor(v + 1e-9); });
+    var used = floors.reduce(function (a, b) { return a + b; }, 0);
+    var rem = 1000 - used;
+    var order = raw.map(function (v, i) { return { i: i, f: v - floors[i] }; });
+    order.sort(function (a, b) { return b.f - a.f || a.i - b.i; });
+    var k;
+    for (k = 0; k < rem; k++) floors[order[k].i] += 1;
+    return floors;
+  }
+  function fmt(m) { return (m / 1000).toFixed(3); }
+  function ringTotals(nodeInts) {
+    var rings = [nodeInts[0]];
+    var r, a, s;
+    for (r = 1; r <= RINGS; r++) {
+      s = 0;
+      for (a = 0; a < ARMS; a++) s += nodeInts[idOf(r, a)];
+      rings.push(s);
+    }
+    return rings;
+  }
+  function lerp(a, b, t) {
+    return a.map(function (v, i) { return v + (b[i] - v) * t; });
+  }
+  function mix(from, to, t) {
+    function hex(s, i) { return parseInt(s.slice(i, i + 2), 16); }
+    function ch(i) { return Math.round(hex(from, i) + (hex(to, i) - hex(from, i)) * t); }
+    return "rgb(" + ch(1) + "," + ch(3) + "," + ch(5) + ")";
+  }
+
+  var rest = 0;
+  var playing = false;
+  var anim = null;
+  var rafId = 0;
+  var timerId = 0;
+  var sumText = "";
+
+  function reduced() { return mq.matches; }
+  function stopMotion() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    clearTimeout(timerId);
+    timerId = 0;
+    anim = null;
+  }
+
+  function sampleSplit(hopIndex) {
+    var edges = hops[hopIndex].filter(function (edge) {
+      return hopIndex === 0 ? edge.from === 0 : edge.from === idOf(hopIndex, 0);
+    });
+    var ordered = edges.slice().sort(function (a, b) { return b.amount - a.amount; });
+    var hold = states[hopIndex][hopIndex === 0 ? 0 : idOf(hopIndex, 0)];
+    var send = ordered.reduce(function (s, edge) { return s + edge.amount; }, 0);
+    var keep = hold - send;
+    var equal = ordered.every(function (edge) { return Math.abs(edge.amount - ordered[0].amount) <= 2; });
+    return { keep: keep, send: send, hold: hold, parts: ordered, equal: equal };
+  }
+
+  function fillPieces(hopIndex) {
+    piecesEl.textContent = "";
+    if (hopIndex < 0 || hopIndex >= hops.length) return;
+    var sample = sampleSplit(hopIndex);
+    var parts = [sample.keep].concat(sample.parts.map(function (edge) { return edge.amount; }));
+    var shown = sparkBits(parts);
+    addPiece(sample.equal ? "Stays in the center" : "Stays at this point", shown[0]);
+    if (sample.equal) {
+      addPiece("Each nearby point", shown[1]);
+      return;
+    }
+    sample.parts.forEach(function (edge, index) {
+      addPiece(RANKS[index] || "Point", shown[index + 1]);
+    });
+  }
+  function addPiece(labelText, mills) {
+    var line = document.createElement("li");
+    var label = document.createElement("span");
+    label.textContent = labelText;
+    var num = document.createElement("span");
+    num.className = "amt";
+    num.textContent = fmt(mills);
+    line.appendChild(label);
+    line.appendChild(num);
+    piecesEl.appendChild(line);
+  }
+  function sparkBits(ints) {
+    var raw = ints.map(function (v) { return v / 1000; });
+    var floors = raw.map(function (v) { return Math.floor(v + 1e-9); });
+    var target = Math.round(ints.reduce(function (a, b) { return a + b; }, 0) / 1000);
+    var used = floors.reduce(function (a, b) { return a + b; }, 0);
+    var rem = target - used;
+    var order = raw.map(function (v, i) { return { i: i, f: v - floors[i] }; });
+    order.sort(function (a, b) { return b.f - a.f || a.i - b.i; });
+    var k;
+    for (k = 0; k < rem; k++) floors[order[k].i] += 1;
+    return floors;
+  }
+
+  function statusFor(restIndex, hopIndex) {
+    if (hopIndex != null && hopIndex >= 0) {
+      if (hopIndex === 0) return "The spark is splitting. A part stays in the center. The rest moves to the six nearby points, in equal shares, because they are the same distance away.";
+      return "Each point keeps a part and passes the rest outward. A closer point receives a larger share. A farther point receives a smaller share. The numbers below are one point's pieces of the original spark.";
+    }
+    if (restIndex <= 0) return "The whole spark is in the center. Its number is 1. Press Play or Step to pass it outward.";
+    if (restIndex >= RINGS) return "The spark has reached the whole picture. Every ring holds part of the original spark. Nothing was created or lost.";
+    return NAMES[restIndex] + " is holding the share that just arrived. Earlier rings still hold what they kept.";
+  }
+
+  function paint(amounts, hopIndex, travel) {
+    var ints = asInts(amounts);
+    var max = 1;
+    ints.forEach(function (v) { if (v > max) max = v; });
+    ints.forEach(function (v, index) {
+      var t = v <= 0 ? 0 : 0.28 + 0.72 * Math.sqrt(v / max);
+      var circle = nodeEls[index];
+      circle.setAttribute("fill", v <= 0 ? "#fafbfc" : mix("#d7efef", "#0E7C7B", t));
+      circle.setAttribute("stroke", v <= 0 ? "#5d87b0" : "#0a6564");
+      var mills = thousandths([v, UNIT - v]);
+      labEls[index].textContent = mills[0] >= 1 ? fmt(mills[0]) : "";
+    });
+    flowEls.forEach(function (edges) {
+      edges.forEach(function (edge) {
+        if (!edge.path) return;
+        edge.path.style.display = "none";
+        edge.dot.style.display = "none";
+      });
+    });
+    if (hopIndex != null && hops[hopIndex] && !reduced()) {
+      var maxEdge = 1;
+      hops[hopIndex].forEach(function (edge) { if (edge.path && edge.amount > maxEdge) maxEdge = edge.amount; });
+      hops[hopIndex].forEach(function (edge) {
+        if (!edge.path) return;
+        edge.path.style.display = "";
+        var frac = edge.amount / maxEdge;
+        edge.path.setAttribute("stroke", frac > 0.72 ? "#0a6564" : "#0E7C7B");
+        edge.path.setAttribute("stroke-width", (1.35 + 10 * frac).toFixed(2));
+        edge.dot.style.display = "";
+        edge.dot.setAttribute("r", (3 + 3.2 * edge.amount / maxEdge).toFixed(2));
+        var len = edge.path.getTotalLength();
+        var point = edge.path.getPointAtLength(Math.max(0, Math.min(len, len * travel)));
+        edge.dot.setAttribute("cx", point.x);
+        edge.dot.setAttribute("cy", point.y);
+      });
+    }
+    var rings = ringTotals(ints);
+    var shown = thousandths(rings);
+    var active = hopIndex != null ? hopIndex : rest;
+    shown.forEach(function (m, index) {
+      rows[index].num.textContent = fmt(m);
+      rows[index].bar.style.width = (m / 10) + "%";
+      rows[index].row.classList.toggle("on", index === active || index === active + 1);
+    });
+    tally.setAttribute("data-sum", String(shown.reduce(function (a, b) { return a + b; }, 0)));
+    sumText = shown.map(fmt).join(" + ") + " = 1.000";
+    sumEl.textContent = sumText;
+  }
+
+  function announce(restIndex, hopIndex) {
+    var text = statusFor(restIndex, hopIndex);
+    if (reduced()) text += " Motion is reduced, so each step appears at once.";
+    statusEl.textContent = text;
+    figDesc.textContent = text + " " + sumText;
+    liveEl.textContent = text + " Ring shares: " + sumText + ".";
+    fillPieces(hopIndex != null ? hopIndex : (restIndex > 0 ? restIndex - 1 : 0));
+  }
+
+  function syncButtons() {
+    var busy = !!(playing || anim);
+    playBtn.textContent = busy ? "Pause" : "Play";
+    playBtn.setAttribute("aria-pressed", busy ? "true" : "false");
+    stepBtn.disabled = rest >= RINGS && !anim;
+  }
+
+  function beginHop(pauseAfter) {
+    clearTimeout(timerId);
+    timerId = 0;
+    if (rest >= RINGS) {
+      playing = false;
+      syncButtons();
+      return;
+    }
+    if (reduced()) {
+      rest += 1;
+      paint(states[rest], null, 1);
+      announce(rest, null);
+      if (playing && !pauseAfter && rest < RINGS) timerId = setTimeout(function () { beginHop(false); }, 1600);
+      else playing = false;
+      syncButtons();
+      return;
+    }
+    anim = { from: rest, to: rest + 1, t0: performance.now(), dur: 1900, pauseAfter: !!pauseAfter };
+    announce(rest, rest);
+    rafId = requestAnimationFrame(tick);
+    syncButtons();
+  }
+
+  function tick(now) {
+    if (!anim) return;
+    var p = Math.min(1, (now - anim.t0) / anim.dur);
+    var e = p * p * (3 - 2 * p);
+    paint(lerp(states[anim.from], states[anim.to], e), anim.from, e);
+    if (p < 1) {
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+    rest = anim.to;
+    var pauseAfter = anim.pauseAfter;
+    anim = null;
+    rafId = 0;
+    paint(states[rest], null, 1);
+    announce(rest, null);
+    if (playing && !pauseAfter && rest < RINGS) timerId = setTimeout(function () { beginHop(false); }, 650);
+    else playing = false;
+    syncButtons();
+  }
+
+  playBtn.addEventListener("click", function () {
+    if (playing || anim) {
+      playing = false;
+      if (anim) anim.pauseAfter = true;
+      syncButtons();
+      return;
+    }
+    if (rest >= RINGS) {
+      stopMotion();
+      rest = 0;
+      paint(states[0], null, 1);
+      announce(0, null);
+    }
+    playing = true;
+    beginHop(false);
+  });
+  stepBtn.addEventListener("click", function () {
+    playing = false;
+    if (anim) {
+      var to = anim.to;
+      stopMotion();
+      rest = to;
+      paint(states[rest], null, 1);
+      announce(rest, null);
+      syncButtons();
+      return;
+    }
+    beginHop(true);
+  });
+  replayBtn.addEventListener("click", function () {
+    stopMotion();
+    rest = 0;
+    playing = true;
+    paint(states[0], null, 1);
+    announce(0, null);
+    beginHop(false);
+  });
+  mq.addEventListener("change", function () {
+    if (!reduced() || !anim) return;
+    var to = anim.to;
+    stopMotion();
+    rest = to;
+    playing = false;
+    paint(states[rest], null, 1);
+    announce(rest, null);
+    syncButtons();
+  });
+
+  var params = new URLSearchParams(location.search);
+  var at = parseInt(params.get("at") || "", 10);
+  var mid = params.get("mid") === "1";
+  if (at >= 0 && at <= RINGS) {
+    if (mid && at > 0) {
+      rest = at;
+      paint(lerp(states[at - 1], states[at], 0.62), at - 1, 0.62);
+      announce(at - 1, at - 1);
+    } else {
+      rest = at;
+      paint(states[at], null, 1);
+      announce(at, null);
+    }
+    syncButtons();
+  } else {
+    paint(states[0], null, 1);
+    announce(0, null);
+    syncButtons();
+    if (!reduced()) {
+      playing = true;
+      syncButtons();
+      timerId = setTimeout(function () { if (playing) beginHop(false); }, 500);
+    }
+  }
+
+  window.__spark = {
+    unit: UNIT,
+    states: states,
+    sum: function (list) { return list.reduce(function (a, b) { return a + b; }, 0); },
+    rings: function (list) { return thousandths(ringTotals(list)); }
+  };
+})();
+</script>
+</body>
+</html>

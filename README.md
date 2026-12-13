@@ -3,7 +3,7 @@
 Static site for https://hub.blakeidle.com: shared public apps and concepts in one place. Credit is equal. Blake is a contributor, not the owner.
 
 - `index.html` is the hub home (Live beta, apps, pages being restored, TechJelly summary, shared footer).
-- `beta/` is the Concept Impact map (`index.html` and `concepts.json`).
+- `beta/` is the Concept Impact map (`index.html` and `concepts.json`) and the spark-share illustration (`spark-share/`).
 - `levels/` is the spark page. It stays self-contained: the spark math runs in the browser and is not sent anywhere.
 - `gods-kingdom/` is God's Kingdom: Universal Bible & Visual Learning.
 - `music/` is the song correlation page.
