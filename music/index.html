@@ -58,6 +58,10 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
 @media (max-width:560px){h1{font-size:32px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none}}
 </style>
+<style id="rules-fix">
+/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
+*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+</style>
 </head>
 <body>
 <div class="wrap">

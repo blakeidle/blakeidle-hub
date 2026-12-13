@@ -1,0 +1,67 @@
+[
+  {
+    "id": "spark",
+    "term": "spark",
+    "definition": "On the levels page, a spark is the mark made from a full name, a date of birth, and a time of birth. The same three answers always make the same spark. Those answers stay in the browser."
+  },
+  {
+    "id": "gate",
+    "term": "gate",
+    "definition": "On the levels page, the gate is the starting value on the learning-curve ladder. The page states that everyone enters at 0.12."
+  },
+  {
+    "id": "harmonic-mean",
+    "term": "harmonic mean",
+    "definition": "A kind of average. On the levels page, the harmonic mean is described as listening to the weakest link: lifting the lowest value raises the shared figure the most."
+  },
+  {
+    "id": "level",
+    "term": "level",
+    "definition": "One step on the learning-curve ladder on the levels page. The page uses levels 1 through 6, and each level has four quarters."
+  },
+  {
+    "id": "quarter",
+    "term": "quarter",
+    "definition": "One of four parts of a level on the levels page, labeled Q1, Q2, Q3, and Q4."
+  },
+  {
+    "id": "respect",
+    "term": "R.E.S.P.E.C.T.",
+    "definition": "The seven words shown on the levels page: Reach, Empathy, Service, Patience, Equity, Care, and Trust."
+  },
+  {
+    "id": "hub",
+    "term": "hub",
+    "definition": "This site: one home page that links to the pages and apps kept here."
+  },
+  {
+    "id": "build-out",
+    "term": "build-out",
+    "definition": "A page or app listed on the hub."
+  },
+  {
+    "id": "artifact",
+    "term": "artifact",
+    "definition": "One line in the ledger on the cross-share page: a short note of something the page did, or something typed in the chat, with the time it happened."
+  },
+  {
+    "id": "ledger",
+    "term": "ledger",
+    "definition": "The list on the right of the cross-share page. Each line has a time and a note. The newest line is first. The list is kept in this browser only."
+  },
+  {
+    "id": "correlation",
+    "term": "correlation",
+    "definition": "On the cross-share page, a line between two hub sections when one page links to the other. The hub home also shows a table of Pearson correlations and labels those rows an example, not proof."
+  },
+  {
+    "id": "act-react",
+    "term": "Act-React",
+    "definition": "A page on this hub at /act-react/. It shows past, action, and reaction nodes and counts trial outcomes in the browser."
+  },
+  {
+    "id": "concept-impact",
+    "term": "Concept Impact",
+    "definition": "A page on this hub at /beta/. The hub home describes it as a map of concepts and links, and as Pearson correlations labeled an example, not proof."
+  }
+]

@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "ONE";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "ONE";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../fonts/InterVariable-Italic.woff2") format("woff2");
+}
+
+body.shell button.term,
+button.term {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #3B82F6;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-style: normal;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  min-height: 0;
+  min-width: 0;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+button.term:hover { border-bottom-color: #1c2836; }
+button.term:focus { outline: none; }
+button.term:focus-visible { outline: 2px solid #3B82F6; outline-offset: 2px; }
+
+.def-pop {
+  position: fixed;
+  z-index: 40;
+  width: min(18rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c5d2e2;
+  border-radius: 6px;
+  background: #f7fafc;
+  box-shadow: none;
+  color: #1c2836;
+  font-family: "ONE", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+}
+.def-pop b {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-family: "ONE", sans-serif;
+  font-weight: 700 !important;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.def-pop p {
+  margin: 0;
+  font-family: "ONE", sans-serif;
+  font-weight: 400 !important;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}

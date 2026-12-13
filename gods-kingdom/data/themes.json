@@ -10,9 +10,7 @@
     "fa-seedling"
    ],
    "plain": "Many traditions speak of one source behind everything that is.",
-   "toFill": {
-    "dhammapada": "The Dhammapada does not teach a creator. It is left as \"to fill\" rather than forced into this theme."
-   }
+   "toFill": {}
   },
   {
    "id": "neighbor",
@@ -36,11 +34,7 @@
     "fa-person"
    ],
    "plain": "Treat other people the way you want to be treated.",
-   "toFill": {
-    "tanakh": "The best-known Jewish form of this saying is in the Talmud (Shabbat 31a), which is not in this draft's text set. Leviticus 19:18 is shown under Love of neighbor.",
-    "quran": "No verse in this translation states it in plain reciprocal form, so it is left as \"to fill\". Related sayings of the Prophet are in Hadith, which is not in this draft.",
-    "tao": "To fill. Tao Te Ching 49 (answering good and not-good alike) is shown under Love of neighbor."
-   }
+   "toFill": {}
   },
   {
    "id": "mercy",
@@ -51,9 +45,7 @@
     "fa-dove"
    ],
    "plain": "Forgive. Answer harm with kindness.",
-   "toFill": {
-    "gita": "To fill. The Gita passage on compassion is shown under Love of neighbor."
-   }
+   "toFill": {}
   },
   {
    "id": "charity",
@@ -97,10 +89,7 @@
     "fa-cloud"
    ],
    "plain": "Turn to God in quiet. The texts say God is near.",
-   "toFill": {
-    "dhammapada": "To fill. The Dhammapada teaches meditation and mindfulness rather than prayer to a God.",
-    "tao": "To fill. No clear prayer passage has been chosen from the Tao Te Ching yet."
-   }
+   "toFill": {}
   },
   {
    "id": "justice",
@@ -110,9 +99,7 @@
     "fa-scale-balanced"
    ],
    "plain": "Be fair. Do what is right for everyone.",
-   "toFill": {
-    "gita": "To fill. No clear parallel has been chosen from the Gita yet."
-   }
+   "toFill": {}
   },
   {
    "id": "light",
