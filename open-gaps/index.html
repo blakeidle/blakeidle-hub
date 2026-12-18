@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open gaps — where we need help</title>
+<meta name="description" content="Have versus need on the live beta: six named package pieces the sources do not contain, plus what is verified so far.">
+<link rel="icon" href="/favicon.ico">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-top:58px}
+h1,h2,h3,h4{letter-spacing:-.01em;color:var(--ink)}
+h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
+section{scroll-margin-top:72px;padding:2rem 0}
+.lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
+.band .fa-solid,.band .fas,.btn-teal .fa-solid{color:#fff}
+.navbar{background:#fff;border-bottom:1px solid var(--rule)}
+.navbar .navbar-brand{color:var(--ink)}
+.navbar .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate)}
+.navbar .nav-link.active{color:var(--teal);border-bottom:2px solid var(--teal)}
+@media (max-width:767.98px){.navbar .nav-link.active{border-bottom:0;border-left:3px solid var(--teal);padding-left:.6rem}}
+.band{background:var(--navy);color:#fff}
+.band .lbl{color:#7fd6d4}
+.band h1,.band h2,.band h3{color:#fff}
+.cardx{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;height:100%}
+.cardx a{text-decoration:none}
+.cardx a:hover{text-decoration:underline}
+.btn-teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-teal:hover,.btn-teal:focus{background:#0a6564;border-color:#0a6564;color:#fff}
+.btn-outline-teal{border-color:var(--teal);color:var(--teal);background:#fff}
+.btn-outline-teal:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.stat{font-size:1.7rem;line-height:1}
+.mark{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;padding:.15rem .5rem;border-radius:3px}
+.mark.have{background:var(--teal);color:#fff;border:1px solid var(--teal)}
+.mark.need{background:#fff;color:var(--ink);border:1px dashed #5B6778}
+.tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);border-bottom:2px solid var(--teal)}
+.tbl td,.tbl th{overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+@media (max-width:767.98px){
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl thead{display:none}
+ .tbl tr{border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;margin-bottom:.75rem;padding:.4rem .6rem;background:var(--card)}
+ .tbl td{border:0;padding:.25rem 0}
+ .tbl td[data-label]::before{content:attr(data-label);display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+}
+.small-muted{color:var(--slate);font-size:.85rem}
+a{color:var(--teal)}
+footer{border-top:2px solid var(--teal)}
+*,*::before,*::after{font-weight:400;text-shadow:none}
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
+
+<nav class="navbar navbar-expand-md fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="#top"><i class="fa-solid fa-circle-question"></i> Open gaps</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="#have">Have</a></li>
+    <li class="nav-item"><a class="nav-link" href="#six">Six pieces</a></li>
+    <li class="nav-item"><a class="nav-link" href="#need">Need</a></li>
+    <li class="nav-item"><a class="nav-link" href="#score">Scorecard</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Concept Impact</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="container" id="top">
+
+<section>
+ <div class="band rounded p-4 mb-3">
+  <div class="lbl mb-2"><i class="fa-solid fa-link"></i> Live beta · have compared with need</div>
+  <h1 class="display-6 mb-3">Open gaps — where we need help</h1>
+  <p class="mb-2">This page lists what the live beta already has, and what the sources name but do not contain. Six package pieces stay named and empty. Gaps in the theory are deliberate. This page does not fill them in.</p>
+  <p class="mb-0">blakeidle.com forwards to this hub. Credit is equal. Blake is a contributor here, not the owner. It's a we, not a me.</p>
+ </div>
+ <div class="row g-3" id="stats">
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat" id="statConcepts">62</div><div class="small-muted">concepts recorded</div><div class="small-muted" id="statConceptsNote">44 confirmed, 18 assumed</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat" id="statLinks">77</div><div class="small-muted">links recorded</div><div class="small-muted" id="statLinksNote">42 confirmed, 35 assumed</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">5</div><div class="small-muted">numeric Pearson links</div><div class="small-muted">An example, not proof</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">6</div><div class="small-muted">package pieces not on file</div><div class="small-muted">Named only, not filled</div></div></div>
+ </div>
+</section>
+
+<section id="have">
+ <h2 class="sec">What we have</h2>
+ <p>These builds are on the hub now. Each one loaded on 17 Dec 2026. Everything listed here is free to use.</p>
+ <div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/">Hub home</a></h3><p class="small-muted mb-0">Live beta, apps, pages being restored, and the TechJelly summary, in one place.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/beta/">Concept Impact</a></h3><p class="small-muted mb-0">The map, 62 concepts, 77 links, filters, a two-track timeline, and a propose form. Proposals stay in the browser until a person confirms a source.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/beta/spark-share/">Spark share</a></h3><p class="small-muted mb-0">A concept illustration. One spark splits by closeness and spirals outward. The shares always add up to 1. A thought, not a measured result.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/levels/">One spark, every name</a></h3><p class="small-muted mb-0">A name, a date of birth, and a time of birth stay in the browser and always make the same spark.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/act-react/">Act–React</a></h3><p class="small-muted mb-0">A probability lab. Past, action, and reaction, with a live histogram against the theoretical odds. Draws stay in the browser.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/flow/">Cross share</a></h3><p class="small-muted mb-0">Definitions on hover, a local chat, a ledger, and a diagram of which hub pages link to each other.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/gods-kingdom/">God's Kingdom</a></h3><p class="small-muted mb-0">Sacred texts side by side. Every quote is a public-domain translation. Organized by Concepts.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/music/">Song correlation</a></h3><p class="small-muted mb-0">How the songs come together, and a sourced timeline of music made with computers.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/files/">Files by subject</a></h3><p class="small-muted mb-0">Counts and sizes of Downloads and Desktop files by subject. No file names.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/collabs/">Collabs</a></h3><p class="small-muted mb-0">Everyone who built this, listed with equal credit and no ranking.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/techjelly/">TechJelly page</a></h3><p class="small-muted mb-0">A hub page for Landscape-Pattern Theory and the sparks economy. The live TechJelly site is still techjelly.com.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/about/">About</a></h3><p class="small-muted mb-0">A shared recognition page. Contributors are named together, with equal credit.</p></div></div>
+ </div>
+ <h3 class="h5">Concept Impact features that already work</h3>
+ <div class="table-responsive">
+  <table class="table tbl">
+   <thead><tr><th>Piece</th><th>What is on the beta</th></tr></thead>
+   <tbody>
+    <tr><td data-label="Piece">Concept table</td><td data-label="What is on the beta">Filter by status, owner, impact, and search.</td></tr>
+    <tr><td data-label="Piece">Connection map</td><td data-label="What is on the beta">Nodes grouped by owner. Confirmed, assumed, and proposed marks stay visible.</td></tr>
+    <tr><td data-label="Piece">Two-track timeline</td><td data-label="What is on the beta">Recorded wording beside interpretation, with a fork mark where meaning is not confirmed.</td></tr>
+    <tr><td data-label="Piece">Data correlations</td><td data-label="What is on the beta">Five Pearson rows, each with a method and n. Labeled an example, not proof.</td></tr>
+    <tr><td data-label="Piece">Propose and export</td><td data-label="What is on the beta">Additions stay in this browser, marked proposed, unconfirmed, and can be exported as JSON.</td></tr>
+    <tr><td data-label="Piece">Cross-bot matrix</td><td data-label="What is on the beta">Structural links only. Display-only routing into the parsing hub is left out of the counts.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="six">
+ <h2 class="sec">Six pieces the sources name but do not contain</h2>
+ <p>Sparks listed these six package documents as open or missing on 15 Nov 2026. No file has been found for any of them. Each one is recorded as assumed. This page does not invent a definition, a diagram, or a score for them.</p>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Need · not on file</span><h3 class="h6 mt-2">Inventory Residual</h3><p class="small-muted mb-0">Named document. No file, definition, or measured data was supplied.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Need · not on file</span><h3 class="h6 mt-2">4-way Weakest-Link</h3><p class="small-muted mb-0">Named document. No file, definition, or measured data was supplied.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Need · not on file</span><h3 class="h6 mt-2">GNSS</h3><p class="small-muted mb-0">Named document. The abbreviation is not interpreted beyond the name Sparks used.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Need · not on file</span><h3 class="h6 mt-2">Aetas roadmap</h3><p class="small-muted mb-0">Named document. No file, definition, or measured data was supplied.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Need · not on file</span><h3 class="h6 mt-2">The 7 questions</h3><p class="small-muted mb-0">Named document. No file, definition, or measured data was supplied.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Need · not on file</span><h3 class="h6 mt-2">Filing rules</h3><p class="small-muted mb-0">Named document. No file, definition, or measured data was supplied.</p></div></div>
+ </div>
+ <p class="small-muted mt-3 mb-0">Eight Sparks items still have no links on the comparison fork: the six documents above, plus Exchange and Governance. Exchange and Governance were named as open or missing, with no definition.</p>
+</section>
+
+<section id="need">
+ <h2 class="sec">What we still need</h2>
+ <p>These items are recorded. The mechanism, file, or measurement is still open. Help here means a source a person can check, not a guessed fill.</p>
+ <div class="table-responsive mb-4">
+  <table class="table tbl">
+   <thead><tr><th>Item</th><th>What is recorded</th><th>What is still needed</th></tr></thead>
+   <tbody>
+    <tr><td data-label="Item">Real-time consensus / rule of one</td><td data-label="What is recorded">Named as open or missing. Actions said the group would define it once infrastructure exists.</td><td data-label="What is still needed">A group-defined rule, with a source.</td></tr>
+    <tr><td data-label="Item">Good-intent measurement</td><td data-label="What is recorded">Wording is confirmed as the reward-release gate.</td><td data-label="What is still needed">The mechanism is undefined.</td></tr>
+    <tr><td data-label="Item">Relative time</td><td data-label="What is recorded">Time relative to position, referenced to UTC by proximity to a measurable energy field.</td><td data-label="What is still needed">Which field anchors t. It is not modeled.</td></tr>
+    <tr><td data-label="Item">IQU, SQG, GT, Unity</td><td data-label="What is recorded">Named alongside Spark. No library file was found. The abbreviations are not interpreted.</td><td data-label="What is still needed">A file or a definition for each name.</td></tr>
+    <tr><td data-label="Item">Landscape-Pattern Theory</td><td data-label="What is recorded">The title is confirmed. Only page 1 of the card is on file.</td><td data-label="What is still needed">The rest of the write-up.</td></tr>
+    <tr><td data-label="Item">Build comparison visualization</td><td data-label="What is recorded">Requested. Boots said it was never built. No source file.</td><td data-label="What is still needed">The visualization itself, if it is still wanted.</td></tr>
+    <tr><td data-label="Item">Spark, APRT, Reactions, PERIOD, Connection Strength S</td><td data-label="What is recorded">Cards and maps are on the beta. Impact levels are judgment, not measured effects.</td><td data-label="What is still needed">Measured field data. The five Pearson rows do not prove Spark.</td></tr>
+    <tr><td data-label="Item">Proposed additions</td><td data-label="What is recorded">The Concept Impact form can save a proposal in the browser and export JSON.</td><td data-label="What is still needed">A person to confirm a proposal with a source before it becomes a record.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <h3 class="h5">Pages still listed as being restored</h3>
+ <p>These public copies were not loading on 11 Dec 2026. This hub still names them. It does not invent the missing pages.</p>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">APRT (bi)</h3><p class="small-muted mb-0">Interactive explorer and parameter laboratory for frozen APRT v0.1.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Amendment Impact spec</h3><p class="small-muted mb-0">Would the amended rule change the verdict a plain average would give? Spec and scoring model, v0.2 draft.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">LPT + APRT</h3><p class="small-muted mb-0">Landscape-Pattern Theory (page-1 draft) beside frozen APRT v0.1.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Spark: Unity E (1.1)</h3><p class="small-muted mb-0">Step-by-step model of Spark with synthetic beta runs and a priorities list.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Spark: two branches, one difference, one invariant</h3><p class="small-muted mb-0">Spark rules mapped onto two mirrored branches, a residual and an invariant.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Act - React</h3><p class="small-muted mb-0">The Spark value system (pre-v0.1) and the Actions nudge prototype. The probability lab at <a href="/act-react/">/act-react/</a> is a different page.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Concept Impact (earlier Page)</h3><p class="small-muted mb-0">The earlier public Page of this map. The working copy is the <a href="/beta/">Concept Impact beta</a>.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Polymarket / Kalshi BTC Case — Evidence Archive</h3><p class="small-muted mb-0">Archive of case materials, published 7 Dec 2026.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">One fraction, four lenses</h3><p class="small-muted mb-0">Tu ~Pi* E x A */Li~ oT read through music, alphabet, primes and a timeline.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Distance</h3><p class="small-muted mb-0">Thirteen connections scored on six reweightable PERIOD components.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Bot Lines</h3><p class="small-muted mb-0">Where work clusters started and how they moved between bots.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Build for everyone</h3><p class="small-muted mb-0">A short statement of building for everyone.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark need">Being restored</span><h3 class="h6 mt-2">Hydrogen to Einsteinium</h3><p class="small-muted mb-0">League ladder from Hydrogen to Einsteinium with a periodic-table layout.</p></div></div>
+ </div>
+</section>
+
+<section id="score">
+ <h2 class="sec">Have compared with need</h2>
+ <div class="table-responsive">
+  <table class="table tbl">
+   <thead><tr><th>Area</th><th>Have</th><th>Need</th></tr></thead>
+   <tbody>
+    <tr><td data-label="Area">Public beta surface</td><td data-label="Have">Hub home and the apps listed above, on GitHub Pages. blakeidle.com forwards here.</td><td data-label="Need">Working copies of the Pages still listed as being restored, or a recorded decision to retire each one.</td></tr>
+    <tr><td data-label="Area">Concept graph</td><td data-label="Have">62 concepts, 77 links, filters, map, and timeline. Every concept and link is marked confirmed or assumed.</td><td data-label="Need">The eight unlinked Sparks items, or a recorded reason to leave them as orphans.</td></tr>
+    <tr><td data-label="Area">Numeric evidence</td><td data-label="Have">Five Pearson example correlations, each with method and n.</td><td data-label="Need">Measured Spark, APRT, or LPT field data. No invented scores.</td></tr>
+    <tr><td data-label="Area">Theory core</td><td data-label="Have">Spark, APRT, LPT, Reactions, and PERIOD cards on the map.</td><td data-label="Need">The rest of the LPT write-up, the good-intent mechanism, and the rule of one.</td></tr>
+    <tr><td data-label="Area">Six package pieces</td><td data-label="Have">The names, and the note that no file was found.</td><td data-label="Need">The six documents, from a source a person can check.</td></tr>
+    <tr><td data-label="Area">Collaboration</td><td data-label="Have">Propose form, hash chain, and JSON export in the browser.</td><td data-label="Need">A human confirmation path into the recorded graph.</td></tr>
+    <tr><td data-label="Area">Cascade sample</td><td data-label="Have">A hub demo that traces an example action through policy, transfers, communication, voting, and we.</td><td data-label="Need">A live cascade tied to real actions. The current demo is a sample, not live data.</td></tr>
+    <tr><td data-label="Area">Comparison visual</td><td data-label="Have">The Concept Impact map, and the spark-share illustration.</td><td data-label="Need">The Boots build-comparison visualization, which was never built.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="cardx mt-3">
+  <div class="lbl mb-1">Standing rules from the beta</div>
+  <ul class="mb-0">
+   <li>Every concept and link is marked confirmed or assumed.</li>
+   <li>Impact levels are judgment, not measured effects.</li>
+   <li>Numeric strength appears only on Pearson links that carry a method and n. No fake scores.</li>
+   <li>The Trends–weather comparison is an example, not proof.</li>
+   <li>New additions stay proposed, unconfirmed, until a person confirms them with a source.</li>
+   <li>Gaps in the theory are deliberate. Do not fill them in.</li>
+  </ul>
+ </div>
+ <p class="mt-3"><a class="btn btn-teal" href="/beta/"><i class="fa-solid fa-diagram-project"></i> Open the Concept Impact map</a></p>
+</section>
+
+</main>
+
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="small-muted mb-3">Sources: hub inventory on 17 Dec 2026, and <a href="/beta/concepts.json">beta/concepts.json</a>. Impact levels are judgment. Strength appears only where a method and n exist.</p>
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC — page being rebuilt</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a> <span class="small-muted">Launching soon</span></li>
+   <li class="list-inline-item me-3 mb-2">g2busa.com <span class="small-muted">not available right now</span></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 17 Dec 2026. <a href="/">Hub</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/collabs/">Collabs</a></p>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+ fetch('/beta/concepts.json').then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!d.counts)return;
+  var c=d.counts;
+  var concepts=document.getElementById('statConcepts');
+  var links=document.getElementById('statLinks');
+  var cn=document.getElementById('statConceptsNote');
+  var ln=document.getElementById('statLinksNote');
+  if(concepts&&c.concepts!=null)concepts.textContent=String(c.concepts);
+  if(links&&c.links!=null)links.textContent=String(c.links);
+  if(cn&&c.confirmedConcepts!=null&&c.assumedConcepts!=null)cn.textContent=c.confirmedConcepts+' confirmed, '+c.assumedConcepts+' assumed';
+  if(ln&&c.confirmedLinks!=null&&c.assumedLinks!=null)ln.textContent=c.confirmedLinks+' confirmed, '+c.assumedLinks+' assumed';
+ }).catch(function(){});
+})();
+</script>
+</body>
+</html>

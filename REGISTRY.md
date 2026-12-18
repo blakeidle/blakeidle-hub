@@ -33,3 +33,7 @@ Added /flow/. Definitions live in one file, glossary/glossary.json, and open on 
 ## 2026-12-13
 
 Added /beta/spark-share/, a concept illustration of one spark being shared. A spark starts at the center, splits into residuals that pass outward by closeness, and spirals through the rings until the whole picture holds it. The ring shares always add up to 1. It is framed as a thought, not an established fact. The Concept Impact page, the hub home, and the cross-share diagram link to it. The picture runs in the browser. Nothing is stored or sent. CNAME is unchanged.
+
+## 2026-12-17
+
+Added /open-gaps/, the have-versus-need page for the live beta. It lists what the hub already has, the six package documents Sparks named as missing, and the other recorded gaps that are still open. The six pieces stay named and empty. The hub home and the cross-share diagram link to the page. blakeidle.com forwards to this hub. CNAME is unchanged.
