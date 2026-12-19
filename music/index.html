@@ -66,8 +66,8 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
 .catalog-controls input[type="search"]{flex:1;min-width:200px;min-height:var(--tap,44px);padding:8px 12px;border:var(--border,1px) solid var(--line);border-radius:var(--radius,6px);background:var(--paper);color:var(--ink);font:inherit}
 .catalog-filter{display:inline-flex;border:var(--border,1px) solid var(--line);border-radius:var(--radius,6px);overflow:hidden;background:var(--paper)}
 .catalog-filter button{border:0;background:var(--paper);color:var(--ink);min-height:var(--tap,44px);padding:8px 14px;font:inherit;cursor:pointer}
-.catalog-filter button[aria-pressed="true"]{background:var(--chip);border-color:var(--accent)}
-.catalog-filter button:hover{background:var(--chip)}
+.catalog-filter button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.catalog-filter button:hover:not([aria-pressed="true"]){background:var(--chip)}
 .catalog-status{margin:0 0 10px;color:var(--muted);font-size:14px}
 .song-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .song-row{background:var(--paper);border:var(--border,1px) solid var(--line);border-radius:var(--radius,6px);padding:12px 14px}
