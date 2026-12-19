@@ -1,0 +1,32 @@
+name: PR checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pr-checks:
+    name: PR checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run existing tests
+        run: node .github/scripts/run-existing-tests.js
+
+      - name: Check JavaScript syntax
+        run: node .github/scripts/check-js-syntax.js
+
+      - name: Verify CNAME
+        run: node .github/scripts/check-cname.js
+
+      - name: Verify local HTML links
+        run: node .github/scripts/check-html-links.js
+
+      - name: Scan for leaked secrets
+        run: node .github/scripts/check-secrets.js
