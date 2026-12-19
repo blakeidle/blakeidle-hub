@@ -137,3 +137,10 @@ body.flow.chat-shut { --dock: 4.25rem; }
   body.flow .shell-chat { max-height: min(16rem, 46vh); }
   body.flow .shell-chat.is-shut { max-height: none; }
 }
+
+body.flow{--blue:#0E7C7B;--harbour:#fff;--harbour-2:#F1F6F6;--ink:#101418;--muted:#4B5868;--line:#D5E3E3;background:#fff;color:#101418;padding-top:58px;height:100dvh}
+.flow-foot{border-top:2px solid #0E7C7B;background:#fff}
+.hubnav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;flex-wrap:wrap;gap:.45rem .9rem;padding:.55rem var(--gutter);border-bottom:1px solid #D5E3E3;background:#fff}
+.hubnav a{color:#4B5868;text-decoration:none;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+@media (max-width:1023px){body.flow{padding-top:4.5rem}}
+@media (max-width:700px){body.flow{padding-top:6rem}}

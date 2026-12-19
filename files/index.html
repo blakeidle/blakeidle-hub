@@ -5,72 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Files by subject</title>
 <meta name="description" content="Counts and sizes of files by subject. Counts only, from a December 9, 2026 read-only scan. No file names.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/share/hub.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
 <style>
-:root{--bg:#fafaf7;--paper:#fff;--ink:#1f2430;--muted:#5b6778;--line:#e4e6e1;--accent:#155eef;--chip:#eef2fb;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--paper:#1a1d21;--ink:#eceff3;--muted:#9aa4b2;--line:#2b2f35;--accent:#6b9bff;--chip:#1f2a40;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 72px}
-.crumb{margin:0 0 10px;font-size:14px}
-.crumb a{color:var(--accent);font-weight:600;text-decoration:none}
-.crumb a:hover{text-decoration:underline}
-h1{font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
-.lede{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 8px}
-.note{color:var(--muted);font-size:15px;max-width:680px;margin:0 0 28px}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 28px}
-.stat b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:14px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;border-bottom:1px solid var(--line)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:var(--paper);color:var(--ink);padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
-.seg button:hover{background:var(--chip)}
-.seg button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);flex:1;min-width:200px}
-h2{font-size:22px;margin:0 0 6px}
-.cap{color:var(--muted);font-size:14px;margin:0 0 14px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px;margin:0 0 28px}
+body{padding-top:58px}
+.wrap{max-width:1080px}
+h1{font-size:clamp(1.8rem,4vw,2.4rem);margin:0 0 .6rem}
+.lede,.note,.cap,.small-muted{color:var(--slate)}
+.stats{display:flex;gap:1.25rem;flex-wrap:wrap;margin:0 0 1.5rem}
+.stat{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;min-width:8rem}
+.stat b{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--slate);font-size:.85rem}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;position:sticky;top:58px;background:#fff;padding:.75rem 0;z-index:2;border-bottom:2px solid var(--teal)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--ink);padding:.55rem .9rem;font:inherit;cursor:pointer}
+.seg button:hover{background:var(--card)}
+input{font:inherit;padding:.55rem .75rem;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);flex:1;min-width:200px}
+.panel,.l1{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;margin:0 0 1rem}
 .year{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 6px}
-.yl{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
-.yc{font-size:13.5px;font-variant-numeric:tabular-nums;font-weight:600;min-width:4.6rem;text-align:right}
-.bar{width:100%;height:10px;display:block;background:var(--line);border-radius:999px;overflow:hidden}
-.bar .fill{fill:var(--accent)}
-.l1{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin:0 0 10px}
-.l1:hover{border-color:var(--accent)}
+.yl,.yc,.meta{color:var(--slate);font-variant-numeric:tabular-nums}
+.bar{width:100%;height:10px;display:block;background:var(--rule);border-radius:999px;overflow:hidden}
+.bar .fill{fill:var(--teal)}
 summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 .row,summary{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 0}
+.row>*{width:auto;max-width:none;padding-left:0;padding-right:0;margin-top:0}
 .nm{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
-.l1 > .row .nm,.l1 > summary .nm{font-weight:600}
-.chev{width:14px;flex:none;display:inline-flex;justify-content:center;position:relative;top:-1px}
-.chev::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg)}
+.chev{width:14px;flex:none;display:inline-flex;justify-content:center}
+.chev::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--slate);border-bottom:1.5px solid var(--slate);transform:rotate(-45deg)}
 .leaf .chev::before{visibility:hidden}
-details[open] > summary .chev::before{transform:rotate(45deg);position:relative;top:-2px}
-.meta{flex:none;display:flex;gap:14px;align-items:baseline;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.meta b{color:var(--ink);font-weight:600;min-width:7.6rem;text-align:right}
+details[open] > summary .chev::before{transform:rotate(45deg)}
+.meta{flex:none;display:flex;gap:14px;align-items:baseline}
+.meta b{color:var(--ink);min-width:7.6rem;text-align:right}
 .sz{min-width:5.4rem;text-align:right}
-.kids{margin:0 0 8px 8px;padding-left:12px;border-left:1px solid var(--line)}
-.kids .row,.kids summary{padding:7px 0}
-.empty{color:var(--muted);padding:24px 0}
-.err{color:#9b2c2c;font-weight:600}
-footer{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
-footer a{color:var(--accent);text-decoration:none}
-footer a:hover{text-decoration:underline}
-@media (max-width:560px){
-  h1{font-size:32px}
-  .row,summary{flex-wrap:wrap}
-  .meta{width:100%;justify-content:flex-end}
-}
-</style>
-<style id="rules-fix">
-/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
-*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+.kids{margin:0 0 8px 8px;padding-left:12px;border-left:1px solid var(--rule)}
+.empty{color:var(--slate);padding:24px 0}
+.err{color:#9b2c2c}
+@media (max-width:560px){.row,summary{flex-wrap:wrap}.meta{width:100%;justify-content:flex-end}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<p class="crumb"><a href="../">Hub</a></p>
-<h1>Files by subject</h1>
-<p class="lede">Counts of files from Downloads and Desktop, grouped by subject.</p>
-<p class="note">Counts only, organized by Concepts from a Dec 9, 2026 read-only scan.</p>
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="/files/">Files</a></li>
+    <li class="nav-item"><a class="nav-link" href="/techjelly/#strain">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="/gods-kingdom/#learn">Kingdom</a></li>
+    <li class="nav-item"><a class="nav-link" href="/levels/#spark">Spark</a></li>
+    <li class="nav-item"><a class="nav-link" href="/act-react/">Act–React</a></li>
+    <li class="nav-item"><a class="nav-link" href="/pe/">PE</a></li>
+    <li class="nav-item"><a class="nav-link" href="/music/">Music</a></li>
+    <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="container wrap" id="top">
+<div class="band rounded p-4 mb-3"><div class="lbl mb-2"><i class="fa-solid fa-folder-open"></i> Files</div><h1 class="display-6 mb-2">Files by subject</h1><p class="lede mb-1">Counts of files from Downloads and Desktop, grouped by subject.</p><p class="note mb-0">Counts only, organized by Concepts from a Dec 9, 2026 read-only scan.</p></div>
 <div class="stats" id="stats"></div>
 <h2>Files by year</h2>
 <p class="cap" id="yearcap"></p>
@@ -86,25 +89,31 @@ footer a:hover{text-decoration:underline}
 <p class="cap" id="treecap"></p>
 <div id="tree"></div>
 <p id="err" class="err" hidden></p>
-<footer>
-<p><a href="../">Hub</a> · Updated December 9, 2026.</p>
-<p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
-<p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0E7C7B">Related sites and collaboration</p>
-<ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem">
-<li><a href="https://techjelly.com/">techjelly.com</a></li>
-<li><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span style="color:#5b6778">root not serving; this hub is the live home</span></li>
-<li><a href="https://axonstewardship.com/">axonstewardship.com</a> <span style="color:#5b6778">Axon Stewardship, LLC — page being rebuilt</span></li>
-<li><a href="https://axonolgy.com/">axonolgy.com</a> <span style="color:#5b6778">Launching soon</span></li>
-<li><a href="https://g2busa.com/">g2busa.com</a></li>
-</ul>
-<p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0E7C7B">Collaboration on X</p>
-<p><a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p>
-<p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0E7C7B">Contributors</p>
-<p>Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
-<p>Shared work for learning and education, and a shared vision of a free economy.</p>
+</main>
+
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 19 Dec 2026. <a href="/">Hub</a> · <a href="/about/">About</a> · <a href="/wiki/">Wiki</a> · <a href="/open-gaps/">Open gaps</a> · <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/#spark">One spark, every name</a> · <a href="/pe/">Potential energy course</a> · <a href="/files/">Files by subject</a> · <a href="/music/">Music</a> · <a href="/collabs/">Collabs</a> · <a href="/wire/">The Wire</a></p>
+ </div>
 </footer>
-</div>
+
 <noscript><p class="empty">This page draws the subject tree with JavaScript. It does not load anything else.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 const TREE = {
   "name": "All files",

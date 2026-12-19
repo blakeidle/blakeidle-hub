@@ -6,26 +6,18 @@
 <title>Act–React</title>
 <meta name="description" content="A probability lab. Past, action, and reaction nodes, configurable trials, and a live histogram against the theoretical odds. Free to use.">
 <link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/share/hub.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
 <style>
-:root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868;--paper:#fff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
-a{color:var(--teal)}
-header.top{background:var(--navy);color:#fff;padding:1.25rem 1rem 1.4rem}
-header.top a{color:#fff}
-.wrap{max-width:980px;margin:0 auto;padding:0 1rem}
-.lbl{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#7fd6d4}
-h1{font-size:2rem;line-height:1.05;margin:.35rem 0 .6rem;letter-spacing:-.02em}
-h2{font-size:1.15rem;margin:0 0 .4rem}
-main{padding:1.25rem 0 3rem}
+body{padding-top:58px}
 .card{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;margin:0 0 1rem}
 .row{display:flex;flex-wrap:wrap;gap:.5rem}
+.row>*{width:auto;max-width:none;padding-left:0;padding-right:0;margin-top:0;flex:0 1 auto}
 button,input[type="number"]{font:inherit}
-button{min-height:44px;border-radius:4px;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:.4rem .75rem;font-weight:700;cursor:pointer}
+button{min-height:44px;border-radius:4px;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:.4rem .75rem;cursor:pointer}
 button.on,button.primary{background:var(--teal);color:#fff}
-button.primary{border-color:var(--teal)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .nodes{display:flex;flex-direction:column;gap:.75rem}
 .node{flex:1;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.75rem}
 .node h3{margin:0 0 .4rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
@@ -34,7 +26,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-o
 label.rate{display:block;margin-top:.35rem;font-size:.85rem;color:var(--slate)}
 label.rate span{display:flex;justify-content:space-between;gap:.5rem}
 input[type="range"]{width:100%;height:44px;accent-color:var(--teal)}
-input[type="number"]{width:5.5rem;min-height:44px;border:1px solid var(--rule);border-radius:4px;padding:.3rem .45rem;font-variant-numeric:tabular-nums}
+input[type="number"]{width:5.5rem;min-height:44px;border:1px solid var(--rule);border-radius:4px;padding:.3rem .45rem}
 .controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}
 .hist{display:grid;grid-template-columns:1fr;gap:.75rem}
 .plot{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
@@ -42,34 +34,48 @@ input[type="number"]{width:5.5rem;min-height:44px;border:1px solid var(--rule);b
 .fill{position:absolute;left:0;right:0;bottom:0;background:var(--navy)}
 .line{position:absolute;left:2px;right:2px;height:3px;background:var(--teal);z-index:1}
 .cap{font-size:.68rem;text-align:center;color:var(--slate);line-height:1.2;margin:.25rem 0 0}
-.count{text-align:center;font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700}
+.count{text-align:center;font-variant-numeric:tabular-nums;font-size:.8rem}
 table{width:100%;border-collapse:collapse;font-size:.82rem}
 th,td{text-align:left;padding:.4rem .35rem;border-bottom:1px solid var(--rule);vertical-align:top}
 th{color:var(--teal);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{color:var(--slate);font-size:.92rem}
-footer{border-top:2px solid var(--teal);padding:1.25rem 0 2rem;color:var(--slate);font-size:.9rem}
-@media (min-width:800px){
-  .nodes{flex-direction:row;align-items:stretch}
-  .hist{grid-template-columns:1fr 1fr}
-  h1{font-size:2.6rem}
-}
-</style>
-<style id="rules-fix">
-/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
-*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+@media (min-width:800px){.nodes{flex-direction:row}.hist{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header class="top">
- <div class="wrap">
-  <div class="lbl">Hub</div>
-  <h1>Act–React</h1>
-  <p>Yesterday does not touch tomorrow by itself. It changes what you do, and what you do changes what happens next. The bars are the trials. The teal line is the theory.</p>
-  <p><a href="/">← Back to the hub</a></p>
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="/files/">Files</a></li>
+    <li class="nav-item"><a class="nav-link" href="/techjelly/#strain">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="/gods-kingdom/#learn">Kingdom</a></li>
+    <li class="nav-item"><a class="nav-link" href="/levels/#spark">Spark</a></li>
+    <li class="nav-item"><a class="nav-link" href="/act-react/">Act–React</a></li>
+    <li class="nav-item"><a class="nav-link" href="/pe/">PE</a></li>
+    <li class="nav-item"><a class="nav-link" href="/music/">Music</a></li>
+    <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
+   </ul>
+  </div>
  </div>
-</header>
-<main class="wrap">
+</nav>
+
+<main class="container" id="top">
+<section class="pb-0">
+ <div class="band rounded p-4 mb-3">
+  <div class="lbl mb-2"><i class="fa-solid fa-shuffle"></i> Hub</div>
+  <h1 class="display-6 mb-2">Act–React</h1>
+  <p class="mb-0">Yesterday does not touch tomorrow by itself. It changes what you do, and what you do changes what happens next. The bars are the trials. The teal line is the theory.</p>
+ </div>
+</section>
+
  <section class="card" aria-labelledby="stories">
   <h2 id="stories">Pick a story</h2>
   <div class="row" id="presets" role="radiogroup" aria-label="Probability story"></div>
@@ -109,15 +115,31 @@ footer{border-top:2px solid var(--teal);padding:1.25rem 0 2rem;color:var(--slate
   <div id="compare"></div>
   <div id="lessons"></div>
  </section>
+
+<p class="small-muted">Free to use. Cost is $0. Draws stay in this browser. Nothing is stored or sent.</p>
 </main>
-<footer>
- <div class="wrap">
-  <p>Free to use. Cost is $0. Draws stay in this browser. Nothing is stored or sent.</p>
-  <p>Collaboration on X. Open sharing of information. <a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p>
-  <p>Contributors. Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
-  <p><a href="/">Hub</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/levels/">One spark, every name</a></p>
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 19 Dec 2026. <a href="/">Hub</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/about/">About</a> · <a href="/wiki/">Wiki</a> · <a href="/open-gaps/">Open gaps</a> · <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/#spark">One spark, every name</a> · <a href="/pe/">Potential energy course</a> · <a href="/files/">Files by subject</a> · <a href="/music/">Music</a> · <a href="/collabs/">Collabs</a> · <a href="/wire/">The Wire</a></p>
  </div>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 var PRESETS = [
   {id:"practice", name:"Practice chain", blurb:"Yesterday’s practice makes today’s practice likelier, and today’s practice is what makes the skill land.", try:"Move the two action rates apart. Watch how far yesterday still reaches the skill.", past:["Practiced yesterday","Rested yesterday"], action:["Practice today","Skip today"], reaction:["Skill lands","Skill misses"], pPast:0.45, a:[0.22,0.82], r:[0.18,0.74]},

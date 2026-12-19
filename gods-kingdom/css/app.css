@@ -1,8 +1,8 @@
 /* God's Kingdom: Universal Bible & Visual Learning - styles (Bootstrap 5 + Font Awesome 6 Free) */
 :root{
-  --ub-bg:#f7f4ee; --ub-surface:#ffffff; --ub-text:#1b1b1b; --ub-muted:#4a4a4a; --ub-border:#cfc6b6;
-  --ub-accent:#7a1f1f; --ub-accent-text:#ffffff; --ub-link:#0b4a8f; --ub-soft:#efe8da; --ub-focus:#0b57d0;
-  --ub-ok:#0b5d2a; --ub-fill:#6b4a00;
+  --ub-bg:#ffffff; --ub-surface:#ffffff; --ub-text:#101418; --ub-muted:#4B5868; --ub-border:#D5E3E3;
+  --ub-accent:#0E7C7B; --ub-accent-text:#ffffff; --ub-link:#0E7C7B; --ub-soft:#F1F6F6; --ub-focus:#0E7C7B;
+  --ub-ok:#0E7C7B; --ub-fill:#4B5868;
 }
 html[data-contrast="1"]{
   --ub-bg:#000; --ub-surface:#000; --ub-text:#fff; --ub-muted:#fff; --ub-border:#fff; --ub-accent:#ffe600; --ub-accent-text:#000;
@@ -102,7 +102,7 @@ html[data-contrast="1"] .picture-card{background:#000;color:var(--ub-accent);bor
 /* map */
 .map-table{border-collapse:separate;border-spacing:0;min-width:46rem;width:100%}
 .map-table th,.map-table td{border:1px solid var(--ub-border);padding:.5rem;text-align:center;background:var(--ub-surface);vertical-align:middle}
-.map-table thead th{position:sticky;top:0;background:var(--ub-soft);font-size:.95rem}
+.map-table thead th{position:sticky;top:58px;background:var(--ub-soft);font-size:.95rem}
 .map-table thead th i{display:block;font-size:1.7rem;margin-bottom:.15rem}
 .map-table tbody th{text-align:left;min-width:10rem}
 .map-cell{width:100%;min-height:3.2rem;border:2px solid var(--ub-ok);color:var(--ub-ok);background:transparent;border-radius:.6rem;font-weight:700;display:inline-flex;gap:.4rem;align-items:center;justify-content:center;padding:.25rem .4rem}
@@ -207,3 +207,19 @@ html[data-contrast="1"] .trad-badge,html[data-contrast="1"] .col-card header>spa
 /* Regular weight everywhere; hierarchy from size and spacing. High contrast colors unchanged. */
 html body, html body *{font-weight:400!important}
 html body b, html body strong{font-weight:400!important}
+
+html{scroll-padding-top:72px}
+body{padding-top:58px;background:var(--ub-bg);color:var(--ub-text)}
+.app-header,.app-footer{background:var(--ub-surface)}
+.brand-mark{background:var(--ub-accent);color:var(--ub-accent-text)}
+.intro,.quote,.ub-card,.step-card,.lesson-tile{background:var(--ub-soft);border-color:var(--ub-border)}
+.ub-card,.step-card,.lesson-tile{border-top:3px solid var(--ub-accent);border-radius:6px}
+.picture-card{background:var(--ub-soft);color:var(--ub-text);border-color:var(--ub-border)}
+.app-footer{border-top:2px solid var(--ub-accent)}
+.col-card.focus-hit{box-shadow:none;outline:3px solid var(--ub-focus)}
+#learn,#panel-learn{scroll-margin-top:72px}
+html[data-contrast="1"] body,html[data-contrast="1"] .app-header,html[data-contrast="1"] .app-footer{background:var(--ub-bg);color:var(--ub-text)}
+html[data-contrast="1"] .intro,html[data-contrast="1"] .quote,html[data-contrast="1"] .ub-card,html[data-contrast="1"] .step-card,html[data-contrast="1"] .lesson-tile,html[data-contrast="1"] .picture-card{background:var(--ub-soft);color:var(--ub-text);border-color:var(--ub-border)}
+html[data-contrast="1"] .picture-card{background:#000;color:var(--ub-accent);border-color:#fff}
+html[data-contrast="1"] h1,html[data-contrast="1"] h2,html[data-contrast="1"] h3,html[data-contrast="1"] h4,html[data-contrast="1"] h5,html[data-contrast="1"] h6{color:var(--ub-text)}
+*,*::before,*::after{font-weight:400!important;text-shadow:none!important}
