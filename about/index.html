@@ -10,10 +10,14 @@
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--paper); }
   a { color: inherit; }
   header { background:var(--navy); color:#fff; }
-  .bar { max-width: 980px; margin:0 auto; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .bar { max-width: 980px; margin:0 auto; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
   .brand { font-weight:700; letter-spacing:.01em; }
-  nav { display:flex; gap:22px; font-size:.92rem; }
+  nav { display:flex; flex-wrap:wrap; gap:22px; font-size:.92rem; }
   nav a { color:#d5dbe3; text-decoration:none; }
+  @media (max-width: 720px) {
+    .bar { flex-wrap: wrap; }
+    nav { gap: 12px 16px; }
+  }
   .hero { max-width:980px; margin:0 auto; padding:48px 24px 56px; }
   .kicker { color:#c5ced8; font-size:.95rem; margin:0 0 8px; }
   h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height:1.05; margin:0 0 18px; font-weight:800; }
@@ -39,6 +43,8 @@
   <div class="bar">
     <div class="brand">Blake Idle</div>
     <nav aria-label="Site">
+      <a href="https://hub.blakeidle.com/">Hub</a>
+      <a href="/wiki/">Wiki</a>
       <a href="#projects">Projects</a>
       <a href="#top">About</a>
       <a href="#recognition">Recognition</a>
@@ -100,7 +106,7 @@
 </section>
 <footer>
   <div class="inner">Blake Idle
-    <p class="sites">Connected sites: <a href="/">Hub</a> · <a href="/wiki/">Wiki</a> · <a href="https://brief.blakeidle.com/">Design Rival Brief</a> · <a href="https://apply.blakeidle.com/">BrandApply</a> · <a href="https://axonolgy.com/">Axonolgy</a> · <a href="https://axonstewardship.com/">Axon Stewardship</a> · <a href="https://g2busa.com/">G2B USA</a> · <a href="https://techjelly.com/">TechJelly</a> · <a href="https://x.com/blakeidle">X @blakeidle</a> · <a href="https://x.com/elonmusk">X @elonmusk</a></p>
+    <p class="sites">Connected sites: <a href="https://hub.blakeidle.com/">Hub</a> · <a href="/wiki/">Wiki</a> · <a href="https://brief.blakeidle.com/">Design Rival Brief</a> · <a href="https://apply.blakeidle.com/">BrandApply</a> · <a href="https://axonolgy.com/">Axonolgy</a> · <a href="https://axonstewardship.com/">Axon Stewardship</a> · <a href="https://g2busa.com/">G2B USA</a> · <a href="https://techjelly.com/">TechJelly</a> · <a href="https://x.com/blakeidle">X @blakeidle</a> · <a href="https://x.com/elonmusk">X @elonmusk</a></p>
   </div>
 </footer>
 </body>
