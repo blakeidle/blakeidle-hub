@@ -14,7 +14,9 @@
     {"id": "gaps", "label": "Open gaps", "shape": "triangle", "color": "#E69F00", "path": "/open-gaps/", "note": "Have compared with need on the live beta."},
     {"id": "wiki", "label": "Wiki", "shape": "circle", "color": "#3B82F6", "path": "/wiki/", "note": "Public wiki page."},
     {"id": "wire", "label": "Wire", "shape": "diamond", "color": "#8B63C9", "path": "/wire/", "note": "Saturday proximity feed of free activities."},
-    {"id": "pe", "label": "PE course", "shape": "triangle", "color": "#009E73", "path": "/pe/", "note": "Gravitational PE, elastic PE, and wasted entry."}
+    {"id": "pe", "label": "PE course", "shape": "triangle", "color": "#009E73", "path": "/pe/", "note": "Gravitational PE, elastic PE, and wasted entry."},
+    {"id": "converters", "label": "Converters", "shape": "diamond", "color": "#8B63C9", "path": "/converters/", "note": "Five families of encoders, decoders, codecs, and converters."},
+    {"id": "lego", "label": "Lego", "shape": "triangle", "color": "#E69F00", "path": "/lego/", "note": "Open staging page for a Lego build spec."}
   ],
   "edges": [
     {"from": "hub", "to": "levels", "source": "index.html", "href": "/levels/#spark", "note": "Home links to /levels/#spark"},
@@ -49,6 +51,14 @@
     {"from": "hub", "to": "wire", "source": "index.html", "href": "/wire/", "note": "Home links to the Wire page"},
     {"from": "wire", "to": "hub", "source": "wire/index.html", "href": "/", "note": "Wire links back to the hub"},
     {"from": "hub", "to": "pe", "source": "index.html", "href": "/pe/", "note": "Home links to the potential energy course"},
-    {"from": "pe", "to": "hub", "source": "pe/index.html", "href": "/", "note": "PE course links back to the hub"}
+    {"from": "pe", "to": "hub", "source": "pe/index.html", "href": "/", "note": "PE course links back to the hub"},
+    {"from": "hub", "to": "converters", "source": "index.html", "href": "/converters/", "note": "Home links to the converters page"},
+    {"from": "hub", "to": "lego", "source": "index.html", "href": "/lego/", "note": "Home links to the Lego staging page"},
+    {"from": "converters", "to": "hub", "source": "converters/index.html", "href": "/", "note": "Converters links back to the hub"},
+    {"from": "converters", "to": "lego", "source": "converters/index.html", "href": "/lego/", "note": "Converters links to the Lego staging page"},
+    {"from": "lego", "to": "hub", "source": "lego/index.html", "href": "/", "note": "Lego links back to the hub"},
+    {"from": "lego", "to": "converters", "source": "lego/index.html", "href": "/converters/", "note": "Lego links to the converters page"},
+    {"from": "gaps", "to": "converters", "source": "open-gaps/index.html", "href": "/converters/", "note": "Open gaps lists the converters page"},
+    {"from": "gaps", "to": "lego", "source": "open-gaps/index.html", "href": "/lego/", "note": "Open gaps lists the Lego staging page"}
   ]
 }

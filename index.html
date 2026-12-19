@@ -49,6 +49,7 @@ footer{border-top:2px solid var(--teal)}
 <style id="rules-fix">
 /* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
 *, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visible, .navbar-toggler:focus-visible, .navbar-brand:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 @media (min-width: 992px) { .navbar .nav-link.active { box-shadow: none !important; border-bottom: 2px solid var(--teal); } }
 </style>
 </head>
@@ -64,6 +65,7 @@ footer{border-top:2px solid var(--teal)}
     <li class="nav-item"><a class="nav-link" href="#live">Live beta</a></li>
     <li class="nav-item"><a class="nav-link" href="#gaps">Have vs need</a></li>
     <li class="nav-item"><a class="nav-link" href="#apps">Apps</a></li>
+    <li class="nav-item"><a class="nav-link" href="#builds">Builds</a></li>
     <li class="nav-item"><a class="nav-link" href="#pages">Pages</a></li>
     <li class="nav-item"><a class="nav-link" href="#bots">Grok Bots</a></li>
     <li class="nav-item"><a class="nav-link" href="#muse">Muse.ai</a></li>
@@ -569,6 +571,56 @@ footer{border-top:2px solid var(--teal)}
  </div>
 </section>
 
+<section id="builds">
+ <div class="lbl mb-2"><i class="fa-solid fa-hammer"></i> Builds</div>
+ <h2 class="sec">Builds</h2>
+ <p>Reference pages and open staging pages for shared builds. Free to use. Credit is equal.</p>
+ <div class="row g-3">
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-right-left"></i> Converters</div>
+    <p class="mb-1"><a href="/converters/">hub.blakeidle.com/converters/</a></p>
+    <p class="small-muted mb-0">Converters, Encoders, Decoders &amp; Codecs. Five families that share those words and do different jobs: address decoders, display decoders, media codecs, signal converters, and electromechanical encoders.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-cubes"></i> Lego</div>
+    <p class="mb-1"><a href="/lego/">hub.blakeidle.com/lego/</a></p>
+    <p class="small-muted mb-0">Open staging page for a Lego build spec: set number, parts list, modular build notes, or an interactive app. No set is on file yet.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-flask"></i> Act–React</div>
+    <p class="mb-1"><a href="/act-react/">hub.blakeidle.com/act-react/</a></p>
+    <p class="small-muted mb-0">A probability lab already on this hub. Past, action, and reaction nodes, with a live histogram against the theoretical odds.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-weight-hanging"></i> Potential energy course</div>
+    <p class="mb-1"><a href="/pe/">hub.blakeidle.com/pe/</a></p>
+    <p class="small-muted mb-0">A course desk already on this hub. Gravitational PE, elastic PE, and wasted entry update in the browser.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-circle-dot"></i> Spark share</div>
+    <p class="mb-1"><a href="/beta/spark-share/">hub.blakeidle.com/beta/spark-share/</a></p>
+    <p class="small-muted mb-0">A concept illustration already on this hub. One spark splits by closeness and spirals outward. The shares always add up to 1.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-share-nodes"></i> Cross share</div>
+    <p class="mb-1"><a href="/flow/">hub.blakeidle.com/flow/</a></p>
+    <p class="small-muted mb-0">A hub build already on this site. Definitions on hover, a local chat, a ledger, and a diagram of which hub pages link to each other.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="pages">
  <h2 class="sec">Pages</h2>
  <p>These 14 Pages are live again as of 19 Dec 2026. Two of them also have a working copy on this hub: the Concept Impact beta, and the Open gaps page.</p>
@@ -695,7 +747,7 @@ footer{border-top:2px solid var(--teal)}
   <p class="lbl mb-2">Contributors</p>
   <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
   <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
-  <p class="small-muted mb-0">Updated 19 Dec 2026. <a href="/about/">About</a> · <a href="/wiki/">Blake Idle wiki</a> · <a href="/open-gaps/">Open gaps</a> · <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/#spark">One spark, every name</a> · <a href="/gods-kingdom/#learn">God's Kingdom</a> · <a href="/techjelly/#strain">TechJelly — theory in practice</a> · <a href="/files/">Files by subject</a> · <a href="/pe/">Potential energy course</a> · <a href="https://combo-power.apps.grok.bot/">combo-power</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/beta/spark-share/">Spark share</a> · <a href="/wire/">The Wire</a> · <a href="/collabs/">Collabs</a> · <a href="/music/">Music</a> · <a href="/about/#projects">About projects</a> · <a href="#bots">Grok Bots</a> · <a href="#muse">Muse.ai Applications</a></p>
+  <p class="small-muted mb-0">Updated 19 Dec 2026. <a href="/about/">About</a> · <a href="/wiki/">Blake Idle wiki</a> · <a href="/open-gaps/">Open gaps</a> · <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/#spark">One spark, every name</a> · <a href="/gods-kingdom/#learn">God's Kingdom</a> · <a href="/techjelly/#strain">TechJelly — theory in practice</a> · <a href="/files/">Files by subject</a> · <a href="/pe/">Potential energy course</a> · <a href="/converters/">Converters</a> · <a href="/lego/">Lego</a> · <a href="#builds">Builds</a> · <a href="https://combo-power.apps.grok.bot/">combo-power</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/beta/spark-share/">Spark share</a> · <a href="/wire/">The Wire</a> · <a href="/collabs/">Collabs</a> · <a href="/music/">Music</a> · <a href="/about/#projects">About projects</a> · <a href="#bots">Grok Bots</a> · <a href="#muse">Muse.ai Applications</a></p>
  </div>
 </footer>
 
