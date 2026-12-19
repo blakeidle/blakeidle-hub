@@ -7,6 +7,7 @@ Static site for https://hub.blakeidle.com: shared public apps and concepts in on
 - `beta/` is the Concept Impact map (`index.html` and `concepts.json`) and the spark-share illustration (`spark-share/`).
 - `open-gaps/` is the have-versus-need page for the live beta: what is recorded, and the six package pieces the sources name but do not contain.
 - `wiki/` is the public Blake Idle wiki: who he is, what he has built, his theory work, and what he took on in December 2026.
+- `wire/` is The Wire, the Saturday, Dec 19, 2026 edition of free activities and collaboration opportunities across nine proximity rings.
 - `levels/` is the spark page. It stays self-contained: the spark math runs in the browser and is not sent anywhere.
 - `gods-kingdom/` is God's Kingdom: Universal Bible & Visual Learning.
 - `music/` is the song correlation page.
