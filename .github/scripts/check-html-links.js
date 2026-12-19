@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const root = path.join(__dirname, "..", "..");
+const root = fs.realpathSync(path.resolve(__dirname, "..", ".."));
 const skipDirs = new Set([".git", "node_modules", "_site"]);
 
 // Client-side or generated routes that are not files on disk.
@@ -13,16 +13,70 @@ const ATTR_RE =
   /\b(?:href|src|action|poster|formaction)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
 const SRCSET_RE = /\bsrcset\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 
+function isInsideRoot(resolvedPath) {
+  const relative = path.relative(root, resolvedPath);
+  return (
+    relative === "" ||
+    (relative !== ".." &&
+      !relative.startsWith(".." + path.sep) &&
+      !path.isAbsolute(relative))
+  );
+}
+
+function resolveInsideRoot(filePath) {
+  const resolved = path.resolve(filePath);
+  if (!isInsideRoot(resolved)) {
+    return null;
+  }
+  return resolved;
+}
+
+function realpathInsideRoot(filePath) {
+  const resolved = resolveInsideRoot(filePath);
+  if (!resolved) {
+    return null;
+  }
+  if (!fs.existsSync(resolved)) {
+    return resolved;
+  }
+  const real = fs.realpathSync(resolved);
+  if (!isInsideRoot(real)) {
+    return null;
+  }
+  return real;
+}
+
+function readRepoHtml(filePath) {
+  const resolved = realpathInsideRoot(filePath);
+  if (!resolved || path.extname(resolved) !== ".html") {
+    throw new Error("Refusing to read HTML outside the repository: " + filePath);
+  }
+  if (!isInsideRoot(resolved)) {
+    throw new Error("Refusing to read HTML outside the repository: " + filePath);
+  }
+  return fs.readFileSync(resolved, "utf8");
+}
+
 function walkHtml(dir, files) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  const resolvedDir = realpathInsideRoot(dir);
+  if (!resolvedDir) {
+    throw new Error("Refusing to walk outside the repository: " + dir);
+  }
+
+  for (const entry of fs.readdirSync(resolvedDir, { withFileTypes: true })) {
+    const child = path.join(resolvedDir, entry.name);
+    const safeChild = realpathInsideRoot(child);
+    if (!safeChild) {
+      continue;
+    }
     if (entry.isDirectory()) {
       if (!skipDirs.has(entry.name)) {
-        walkHtml(path.join(dir, entry.name), files);
+        walkHtml(safeChild, files);
       }
       continue;
     }
-    if (entry.isFile() && entry.name.endsWith(".html")) {
-      files.push(path.join(dir, entry.name));
+    if (entry.isFile() && safeChild.endsWith(".html")) {
+      files.push(safeChild);
     }
   }
 }
@@ -98,19 +152,6 @@ function collectUrls(html) {
   return urls;
 }
 
-function insideRoot(absPath) {
-  const relative = path.relative(root, absPath);
-  return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
-}
-
-function readRepoHtml(filePath) {
-  const resolved = path.resolve(filePath);
-  if (!insideRoot(resolved) || !resolved.endsWith(".html")) {
-    throw new Error("Refusing to read HTML outside the repository: " + filePath);
-  }
-  return fs.readFileSync(resolved, "utf8");
-}
-
 function candidatePaths(absPath) {
   const candidates = [absPath];
   if (!path.extname(absPath)) {
@@ -121,9 +162,17 @@ function candidatePaths(absPath) {
 }
 
 function resolves(absPath) {
-  for (const candidate of candidatePaths(absPath)) {
-    if (!insideRoot(candidate)) continue;
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+  const resolved = resolveInsideRoot(absPath);
+  if (!resolved) {
+    return false;
+  }
+
+  for (const candidate of candidatePaths(resolved)) {
+    const safeCandidate = realpathInsideRoot(candidate);
+    if (!safeCandidate) {
+      continue;
+    }
+    if (fs.existsSync(safeCandidate) && fs.statSync(safeCandidate).isFile()) {
       return true;
     }
   }
@@ -136,6 +185,13 @@ function routeKey(urlPath) {
     return urlPath.slice(0, -1);
   }
   return urlPath;
+}
+
+function resolveLocalTarget(fromFile, urlPath) {
+  if (urlPath.startsWith("/")) {
+    return path.resolve(root, "." + urlPath);
+  }
+  return path.resolve(path.dirname(fromFile), urlPath);
 }
 
 const htmlFiles = [];
@@ -168,12 +224,10 @@ for (const file of htmlFiles) {
       continue;
     }
 
-    const absPath = urlPath.startsWith("/")
-      ? path.join(root, urlPath)
-      : path.resolve(path.dirname(file), urlPath);
+    const absPath = resolveLocalTarget(file, urlPath);
 
     checked += 1;
-    if (!insideRoot(absPath) || !resolves(absPath)) {
+    if (!resolveInsideRoot(absPath) || !resolves(absPath)) {
       failures.push(rel + ": " + decoded);
     }
   }
