@@ -10,6 +10,7 @@ Static site for https://hub.blakeidle.com: shared public apps and concepts in on
 - `gods-kingdom/` is God's Kingdom: Universal Bible & Visual Learning.
 - `music/` is the song correlation page.
 - `files/` is the counts-only files-by-subject page. It shows counts and sizes, not file names.
+- `pe/` is the potential energy course. Gravitational PE, elastic PE, and wasted entry update in the browser. Nothing is submitted.
 - `CNAME` sets the custom domain for GitHub Pages (`hub.blakeidle.com`). Do not change it for another domain.
 
 The home page, the Concept Impact beta, the Open gaps page, the Blake Idle wiki, God's Kingdom, and the song page load Bootstrap and Font Awesome from their public CDNs. The levels page and the files page do not.

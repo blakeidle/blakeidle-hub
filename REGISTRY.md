@@ -47,3 +47,7 @@ Concept Impact at /beta/ now records the 17 Dec 2026 source log. Thirteen previo
 ## 2026-12-19 — Wiki
 
 Added /wiki/, a public wiki on Blake Idle: who he is, what he has built, his theory work, and what he took on in December 2026. The hub home links to the page. Gaps named in the theory stay open. CNAME is unchanged.
+
+## 2026-12-19 — Potential energy course
+
+Added /pe/, a course desk for gravitational potential energy, elastic potential energy, and wasted entry. Gravitational PE is m g h, with zero at the floor. Elastic PE is ½ k x². Wasted entry is friction work. The hub home and the cross-share diagram link to the page. The ledger stays in the browser. Nothing is submitted. CNAME is unchanged.

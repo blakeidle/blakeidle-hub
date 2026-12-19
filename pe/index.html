@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PE — potential energy course</title>
+    <meta
+      name="description"
+      content="Course desk for gravitational potential energy, elastic potential energy, and wasted entry. The ledger updates in this browser. Nothing is submitted."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231c1915'/%3E%3Crect x='6' y='24' width='20' height='3' fill='%23f4f0e6'/%3E%3Crect x='12' y='11' width='8' height='6' fill='%231d6b45'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#scene">Skip to the scene</a>
+    <header class="mast">
+      <div class="mast-id">
+        <p class="eyebrow">PE course</p>
+        <h1>Potential energy</h1>
+      </div>
+      <p class="lede">
+        A course desk for gravitational PE, elastic PE, and wasted entry.
+        Change the lift or the spring and the joules update in this browser.
+        Nothing on this page is submitted.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel" id="lesson">
+        <div class="panel-head">
+          <h2>The course</h2>
+          <p>Two stores, and the work that never joins them.</p>
+        </div>
+        <div class="lesson">
+          <p>
+            Potential energy is stored because of where something is, or how a spring is shaped.
+            Gravitational PE in this course is <span class="eq">U<sub>g</sub> = m g h</span>, with zero at the floor.
+            Elastic PE is <span class="eq">U<sub>s</sub> = ½ k x²</span> for a spring that follows Hooke's law.
+            The square means the next equal bit of displacement stores more than the last.
+            Compression and extension with the same |x| store the same amount.
+          </p>
+          <p>
+            Wasted entry is friction work along the way in, <span class="eq">W = f s</span>.
+            You still do that work. When the mass comes back down, or the spring returns to its natural length, that work stays gone: it left as heat.
+            For a slow lift and a slow stretch, kinetic energy stays negligible, and the ledger closes.
+            Work in equals stored PE plus wasted entry.
+          </p>
+          <p>
+            The meter tracks stored PE toward 100 J. The mark is 20 J.
+            Wasted entry can grow while the meter stays still. That is the wasted-entry scene.
+          </p>
+        </div>
+      </section>
+
+      <section class="kpis" aria-label="Scene summary">
+        <article>
+          <p class="kpi-label">Stored PE</p>
+          <p class="kpi-value" id="kpi-stored">0.00 J</p>
+          <p class="kpi-note" id="kpi-scene">Wasted entry scene</p>
+        </article>
+        <article>
+          <p class="kpi-label">Wasted entry</p>
+          <p class="kpi-value" id="kpi-wasted">0.00 J</p>
+          <p class="kpi-note" id="kpi-fraction">No work has entered</p>
+        </article>
+        <article>
+          <p class="kpi-label">Gap to 100 J</p>
+          <p class="kpi-value" id="kpi-gap">0.00 J</p>
+          <p class="kpi-note">Stored PE still to the course target</p>
+        </article>
+        <article>
+          <p class="kpi-label">Open lessons</p>
+          <p class="kpi-value" id="kpi-lessons">0</p>
+          <p class="kpi-note" id="kpi-lessons-note">Lessons still open</p>
+        </article>
+      </section>
+
+      <div class="meter" aria-hidden="true">
+        <div class="meter-fill" id="meter-fill"></div>
+        <span class="meter-mark" title="20 J checkpoint"></span>
+      </div>
+      <p class="meter-caption" id="meter-caption"></p>
+      <p class="closer" id="closer"></p>
+
+      <section class="panel" id="scene">
+        <div class="panel-head">
+          <h2>Work a scene</h2>
+          <p>
+            Type the lift and the spring. Each energy rounds to the hundredth of a joule.
+            g = 9.8 m/s² is Earth's surface in this course. 1.62 m/s² is the Moon.
+          </p>
+        </div>
+        <div class="presets" role="radiogroup" aria-label="Course scene">
+          <label class="preset"><input type="radio" name="scene" value="clean" /> Clean lift</label>
+          <label class="preset"><input type="radio" name="scene" value="wasted" /> Wasted entry</label>
+          <label class="preset"><input type="radio" name="scene" value="full" /> Full store</label>
+          <span class="preset preset-custom" id="custom-pill" hidden>Custom</span>
+        </div>
+        <fieldset>
+          <legend>Lift</legend>
+          <div class="fields">
+            <label>Mass <span>m, kg</span><input id="mass" inputmode="decimal" autocomplete="off" /></label>
+            <label>Height <span>h, m</span><input id="height" inputmode="decimal" autocomplete="off" /></label>
+            <label>Field <span>g, m/s²</span><input id="gravity" inputmode="decimal" autocomplete="off" /></label>
+            <label>Lift friction <span>f, N</span><input id="liftFriction" inputmode="decimal" autocomplete="off" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Spring</legend>
+          <div class="fields spring-fields">
+            <label>Spring constant <span>k, N/m</span><input id="springK" inputmode="decimal" autocomplete="off" /></label>
+            <label>Displacement <span>x, m</span><input id="displacement" inputmode="decimal" autocomplete="off" /></label>
+            <label>Spring friction <span>f, N</span><input id="springFriction" inputmode="decimal" autocomplete="off" /></label>
+          </div>
+        </fieldset>
+        <p class="field-error" id="field-error" role="status"></p>
+        <figure class="bench">
+          <div class="bench-row">
+            <div class="rig" id="lift-rig">
+              <span class="rig-label">Lift</span>
+              <div class="mass" id="mass-block">m</div>
+              <div class="floor"><span>0</span></div>
+            </div>
+            <div class="rig" id="spring-rig">
+              <span class="rig-label">Spring</span>
+              <div class="wall"></div>
+              <div class="rest-tick"></div>
+              <div class="coil" id="spring-coil"></div>
+              <span class="rest-label">x = 0</span>
+            </div>
+          </div>
+          <figcaption id="bench-caption"></figcaption>
+        </figure>
+        <div class="formula" id="formula">
+          <p id="eq-grav"></p>
+          <p id="eq-elastic"></p>
+          <p id="eq-waste"></p>
+        </div>
+        <div class="mix" id="mix" aria-label="Stored potential energy and wasted entry"></div>
+        <p class="work-line" id="work-line"></p>
+        <div class="actions">
+          <button type="button" id="play-scenes" class="button" aria-pressed="false">Play the three scenes</button>
+          <button type="button" id="reset-scene" class="button">Reset to wasted entry</button>
+        </div>
+        <p class="play-status" id="play-status" role="status"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Three scenes</h2>
+          <p>Same relations. The open scene is highlighted. Choose a row to load it.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="scene-table">
+            <caption class="sr-only">Stored PE, wasted entry, and work in for the clean lift, wasted entry, and full store</caption>
+            <thead>
+              <tr>
+                <th scope="col">Scene</th>
+                <th scope="col">Gravitational</th>
+                <th scope="col">Elastic</th>
+                <th scope="col">Wasted entry</th>
+                <th scope="col">Work in</th>
+                <th scope="col">Stored PE</th>
+                <th scope="col">Gap to 100 J</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="split">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Where the joules go</h2>
+            <p>Stored lines are potential energy. Wasted lines are friction work. Zero means that term is absent.</p>
+          </div>
+          <ul class="streams" id="accounts"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Lesson checklist</h2>
+            <p>Ticks stay in this browser. Reset restores the course start. The floor is already chosen as zero.</p>
+          </div>
+          <ul class="checks" id="lessons"></ul>
+          <div class="actions">
+            <button type="button" id="reset-lessons" class="button">Reset checklist</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Course path</h2>
+          <p>Six steps. Kinetic energy stays out of this course: the lift and the stretch are slow.</p>
+        </div>
+        <ol class="loop">
+          <li><strong>Zero</strong><span>Put U_g = 0 at the floor</span></li>
+          <li><strong>Lift</strong><span>Read m g h</span></li>
+          <li><strong>Spring</strong><span>Read ½ k x²</span></li>
+          <li><strong>Friction</strong><span>Read f s as wasted entry</span></li>
+          <li><strong>Ledger</strong><span>Add stored PE and wasted entry</span></li>
+          <li><strong>Target</strong><span>Store 100 J on Full store</span></li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Relations</h2>
+          <p>The three equations the desk evaluates. s is the distance friction acts through.</p>
+        </div>
+        <ul class="cards">
+          <li>
+            <h3>U<sub>g</sub> = m g h</h3>
+            <p>Gravitational PE. Doubling the mass or the height doubles this store. g is the field you type.</p>
+          </li>
+          <li>
+            <h3>U<sub>s</sub> = ½ k x²</h3>
+            <p>Elastic PE. The next equal step of |x| stores more than the previous one, because of the square.</p>
+          </li>
+          <li>
+            <h3>Wasted entry = f s</h3>
+            <p>On the lift, s is h. On the spring, s is |x|. A larger friction force raises this line and leaves the stores as they are.</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <span class="eq">U<sub>g</sub> = m g h</span>, zero at the floor. <span class="eq">U<sub>s</sub> = ½ k x²</span>.
+        Wasted entry = <span class="eq">f<sub>lift</sub> h</span> + <span class="eq">f<sub>spring</sub> |x|</span>.
+        Work in = stored PE + wasted entry when kinetic energy is negligible.
+        The drawing caps the lift at 5 m and the coil at 1 m. The ledger uses the typed values.
+      </p>
+      <p><a href="/">Hub</a>. Free to use. The ledger stays in this browser. Nothing is submitted.</p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
