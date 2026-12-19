@@ -126,12 +126,12 @@ function shouldSkip(raw) {
 
 function stripIgnoredRegions(html) {
   return html
-    .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, function (block) {
       const open = block.match(/^<script\b[^>]*>/i);
       return open ? open[0] + "</script>" : "";
     })
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "");
 }
 
 function collectUrls(html) {

@@ -7,7 +7,8 @@ const { spawnSync } = require("child_process");
 
 const root = path.join(__dirname, "..", "..");
 const skipDirs = new Set([".git", "node_modules", "_site"]);
-const ESM_HINT = /^\s*(?:import|export)\b/m;
+const ESM_HINT =
+  /(?:^|[^.\w$])import(?:\s|\(|\.meta\b)|(?:^|[^.\w$])export(?:\s|\{|\*)/;
 
 function walk(dir, files) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
