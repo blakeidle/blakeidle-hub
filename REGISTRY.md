@@ -58,4 +58,4 @@ Added /404.html for GitHub Pages. Any missing path on this hub returns visitors 
 
 ## 2026-12-19 — Wiki domains
 
-The Blake Idle wiki at /wiki/ now labels every At a glance row with a trailing colon, names the bio line Bio:, and adds inventor to that line. Early work lists 114 documented past domains from the 2010–2026 GoDaddy receipts and related name variants, grouped by category. foolink.org is omitted as the unrelated FooLink IRC Network. Historical names are plain text. The hub home top navigation now links About to /about/. Credit is equal. CNAME is unchanged.
+The Blake Idle wiki at /wiki/ now labels every At a glance row with a trailing colon, names the bio line Bio:, and adds inventor to that line. Early work lists 111 documented past domains from the 2010–2026 GoDaddy receipts and related name variants, grouped by category. jackwmckay.com, pbghs2003.com, and tiffanyfriedl.com are omitted from that list. foolink.org is omitted as the unrelated FooLink IRC Network. Historical names are plain text. The hub home top navigation now links About to /about/. Credit is equal. CNAME is unchanged.
