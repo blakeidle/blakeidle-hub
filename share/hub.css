@@ -41,3 +41,4 @@ h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal)
 a{color:var(--teal)}
 footer.hub-foot,footer{border-top:2px solid var(--teal)}
 *,*::before,*::after{font-weight:400!important;text-shadow:none!important}
+a:focus-visible,button:focus-visible,.btn:focus-visible,.nav-link:focus-visible,.navbar-toggler:focus-visible,.navbar-brand:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
