@@ -67,3 +67,7 @@ The About page top navigation now links Hub to https://hub.blakeidle.com/ and Wi
 ## 2026-12-19 — Confirmed gaps
 
 Concept Impact at /beta/ now records Blake Idle's 19 Dec 2026 confirmations: the meaning of Axonolgy, credit for Cycle–Link and the Spark beta runs, the Cycle–Link to OG link, notes on a truer derived-from measure, and that the core spark formula stays blank until Dec 25. The Concept Impact footer and the hub home footer no longer show the old launching-soon, page-being-rebuilt, or root-not-serving notes. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Live apps and Pages
+
+The hub home Apps section now lists Residue at https://pearl-zenith-gold-lake.grok.me/ and Quorum – daily skill baseline at https://brick-lagoon-charm-lark.grok.me/, beside the two Amendment plates. The 14 Pages that were listed as being restored are linked again to their live public copies. Thirteen of those copies are on pages.grok.bot. Hydrogen to Einsteinium is on pages.cursorusercontent.com. Each linked URL returned HTTP 200 on 19 Dec 2026. The hub home top navigation now links Collabs to /collabs/. Credit is equal. CNAME is unchanged.
