@@ -10,7 +10,8 @@
     {"id": "collabs", "label": "Collabs", "shape": "diamond", "color": "#8B63C9", "path": "/collabs/", "note": "Credits page."},
     {"id": "techjelly", "label": "TechJelly", "shape": "circle", "color": "#E69F00", "path": "/techjelly/", "note": "The home page links to techjelly.com. This site also has a page at /techjelly/."},
     {"id": "flow", "label": "Cross share", "shape": "diamond", "color": "#8B63C9", "path": "/flow/", "note": "This page."},
-    {"id": "sparkshare", "label": "Spark share", "shape": "circle", "color": "#3B82F6", "path": "/beta/spark-share/", "note": "One spark split by closeness, as a concept illustration."}
+    {"id": "sparkshare", "label": "Spark share", "shape": "circle", "color": "#3B82F6", "path": "/beta/spark-share/", "note": "One spark split by closeness, as a concept illustration."},
+    {"id": "gaps", "label": "Open gaps", "shape": "triangle", "color": "#E69F00", "path": "/open-gaps/", "note": "Have compared with need on the live beta."}
   ],
   "edges": [
     {"from": "hub", "to": "levels", "source": "index.html", "href": "/levels/", "note": "Home links to /levels/"},
@@ -27,7 +28,11 @@
     {"from": "act", "to": "levels", "source": "act-react/index.html", "href": "/levels/", "note": "Act-React links to /levels/"},
     {"from": "beta", "to": "hub", "source": "beta/index.html", "href": "/", "note": "Concept Impact links to /"},
     {"from": "hub", "to": "sparkshare", "source": "index.html", "href": "/beta/spark-share/", "note": "Home links to the spark share picture"},
+    {"from": "hub", "to": "gaps", "source": "index.html", "href": "/open-gaps/", "note": "Home links to the have vs need page"},
+    {"from": "gaps", "to": "hub", "source": "open-gaps/index.html", "href": "/", "note": "Open gaps links back to the hub"},
+    {"from": "gaps", "to": "beta", "source": "open-gaps/index.html", "href": "/beta/", "note": "Open gaps links to Concept Impact"},
     {"from": "beta", "to": "sparkshare", "source": "beta/index.html", "href": "/beta/spark-share/", "note": "Concept Impact links to the spark share picture"},
+    {"from": "beta", "to": "gaps", "source": "beta/index.html", "href": "/open-gaps/", "note": "Concept Impact links to the have vs need page"},
     {"from": "sparkshare", "to": "hub", "source": "beta/spark-share/index.html", "href": "/", "note": "Spark share links back to the hub"},
     {"from": "sparkshare", "to": "beta", "source": "beta/spark-share/index.html", "href": "/beta/", "note": "Spark share links to Concept Impact"},
     {"from": "music", "to": "hub", "source": "music/index.html", "href": "../", "note": "Music links back to the hub"},
