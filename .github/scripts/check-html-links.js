@@ -103,6 +103,14 @@ function insideRoot(absPath) {
   return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
 }
 
+function readRepoHtml(filePath) {
+  const resolved = path.resolve(filePath);
+  if (!insideRoot(resolved) || !resolved.endsWith(".html")) {
+    throw new Error("Refusing to read HTML outside the repository: " + filePath);
+  }
+  return fs.readFileSync(resolved, "utf8");
+}
+
 function candidatePaths(absPath) {
   const candidates = [absPath];
   if (!path.extname(absPath)) {
@@ -139,7 +147,7 @@ let checked = 0;
 
 for (const file of htmlFiles) {
   const rel = path.relative(root, file);
-  const html = stripIgnoredRegions(fs.readFileSync(file, "utf8"));
+  const html = stripIgnoredRegions(readRepoHtml(file));
   for (const raw of collectUrls(html)) {
     const decoded = decodeEntities(raw).trim();
     if (shouldSkip(decoded)) continue;
