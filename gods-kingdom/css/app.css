@@ -221,4 +221,5 @@ body{padding-top:58px;background:var(--ub-bg);color:var(--ub-text)}
 html[data-contrast="1"] body,html[data-contrast="1"] .app-header,html[data-contrast="1"] .app-footer{background:var(--ub-bg);color:var(--ub-text)}
 html[data-contrast="1"] .intro,html[data-contrast="1"] .quote,html[data-contrast="1"] .ub-card,html[data-contrast="1"] .step-card,html[data-contrast="1"] .lesson-tile,html[data-contrast="1"] .picture-card{background:var(--ub-soft);color:var(--ub-text);border-color:var(--ub-border)}
 html[data-contrast="1"] .picture-card{background:#000;color:var(--ub-accent);border-color:#fff}
+html[data-contrast="1"] h1,html[data-contrast="1"] h2,html[data-contrast="1"] h3,html[data-contrast="1"] h4,html[data-contrast="1"] h5,html[data-contrast="1"] h6{color:var(--ub-text)}
 *,*::before,*::after{font-weight:400!important;text-shadow:none!important}

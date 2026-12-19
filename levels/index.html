@@ -107,6 +107,8 @@ body.shell{background:#fff;color:#101418;padding-top:58px;height:100dvh}
 .hubnav{position:fixed;top:0;left:0;right:0;z-index:30;background:#fff;border-bottom:1px solid #D5E3E3;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.45rem .9rem}
 .hubnav a{color:#4B5868;text-decoration:none;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
 .hubnav a.brand{color:#101418}
+@media (max-width:1023px){body.shell{padding-top:4.5rem}}
+@media (max-width:700px){body.shell{padding-top:6rem}}
 .site-foot{border-top:2px solid #0E7C7B;background:#fff}
 .jelly,button.jelly{border-color:#0E7C7B;background:#F1F6F6}
 *,*::before,*::after{font-weight:400!important;text-shadow:none!important}
@@ -664,6 +666,15 @@ body.shell{background:#fff;color:#101418;padding-top:58px;height:100dvh}
   var opened = (location.hash || "").replace("#", "");
   PANELS.forEach(function (p, i) { if (p.id === opened) start = i; });
   go(start);
+})();
+(function () {
+  function fitHubNav() {
+    var nav = document.querySelector(".hubnav");
+    if (!nav) return;
+    document.body.style.paddingTop = nav.offsetHeight + "px";
+  }
+  fitHubNav();
+  window.addEventListener("resize", fitHubNav);
 })();
 </script>
 <script src="/share/terms.js"></script>
