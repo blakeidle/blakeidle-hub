@@ -47,3 +47,7 @@ Concept Impact at /beta/ now records the 17 Dec 2026 source log. Thirteen previo
 ## 2026-12-19 — Wiki
 
 Added /wiki/, a public wiki on Blake Idle: who he is, what he has built, his theory work, and what he took on in December 2026. The hub home links to the page. Gaps named in the theory stay open. CNAME is unchanged.
+
+## 2026-12-19 — Footer links
+
+The hub home footer page list now links /about/. Collabs links back to the hub and About. Cross share has a footer with Hub, About, Wiki, and Collaboration on X. The TechJelly hub page footer links Hub, About, techjelly.com, and Collaboration on X. About lists connected sites, including the wiki, Design Rival Brief, BrandApply, Axonolgy, Axon Stewardship, G2B USA, TechJelly, and both X profiles. God's Kingdom now links axonstewardship.com, axonolgy.com, and @elonmusk. Credit is equal. CNAME is unchanged.
