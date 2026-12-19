@@ -5,7 +5,7 @@ const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
 
-const root = path.join(__dirname, "..", "..");
+const root = fs.realpathSync(path.resolve(__dirname, "..", ".."));
 const skipDirs = new Set([".git", "node_modules", "_site"]);
 const ESM_HINT =
   /(?:^|[^.\w$])import(?:\s|\(|\.meta\b)|(?:^|[^.\w$])export(?:\s|\{|\*)/;
@@ -30,20 +30,33 @@ function nodeCheck(file) {
   });
 }
 
-function lastSignificant(text) {
-  for (let i = text.length - 1; i >= 0; i -= 1) {
-    if (!/\s/.test(text[i])) return text[i];
-  }
-  return "";
-}
-
 function regexAllowed(text) {
-  const prev = lastSignificant(text);
-  if (!prev) return true;
+  const trimmed = text.replace(/\s+$/g, "");
+  if (!trimmed) return true;
+  if (trimmed.endsWith("++") || trimmed.endsWith("--")) return false;
+  const prev = trimmed[trimmed.length - 1];
   if ("([{=,:;!&|?~^*%<>+-".includes(prev)) return true;
   return /\b(?:return|case|throw|typeof|void|delete|new|in|of|await|yield|else|do)$/.test(
-    text
+    trimmed
   );
+}
+
+function isInsideRoot(resolvedPath) {
+  const relative = path.relative(root, resolvedPath);
+  return (
+    relative === "" ||
+    (relative !== ".." &&
+      !relative.startsWith(".." + path.sep) &&
+      !path.isAbsolute(relative))
+  );
+}
+
+function readRepoText(filePath) {
+  const resolved = fs.realpathSync(path.resolve(filePath));
+  if (!isInsideRoot(resolved)) {
+    throw new Error("Refusing to read JavaScript outside the repository: " + filePath);
+  }
+  return { resolved: resolved, text: fs.readFileSync(resolved, "utf8") };
 }
 
 function skipQuoted(source, start, quote) {
@@ -105,7 +118,7 @@ function stripCommentsStringsAndRegex(source) {
       }
       if (current === "$" && next === "{") {
         stack.push({ type: "code", brace: 1 });
-        out += " ";
+        out += "{";
         i += 2;
         continue;
       }
@@ -180,7 +193,7 @@ function stripCommentsStringsAndRegex(source) {
 
 function looksLikeEsm(file) {
   if (file.endsWith(".mjs")) return true;
-  const text = stripCommentsStringsAndRegex(fs.readFileSync(file, "utf8"));
+  const text = stripCommentsStringsAndRegex(readRepoText(file).text);
   return ESM_HINT.test(text);
 }
 
@@ -211,7 +224,7 @@ try {
     // not "type": "module". Re-check those files through a temporary .mjs copy.
     if (file.endsWith(".js") && looksLikeEsm(file)) {
       const tmpFile = path.join(tmpDir, rel.replace(/[\\/]/g, "__") + ".mjs");
-      fs.copyFileSync(file, tmpFile);
+      fs.copyFileSync(readRepoText(file).resolved, tmpFile);
       const esmResult = nodeCheck(tmpFile);
       if (esmResult.status !== 0) {
         failed += 1;
