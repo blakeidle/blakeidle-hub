@@ -100,8 +100,21 @@ body.shell { grid-template-rows: minmax(0, 1fr) auto; }
 *, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
 </style>
 <link rel="stylesheet" href="/share/terms.css">
+
+<style id="hub-style">
+:root{--blue:#0E7C7B;--purple:#0E7C7B;--green:#0E7C7B;--gold:#0E7C7B;--ink:#101418;--muted:#4B5868;--line:#D5E3E3;--harbour:#fff;--harbour-2:#F1F6F6;--bg:#fff;--soft:#F1F6F6;--gold-soft:#F1F6F6;--jelly:#F1F6F6}
+body.shell{background:#fff;color:#101418;padding-top:58px;height:calc(100dvh - 58px)}
+.hubnav{position:fixed;top:0;left:0;right:0;z-index:30;background:#fff;border-bottom:1px solid #D5E3E3;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.45rem .9rem}
+.hubnav a{color:#4B5868;text-decoration:none;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+.hubnav a.brand{color:#101418}
+.site-foot{border-top:2px solid #0E7C7B;background:#fff}
+.jelly,button.jelly{border-color:#0E7C7B;background:#F1F6F6}
+*,*::before,*::after{font-weight:400!important;text-shadow:none!important}
+</style>
 </head>
 <body class="shell">
+<nav class="hubnav" aria-label="Hub"><a class="brand" href="/">Hub</a><a href="/files/">Files</a><a href="/techjelly/#strain">TechJelly</a><a href="/gods-kingdom/#learn">Kingdom</a><a href="/levels/#spark">Spark</a><a href="/act-react/">Act–React</a><a href="/pe/">PE</a><a href="/music/">Music</a><a href="/collabs/">Collabs</a><a href="/wire/">Wire</a><a href="/about/">About</a><a href="/wiki/">Wiki</a><a href="/beta/">Beta</a></nav>
+
 <aside class="shell-side">
   <input id="shell-open" class="shell-sr" type="checkbox">
   <div class="shell-bar">

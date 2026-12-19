@@ -7,9 +7,35 @@
   <meta name="description" content="One app that teaches shared themes from the Bible, Tanakh, Quran, Bhagavad Gita, Dhammapada and Tao Te Ching through big pictures, plain words and exact public-domain quotes.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/share/hub.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="/files/">Files</a></li>
+    <li class="nav-item"><a class="nav-link" href="/techjelly/#strain">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="/gods-kingdom/#learn">Kingdom</a></li>
+    <li class="nav-item"><a class="nav-link" href="/levels/#spark">Spark</a></li>
+    <li class="nav-item"><a class="nav-link" href="/act-react/">Act–React</a></li>
+    <li class="nav-item"><a class="nav-link" href="/pe/">PE</a></li>
+    <li class="nav-item"><a class="nav-link" href="/music/">Music</a></li>
+    <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
   <a class="skip-link" href="#main">Skip to the lessons</a>
 
   <header class="app-header" role="banner">
@@ -41,6 +67,7 @@
 
   <main id="main" class="container-xl py-4" tabindex="-1">
     <noscript><p class="alert alert-warning">This app needs JavaScript to show the lessons.</p></noscript>
+    <a id="learn"></a>
     <section id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" tabindex="0"></section>
     <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0" hidden></section>
     <section id="panel-read" role="tabpanel" aria-labelledby="tab-read" tabindex="0" hidden></section>

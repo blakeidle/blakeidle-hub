@@ -6,7 +6,7 @@
 <title>TechJelly — theory in practice</title>
 <meta name="description" content="TechJelly, one page: Landscape-Pattern Theory and the sparks economy, shown with live measured data. Forever free, no tracking.">
 <style>
-:root{--bg:#fafbfc;--card:#f1f4f7;--slate:#5a6673;--egg:#f0ead6;--line:#b7c5e1;--mist:#d5e3e3;--ink:#0a0f1f;--text:#33404e;--mute:#65758b;--cyan:#00809a;--teal:#0e7c7b;--sky:#86bdd3;--pad:8px}
+:root{--bg:#fff;--card:#F1F6F6;--slate:#4B5868;--egg:#f0ead6;--line:#b7c5e1;--mist:#d5e3e3;--ink:#0a0f1f;--text:#33404e;--mute:#65758b;--cyan:#00809a;--teal:#0e7c7b;--sky:#86bdd3;--pad:8px}
 @media(min-width:576px){:root{--pad:12px}}@media(min-width:768px){:root{--pad:16px}}@media(min-width:992px){:root{--pad:20px}}@media(min-width:1200px){:root{--pad:24px}}
 *{box-sizing:border-box;margin:0;padding:0}
 *,*::before,*::after{font-weight:400!important;font-synthesis:none}
@@ -15,8 +15,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-shadow:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
 .i{width:1em;height:1em;vertical-align:-.125em;fill:currentColor;color:var(--text);flex:none}
-.bar{position:sticky;top:0;z-index:5;background:var(--slate);color:var(--egg);font-family:"Avenir Next","Avenir","Nunito Sans",system-ui,sans-serif}
-.bar,.bar *{font-weight:600!important;color:var(--egg)}
+.bar{position:sticky;top:58px;z-index:5;background:var(--navy,#0B1F3A);color:#fff;font-family:"Avenir Next","Avenir","Nunito Sans",system-ui,sans-serif}
+.bar,.bar *{font-weight:400!important;color:#fff}
 .bar .wrap{display:flex;gap:var(--pad);align-items:center;justify-content:space-between;height:40px;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bar .em{color:var(--egg)}
 header{padding:var(--pad) 0}
@@ -85,8 +85,18 @@ nav .grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))!important}
 .reader iframe{flex:1;height:auto}
 .reader .msg{flex:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hubnav{position:fixed;top:0;left:0;right:0;z-index:20;background:#fff;border-bottom:1px solid #D5E3E3;padding:.55rem 0}
+.hubnav .wrap{display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:center}
+.hubnav a{color:#4B5868;text-decoration:none;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+.hubnav a.brand{color:#101418}
+body{padding-top:58px}
+.tile,.cell,.ref,.reader{background:#F1F6F6;border:1px solid #D5E3E3;border-top:3px solid #0E7C7B;border-radius:6px}
+footer{border-top:2px solid #0E7C7B}
 </style></head>
 <body>
+<nav class="hubnav" aria-label="Hub"><div class="wrap"><a class="brand" href="/">Hub</a><a href="/files/">Files</a><a href="/techjelly/#strain">Strain</a><a href="/gods-kingdom/#learn">Kingdom</a><a href="/levels/#spark">Spark</a><a href="/act-react/">Act–React</a><a href="/pe/">PE</a><a href="/music/">Music</a><a href="/collabs/">Collabs</a><a href="/wire/">Wire</a><a href="/about/">About</a><a href="/wiki/">Wiki</a><a href="/beta/">Beta</a></div></nav>
+
 <div class="bar" aria-label="Live readout"><div class="wrap"><span>Dwell <span class="em" id="barDwell">0.000 ms</span></span><span>Lead <span class="em" id="barLead">none yet</span></span></div></div>
 <header><div class="wrap">
 <div class="god">@god — the top nod</div>
@@ -124,7 +134,7 @@ nav .grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))!important}
 <p class="credits">@X @elonmusk @worlds @blakeidle @suno @claude @chatGPT @muse @facebook @instagram @tiktok @others_tbd @canva @dropbox and everyone who helped bring it together</p>
 <p class="note">Heart: Font Awesome Free (CC BY 4.0), drawn inline. Scope: local: earth galaxy: mas</p></div></section>
 </main>
-<footer><div class="wrap"><p class="links"><a href="/">Hub</a> · <a href="/about/">About</a> · <a href="https://techjelly.com/">techjelly.com</a> · Collaboration on X: <a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p>TechJelly, Co. Forever free. Shared power for all. No tracking: this page makes no network calls of its own.</div></footer>
+<footer><div class="wrap"><p class="links"><a href="/">Hub</a> · <a href="/about/">About</a> · <a href="https://techjelly.com/">techjelly.com</a> · Collaboration on X: <a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p><p>Built together by many contributors, known and not yet known, including @blakeidle and @elonmusk. Equal credit to all.</p>TechJelly, Co. Forever free. Shared power for all. No tracking: this page makes no network calls of its own.</div></footer>
 <script>
 (function(){
 "use strict";

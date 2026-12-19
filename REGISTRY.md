@@ -83,3 +83,11 @@ The hub home Apps section now lists Residue at https://pearl-zenith-gold-lake.gr
 ## 2026-12-19 — The Wire
 
 Added /wire/, the Saturday, Dec 19, 2026 edition of The Wire. The page lists 26 verified public items across nine proximity rings, the Dec 19 Top 13 trends, three educational views, sortable tables, Landscape-Pattern Theory residuals, and Spark Public Ledger traces with fractional sparks, signed energy, and back-flow strength. Sample beta rows and model metrics stay labeled. The hub home Apps section and top navigation link to the page. The cross-share diagram and the Open gaps have-list also link to it. CNAME is unchanged.
+
+## 2026-12-19 — Hub links, shared style, and open gaps
+
+The hub home now lists combo-power at https://combo-power.apps.grok.bot/, with the note that it currently asks visitors to sign in with Grok Build. Files by subject stays at /files/. TechJelly — theory in practice is linked at /techjelly/#strain. God's Kingdom is linked at /gods-kingdom/#learn. One spark, every name is linked at /levels/#spark. Act–React stays at /act-react/. The potential energy course from the earlier /pe/ work is hosted at /pe/, with gravitational PE, elastic PE, and wasted entry updating in the browser. Music, Collabs, Wire, Residue, Quorum, and the 14 Pages stay on the hub home.
+
+Pages across the hub now share the hub home look: flat fills, regular 400 weight, no text shadows, the deep teal accent #0E7C7B, thin teal section rules, pale gray-teal cards with a teal top border, Bootstrap 5 breakpoints, and Font Awesome icons where they help. The About page is unchanged. Existing page content, calculators, data files, and hash anchors stay in place.
+
+The Open gaps page no longer marks the 14 restored Pages as being restored. Those Pages are listed as live, matching the hub home. Credit is equal. CNAME is unchanged.

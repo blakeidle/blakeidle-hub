@@ -1,8 +1,8 @@
 /* God's Kingdom: Universal Bible & Visual Learning - styles (Bootstrap 5 + Font Awesome 6 Free) */
 :root{
-  --ub-bg:#f7f4ee; --ub-surface:#ffffff; --ub-text:#1b1b1b; --ub-muted:#4a4a4a; --ub-border:#cfc6b6;
-  --ub-accent:#7a1f1f; --ub-accent-text:#ffffff; --ub-link:#0b4a8f; --ub-soft:#efe8da; --ub-focus:#0b57d0;
-  --ub-ok:#0b5d2a; --ub-fill:#6b4a00;
+  --ub-bg:#ffffff; --ub-surface:#ffffff; --ub-text:#101418; --ub-muted:#4B5868; --ub-border:#D5E3E3;
+  --ub-accent:#0E7C7B; --ub-accent-text:#ffffff; --ub-link:#0E7C7B; --ub-soft:#F1F6F6; --ub-focus:#0E7C7B;
+  --ub-ok:#0E7C7B; --ub-fill:#4B5868;
 }
 html[data-contrast="1"]{
   --ub-bg:#000; --ub-surface:#000; --ub-text:#fff; --ub-muted:#fff; --ub-border:#fff; --ub-accent:#ffe600; --ub-accent-text:#000;
@@ -207,3 +207,13 @@ html[data-contrast="1"] .trad-badge,html[data-contrast="1"] .col-card header>spa
 /* Regular weight everywhere; hierarchy from size and spacing. High contrast colors unchanged. */
 html body, html body *{font-weight:400!important}
 html body b, html body strong{font-weight:400!important}
+
+body{padding-top:58px;background:#fff;color:#101418}
+.app-header,.app-footer{background:#fff}
+.brand-mark{background:#0E7C7B;color:#fff}
+.intro,.quote,.ub-card,.step-card,.lesson-tile{background:#F1F6F6;border-color:#D5E3E3}
+.ub-card,.step-card,.lesson-tile{border-top:3px solid #0E7C7B;border-radius:6px}
+.picture-card{background:#F1F6F6;color:#101418;border-color:#D5E3E3}
+.app-footer{border-top:2px solid #0E7C7B}
+.col-card.focus-hit{box-shadow:none;outline:3px solid #0E7C7B}
+*,*::before,*::after{font-weight:400!important;text-shadow:none!important}
