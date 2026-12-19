@@ -5,7 +5,7 @@ Static site for https://hub.blakeidle.com: shared public apps and concepts in on
 - `index.html` is the hub home (Live beta, have vs need, apps, the 14 live Pages, TechJelly summary, shared footer).
 - `404.html` is the GitHub Pages missing-path page. It sends visitors back to https://hub.blakeidle.com/.
 - `beta/` is the Concept Impact map (`index.html` and `concepts.json`) and the spark-share illustration (`spark-share/`).
-- `open-gaps/` is the have-versus-need page for the live beta: what is recorded, and the six package pieces the sources name but do not contain.
+- `open-gaps/` is the have-versus-need page for the live beta: what is recorded, and the six package pieces the sources name but do not contain. GNSS now has a recorded JSON template at `open-gaps/gnss.json`. Template values — no live GNSS/cellular hardware.
 - `wiki/` is the public Blake Idle wiki: who he is, what he has built, his theory work, and what he took on in December 2026.
 - `wire/` is The Wire, the Saturday, Dec 19, 2026 edition of free activities and collaboration opportunities across nine proximity rings.
 - `levels/` is the spark page. It stays self-contained: the spark math runs in the browser and is not sent anywhere.

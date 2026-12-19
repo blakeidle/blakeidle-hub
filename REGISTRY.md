@@ -105,3 +105,7 @@ The hub home links One spark, every name at /levels/#spark and the About project
 ## 2026-12-19 — Builds, converters, and Lego
 
 Added a Builds section on the hub home, with cards for /converters/ and /lego/ and cross-links to Act–React, the potential energy course, spark share, and cross share. The converters page records five families that share the words encoder, decoder, codec, or converter: address decoders, display decoders, media codecs, signal converters, and electromechanical encoders. The Lego page is an open staging page for a set number, parts list, modular build notes, or interactive app. No set is on file yet. The hub home top navigation links Builds. The Open gaps have-list and the cross-share diagram link the two new pages. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — GNSS template
+
+The missing GNSS entry now records Blake's GNSS and cellular telemetry JSON template at /open-gaps/gnss.json. The Open gaps page shows that template on the GNSS card. Concept Impact keeps the Trinity One mapping and records the same template on the GNSS concept. The notes field stays: Template values — no live GNSS/cellular hardware. Credit is equal. CNAME is unchanged.
