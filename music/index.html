@@ -318,12 +318,16 @@ document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
     return m + ":" + String(s).padStart(2, "0");
   }
 
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function safeSongUrl(song) {
+    var id = String(song.id || "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return "";
+    return "https://suno.com/song/" + id;
+  }
+
+  function safeEmbedUrl(song) {
+    var id = String(song.id || "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return "";
+    return "https://suno.com/embed/" + id;
   }
 
   function visibleSongs() {
@@ -365,11 +369,13 @@ document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
       return;
     }
     closePreview(song.id);
+    var embedUrl = safeEmbedUrl(song);
+    if (!embedUrl) return;
     var box = document.createElement("div");
     box.className = "song-embed";
     box.setAttribute("data-id", song.id);
     var iframe = document.createElement("iframe");
-    iframe.src = song.embed_url;
+    iframe.src = embedUrl;
     iframe.title = "Preview of " + song.title;
     iframe.loading = "lazy";
     iframe.allow = "autoplay; encrypted-media";
@@ -383,32 +389,71 @@ document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
 
   function render() {
     var shown = visibleSongs();
-    listEl.innerHTML = "";
+    while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
     shown.forEach(function (song) {
+      var songUrl = safeSongUrl(song);
       var item = document.createElement("li");
       item.className = "song-row";
       item.setAttribute("data-id", song.id);
-      var pin = song.pinned ? '<span class="song-pin">Pinned</span>' : "";
+
+      var main = document.createElement("div");
+      main.className = "song-main";
+
+      var titleWrap = document.createElement("span");
+      titleWrap.className = "song-title";
+      var titleLink = document.createElement("a");
+      titleLink.href = songUrl || "#";
+      titleLink.textContent = song.title || "Untitled";
+      titleWrap.appendChild(titleLink);
+      main.appendChild(titleWrap);
+
+      if (song.pinned) {
+        var pin = document.createElement("span");
+        pin.className = "song-pin";
+        pin.textContent = "Pinned";
+        main.appendChild(pin);
+      }
+
+      var date = document.createElement("span");
+      date.className = "song-date";
+      date.textContent = formatDate(song.created_at);
+      main.appendChild(date);
+
       var duration = formatDuration(song.duration);
-      item.innerHTML =
-        '<div class="song-main">' +
-          '<span class="song-title"><a href="' + escapeHtml(song.song_url) + '">' + escapeHtml(song.title) + "</a></span>" +
-          pin +
-          '<span class="song-date">' + escapeHtml(formatDate(song.created_at)) + "</span>" +
-          (duration ? '<span class="song-duration">' + escapeHtml(duration) + "</span>" : "") +
-        "</div>" +
-        '<div class="song-actions">' +
-          '<a href="' + escapeHtml(song.song_url) + '">Open on Suno</a>' +
-          '<button type="button" class="preview-btn" data-id="' + escapeHtml(song.id) + '" aria-expanded="false">Preview</button>' +
-        "</div>";
-      var button = item.querySelector(".preview-btn");
+      if (duration) {
+        var durationEl = document.createElement("span");
+        durationEl.className = "song-duration";
+        durationEl.textContent = duration;
+        main.appendChild(durationEl);
+      }
+
+      var actions = document.createElement("div");
+      actions.className = "song-actions";
+      var openLink = document.createElement("a");
+      openLink.href = songUrl || "#";
+      openLink.textContent = "Open on Suno";
+      actions.appendChild(openLink);
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "preview-btn";
+      button.setAttribute("data-id", song.id);
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "Preview";
       button.addEventListener("click", function () {
         togglePreview(song, button, item);
       });
+      actions.appendChild(button);
+
+      item.appendChild(main);
+      item.appendChild(actions);
       listEl.appendChild(item);
     });
     if (openId) {
-      var openRow = listEl.querySelector('.song-row[data-id="' + openId + '"]');
+      var openRow = null;
+      Array.prototype.forEach.call(listEl.querySelectorAll(".song-row"), function (row) {
+        if (row.getAttribute("data-id") === openId) openRow = row;
+      });
       var openBtn = openRow && openRow.querySelector(".preview-btn");
       var openSong = songs.find(function (song) { return song.id === openId; });
       if (openRow && openBtn && openSong) togglePreview(openSong, openBtn, openRow);
