@@ -340,4 +340,9 @@
   }
   fitHubNav();
   window.addEventListener("resize", fitHubNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHubNav);
+  if (window.ResizeObserver) {
+    var hubNav = document.querySelector(".hubnav");
+    if (hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
+  }
 })();
