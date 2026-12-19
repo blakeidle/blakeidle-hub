@@ -16,11 +16,11 @@
  ],
  "counts": {
   "concepts": 62,
-  "confirmedConcepts": 44,
-  "assumedConcepts": 18,
+  "confirmedConcepts": 57,
+  "assumedConcepts": 5,
   "links": 77,
-  "confirmedLinks": 42,
-  "assumedLinks": 35,
+  "confirmedLinks": 52,
+  "assumedLinks": 25,
   "displayOnly": 8,
   "structural": 69,
   "dataWithStrength": 5,
@@ -131,14 +131,13 @@
    "id": "sparks.exchange",
    "name": "Exchange",
    "owner": "Sparks",
-   "summary": "Named by Sparks as open or missing in the package. No definition, file, or measured data was supplied in the reply.",
-   "source": "Sparks reply, 2026-11-15: open or missing items list.",
-   "status": "assumed",
+   "summary": "Blake, 17 Dec 2026, 6:37 PM ET: \"Exchange - lets do a beta run with the current bitcoin structure and after thats complete and analyzed ill add the new Quantum infrastructure from space via new tech\"",
+   "source": "Blake, 2026-12-17 6:37 PM ET. Previously named by Sparks as open or missing, 2026-11-15.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Placeholder only; nothing is specified enough to act on.",
+   "why": "Confirmed by Blake as a beta run on the current bitcoin structure; Quantum infrastructure from space is to be added after that run is complete and analyzed.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 0,
@@ -149,14 +148,13 @@
    "id": "sparks.governance",
    "name": "Governance",
    "owner": "Sparks",
-   "summary": "Named by Sparks as open or missing in the package. No definition, file, or measured data was supplied in the reply.",
-   "source": "Sparks reply, 2026-11-15: open or missing items list.",
-   "status": "assumed",
+   "summary": "Blake, 17 Dec 2026, 5:11 PM ET: \"Governance = Self-governance due to the infrastructure of the new build\"",
+   "source": "Blake, 2026-12-17 5:11 PM ET. Previously named by Sparks as open or missing, 2026-11-15.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Placeholder only; nothing is specified enough to act on.",
+   "why": "Confirmed by Blake as self-governance due to the infrastructure of the new build.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 0,
@@ -167,14 +165,13 @@
    "id": "sparks.rule-of-one",
    "name": "Real-time consensus / rule of one",
    "owner": "Sparks",
-   "summary": "A single rule of one (golden/karmic rule) that Actions says the group will define once infrastructure exists. Sparks listed real-time consensus / rule of one as open or missing. Mechanism is undefined.",
-   "source": "Sparks reply (open/missing); Actions Spark card: single 'rule of one', group-defined later.",
-   "status": "assumed",
+   "summary": "Blake, 17 Dec 2026, 6:35 PM ET: \"Rule of One is: based on the implementation of the APRT, LPT self guiding nudge network because of the Actions-Reactions; Impact: Correlation regulating factors that reward individuals to participate, collaborate, and get more spark rewards for each (+) correlated action towards the whole (+)Self-governance assumes people or communities have the agency to set, follow, and revise their own rules—often through shared norms, consent, or polycentric institutions rather than one sovereign boss.\"",
+   "source": "Blake, 2026-12-17 6:35 PM ET. Previously listed by Sparks as open or missing; Actions Spark card: single 'rule of one', group-defined later.",
+   "status": "confirmed",
    "impact": "medium",
-   "why": "Would gate rewards if defined; it is not modeled yet.",
+   "why": "Confirmed by Blake as the Rule of One tied to APRT, LPT, and the self-guiding nudge network. The earlier note that the mechanism was undefined is superseded by this recorded framing.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 1,
@@ -185,14 +182,13 @@
    "id": "sparks.inventory-residual",
    "name": "Inventory Residual",
    "owner": "Sparks",
-   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
-   "source": "Sparks reply, 2026-11-15: six package documents list.",
-   "status": "assumed",
+   "summary": "Source given by Blake, 17 Dec 2026, 6:41 PM ET: https://hub.blakeidle.com/techjelly/#strain (\"Strain — Less strain, more possibility\": system strain / friction, live performance.now() timing: Dwell, Grain, Frame, Pulse, Names, First, Paint, Ready, Final, Bytes).",
+   "source": "Blake, 2026-12-17 6:41 PM ET: https://hub.blakeidle.com/techjelly/#strain. Previously listed by Sparks as one of six package documents open or missing, 2026-11-15.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named document not on file.",
+   "why": "Source-logged to the TechJelly Strain panel Blake named. No separate Inventory Residual file was supplied beyond that source.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 0,
@@ -203,14 +199,13 @@
    "id": "sparks.four-way-weakest-link",
    "name": "4-way Weakest-Link",
    "owner": "Sparks",
-   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
-   "source": "Sparks reply, 2026-11-15: six package documents list.",
-   "status": "assumed",
+   "summary": "Source given by Blake, 17 Dec 2026, 6:54 PM ET: https://quartz-heart-island-reef.grok.me/ (\"Amendment — Plate 07 · The Cycle–Link method\": a gain is not kept where it was produced; any industry under the floor is lifted first, then the rest is an equal share, gated by integrity >= 95 before releasing across Care, Learning, Services, Hiring, Moving, Governing).",
+   "source": "Blake, 2026-12-17 6:54 PM ET: https://quartz-heart-island-reef.grok.me/. Previously listed by Sparks as one of six package documents open or missing, 2026-11-15.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named document not on file.",
+   "why": "Source-logged to Amendment Plate 07, the Cycle–Link method Blake named.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 0,
@@ -221,14 +216,13 @@
    "id": "sparks.gnss",
    "name": "GNSS",
    "owner": "Sparks",
-   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet. The abbreviation is not interpreted beyond the name Sparks used.",
-   "source": "Sparks reply, 2026-11-15: six package documents list.",
-   "status": "assumed",
+   "summary": "Blake, 17 Dec 2026, 5:12 PM ET: \"GNSS -- Trinity one\"",
+   "source": "Blake, 2026-12-17 5:12 PM ET. Previously listed by Sparks as one of six package documents open or missing, 2026-11-15. The abbreviation was not interpreted beyond the name Sparks used until Blake mapped GNSS to Trinity One.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named document not on file.",
+   "why": "Confirmed by Blake as Trinity One. No further GNSS write-up was supplied.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 0,
@@ -239,14 +233,13 @@
    "id": "sparks.aetas-roadmap",
    "name": "Aetas roadmap",
    "owner": "Sparks",
-   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
-   "source": "Sparks reply, 2026-11-15: six package documents list.",
-   "status": "assumed",
+   "summary": "Blake, 17 Dec 2026, 6:51 PM ET: \"Aetas roadmap (Sparks) - should be a discussion from here as well\". Confirmed/source noted; also Dec 13 review backed.",
+   "source": "Blake, 2026-12-17 6:51 PM ET. Also Dec 13 review backed. Previously listed by Sparks as one of six package documents open or missing, 2026-11-15.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named document not on file.",
+   "why": "Confirmed by Blake as a discussion from here. No separate Aetas roadmap file was supplied.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 0,
@@ -257,14 +250,13 @@
    "id": "sparks.seven-questions",
    "name": "The 7 questions",
    "owner": "Sparks",
-   "summary": "One of six package documents Sparks listed as open or missing. No file has been found yet.",
-   "source": "Sparks reply, 2026-11-15: six package documents list.",
-   "status": "assumed",
+   "summary": "Source logged from https://quartz-heart-island-reef.grok.me/. Heading: \"The seven questions, as the remeasurement\" followed by Q1–Q7: Q1 \"Did the instructions work?\"; Q2 \"Did I learn how something works?\"; Q3 \"Did I solve a problem worth saving?\"; Q4 \"Did I repeat code?\"; Q5 \"A new trigger phrase?\"; Q6 \"A failure to test for?\"; Q7 \"Did the procedure make things worse?\". Also: \"After use, run the seven questions.\" One Source Page glossary: \"The postmortem questions run after use.\"",
+   "source": "Plate 07 on https://quartz-heart-island-reef.grok.me/; One Source Page glossary cl.Q. Previously listed by Sparks as one of six package documents open or missing, 2026-11-15.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named document not on file.",
+   "why": "Source-logged from Plate 07 as the seven postmortem questions run after use.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 0,
@@ -398,14 +390,13 @@
    "id": "actions.iqu",
    "name": "IQU",
    "owner": "Actions",
-   "summary": "Blake placed Spark alongside IQU, SQG, GT, and Unity, per Actions. Boots also listed these as not theirs and not described. No library files have been found yet. The abbreviation is not interpreted.",
-   "source": "Actions reply (Spark links); Boots reply (no library files known). No IQU file was found.",
-   "status": "assumed",
+   "summary": "Source given by Blake, 17 Dec 2026, 5:44 PM ET: https://claude.ai/code/artifact/e9c4e540-9e6c-48e1-b7f4-7ad6d313ecfd. Artifact read: IQU = \"Fib Fold Stacker\" game (redirects to https://claude.ai/artifact/VsGwdWf3a9Z3PJ1UwUEX3S); tower folds at Fibonacci milestones 3,5,8,...,89; board 13 units wide; IQU not expanded. Blake, 6:52 PM ET: \"11. - my mind.\"",
+   "source": "Blake, 2026-12-17 5:44 PM ET: https://claude.ai/code/artifact/e9c4e540-9e6c-48e1-b7f4-7ad6d313ecfd (redirects to https://claude.ai/artifact/VsGwdWf3a9Z3PJ1UwUEX3S). Blake, 6:52 PM ET: \"11. - my mind.\" Previously named alongside Spark by Actions; no library file had been found.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named only; no file or definition retrieved.",
+   "why": "Source-logged to the Fib Fold Stacker artifact Blake supplied. IQU is not expanded in that artifact.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 1,
@@ -416,14 +407,14 @@
    "id": "actions.sqg",
    "name": "SQG",
    "owner": "Actions",
-   "summary": "Named alongside Spark by Actions; no library file was found. The abbreviation is not interpreted.",
-   "source": "Actions reply (Spark links); Boots reply (no library files known).",
-   "status": "assumed",
+   "summary": "Source given by Blake, 17 Dec 2026, 5:43 PM ET: https://claude.ai/artifact/4m4zNWG2TB6ujzrpbH33ux#cdddb75d-9add. Artifact read: SQG = \"The Shortest Route to 1 = One (S-Q+)\", draft paper dated 10-16-2026; in Robinson arithmetic Q, 1 = S0 so 1 = 1 follows by reflexivity in one step; S-Q+ rules left undefined (open question).",
+   "source": "Blake, 2026-12-17 5:43 PM ET: https://claude.ai/artifact/4m4zNWG2TB6ujzrpbH33ux#cdddb75d-9add. Previously named alongside Spark by Actions; no library file had been found.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named only; no file or definition retrieved.",
+   "why": "Source-logged to the S-Q+ draft Blake supplied. S-Q+ rules are left undefined and stay an open question.",
    "tags": [
     "impact:purée-judgment",
-    "missing"
+    "s-q-plus-rules-open"
    ],
    "parent": null,
    "degree": 1,
@@ -434,14 +425,13 @@
    "id": "actions.gt",
    "name": "GT",
    "owner": "Actions",
-   "summary": "Named alongside Spark by Actions; no library file was found. The abbreviation is not interpreted.",
-   "source": "Actions reply (Spark links); Boots reply (no library files known).",
-   "status": "assumed",
+   "summary": "Source given by Blake, 17 Dec 2026, 5:43 PM ET: https://claude.ai/artifact/Re17B5GW4kQgNwkgVsFALs. Artifact read: GT = 5-slide Game Theory carousel (incentive problems, prisoner's dilemma trap, change the rules, opinion slide, behavioral caveat). No formulas.",
+   "source": "Blake, 2026-12-17 5:43 PM ET: https://claude.ai/artifact/Re17B5GW4kQgNwkgVsFALs. Previously named alongside Spark by Actions; no library file had been found.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named only; no file or definition retrieved.",
+   "why": "Source-logged to the 5-slide Game Theory carousel Blake supplied. No formulas.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 1,
@@ -452,14 +442,13 @@
    "id": "actions.unity",
    "name": "Unity",
    "owner": "Actions",
-   "summary": "Named alongside Spark by Actions; no library file was found. The abbreviation is not interpreted.",
-   "source": "Actions reply (Spark links); Boots reply (no library files known).",
-   "status": "assumed",
+   "summary": "Blake, 17 Dec 2026, 6:51 PM ET: \"unity - should be a page from grok_bot\". Confirmed/source noted; also Dec 13 review backed.",
+   "source": "Blake, 2026-12-17 6:51 PM ET. Also Dec 13 review backed. Previously named alongside Spark by Actions; no library file had been found.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Named only; no file or definition retrieved.",
+   "why": "Confirmed by Blake as a page from grok_bot. No separate Unity file was supplied.",
    "tags": [
-    "impact:purée-judgment",
-    "missing"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 1,
@@ -631,15 +620,13 @@
    "id": "boots.build-comparison-visualization",
    "name": "Build comparison visualization",
    "owner": "Boots",
-   "summary": "A visualization of users, patterns, sequences, correlations, and output over unknown parameters. Requested by Blake; Boots says it was never built. No source file. Placeholder node only.",
-   "source": "Boots reply, 2026-11-15: no source file; not built.",
-   "status": "assumed",
+   "summary": "Source given by Blake, 17 Dec 2026, 5:48 PM ET: https://claude.ai/code/artifact/61907471-c728-48e5-b685-04142f223531 -> https://claude.ai/artifact/D3mJe9uMUv2yWnnpNkY3EG, titled \"World News\": a flow diagram (\"World news as one system\") taking 8 weighted stories (1-10) through 4 channels (Markets, Tech supply, Energy prices, Air travel) to 4 \"You\" effects; footnote says weights are Claude judgment, US East Coast household; links hub.blakeidle.com.",
+   "source": "Blake, 2026-12-17 5:48 PM ET: https://claude.ai/code/artifact/61907471-c728-48e5-b685-04142f223531 -> https://claude.ai/artifact/D3mJe9uMUv2yWnnpNkY3EG. Previously Boots said the requested visualization was never built.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "Requested visual that does not exist yet.",
+   "why": "Source-logged to the World News flow diagram Blake supplied. The footnote says the weights are Claude judgment.",
    "tags": [
-    "impact:purée-judgment",
-    "placeholder",
-    "not-built"
+    "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 1,
@@ -1336,8 +1323,8 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "inferred",
-   "evidence": "Sparks: Reactions links to APRT.",
-   "status": "assumed",
+   "evidence": "Sparks reply (Sparks transcript position 104, Nov 15 6:49 AM ET): \"Links to Spark, Connections, and APRT.\" \"relation is 'related' only\".",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1369,8 +1356,8 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "stated-by-Blake",
-   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
-   "status": "assumed",
+   "evidence": "Spark card \"sits alongside: APRT v0.1, LPT, IQU, SQG, GT, Cycle–Link, Unity\". \"Co-listing only\".",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1380,8 +1367,8 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "stated-by-Blake",
-   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
-   "status": "assumed",
+   "evidence": "Spark card \"sits alongside: APRT v0.1, LPT, IQU, SQG, GT, Cycle–Link, Unity\". \"Co-listing only\".",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1391,8 +1378,8 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "stated-by-Blake",
-   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
-   "status": "assumed",
+   "evidence": "Spark card \"sits alongside: APRT v0.1, LPT, IQU, SQG, GT, Cycle–Link, Unity\". \"Co-listing only\".",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1402,8 +1389,8 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "stated-by-Blake",
-   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
-   "status": "assumed",
+   "evidence": "Spark card \"sits alongside: APRT v0.1, LPT, IQU, SQG, GT, Cycle–Link, Unity\". \"Co-listing only\".",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1413,8 +1400,8 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "stated-by-Blake",
-   "evidence": "Actions: Blake placed Spark alongside these names. Co-listing only; no further relation was defined, and IQU/SQG/GT/Unity have no files.",
-   "status": "assumed",
+   "evidence": "Spark card \"sits alongside: APRT v0.1, LPT, IQU, SQG, GT, Cycle–Link, Unity\". \"Co-listing only\".",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1490,8 +1477,8 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "inferred",
-   "evidence": "Sparks: APRT links to LPT, Spark first rule, and Cycle-Link.",
-   "status": "assumed",
+   "evidence": "Sparks reply: \"Links to LPT, Spark first rule, and Cycle–Link.\"",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1710,8 +1697,8 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "inferred",
-   "evidence": "213: h solver links to the X factor equation. X factor status is assumed (213's model).",
-   "status": "assumed",
+   "evidence": "213 reply (213 transcript position 100): \"Links to: X factor, m.\" X factor concept itself stays assumed.",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1743,8 +1730,8 @@
    "type": "depends_on",
    "direction": "directed",
    "basis": "inferred",
-   "evidence": "Tigerish: live-search-only pass links to concepts 2, 3, and 4. Only concept 2 (Grok CLI) was fully visible in the inherited reply; 3 and 4 were truncated and are not invented here. Grok CLI is assumed.",
-   "status": "assumed",
+   "evidence": "Tigerish reply (Tigerish transcript position 12): \"Links to: 2, 3, 4.\" Partial: Dec 13 draft review rated this only \"partly\" (CLI not installed).",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -1809,8 +1796,8 @@
    "type": "analogous_to",
    "direction": "undirected",
    "basis": "analogy",
-   "evidence": "Correlations: charge ↔ stress load. Source: battery posters. Status assumed.",
-   "status": "assumed",
+   "evidence": "Blake to Correlations, Nov 14 9:59 PM ET: \"dub stress for charge\". Confirmed as Blake's framing, not as a scientific finding.",
+   "status": "confirmed",
    "displayOnly": false,
    "strength": null
   },
@@ -2077,8 +2064,8 @@
     "Purée": 5,
     "Sparks": 4
    },
-   "confirmed": 30,
-   "assumed": 9
+   "confirmed": 36,
+   "assumed": 3
   },
   {
    "id": "cluster-02",
@@ -2165,8 +2152,8 @@
    "owners": {
     "Sparks": 1
    },
-   "confirmed": 0,
-   "assumed": 1
+   "confirmed": 1,
+   "assumed": 0
   },
   {
    "id": "cluster-11",
@@ -2178,8 +2165,8 @@
    "owners": {
     "Sparks": 1
    },
-   "confirmed": 0,
-   "assumed": 1
+   "confirmed": 1,
+   "assumed": 0
   },
   {
    "id": "cluster-12",
@@ -2204,8 +2191,8 @@
    "owners": {
     "Sparks": 1
    },
-   "confirmed": 0,
-   "assumed": 1
+   "confirmed": 1,
+   "assumed": 0
   },
   {
    "id": "cluster-14",
@@ -2217,8 +2204,8 @@
    "owners": {
     "Sparks": 1
    },
-   "confirmed": 0,
-   "assumed": 1
+   "confirmed": 1,
+   "assumed": 0
   },
   {
    "id": "cluster-15",
@@ -2230,8 +2217,8 @@
    "owners": {
     "Sparks": 1
    },
-   "confirmed": 0,
-   "assumed": 1
+   "confirmed": 1,
+   "assumed": 0
   },
   {
    "id": "cluster-16",
@@ -2243,8 +2230,8 @@
    "owners": {
     "Sparks": 1
    },
-   "confirmed": 0,
-   "assumed": 1
+   "confirmed": 1,
+   "assumed": 0
   },
   {
    "id": "cluster-17",
@@ -2256,8 +2243,8 @@
    "owners": {
     "Sparks": 1
    },
-   "confirmed": 0,
-   "assumed": 1
+   "confirmed": 1,
+   "assumed": 0
   }
  ],
  "clusterTitle": {
@@ -2560,11 +2547,11 @@
    },
    {
     "title": "Orphan nodes (8 on this fork)",
-    "detail": "Eight Sparks assumed concepts still have no links: Exchange, Governance, Inventory Residual, 4-way Weakest-Link, GNSS, Aetas roadmap, The 7 questions, Filing rules. On this comparison fork, Trends–weather comparison is the branch point: seven part_of links run from its series to it, taken from the recorded parent_id. Those links are inferred, confirmed, and have no strength. The three Pearson clusters and the parent now sit in one cluster of 8."
+    "detail": "Eight Sparks concepts still have no links: Exchange, Governance, Inventory Residual, 4-way Weakest-Link, GNSS, Aetas roadmap, The 7 questions, Filing rules. After the 17 Dec 2026 source log, seven of those are confirmed or source-logged; Filing rules remains assumed. On this comparison fork, Trends–weather comparison is the branch point: seven part_of links run from its series to it, taken from the recorded parent_id. Those links are inferred, confirmed, and have no strength. The three Pearson clusters and the parent now sit in one cluster of 8."
    },
    {
     "title": "Intentional multi-edges (info, not errors)",
-    "detail": "Two distinct correlates_with links join Spark and APRT (one stated-by-Blake and confirmed, one inferred and assumed). Five distinct analogous_to links join battery charge-stress and human productive-stress, each a different facet of the analogy (load, allostatic load, heat, recovery, aging)."
+    "detail": "Two distinct correlates_with links join Spark and APRT (one stated-by-Blake and confirmed, one inferred and confirmed). Five distinct analogous_to links join battery charge-stress and human productive-stress, each a different facet of the analogy (load, allostatic load, heat, recovery, aging). The charge ↔ stress load facet is confirmed as Blake's framing, not as a scientific finding; the other four facets remain assumed."
    },
    {
     "title": "Unused types and merges",
