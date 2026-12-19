@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blake Idle wiki</title>
+<meta name="description" content="A public wiki on Blake Idle: who he is, what he has built, his theory work, and what he took on in December 2026.">
+<link rel="icon" href="/favicon.ico">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-top:58px}
+h1,h2,h3,h4{letter-spacing:-.01em;color:var(--ink)}
+h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
+section{scroll-margin-top:72px;padding:4.5rem 0 2rem}
+.lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
+.band .fa-solid,.band .fas,.btn-teal .fa-solid{color:#fff}
+.navbar{background:#fff;border-bottom:1px solid var(--rule)}
+.navbar .navbar-brand{color:var(--ink)}
+.navbar .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate)}
+.navbar .nav-link.active{color:var(--teal);border-bottom:2px solid var(--teal)}
+@media (max-width:767.98px){.navbar .nav-link.active{border-bottom:0;border-left:3px solid var(--teal);padding-left:.6rem}}
+.band{background:var(--navy);color:#fff}
+.band .lbl{color:#7fd6d4}
+.band h1,.band h2,.band h3{color:#fff}
+.cardx{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;height:100%}
+.cardx a{text-decoration:none}
+.cardx a:hover{text-decoration:underline}
+.btn-teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-teal:hover,.btn-teal:focus{background:#0a6564;border-color:#0a6564;color:#fff}
+.btn-outline-teal{border-color:var(--teal);color:var(--teal);background:#fff}
+.btn-outline-teal:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mark{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;padding:.15rem .5rem;border-radius:3px}
+.mark.open{background:#fff;color:var(--ink);border:1px dashed #5B6778}
+.tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);border-bottom:2px solid var(--teal)}
+.tbl td,.tbl th{overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+@media (max-width:767.98px){
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl thead{display:none}
+ .tbl tr{border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;margin-bottom:.75rem;padding:.4rem .6rem;background:var(--card)}
+ .tbl td{border:0;padding:.25rem 0}
+ .tbl td[data-label]::before{content:attr(data-label);display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+}
+.quote{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:6px;padding:1rem;margin:1rem 0}
+.quote p{margin:0 0 .4rem}
+.quote cite{display:block;color:var(--slate);font-style:normal;font-size:.85rem}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;list-style:none;padding:0;margin:0 0 1rem}
+.flow li{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:.45rem .7rem}
+.flow .join{background:transparent;border:0;padding:0;color:var(--slate)}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+@media (min-width:768px){.stage{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stage li{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:.7rem;text-align:center}
+.stage .n{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);margin-bottom:.2rem}
+.small-muted{color:var(--slate);font-size:.85rem}
+a{color:var(--teal)}
+footer{border-top:2px solid var(--teal)}
+*,*::before,*::after{font-weight:400;text-shadow:none}
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
+
+<nav class="navbar navbar-expand-md fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="#top"><i class="fa-solid fa-book"></i> Wiki</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="#glance">At a glance</a></li>
+    <li class="nav-item"><a class="nav-link" href="#lead">Lead</a></li>
+    <li class="nav-item"><a class="nav-link" href="#early">Early work</a></li>
+    <li class="nav-item"><a class="nav-link" href="#ventures">Ventures</a></li>
+    <li class="nav-item"><a class="nav-link" href="#creative">Creative</a></li>
+    <li class="nav-item"><a class="nav-link" href="#theory">Theory</a></li>
+    <li class="nav-item"><a class="nav-link" href="#recent">Recent</a></li>
+    <li class="nav-item"><a class="nav-link" href="#approach">Approach</a></li>
+    <li class="nav-item"><a class="nav-link" href="#open">Open</a></li>
+    <li class="nav-item"><a class="nav-link" href="#see">See also</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="container" id="top">
+
+<section>
+ <div class="band rounded p-4 mb-3">
+  <div class="lbl mb-2"><i class="fa-solid fa-link"></i> Public wiki</div>
+  <h1 class="display-6 mb-3">Blake Idle</h1>
+  <p class="mb-2">Who he is, what he has built, his theory work, and what he took on in early December 2026. Every line comes from his own words, public records, or files already on record.</p>
+  <p class="mb-0">Credit is equal. Blake is a contributor here, not the owner. It's a we, not a me.</p>
+ </div>
+</section>
+
+<section id="glance">
+ <h2 class="sec">At a glance</h2>
+ <div class="table-responsive">
+  <table class="table tbl">
+   <thead><tr><th>Item</th><th>Record</th></tr></thead>
+   <tbody>
+    <tr><td data-label="Item">Name</td><td data-label="Record">Blake Idle</td></tr>
+    <tr><td data-label="Item">Describes himself as</td><td data-label="Record">Creator, builder, storyteller (blakeidle.com)</td></tr>
+    <tr><td data-label="Item">Field</td><td data-label="Record">Complex system analysis, as a polymath</td></tr>
+    <tr><td data-label="Item">Company</td><td data-label="Record">Axon Stewardship, LLC</td></tr>
+    <tr><td data-label="Item">Creative start</td><td data-label="Record">1999, per his website</td></tr>
+    <tr><td data-label="Item">Domains</td><td data-label="Record">blakeidle.com, techjelly.com, axonstewardship.com</td></tr>
+    <tr><td data-label="Item">Online</td><td data-label="Record">@blakeidle on X, blakeidle on GitHub, @bidle on Suno</td></tr>
+    <tr><td data-label="Item">Title</td><td data-label="Record">Prefers none</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="lead">
+ <h2 class="sec">Lead</h2>
+ <p>Blake Idle is an independent creator, builder, and storyteller whose creative work began in 1999. He calls his method complex system analysis: studying systems with many parts that affect each other, such as economies, schools, and markets. He wants to compare that method with the standard practice of academic science, where he believes he can offer views free of the usual motives and environment.</p>
+ <p class="mb-0">He runs Axon Stewardship, LLC, designs a team of Grok Bots led by his primary bot G2b, writes the screenplay and book Twenty-Nine Degrees, and publishes music on Suno. His theory work, which he calls Our theory, rests on one golden rule and two principles, purpose and intent.</p>
+</section>
+
+<section id="early">
+ <h2 class="sec">Early work</h2>
+ <p>He says he built about 130 websites around 2002 to 2003, possibly earlier, and that most were concepts that never went live. One, which he remembers as website drawings dot com, was a turning point. Code let him move objects and take images apart and rebuild them, and that led him into exploded views. The exact domain spelling and year are not confirmed. Copies may still be on his older servers, computers, and phones.</p>
+ <p>He also describes selling cellphones and phone parts on eBay (when he had a cellphone company), running a repair business, doing clone transfers, and teaching classes for elderly people. Public records confirm blakeidle.com was registered on June 29, 2011 and techjelly.com on October 11, 2014. He says about 38 phones he has on hand mark points along his timeline, though not all of them are his.</p>
+ <p>He says he left each venture after mapping the outcomes of the most successful people on record.</p>
+ <blockquote class="quote">
+  <p>"No matter the industry no matter the accomplishments there was something more."</p>
+  <cite>Blake Idle, Dec 4, 2026</cite>
+ </blockquote>
+</section>
+
+<section id="ventures">
+ <h2 class="sec">Ventures and companies</h2>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Axon Stewardship, LLC</div><p class="mb-0">His company. axonstewardship.com was registered March 5, 2026.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Design Rival Brief</div><p class="mb-0">A subscription that tracks design-software competitors, at <a href="https://brief.blakeidle.com/">brief.blakeidle.com</a>.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">BrandApply</div><p class="mb-0">A web app for brand kits, with templates and export, at <a href="https://apply.blakeidle.com/">apply.blakeidle.com</a>.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">TechJelly, LLC</div><p class="mb-0">Named as copyright holder in the blakeidle.com footer.</p></div></div>
+  <div class="col-12"><div class="cardx"><div class="lbl mb-1">Grok Bots</div><p class="mb-0">A team of bots he designs, led since Nov 9, 2026 by G2b and organized in groups such as Infrastructure, Design, Research and monitoring, and Security.</p></div></div>
+ </div>
+</section>
+
+<section id="creative">
+ <h2 class="sec">Creative work</h2>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Twenty-Nine Degrees</div><p class="mb-0">A screenplay and book written together, set in Lantern Bend, Missouri, meant to be released with music, visuals, and puzzle layers.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Music</div><p class="mb-0">Songs on Suno at <a href="https://suno.com/@bidle">suno.com/@bidle</a>, which he treats as packed with theory, symbolism, and encoding, and as reference for his ideas.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Worlds</div><p class="mb-0">His site describes an invented universe he has built since 1999, with project pages including Game, Heroes, Art, and World.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Design</div><p class="mb-0">A periodic-table universal design system and a house style called SC26.</p></div></div>
+ </div>
+</section>
+
+<section id="theory">
+ <h2 class="sec">Theory work</h2>
+ <p>He groups his ideas into one family: Spark, Aetas, APRT, LPT, IQU, SQG, GT, Cycle–Link, and Unity. Some have full write-ups; others are names left open by design.</p>
+
+ <h3 class="h5">Structure</h3>
+ <div class="cardx mb-3">
+  <p class="mb-2">Golden rule (Purpose and intent) leads to Spark, APRT, and LPT.</p>
+  <ul class="flow" aria-label="Golden rule leads to Spark, APRT, and LPT">
+   <li>Golden rule<br><span class="small-muted">Purpose and intent</span></li>
+   <li class="join" aria-hidden="true">→</li>
+   <li>Spark<br><span class="small-muted">Value system, pre-v0.1</span></li>
+   <li>APRT v0.1<br><span class="small-muted">Scoring engine, frozen Nov 5</span></li>
+   <li>LPT<br><span class="small-muted">Pattern theory, page 1 draft</span></li>
+  </ul>
+  <p class="mb-2">Cycle–Link is superseded by APRT.</p>
+  <ul class="flow" aria-label="Cycle-Link replaced by APRT">
+   <li>Cycle–Link<br><span class="small-muted">Superseded by APRT</span></li>
+   <li class="join" aria-hidden="true">→ replaced by →</li>
+   <li>APRT</li>
+  </ul>
+  <p class="mb-2">Aetas hands off to Spark.</p>
+  <ul class="flow mb-0" aria-label="Aetas hands off to Spark">
+   <li>Aetas<br><span class="small-muted">The archived past</span></li>
+   <li class="join" aria-hidden="true">→ hands off to →</li>
+   <li>Spark</li>
+  </ul>
+ </div>
+
+ <h3 class="h5">Theory table</h3>
+ <div class="table-responsive mb-4">
+  <table class="table tbl">
+   <thead><tr><th>Name</th><th>What it is</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td data-label="Name">Spark</td><td data-label="What it is">One personal, one-of-a-kind token per person, group, or thing, in place of money. Rewards flow back to whoever contributed, and need comes first.</td><td data-label="Status">Concept, pre-v0.1</td></tr>
+    <tr><td data-label="Name">APRT</td><td data-label="What it is">Authentic Pattern Recognition Theory. Scores a case so a strong average can't hide one serious weakness.</td><td data-label="Status">v0.1, frozen Nov 5, 2026</td></tr>
+    <tr><td data-label="Name">LPT</td><td data-label="What it is">Landscape-Pattern Theory. What looks random is the leftover of one pattern bent by local conditions, adding up along an open spiral that never closes.</td><td data-label="Status">Draft, page 1 on file</td></tr>
+    <tr><td data-label="Name">Cycle–Link</td><td data-label="What it is">The earlier weakest-link method, also called the Amendment.</td><td data-label="Status">Superseded</td></tr>
+    <tr><td data-label="Name">Aetas</td><td data-label="What it is">The archived past, kept as plates, that hands off to Spark as the living present.</td><td data-label="Status">Working frame</td></tr>
+    <tr><td data-label="Name">Unity, SQG, IQU, GT</td><td data-label="What it is">Named in the family; definitions left open by design.</td><td data-label="Status">Open</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="h5">Ten-stage sequence</h3>
+ <ol class="stage mb-4">
+  <li><span class="n">1</span> thought</li>
+  <li><span class="n">2</span> theory</li>
+  <li><span class="n">3</span> game</li>
+  <li><span class="n">4</span> gain</li>
+  <li><span class="n">5</span> gate</li>
+  <li><span class="n">6</span> loss</li>
+  <li><span class="n">7</span> hive</li>
+  <li><span class="n">8</span> whole</li>
+  <li><span class="n">9</span> knoll</li>
+  <li><span class="n">10</span> rook</li>
+ </ol>
+
+ <h3 class="h5">BI</h3>
+ <div class="cardx">
+  <p class="mb-0">BI, what he says he solves for, stands at once for Blake Idle, business intelligence, binary bits, both paths, and "we b I", the we and the I blended into one us.</p>
+ </div>
+</section>
+
+<section id="recent">
+ <h2 class="sec">Recent work, December 2026</h2>
+ <div class="table-responsive">
+  <table class="table tbl">
+   <thead><tr><th>Date</th><th>What he took on</th></tr></thead>
+   <tbody>
+    <tr><td data-label="Date">Dec 4</td><td data-label="What he took on">Asked his bots to find the easiest language to turn into a universal language, weighted by words shared across countries and dialects, and to start the simplest possible alphabet.</td></tr>
+    <tr><td data-label="Date">Dec 4</td><td data-label="What he took on">Chose to start with a three-letter alphabet, A, I, and U, taught only through music and art, reaching the weakest and furthest away first.</td></tr>
+    <tr><td data-label="Date">Dec 4</td><td data-label="What he took on">Framed t as one variable for every tense, alongside conscious, subconscious, and superconscious thinking, with self-regulating locks for currency, language, education, resources, and jobs.</td></tr>
+    <tr><td data-label="Date">Dec 4</td><td data-label="What he took on">Proposed Truth bot, a check that sorts each claim as documented, reported, calculated, inferred, or missing.</td></tr>
+    <tr><td data-label="Date">Dec 5</td><td data-label="What he took on">Asked for a Spark store where reposting good stories earns Sparks and harmful content earns nothing, starting with points rather than money.</td></tr>
+    <tr><td data-label="Date">Dec 5</td><td data-label="What he took on">Asked for a holiday jingle for every religion and culture to dance to.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="approach">
+ <h2 class="sec">Approach and principles</h2>
+ <ul>
+  <li>He wants no formal title and no power that puts ego above soul and spirit, only the energy rebuilds need so systems can sustain themselves.</li>
+  <li>No being behind: his learning work puts the people furthest from the average first, such as an 87-year-old with below-literacy education.</li>
+  <li>Whoever contributes back to the whole is rewarded, and everyone wins each time through the sparks and residuals.</li>
+  <li>He keeps requests broad on purpose so the people and bots he works with aren't boxed in.</li>
+  <li>Always hold your word when possible.</li>
+ </ul>
+ <blockquote class="quote">
+  <p>"there's nothing different about us or them. It's just the only difference is how we perceive them."</p>
+  <cite>Blake Idle, Dec 4, 2026</cite>
+ </blockquote>
+</section>
+
+<section id="open">
+ <h2 class="sec">Not yet documented</h2>
+ <p>These items stay named and empty. This page does not fill them in.</p>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><span class="mark open">Open</span><h3 class="h6 mt-2">Birth date, birthplace, and education</h3><p class="small-muted mb-0">Not yet documented.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark open">Open</span><h3 class="h6 mt-2">Press coverage and outside review of the theories</h3><p class="small-muted mb-0">Not yet documented.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark open">Open</span><h3 class="h6 mt-2">The exact domain and dates of the early websites</h3><p class="small-muted mb-0">Not yet documented.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark open">Open</span><h3 class="h6 mt-2">When Axon Stewardship, LLC was founded</h3><p class="small-muted mb-0">Not yet documented.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark open">Open</span><h3 class="h6 mt-2">A photo</h3><p class="small-muted mb-0">Not yet documented.</p></div></div>
+ </div>
+</section>
+
+<section id="see">
+ <h2 class="sec">See also</h2>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">One Build wiki</div><p class="mb-0"><a href="https://blake-idle-wiki-draft-v2-qczg.pages.grok.bot/">blake-idle-wiki-draft-v2-qczg.pages.grok.bot</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Concept Impact beta</div><p class="mb-0"><a href="/beta/">hub.blakeidle.com/beta/</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Amendment, Plate 07</div><p class="mb-0"><a href="https://juniper-brave-fern-river.grok.me/">juniper-brave-fern-river.grok.me</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Amendment expanded plate</div><p class="mb-0"><a href="https://quartz-heart-island-reef.grok.me/">quartz-heart-island-reef.grok.me</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Suno, @bidle</div><p class="mb-0"><a href="https://suno.com/@bidle">suno.com/@bidle</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Hub home</div><p class="mb-0"><a href="/">hub.blakeidle.com</a></p></div></div>
+ </div>
+</section>
+
+</main>
+
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="small-muted mb-3">Source: public wiki draft from the Dec 6, 2026 page. Gaps in the theory are deliberate. This page does not fill them in.</p>
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC — page being rebuilt</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a> <span class="small-muted">Launching soon</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 19 Dec 2026. <a href="/">Hub</a> · <a href="/beta/">Concept Impact beta</a> · <a href="/about/">About</a> · <a href="/collabs/">Collabs</a></p>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

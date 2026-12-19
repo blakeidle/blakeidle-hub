@@ -5,10 +5,11 @@ Static site for https://hub.blakeidle.com: shared public apps and concepts in on
 - `index.html` is the hub home (Live beta, have vs need, apps, pages being restored, TechJelly summary, shared footer).
 - `beta/` is the Concept Impact map (`index.html` and `concepts.json`) and the spark-share illustration (`spark-share/`).
 - `open-gaps/` is the have-versus-need page for the live beta: what is recorded, and the six package pieces the sources name but do not contain.
+- `wiki/` is the public Blake Idle wiki: who he is, what he has built, his theory work, and what he took on in December 2026.
 - `levels/` is the spark page. It stays self-contained: the spark math runs in the browser and is not sent anywhere.
 - `gods-kingdom/` is God's Kingdom: Universal Bible & Visual Learning.
 - `music/` is the song correlation page.
 - `files/` is the counts-only files-by-subject page. It shows counts and sizes, not file names.
 - `CNAME` sets the custom domain for GitHub Pages (`hub.blakeidle.com`). Do not change it for another domain.
 
-The home page, the Concept Impact beta, the Open gaps page, God's Kingdom, and the song page load Bootstrap and Font Awesome from their public CDNs. The levels page and the files page do not.
+The home page, the Concept Impact beta, the Open gaps page, the Blake Idle wiki, God's Kingdom, and the song page load Bootstrap and Font Awesome from their public CDNs. The levels page and the files page do not.
