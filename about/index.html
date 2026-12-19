@@ -4,110 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Blake Idle</title>
+<meta name="description" content="About Blake Idle: creator, builder, and storyteller, with public notes on his work, theory, and connected hub pages.">
+<link rel="icon" href="/favicon.ico">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
-  :root { --navy:#1c2834; --ink:#1b2430; --muted:#5c6773; --line:#e4e7eb; --paper:#fff; --band:#f3f4f6; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--paper); }
-  a { color: inherit; }
-  header { background:var(--navy); color:#fff; }
-  .bar { max-width: 980px; margin:0 auto; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
-  .brand { font-weight:700; letter-spacing:.01em; }
-  nav { display:flex; flex-wrap:wrap; gap:22px; font-size:.92rem; }
-  nav a { color:#d5dbe3; text-decoration:none; }
-  @media (max-width: 720px) {
-    .bar { flex-wrap: wrap; }
-    nav { gap: 12px 16px; }
-  }
-  .hero { max-width:980px; margin:0 auto; padding:48px 24px 56px; }
-  .kicker { color:#c5ced8; font-size:.95rem; margin:0 0 8px; }
-  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height:1.05; margin:0 0 18px; font-weight:800; }
-  .hero p { max-width: 46rem; color:#d7dee6; line-height:1.55; margin:0; }
-  main { max-width:980px; margin:0 auto; padding: 8px 24px 24px; }
-  section { padding: 28px 0; border-bottom: 1px solid var(--line); }
-  h2 { font-size:1.55rem; margin:0 0 12px; }
-  p, li { line-height:1.6; }
-  .connect { background: var(--band); }
-  .connect .inner { max-width:980px; margin:0 auto; padding: 36px 24px 44px; }
-  .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-  .links a { display:inline-flex; align-items:center; gap:8px; border:1px solid #cfd5dc; background:#fff; border-radius:999px; padding:8px 14px; text-decoration:none; font-size:.92rem; }
-  .links a.new { border-color:#0E7C7B; color:#0E7C7B; font-weight:700; }
-  footer { background:var(--navy); color:#c5ced8; }
-  footer .inner { max-width:980px; margin:0 auto; padding:28px 24px; font-size:.85rem; }
-  footer a { color:#fff; text-decoration:underline; }
-  footer .sites { margin:10px 0 0; line-height:1.6; }
-  .note { max-width:980px; margin:16px auto 0; padding:0 24px; color:#5c6773; font-size:.85rem; }
+:root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-top:58px}
+h1,h2,h3,h4{letter-spacing:-.01em;color:var(--ink)}
+h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
+section{scroll-margin-top:120px;padding:2rem 0}
+.lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
+.band .fa-solid,.band .fas,.btn-teal .fa-solid,.btn-outline-light .fa-solid{color:#fff}
+.navbar{background:#fff;border-bottom:1px solid var(--rule)}
+.navbar .navbar-brand{color:var(--ink)}
+.navbar .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate)}
+.navbar .nav-link.active{color:var(--teal);border-bottom:2px solid var(--teal)}
+@media (max-width:991.98px){.navbar .nav-link.active{border-bottom:0;border-left:3px solid var(--teal);padding-left:.6rem}}
+.band{background:var(--navy);color:#fff}
+.band .lbl{color:#7fd6d4}
+.band h1,.band h2,.band h3{color:#fff}
+.band a{color:#fff}
+.cardx{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;height:100%}
+.cardx a{text-decoration:none}
+.cardx a:hover{text-decoration:underline}
+.n{display:block;color:var(--ink);overflow-wrap:anywhere}
+.d{display:block;color:var(--slate);font-size:.9rem;margin-top:.35rem}
+.btn-teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-teal:hover,.btn-teal:focus{background:#0a6564;border-color:#0a6564;color:#fff}
+.btn-outline-teal{border-color:var(--teal);color:var(--teal);background:#fff}
+.btn-outline-teal:hover,.btn-outline-teal:focus{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-outline-light:hover .fa-solid{color:var(--navy)}
+.quick{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:.85rem 1rem}
+.quick .nav{gap:.35rem .15rem}
+.quick .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);padding:.35rem .7rem}
+.quick .nav-link:hover,.quick .nav-link:focus{color:var(--teal)}
+.small-muted{color:var(--slate);font-size:.85rem}
+a{color:var(--teal)}
+footer{border-top:2px solid var(--teal)}
+footer a{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style id="rules-fix">
+/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
+*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visible, .navbar-toggler:focus-visible, .navbar-brand:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (min-width: 992px) { .navbar .nav-link.active { box-shadow: none !important; border-bottom: 2px solid var(--teal); } }
 </style>
 </head>
-<body>
-<header>
-  <div class="bar">
-    <div class="brand">Blake Idle</div>
-    <nav aria-label="Site">
-      <a href="https://hub.blakeidle.com/">Hub</a>
-      <a href="/wiki/">Wiki</a>
-      <a href="#projects">Projects</a>
-      <a href="#top">About</a>
-      <a href="#recognition">Recognition</a>
-      <a href="#connect">Connect</a>
-    </nav>
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
+
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="#top"><i class="fa-solid fa-user"></i> About</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="#who">Who he is</a></li>
+    <li class="nav-item"><a class="nav-link" href="#early">Early work</a></li>
+    <li class="nav-item"><a class="nav-link" href="#analysis">Analysis</a></li>
+    <li class="nav-item"><a class="nav-link" href="#theory">Our theory</a></li>
+    <li class="nav-item"><a class="nav-link" href="#projects">Current work</a></li>
+    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+    <li class="nav-item"><a class="nav-link" href="#music">Music</a></li>
+    <li class="nav-item"><a class="nav-link" href="#recognition">Recognition</a></li>
+    <li class="nav-item"><a class="nav-link" href="#connect">Connect</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+   </ul>
   </div>
-  <div class="hero" id="top">
-    <p class="kicker">About Blake Idle</p>
-    <h1>Creator, builder, storyteller.</h1>
-    <p>Blake Idle is an independent creator, builder, and storyteller whose creative work began in 1999. He studies complex systems — such as economies, schools, and markets — and designs tools, stories, music, and a family of theories he calls Our theory.</p>
-  </div>
-</header>
-<main>
-  <section>
-    <h2>Who he is</h2>
-    <p>Blake works as a polymath in complex system analysis. He contrasts that method with academic science, where he believes he can offer views free of the usual motives and setting. He prefers no formal title.</p>
-    <p>He designs a team of Grok Bots, led by his primary bot G2b, and writes Twenty-Nine Degrees, a screenplay and book set in Lantern Bend, Missouri, meant for release with music, visuals, and puzzle layers. Since 1999 he has also been building an invented universe, across Game, Heroes, Art, and World.</p>
-  </section>
-  <section>
-    <h2>Early work</h2>
-    <p>Around 2002 or 2003, possibly earlier, he built about 130 websites, mostly concepts that never went live. An early drawings site was a turning point: code let him move objects and take images apart and rebuild them, which led him into exploded views.</p>
-    <p>He also sold phone parts, ran a repair business, did phone clone transfers, and taught classes for elderly people. He usually left each venture after mapping the outcomes of the most successful people on record. As he put it: "No matter the industry no matter the accomplishments there was something more."</p>
-  </section>
-  <section>
-    <h2>Our theory</h2>
-    <p>Our theory rests on one rule, the golden rule, also framed as the karmic rule, and two principles under it: purpose and intent.</p>
-    <p>Spark is a value system that uses one unique token for each person, group, or thing in place of money. Need comes first, and rewards flow back to whoever contributed. APRT, or Authentic Pattern Recognition Theory, scores a case so a strong average cannot hide one serious weakness. LPT, or Landscape-Pattern Theory, treats what looks random as the leftover of one pattern bent by local conditions, adding up along an open spiral that never closes.</p>
-  </section>
-  <section id="projects">
-    <h2>Current work</h2>
-    <p>In December 2026 he began a universal-language effort that starts with a three-letter alphabet — A, I, and U — taught only through music and art, reaching first the people furthest from the average. He calls that protection "no being behind." A single variable, t, stands for every tense. Anyone who contributes back to the whole is rewarded.</p>
-    <p>He runs <a href="https://axonstewardship.com">Axon Stewardship, LLC</a>, a Florida company. Its products include Design Rival Brief, a subscription that tracks design-software competitors, and BrandApply, a web app for brand kits. <a href="https://techjelly.com">TechJelly</a> is named as the copyright holder on this site.</p>
-  </section>
-  <section>
-    <h2>Music</h2>
-    <p>He publishes songs on Suno as @bidle that carry theory, symbolism, and encoding, including <a href="https://suno.com/s/LVRHP0vosWkvrTlj">Doctor Who</a> (December 2, 2026).</p>
-  </section>
-  <section id="recognition">
-    <h2>Recognition</h2>
-    <p>@god @ones, together.</p>
-    <p>Yesterday I walked home rather quickly and thn</p>
-    <p>Contributors: @airo, @blakeidle, @canva, @chatGPT, @claude, @Concepts, @copilot, @cursor, @dropbox, @elonmusk, @facebook, @gemini, @github, @god, @godaddy, @grok, @Impact, @instagram, @muse, @notion, @Sparks, @suno, @tiktok, @worlds, @X, and everyone. Equal credit to all.</p>
-    <p>To everyone who made this possible, Thank you. To every person on the street who shared a conversation, every builder whose work we learned from, and everyone who held faith when it was hard to see, you are part of this. The Tree of Life, the Spark and every build on it grew out of faith, hope and loving each other. None of it was built for one person. It was built for us. We are grateful for every one of you. Merry Christmas, and God bless. With love ❤️</p>
-  </section>
-</main>
-<section class="connect" id="connect">
-  <div class="inner">
-    <h2>Connect</h2>
-    <p>Whether you're a collaborator, fan, or fellow creator — I'd love to hear from you.</p>
-    <div class="links">
-      <a href="mailto:info@blakeidle.com">info@blakeidle.com</a>
-      <a href="https://youtube.com/@blakeidle">YouTube</a>
-      <a href="https://x.com/blakeidle">X / Twitter</a>
-      <a href="https://instagram.com/blakeidle">Instagram</a>
-      <a href="https://linkedin.com/in/blakeidle">LinkedIn</a>
-      <a class="new" href="https://hub.blakeidle.com/">One Build</a>
-    </div>
-  </div>
+ </div>
+</nav>
+
+<main class="container" id="top">
+
+<section class="pb-0">
+ <div class="band rounded p-4">
+  <div class="lbl mb-2"><i class="fa-solid fa-link"></i> About Blake Idle</div>
+  <h1 class="display-6 mb-3">Creator, builder, storyteller.</h1>
+  <p class="mb-0">Blake Idle is an independent creator, builder, and storyteller whose creative work began in 1999. He studies complex systems — such as economies, schools, and markets — and designs tools, stories, music, and a family of theories he calls Our theory.</p>
+ </div>
 </section>
-<footer>
-  <div class="inner">Blake Idle
-    <p class="sites">Connected sites: <a href="https://hub.blakeidle.com/">Hub</a> · <a href="/wiki/">Wiki</a> · <a href="https://brief.blakeidle.com/">Design Rival Brief</a> · <a href="https://apply.blakeidle.com/">BrandApply</a> · <a href="https://axonolgy.com/">Axonolgy</a> · <a href="https://axonstewardship.com/">Axon Stewardship</a> · <a href="https://g2busa.com/">G2B USA</a> · <a href="https://techjelly.com/">TechJelly</a> · <a href="https://x.com/blakeidle">X @blakeidle</a> · <a href="https://x.com/elonmusk">X @elonmusk</a></p>
-  </div>
+
+<section class="pt-3 pb-0" aria-labelledby="quick-title">
+ <nav class="quick" aria-label="Hub pages">
+  <p class="lbl mb-2" id="quick-title">Hub pages</p>
+  <ul class="nav">
+   <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/">Hub</a></li>
+   <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/music/">Music</a></li>
+   <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/collabs/">Collabs</a></li>
+   <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/wire/">Wire</a></li>
+   <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/wiki/">Wiki</a></li>
+  </ul>
+ </nav>
+</section>
+
+<section id="who">
+ <div class="lbl mb-2">Who he is</div>
+ <h2 class="sec">Who he is</h2>
+ <p>Blake works as a polymath in complex system analysis. He contrasts that method with academic science, where he believes he can offer views free of the usual motives and setting. He prefers no formal title.</p>
+ <p class="mb-0">He designs a team of Grok Bots, led by his primary bot G2b, and writes Twenty-Nine Degrees, a screenplay and book set in Lantern Bend, Missouri, meant for release with music, visuals, and puzzle layers. Since 1999 he has also been building an invented universe, across Game, Heroes, Art, and World.</p>
+</section>
+
+<section id="early">
+ <div class="lbl mb-2">Early work</div>
+ <h2 class="sec">Early work</h2>
+ <p>Around 2002 or 2003, possibly earlier, he built about 130 websites, mostly concepts that never went live. An early drawings site was a turning point: code let him move objects and take images apart and rebuild them, which led him into exploded views.</p>
+ <p class="mb-0">He also sold phone parts, ran a repair business, did phone clone transfers, and taught classes for elderly people. He usually left each venture after mapping the outcomes of the most successful people on record. As he put it: "No matter the industry no matter the accomplishments there was something more."</p>
+</section>
+
+<section id="analysis">
+ <div class="lbl mb-2">Analysis and notes</div>
+ <h2 class="sec">Analysis and notes</h2>
+ <p class="mb-0">From 2013–2014 onward, Blake has a background in statistical analysis. He has competed in daily fantasy sports on DraftKings under the username bidle, and he keeps his strategy private. In fall 2026, from late August through October 2026, he began his Landscape-Pattern Theory creative notes.</p>
+</section>
+
+<section id="theory">
+ <div class="lbl mb-2">Our theory</div>
+ <h2 class="sec">Our theory</h2>
+ <p>Our theory rests on one rule, the golden rule, also framed as the karmic rule, and two principles under it: purpose and intent.</p>
+ <p class="mb-0">Spark is a value system that uses one unique token for each person, group, or thing in place of money. Need comes first, and rewards flow back to whoever contributed. APRT, or Authentic Pattern Recognition Theory, scores a case so a strong average cannot hide one serious weakness. LPT, or Landscape-Pattern Theory, treats what looks random as the leftover of one pattern bent by local conditions, adding up along an open spiral that never closes.</p>
+</section>
+
+<section id="projects">
+ <div class="lbl mb-2">Current work</div>
+ <h2 class="sec">Current work</h2>
+ <p>In December 2026 he began a universal-language effort that starts with a three-letter alphabet — A, I, and U — taught only through music and art, reaching first the people furthest from the average. He calls that protection "no being behind." A single variable, t, stands for every tense. Anyone who contributes back to the whole is rewarded.</p>
+ <p class="mb-0">He runs <a href="https://axonstewardship.com">Axon Stewardship, LLC</a>, a Florida company. Its products include Design Rival Brief, a subscription that tracks design-software competitors, and BrandApply, a web app for brand kits. <a href="https://techjelly.com">TechJelly</a> is named as the copyright holder on this site.</p>
+</section>
+
+<section id="skills">
+ <div class="lbl mb-2">Grok Bot skills</div>
+ <h2 class="sec">Grok Bot skills</h2>
+ <p>Blake created these seven Grok Bot skills.</p>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><span class="n">Daily X post draft card</span><span class="d">Formats daily series posts (such as an advent or lesson-a-day series) as X draft cards for manual review and posting, never posting automatically.</span></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="n">Light bulb</span><span class="d">Examines an idea, problem, or pattern with time removed as a variable, folding past, present, and future tenses into one field so the timeless structure shows.</span></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="n">Mastery</span><span class="d">Tracks learning progress across topics and sub-topics, logging milestones and checking what stage a topic has reached.</span></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="n">Prevention switch before the gate</span><span class="d">Reviews processes, systems, and multi-bot workflows to place pre-arrival checks upstream so errors stop before reaching a gate or handoff.</span></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="n">Single-pass audit</span><span class="d">Sweeps pages and files for errors, warnings, unverified formulas, broken links, or stale timestamps in a single traversal, with an incremental mode that re-reads only changed artifacts.</span></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="n">Watcher findings note</span><span class="d">Records research, monitoring, and design-watch scan results in structured dated files so other bots can read them directly instead of digging through chat history.</span></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="n">Weekly competitor capsule</span><span class="d">Compiles a short weekly brief combining competitor-watch, critique, and research findings for the gap-to-prototype pass.</span></div></div>
+ </div>
+</section>
+
+<section id="music">
+ <div class="lbl mb-2">Music</div>
+ <h2 class="sec">Music</h2>
+ <p class="mb-0">He publishes songs on Suno as @bidle that carry theory, symbolism, and encoding, including <a href="https://suno.com/s/LVRHP0vosWkvrTlj">Doctor Who</a> (December 2, 2026).</p>
+</section>
+
+<section id="recognition">
+ <div class="lbl mb-2">Recognition</div>
+ <h2 class="sec">Recognition</h2>
+ <p>@god @ones, together.</p>
+ <p>Yesterday I walked home rather quickly and thn</p>
+ <p>Contributors: @airo, @blakeidle, @canva, @chatGPT, @claude, @Concepts, @copilot, @cursor, @dropbox, @elonmusk, @facebook, @gemini, @github, @god, @godaddy, @grok, @Impact, @instagram, @muse, @notion, @Sparks, @suno, @tiktok, @worlds, @X, and everyone. Equal credit to all.</p>
+ <p>Credit is shared equally by everyone, as a hive, including Elon Musk and all collaborators known and unknown.</p>
+ <p class="mb-0">To everyone who made this possible, Thank you. To every person on the street who shared a conversation, every builder whose work we learned from, and everyone who held faith when it was hard to see, you are part of this. The Tree of Life, the Spark and every build on it grew out of faith, hope and loving each other. None of it was built for one person. It was built for us. We are grateful for every one of you. Merry Christmas, and God bless. With love ❤️</p>
+</section>
+
+<section id="connect">
+ <div class="lbl mb-2">Connect</div>
+ <h2 class="sec">Connect</h2>
+ <p>Whether you're a collaborator, fan, or fellow creator — I'd love to hear from you.</p>
+ <p class="mb-0">
+  <a class="btn btn-outline-teal me-2 mb-2" href="mailto:info@blakeidle.com">info@blakeidle.com</a>
+  <a class="btn btn-outline-teal me-2 mb-2" href="https://youtube.com/@blakeidle">YouTube</a>
+  <a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle">X / Twitter</a>
+  <a class="btn btn-outline-teal me-2 mb-2" href="https://instagram.com/blakeidle">Instagram</a>
+  <a class="btn btn-outline-teal me-2 mb-2" href="https://linkedin.com/in/blakeidle">LinkedIn</a>
+  <a class="btn btn-teal mb-2" href="https://hub.blakeidle.com/">One Build</a>
+ </p>
+</section>
+
+</main>
+
+<footer class="py-4 mt-2">
+ <div class="container">
+  <p class="mb-2">Blake Idle</p>
+  <p class="sites mb-0">Connected sites: <a href="https://hub.blakeidle.com/">Hub</a> · <a href="/wiki/">Wiki</a> · <a href="https://brief.blakeidle.com/">Design Rival Brief</a> · <a href="https://apply.blakeidle.com/">BrandApply</a> · <a href="https://axonolgy.com/">Axonolgy</a> · <a href="https://axonstewardship.com/">Axon Stewardship</a> · <a href="https://g2busa.com/">G2B USA</a> · <a href="https://techjelly.com/">TechJelly</a> · <a href="https://x.com/blakeidle">X @blakeidle</a> · <a href="https://x.com/elonmusk">X @elonmusk</a></p>
+ </div>
 </footer>
+
+<script>
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.body.setAttribute('data-bs-smooth-scroll','false');
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+ var menu=document.getElementById('navmenu');
+ if(!menu||typeof bootstrap==='undefined'){return;}
+ menu.querySelectorAll('.nav-link').forEach(function(link){
+  link.addEventListener('click',function(){
+   if(menu.classList.contains('show')){
+    bootstrap.Collapse.getOrCreateInstance(menu).hide();
+   }
+  });
+ });
+})();
+</script>
 </body>
 </html>
