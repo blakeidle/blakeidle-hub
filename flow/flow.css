@@ -3,7 +3,9 @@ body.flow {
   --one-bold: 700;
   --one-hero: 900;
   --dock: calc(18rem + var(--gutter));
+  grid-template-rows: minmax(0, 1fr) auto;
 }
+body.flow .shell-side { grid-row: 1 / -1; }
 
 .flow-board {
   height: 100%;
@@ -101,7 +103,28 @@ body.flow .shell-chat-row { flex: none; }
 #chat-note { flex: none; margin: 0; }
 body.flow.chat-shut { --dock: 4.25rem; }
 
+.flow-foot {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  padding: var(--space-2) var(--gutter);
+  border-top: var(--border) solid var(--line);
+  background: var(--harbour-2);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: var(--lh);
+}
+.flow-foot p { margin: 0; }
+.flow-foot p + p { margin-top: var(--space-1); }
+.flow-foot a { color: var(--ink); }
+
 @media (max-width: 1023px) {
+  body.flow {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  body.flow .shell-side { grid-row: 1; }
+  body.flow .shell-stage { grid-row: 2; }
+  .flow-foot { grid-column: 1; grid-row: 3; }
   body.flow .shell-chat {
     width: calc(100% - (2 * var(--gutter)));
     height: auto;
