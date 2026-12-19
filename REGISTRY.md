@@ -79,3 +79,7 @@ The collabs page at /collabs/ now uses the hub navigation and footer, with Hub l
 ## 2026-12-19 — Live apps and Pages
 
 The hub home Apps section now lists Residue at https://pearl-zenith-gold-lake.grok.me/ and Quorum – daily skill baseline at https://brick-lagoon-charm-lark.grok.me/, beside the two Amendment plates. The 14 Pages that were listed as being restored are linked again to their live public copies. Thirteen of those copies are on pages.grok.bot. Hydrogen to Einsteinium is on pages.cursorusercontent.com. Each linked URL returned HTTP 200 on 19 Dec 2026. The hub home top navigation now links Collabs to /collabs/. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — The Wire
+
+Added /wire/, the Saturday, Dec 19, 2026 edition of The Wire. The page lists 26 verified public items across nine proximity rings, the Dec 19 Top 13 trends, three educational views, sortable tables, Landscape-Pattern Theory residuals, and Spark Public Ledger traces with fractional sparks, signed energy, and back-flow strength. Sample beta rows and model metrics stay labeled. The hub home Apps section and top navigation link to the page. The cross-share diagram and the Open gaps have-list also link to it. CNAME is unchanged.
