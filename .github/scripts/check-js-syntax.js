@@ -30,9 +30,56 @@ function nodeCheck(file) {
   });
 }
 
+function stripCommentsAndStrings(source) {
+  let out = "";
+  let i = 0;
+  while (i < source.length) {
+    const current = source[i];
+    const next = source[i + 1];
+
+    if (current === "/" && next === "/") {
+      i += 2;
+      while (i < source.length && source[i] !== "\n") i += 1;
+      continue;
+    }
+
+    if (current === "/" && next === "*") {
+      i += 2;
+      while (i + 1 < source.length && !(source[i] === "*" && source[i + 1] === "/")) {
+        i += 1;
+      }
+      i += 2;
+      out += " ";
+      continue;
+    }
+
+    if (current === "'" || current === '"' || current === "`") {
+      const quote = current;
+      i += 1;
+      while (i < source.length) {
+        if (source[i] === "\\") {
+          i += 2;
+          continue;
+        }
+        if (source[i] === quote) {
+          i += 1;
+          break;
+        }
+        i += 1;
+      }
+      out += quote + quote;
+      continue;
+    }
+
+    out += current;
+    i += 1;
+  }
+  return out;
+}
+
 function looksLikeEsm(file) {
   if (file.endsWith(".mjs")) return true;
-  const text = fs.readFileSync(file, "utf8");
+  const text = stripCommentsAndStrings(fs.readFileSync(file, "utf8"));
   return ESM_HINT.test(text);
 }
 
