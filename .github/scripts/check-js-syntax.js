@@ -36,7 +36,7 @@ function regexAllowed(text) {
   if (trimmed.endsWith("++") || trimmed.endsWith("--")) return false;
   const prev = trimmed[trimmed.length - 1];
   if ("([{=,:;!&|?~^*%<>+-".includes(prev)) return true;
-  return /\b(?:return|case|throw|typeof|void|delete|new|in|of|await|yield|else|do)$/.test(
+  return /(?:^|[^.\w$])(?:return|case|throw|typeof|void|delete|new|in|of|await|yield|else|do)$/.test(
     trimmed
   );
 }
