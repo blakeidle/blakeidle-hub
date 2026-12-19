@@ -47,7 +47,8 @@ footer a{color:var(--teal)}
 </style>
 <style id="rules-fix">
 /* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
-*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; box-shadow: none !important; }
+*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visible, .navbar-toggler:focus-visible, .navbar-brand:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 @media (min-width: 992px) { .navbar .nav-link.active { box-shadow: none !important; border-bottom: 2px solid var(--teal); } }
 </style>
 </head>
