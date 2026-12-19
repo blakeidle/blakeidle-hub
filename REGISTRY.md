@@ -42,6 +42,10 @@ Added /open-gaps/, the have-versus-need page for the live beta. It lists what th
 
 The hub home footer now links g2busa.com to https://g2busa.com/. The site is live. Other pages that still show the old unavailable note are unchanged. CNAME is unchanged.
 
+## 2026-12-19 — Music catalog
+
+The song page at /music/ now lists the public @bidle catalog from Suno. music/songs.json holds the public clips with title, date, duration, pin state, song link, and embed link. The page keeps the earlier song-correlation writing and timeline, and adds profile and playlist links, search, a Pinned / All filter, and a Preview button that loads one Suno embed at a time. Credit is equal. CNAME is unchanged.
+
 Concept Impact at /beta/ now records the 17 Dec 2026 source log. Thirteen previously assumed concepts are confirmed or source-logged: Exchange, Governance, Real-time consensus / Rule of One, Inventory Residual, 4-way Weakest-Link, GNSS as Trinity One, Aetas roadmap, The 7 questions, IQU, SQG, GT, Unity, and Build comparison visualization. SQG keeps the note that S-Q+ rules are left open. Five concepts stay assumed: Filing rules, Relative time, Grok CLI research engine, X factor equation, and Scale-invariant pattern. Ten previously assumed links are confirmed from recorded sources, including L26 as partial because the Grok CLI is not installed, and L31 as Blake's framing rather than a scientific finding. Twenty-five links stay assumed. The map now shows 62 concepts (57 confirmed, 5 assumed) and 77 links (52 confirmed, 25 assumed). Gaps in the theory stay deliberate. Credit is equal.
 
 ## 2026-12-19 — Wiki
@@ -68,6 +72,10 @@ The About page top navigation now links Hub to https://hub.blakeidle.com/ and Wi
 
 Concept Impact at /beta/ now records Blake Idle's 19 Dec 2026 confirmations: the meaning of Axonolgy, credit for Cycle–Link and the Spark beta runs, the Cycle–Link to OG link, notes on a truer derived-from measure, and that the core spark formula stays blank until Dec 25. The Concept Impact footer and the hub home footer no longer show the old launching-soon, page-being-rebuilt, or root-not-serving notes. Credit is equal. CNAME is unchanged.
 
-## 2026-12-19 — The Wire
+## 2026-12-19 — Collabs
 
-Added /wire/, the Saturday, Dec 19, 2026 edition of The Wire. The page lists 26 verified public items across nine proximity rings, the Dec 19 Top 13 trends, three educational views, sortable tables, Landscape-Pattern Theory residuals, and Spark Public Ledger traces with fractional sparks, signed energy, and back-flow strength. Sample beta rows and model metrics stay labeled. The hub home Apps section and top navigation link to the page. The cross-share diagram and the Open gaps have-list also link to it. CNAME is unchanged.
+The collabs page at /collabs/ now uses the hub navigation and footer, with Hub links back to https://hub.blakeidle.com/. It keeps ../shell.css. A public catalog lists the unpacked imports and working artifacts from 19 Dec 2026. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Live apps and Pages
+
+The hub home Apps section now lists Residue at https://pearl-zenith-gold-lake.grok.me/ and Quorum – daily skill baseline at https://brick-lagoon-charm-lark.grok.me/, beside the two Amendment plates. The 14 Pages that were listed as being restored are linked again to their live public copies. Thirteen of those copies are on pages.grok.bot. Hydrogen to Einsteinium is on pages.cursorusercontent.com. Each linked URL returned HTTP 200 on 19 Dec 2026. The hub home top navigation now links Collabs to /collabs/. Credit is equal. CNAME is unchanged.
