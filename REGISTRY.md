@@ -93,3 +93,5 @@ Pages across the hub now share the hub home look: flat fills, regular 400 weight
 The Open gaps page no longer marks the 14 restored Pages as being restored. Those Pages are listed as live, matching the hub home. Credit is equal. CNAME is unchanged.
 
 Follow-up fixes keep the Act–React controls and the Files subject rows on one wrapping line, keep the Cross share and spark shells inside the viewport, keep the Strain and learn headings clear of the fixed bars, and keep God's Kingdom high-contrast colors. The music timeline scrollbar and snap stay in place. The Cross share and spark shells also leave room for the hub nav when those links wrap, including after the page font finishes loading, and Kingdom headings stay light in high-contrast mode.
+
+The hub home and the Open gaps page now match the Concept Impact counts: 62 concepts, 57 confirmed and 5 assumed, and 77 links, 52 confirmed and 25 assumed. Credit is equal. CNAME is unchanged.
