@@ -43,3 +43,7 @@ Added /open-gaps/, the have-versus-need page for the live beta. It lists what th
 The hub home footer now links g2busa.com to https://g2busa.com/. The site is live. Other pages that still show the old unavailable note are unchanged. CNAME is unchanged.
 
 Concept Impact at /beta/ now records the 17 Dec 2026 source log. Thirteen previously assumed concepts are confirmed or source-logged: Exchange, Governance, Real-time consensus / Rule of One, Inventory Residual, 4-way Weakest-Link, GNSS as Trinity One, Aetas roadmap, The 7 questions, IQU, SQG, GT, Unity, and Build comparison visualization. SQG keeps the note that S-Q+ rules are left open. Five concepts stay assumed: Filing rules, Relative time, Grok CLI research engine, X factor equation, and Scale-invariant pattern. Ten previously assumed links are confirmed from recorded sources, including L26 as partial because the Grok CLI is not installed, and L31 as Blake's framing rather than a scientific finding. Twenty-five links stay assumed. The map now shows 62 concepts (57 confirmed, 5 assumed) and 77 links (52 confirmed, 25 assumed). Gaps in the theory stay deliberate. Credit is equal.
+
+## 2026-12-19 — Wiki
+
+Added /wiki/, a public wiki on Blake Idle: who he is, what he has built, his theory work, and what he took on in December 2026. The hub home links to the page. Gaps named in the theory stay open. CNAME is unchanged.
