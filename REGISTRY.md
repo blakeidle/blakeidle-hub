@@ -71,3 +71,7 @@ The About page top navigation now links Hub to https://hub.blakeidle.com/ and Wi
 ## 2026-12-19 — Confirmed gaps
 
 Concept Impact at /beta/ now records Blake Idle's 19 Dec 2026 confirmations: the meaning of Axonolgy, credit for Cycle–Link and the Spark beta runs, the Cycle–Link to OG link, notes on a truer derived-from measure, and that the core spark formula stays blank until Dec 25. The Concept Impact footer and the hub home footer no longer show the old launching-soon, page-being-rebuilt, or root-not-serving notes. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Collabs
+
+The collabs page at /collabs/ now uses the hub navigation and footer, with Hub links back to https://hub.blakeidle.com/. It keeps ../shell.css. A public catalog lists the unpacked imports and working artifacts from 19 Dec 2026. Credit is equal. CNAME is unchanged.
