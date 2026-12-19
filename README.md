@@ -3,6 +3,7 @@
 Static site for https://hub.blakeidle.com: shared public apps and concepts in one place. Credit is equal. Blake is a contributor, not the owner.
 
 - `index.html` is the hub home (Live beta, have vs need, apps, pages being restored, TechJelly summary, shared footer).
+- `404.html` is the GitHub Pages missing-path page. It sends visitors back to https://hub.blakeidle.com/.
 - `beta/` is the Concept Impact map (`index.html` and `concepts.json`) and the spark-share illustration (`spark-share/`).
 - `open-gaps/` is the have-versus-need page for the live beta: what is recorded, and the six package pieces the sources name but do not contain.
 - `wiki/` is the public Blake Idle wiki: who he is, what he has built, his theory work, and what he took on in December 2026.
