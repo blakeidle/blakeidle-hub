@@ -91,3 +91,5 @@ The hub home now lists combo-power at https://combo-power.apps.grok.bot/, with t
 Pages across the hub now share the hub home look: flat fills, regular 400 weight, no text shadows, the deep teal accent #0E7C7B, thin teal section rules, pale gray-teal cards with a teal top border, Bootstrap 5 breakpoints, and Font Awesome icons where they help. The About page is unchanged. Existing page content, calculators, data files, and hash anchors stay in place.
 
 The Open gaps page no longer marks the 14 restored Pages as being restored. Those Pages are listed as live, matching the hub home. Credit is equal. CNAME is unchanged.
+
+Follow-up fixes keep the Act–React controls and the Files subject rows on one wrapping line, keep the Cross share and spark shells inside the viewport, keep the Strain and learn headings clear of the fixed bars, and keep God's Kingdom high-contrast colors. The music timeline scrollbar and snap stay in place.

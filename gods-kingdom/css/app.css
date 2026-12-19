@@ -102,7 +102,7 @@ html[data-contrast="1"] .picture-card{background:#000;color:var(--ub-accent);bor
 /* map */
 .map-table{border-collapse:separate;border-spacing:0;min-width:46rem;width:100%}
 .map-table th,.map-table td{border:1px solid var(--ub-border);padding:.5rem;text-align:center;background:var(--ub-surface);vertical-align:middle}
-.map-table thead th{position:sticky;top:0;background:var(--ub-soft);font-size:.95rem}
+.map-table thead th{position:sticky;top:58px;background:var(--ub-soft);font-size:.95rem}
 .map-table thead th i{display:block;font-size:1.7rem;margin-bottom:.15rem}
 .map-table tbody th{text-align:left;min-width:10rem}
 .map-cell{width:100%;min-height:3.2rem;border:2px solid var(--ub-ok);color:var(--ub-ok);background:transparent;border-radius:.6rem;font-weight:700;display:inline-flex;gap:.4rem;align-items:center;justify-content:center;padding:.25rem .4rem}
@@ -208,12 +208,17 @@ html[data-contrast="1"] .trad-badge,html[data-contrast="1"] .col-card header>spa
 html body, html body *{font-weight:400!important}
 html body b, html body strong{font-weight:400!important}
 
-body{padding-top:58px;background:#fff;color:#101418}
-.app-header,.app-footer{background:#fff}
-.brand-mark{background:#0E7C7B;color:#fff}
-.intro,.quote,.ub-card,.step-card,.lesson-tile{background:#F1F6F6;border-color:#D5E3E3}
-.ub-card,.step-card,.lesson-tile{border-top:3px solid #0E7C7B;border-radius:6px}
-.picture-card{background:#F1F6F6;color:#101418;border-color:#D5E3E3}
-.app-footer{border-top:2px solid #0E7C7B}
-.col-card.focus-hit{box-shadow:none;outline:3px solid #0E7C7B}
+html{scroll-padding-top:72px}
+body{padding-top:58px;background:var(--ub-bg);color:var(--ub-text)}
+.app-header,.app-footer{background:var(--ub-surface)}
+.brand-mark{background:var(--ub-accent);color:var(--ub-accent-text)}
+.intro,.quote,.ub-card,.step-card,.lesson-tile{background:var(--ub-soft);border-color:var(--ub-border)}
+.ub-card,.step-card,.lesson-tile{border-top:3px solid var(--ub-accent);border-radius:6px}
+.picture-card{background:var(--ub-soft);color:var(--ub-text);border-color:var(--ub-border)}
+.app-footer{border-top:2px solid var(--ub-accent)}
+.col-card.focus-hit{box-shadow:none;outline:3px solid var(--ub-focus)}
+#learn,#panel-learn{scroll-margin-top:72px}
+html[data-contrast="1"] body,html[data-contrast="1"] .app-header,html[data-contrast="1"] .app-footer{background:var(--ub-bg);color:var(--ub-text)}
+html[data-contrast="1"] .intro,html[data-contrast="1"] .quote,html[data-contrast="1"] .ub-card,html[data-contrast="1"] .step-card,html[data-contrast="1"] .lesson-tile,html[data-contrast="1"] .picture-card{background:var(--ub-soft);color:var(--ub-text);border-color:var(--ub-border)}
+html[data-contrast="1"] .picture-card{background:#000;color:var(--ub-accent);border-color:#fff}
 *,*::before,*::after{font-weight:400!important;text-shadow:none!important}
