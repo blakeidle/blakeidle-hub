@@ -11,9 +11,14 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 
 <style>
+html,body{max-width:100%;overflow-x:hidden}
 body{padding-top:58px;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.tablewrap{max-width:100%}
 main{padding:18px 0 40px}
-h2.sec,h2{font-size:1.35rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
+section{scroll-margin-top:72px}
+h2.sec,h2{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
+.band button{background:#fff;color:var(--ink);border-color:#fff}
+@media (max-width:991.98px){body{padding-top:7.5rem}}
 .sub,.small-muted{color:var(--slate)}
 .stamp{display:inline-block;border:1px solid var(--teal);color:var(--teal);padding:2px 8px;font-size:13px;margin-top:6px}
 nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 0;border-bottom:2px solid var(--teal);font-size:14px}
@@ -43,6 +48,8 @@ pre.spec{white-space:pre-wrap;background:var(--card);border:1px solid var(--rule
 @media print{.views,.controls,button,.navbar{display:none}}
 [data-theme="contrast"]{--ink:#000;--slate:#111;--rule:#000;--card:#fff}
 [data-theme="contrast"] body{background:#fff;color:#000}
+[data-theme="contrast"] h1,[data-theme="contrast"] h2,[data-theme="contrast"] h3{color:#000}
+[data-theme="contrast"] .band,[data-theme="contrast"] .band h1{color:#fff;background:#000}
 </style>
 </head>
 <body>

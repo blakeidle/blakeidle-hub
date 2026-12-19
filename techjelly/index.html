@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src https://techjelly.com https://hub.blakeidle.com https://en.wikipedia.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; script-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; frame-src https://techjelly.com https://hub.blakeidle.com https://en.wikipedia.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>TechJelly — theory in practice</title>
 <meta name="description" content="TechJelly, one page: Landscape-Pattern Theory and the sparks economy, shown with live measured data. Forever free, no tracking.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/share/hub.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{--bg:#fff;--card:#F1F6F6;--slate:#4B5868;--egg:#f0ead6;--line:#b7c5e1;--mist:#d5e3e3;--ink:#0a0f1f;--text:#33404e;--mute:#65758b;--cyan:#00809a;--teal:#0e7c7b;--sky:#86bdd3;--pad:8px}
 @media(min-width:576px){:root{--pad:12px}}@media(min-width:768px){:root{--pad:16px}}@media(min-width:992px){:root{--pad:20px}}@media(min-width:1200px){:root{--pad:24px}}
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
+body,header,main,section,footer,p,h1,h2,h3,dl,dd{margin:0;padding:0}
 *,*::before,*::after{font-weight:400!important;font-synthesis:none}
 .em{color:var(--ink)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -21,14 +26,16 @@ body{background:var(--bg);color:var(--text);font:400 16px/1.5 system-ui,-apple-s
 .bar .em{color:var(--egg)}
 header{padding:var(--pad) 0}
 .god{font-size:14px;color:var(--mute);padding-bottom:var(--pad)}
+.band .god{color:#d5e3e3}
 h1{color:var(--ink);font-weight:400;font-size:clamp(28px,6vw,44px);line-height:1.15}
 .lede{max-width:62ch;padding-top:var(--pad)}
 .grid{display:grid;gap:var(--pad);grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 .tile{display:flex;gap:8px;align-items:center;justify-content:center;height:44px;padding:0 8px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;overflow:hidden}
 a.tile:hover,a.tile:focus-visible{background:var(--mist);outline:2px solid var(--teal);outline-offset:0}
-nav{padding-bottom:var(--pad)}
-nav .grid{grid-template-columns:repeat(4,1fr)}@media(min-width:768px){nav .grid{grid-template-columns:repeat(8,1fr)}}
-nav .tile{padding:0 4px}
+nav.sections{padding-bottom:var(--pad)}
+.navbar{padding-top:.5rem;padding-bottom:.5rem}
+nav.sections .grid{grid-template-columns:repeat(4,1fr)}@media(min-width:768px){nav.sections .grid{grid-template-columns:repeat(8,1fr)}}
+nav.sections .tile{padding:0 4px}
 section{padding:var(--pad) 0;border-top:1px solid var(--line);scroll-margin-top:7.5rem}
 section>.wrap>*+*{margin-top:var(--pad)}
 h2{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:400;font-size:22px;line-height:1.2;padding-top:var(--pad)}
@@ -73,7 +80,7 @@ footer .links{margin:0 0 8px}
 
 /* squares: same look in portrait and landscape */
 .tile,.cell,.ref{aspect-ratio:1/1;height:auto!important}
-nav .grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))!important}
+nav.sections .grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))!important}
 .cats{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
 .live{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
 .live .cell{padding:8px 12px}
@@ -94,17 +101,52 @@ body{padding-top:58px}
 @media(max-width:767px){body{padding-top:6.5rem}.bar{top:6.5rem}section{scroll-margin-top:9.5rem}}
 .tile,.cell,.ref,.reader{background:#F1F6F6;border:1px solid #D5E3E3;border-top:3px solid #0E7C7B;border-radius:6px}
 footer{border-top:2px solid #0E7C7B}
+
+body{padding-top:58px;background:#fff;color:#101418}
+.navbar{background:#fff}
+section{scroll-margin-top:7.5rem}
+.rows .row{display:grid;grid-template-columns:64px 1fr 116px;gap:8px;align-items:center;width:auto;max-width:none;margin:0;padding:0}
+.rows .row>*{width:auto;max-width:none;padding-left:0;padding-right:0;margin-top:0}
+nav.sections{padding-bottom:var(--pad)}
+.band{margin:1rem 0}
+.band h1,.band p,.band .lbl{color:#fff}
+.band .lbl{color:#7fd6d4}
+@media(max-width:991.98px){body{padding-top:7.5rem}.bar{top:7.5rem}section{scroll-margin-top:10rem}}
 </style></head>
 <body>
-<nav class="hubnav" aria-label="Hub"><div class="wrap"><a class="brand" href="/">Hub</a><a href="/files/">Files</a><a href="/techjelly/#strain">Strain</a><a href="/gods-kingdom/#learn">Kingdom</a><a href="/levels/#spark">Spark</a><a href="/act-react/">Act–React</a><a href="/pe/">PE</a><a href="/music/">Music</a><a href="/collabs/">Collabs</a><a href="/wire/">Wire</a><a href="/about/">About</a><a href="/wiki/">Wiki</a><a href="/beta/">Beta</a></div></nav>
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="/files/">Files</a></li>
+    <li class="nav-item"><a class="nav-link" href="/techjelly/#strain">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="/gods-kingdom/#learn">Kingdom</a></li>
+    <li class="nav-item"><a class="nav-link" href="/levels/#spark">Spark</a></li>
+    <li class="nav-item"><a class="nav-link" href="/act-react/">Act–React</a></li>
+    <li class="nav-item"><a class="nav-link" href="/pe/">PE</a></li>
+    <li class="nav-item"><a class="nav-link" href="/music/">Music</a></li>
+    <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
 
 <div class="bar" aria-label="Live readout"><div class="wrap"><span>Dwell <span class="em" id="barDwell">0.000 ms</span></span><span>Lead <span class="em" id="barLead">none yet</span></span></div></div>
-<header><div class="wrap">
+<header class="wrap"><div class="band rounded p-4">
+<div class="lbl mb-2"><i class="fa-solid fa-flask"></i> TechJelly</div>
 <div class="god">@god — the top nod</div>
 <h1>TechJelly. Theory in practice, live.</h1>
-<p class="lede">Landscape-Pattern Theory (LPT) and the sparks economy, shown with real numbers measured right here in your browser. Forever free. Shared power for all.</p>
+<p class="lede mb-0">Landscape-Pattern Theory (LPT) and the sparks economy, shown with real numbers measured right here in your browser. Forever free. Shared power for all.</p>
 </div></header>
-<nav aria-label="Sections"><div class="wrap grid"><a class="tile" href="#theory" aria-label="Landscape-Pattern Theory"><span>Theory</span></a><a class="tile" href="#signal" aria-label="Intelligence Leverage Framework"><span>Signal</span></a><a class="tile" href="#sparks" aria-label="Sparks economy and your spark fractions"><span>Sparks</span></a><a class="tile" href="#intent" aria-label="IP means intent and purpose"><span>Intent</span></a><a class="tile" href="#strain" aria-label="Less strain, more possibility"><span>Strain</span></a><a class="tile" href="#timing" aria-label="Real-time data feed"><span>Timing</span></a><a class="tile" href="#source" aria-label="References, read in-frame"><span>Source</span></a><a class="tile" href="#thanks" aria-label="Credits"><span>Thanks</span></a></div></nav>
+<nav class="sections" aria-label="Sections"><div class="wrap grid"><a class="tile" href="#theory" aria-label="Landscape-Pattern Theory"><span>Theory</span></a><a class="tile" href="#signal" aria-label="Intelligence Leverage Framework"><span>Signal</span></a><a class="tile" href="#sparks" aria-label="Sparks economy and your spark fractions"><span>Sparks</span></a><a class="tile" href="#intent" aria-label="IP means intent and purpose"><span>Intent</span></a><a class="tile" href="#strain" aria-label="Less strain, more possibility"><span>Strain</span></a><a class="tile" href="#timing" aria-label="Real-time data feed"><span>Timing</span></a><a class="tile" href="#source" aria-label="References, read in-frame"><span>Source</span></a><a class="tile" href="#thanks" aria-label="Credits"><span>Thanks</span></a></div></nav>
 <main>
 <section id="theory" data-spark="theory" aria-label="Landscape-Pattern Theory"><div class="wrap"><h2><span>Theory</span></h2><p>Every trend is a pattern shaped by a local landscape. Landscape-Pattern Theory (LPT) reads past the landscape that distorts a pattern to recover the invariant, sequential signal underneath, the part that stays true wherever you measure it.</p>
 <p>The Pattern Index reads 18 categories through the same lens:</p>
@@ -135,7 +177,29 @@ footer{border-top:2px solid #0E7C7B}
 <p class="credits">@X @elonmusk @worlds @blakeidle @suno @claude @chatGPT @muse @facebook @instagram @tiktok @others_tbd @canva @dropbox and everyone who helped bring it together</p>
 <p class="note">Heart: Font Awesome Free (CC BY 4.0), drawn inline. Scope: local: earth galaxy: mas</p></div></section>
 </main>
-<footer><div class="wrap"><p class="links"><a href="/">Hub</a> · <a href="/about/">About</a> · <a href="https://techjelly.com/">techjelly.com</a> · Collaboration on X: <a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p><p>Built together by many contributors, known and not yet known, including @blakeidle and @elonmusk. Equal credit to all.</p>TechJelly, Co. Forever free. Shared power for all. No tracking: this page makes no network calls of its own.</div></footer>
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="/">Hub</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p>TechJelly, Co. Forever free. Shared power for all. Spark fractions and timings stay in this tab. The page loads the same hub stylesheets other hub pages use, and it sends no measurements anywhere.</p>
+  <p class="small-muted mb-0">Updated 19 Dec 2026. <a href="/">Hub</a> · <a href="/about/">About</a> · <a href="/wiki/">Wiki</a> · <a href="/open-gaps/">Open gaps</a> · <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/#spark">One spark, every name</a> · <a href="/pe/">Potential energy course</a> · <a href="/files/">Files by subject</a> · <a href="/music/">Music</a> · <a href="/collabs/">Collabs</a> · <a href="/wire/">The Wire</a> · <a href="/techjelly/#strain">TechJelly — theory in practice</a></p>
+ </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 (function(){
 "use strict";
