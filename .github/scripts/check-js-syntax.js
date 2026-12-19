@@ -30,12 +30,88 @@ function nodeCheck(file) {
   });
 }
 
-function stripCommentsAndStrings(source) {
-  let out = "";
-  let i = 0;
+function lastSignificant(text) {
+  for (let i = text.length - 1; i >= 0; i -= 1) {
+    if (!/\s/.test(text[i])) return text[i];
+  }
+  return "";
+}
+
+function regexAllowed(text) {
+  const prev = lastSignificant(text);
+  if (!prev) return true;
+  if ("([{=,:;!&|?~^*%<>+-".includes(prev)) return true;
+  return /\b(?:return|case|throw|typeof|void|delete|new|in|of|await|yield|else|do)$/.test(
+    text
+  );
+}
+
+function skipQuoted(source, start, quote) {
+  let i = start + 1;
+  while (i < source.length) {
+    if (source[i] === "\\") {
+      i += 2;
+      continue;
+    }
+    if (source[i] === quote) return i + 1;
+    i += 1;
+  }
+  return source.length;
+}
+
+function skipRegex(source, start) {
+  let i = start + 1;
+  let inClass = false;
   while (i < source.length) {
     const current = source[i];
+    if (current === "\\") {
+      i += 2;
+      continue;
+    }
+    if (current === "[") inClass = true;
+    else if (current === "]" && inClass) inClass = false;
+    else if (current === "/" && !inClass) {
+      i += 1;
+      while (i < source.length && /[a-z]/i.test(source[i])) i += 1;
+      return i;
+    } else if (current === "\n") {
+      return i;
+    }
+    i += 1;
+  }
+  return source.length;
+}
+
+function stripCommentsStringsAndRegex(source) {
+  let out = "";
+  let i = 0;
+  const stack = [{ type: "code", brace: 0 }];
+
+  while (i < source.length) {
+    const state = stack[stack.length - 1];
+    const current = source[i];
     const next = source[i + 1];
+
+    if (state.type === "template") {
+      if (current === "\\") {
+        i += 2;
+        continue;
+      }
+      if (current === "`") {
+        stack.pop();
+        out += "``";
+        i += 1;
+        continue;
+      }
+      if (current === "$" && next === "{") {
+        stack.push({ type: "code", brace: 1 });
+        out += " ";
+        i += 2;
+        continue;
+      }
+      i += 1;
+      continue;
+    }
 
     if (current === "/" && next === "/") {
       i += 2;
@@ -48,38 +124,63 @@ function stripCommentsAndStrings(source) {
       while (i + 1 < source.length && !(source[i] === "*" && source[i + 1] === "/")) {
         i += 1;
       }
-      i += 2;
+      i = Math.min(source.length, i + 2);
       out += " ";
       continue;
     }
 
-    if (current === "'" || current === '"' || current === "`") {
-      const quote = current;
+    if (current === "'" || current === '"') {
+      i = skipQuoted(source, i, current);
+      out += current + current;
+      continue;
+    }
+
+    if (current === "`") {
+      stack.push({ type: "template" });
       i += 1;
-      while (i < source.length) {
-        if (source[i] === "\\") {
-          i += 2;
-          continue;
-        }
-        if (source[i] === quote) {
-          i += 1;
-          break;
-        }
+      continue;
+    }
+
+    if (current === "/" && regexAllowed(out)) {
+      i = skipRegex(source, i);
+      out += "0";
+      continue;
+    }
+
+    if (current === "{") {
+      state.brace += 1;
+      out += current;
+      i += 1;
+      continue;
+    }
+
+    if (current === "}") {
+      if (
+        state.brace === 1 &&
+        stack.length > 1 &&
+        stack[stack.length - 2].type === "template"
+      ) {
+        stack.pop();
+        out += " ";
         i += 1;
+        continue;
       }
-      out += quote + quote;
+      state.brace = Math.max(0, state.brace - 1);
+      out += current;
+      i += 1;
       continue;
     }
 
     out += current;
     i += 1;
   }
+
   return out;
 }
 
 function looksLikeEsm(file) {
   if (file.endsWith(".mjs")) return true;
-  const text = stripCommentsAndStrings(fs.readFileSync(file, "utf8"));
+  const text = stripCommentsStringsAndRegex(fs.readFileSync(file, "utf8"));
   return ESM_HINT.test(text);
 }
 
