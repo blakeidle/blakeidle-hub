@@ -41,3 +41,7 @@ Added /open-gaps/, the have-versus-need page for the live beta. It lists what th
 ## 2026-12-19
 
 The hub home footer now links g2busa.com to https://g2busa.com/. The site is live. Other pages that still show the old unavailable note are unchanged. CNAME is unchanged.
+
+## 2026-12-19 — Wiki
+
+Added /wiki/, a public wiki on Blake Idle: who he is, what he has built, his theory work, and what he took on in December 2026. The hub home links to the page. Gaps named in the theory stay open. CNAME is unchanged.
