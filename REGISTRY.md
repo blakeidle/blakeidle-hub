@@ -67,3 +67,7 @@ The About page top navigation now links Hub to https://hub.blakeidle.com/ and Wi
 ## 2026-12-19 — Confirmed gaps
 
 Concept Impact at /beta/ now records Blake Idle's 19 Dec 2026 confirmations: the meaning of Axonolgy, credit for Cycle–Link and the Spark beta runs, the Cycle–Link to OG link, notes on a truer derived-from measure, and that the core spark formula stays blank until Dec 25. The Concept Impact footer and the hub home footer no longer show the old launching-soon, page-being-rebuilt, or root-not-serving notes. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — The Wire
+
+Added /wire/, the Saturday, Dec 19, 2026 edition of The Wire. The page lists 26 verified public items across nine proximity rings, the Dec 19 Top 13 trends, three educational views, sortable tables, Landscape-Pattern Theory residuals, and Spark Public Ledger traces with fractional sparks, signed energy, and back-flow strength. Sample beta rows and model metrics stay labeled. The hub home Apps section and top navigation link to the page. CNAME is unchanged.
