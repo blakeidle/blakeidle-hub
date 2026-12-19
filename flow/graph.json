@@ -12,7 +12,8 @@
     {"id": "flow", "label": "Cross share", "shape": "diamond", "color": "#8B63C9", "path": "/flow/", "note": "This page."},
     {"id": "sparkshare", "label": "Spark share", "shape": "circle", "color": "#3B82F6", "path": "/beta/spark-share/", "note": "One spark split by closeness, as a concept illustration."},
     {"id": "gaps", "label": "Open gaps", "shape": "triangle", "color": "#E69F00", "path": "/open-gaps/", "note": "Have compared with need on the live beta."},
-    {"id": "wiki", "label": "Wiki", "shape": "circle", "color": "#3B82F6", "path": "/wiki/", "note": "Public wiki page."}
+    {"id": "wiki", "label": "Wiki", "shape": "circle", "color": "#3B82F6", "path": "/wiki/", "note": "Public wiki page."},
+    {"id": "pe", "label": "PE course", "shape": "triangle", "color": "#009E73", "path": "/pe/", "note": "Gravitational PE, elastic PE, and wasted entry."}
   ],
   "edges": [
     {"from": "hub", "to": "levels", "source": "index.html", "href": "/levels/", "note": "Home links to /levels/"},
@@ -43,6 +44,8 @@
     {"from": "files", "to": "hub", "source": "files/index.html", "href": "../", "note": "Files links back to the hub"},
     {"from": "levels", "to": "hub", "source": "levels/index.html", "href": "https://hub.blakeidle.com/", "note": "Levels footer links to the hub host"},
     {"from": "levels", "to": "flow", "source": "levels/index.html", "href": "/flow/", "note": "Levels footer links to /flow/"},
-    {"from": "kingdom", "to": "hub", "source": "gods-kingdom/index.html", "href": "https://hub.blakeidle.com/", "note": "Kingdom footer links to the hub host"}
+    {"from": "kingdom", "to": "hub", "source": "gods-kingdom/index.html", "href": "https://hub.blakeidle.com/", "note": "Kingdom footer links to the hub host"},
+    {"from": "hub", "to": "pe", "source": "index.html", "href": "/pe/", "note": "Home links to the potential energy course"},
+    {"from": "pe", "to": "hub", "source": "pe/index.html", "href": "/", "note": "PE course links back to the hub"}
   ]
 }
