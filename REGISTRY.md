@@ -75,3 +75,7 @@ Concept Impact at /beta/ now records Blake Idle's 19 Dec 2026 confirmations: the
 ## 2026-12-19 — Collabs
 
 The collabs page at /collabs/ now uses the hub navigation and footer, with Hub links back to https://hub.blakeidle.com/. It keeps ../shell.css. A public catalog lists the unpacked imports and working artifacts from 19 Dec 2026. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Live apps and Pages
+
+The hub home Apps section now lists Residue at https://pearl-zenith-gold-lake.grok.me/ and Quorum – daily skill baseline at https://brick-lagoon-charm-lark.grok.me/, beside the two Amendment plates. The 14 Pages that were listed as being restored are linked again to their live public copies. Thirteen of those copies are on pages.grok.bot. Hydrogen to Einsteinium is on pages.cursorusercontent.com. Each linked URL returned HTTP 200 on 19 Dec 2026. The hub home top navigation now links Collabs to /collabs/. Credit is equal. CNAME is unchanged.
