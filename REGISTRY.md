@@ -63,3 +63,7 @@ The Blake Idle wiki at /wiki/ now labels every At a glance row with a trailing c
 ## 2026-12-19 — Hub cross-links
 
 The About page top navigation now links Hub to https://hub.blakeidle.com/ and Wiki to /wiki/. The hub home top navigation now links Wiki to /wiki/ and Beta to /beta/, beside About. The Concept Impact beta top navigation already links Hub to /. Hub back-links stay on the live site. The Dec 19 wiki-domains changelog now omits three personal-name domains without naming them. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Confirmed gaps
+
+Concept Impact at /beta/ now records Blake Idle's 19 Dec 2026 confirmations: the meaning of Axonolgy, credit for Cycle–Link and the Spark beta runs, the Cycle–Link to OG link, notes on a truer derived-from measure, and that the core spark formula stays blank until Dec 25. The Concept Impact footer and the hub home footer no longer show the old launching-soon, page-being-rebuilt, or root-not-serving notes. Credit is equal. CNAME is unchanged.
