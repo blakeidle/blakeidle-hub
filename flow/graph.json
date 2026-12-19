@@ -57,6 +57,8 @@
     {"from": "converters", "to": "hub", "source": "converters/index.html", "href": "/", "note": "Converters links back to the hub"},
     {"from": "converters", "to": "lego", "source": "converters/index.html", "href": "/lego/", "note": "Converters links to the Lego staging page"},
     {"from": "lego", "to": "hub", "source": "lego/index.html", "href": "/", "note": "Lego links back to the hub"},
-    {"from": "lego", "to": "converters", "source": "lego/index.html", "href": "/converters/", "note": "Lego links to the converters page"}
+    {"from": "lego", "to": "converters", "source": "lego/index.html", "href": "/converters/", "note": "Lego links to the converters page"},
+    {"from": "gaps", "to": "converters", "source": "open-gaps/index.html", "href": "/converters/", "note": "Open gaps lists the converters page"},
+    {"from": "gaps", "to": "lego", "source": "open-gaps/index.html", "href": "/lego/", "note": "Open gaps lists the Lego staging page"}
   ]
 }
