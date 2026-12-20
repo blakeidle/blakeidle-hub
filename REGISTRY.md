@@ -109,3 +109,7 @@ Added a Builds section on the hub home, with cards for /converters/ and /lego/ a
 ## 2026-12-19 — GNSS template
 
 The missing GNSS entry now records Blake's GNSS and cellular telemetry JSON template at /open-gaps/gnss.json. The Open gaps page shows that template on the GNSS card. Concept Impact keeps the Trinity One mapping and records the same template on the GNSS concept. The notes field stays: Template values — no live GNSS/cellular hardware. Credit is equal. CNAME is unchanged.
+
+## 2026-12-20 — Weakest-link guide and remaining hub cross-links
+
+Added /weakest-link/, a teaching guide and live scorer. Six scores, Plan A versus Plan B, Gini, evenness, the harmonic mean, the product, the hybrid score S, the hard floor λ, and the bar τ all run in the browser. The claim-versus-source checklist, wording drift D, coverage C, the seven review questions, and the Checked / Not shown notes stay on the page. The hub home Apps section, top navigation, and footer link to the page. The Wire at /wire/ stays the Saturday, Dec 19, 2026 edition already on this hub, with the same 26 items, interactive views, filters, sortable tables, and SVG plates, wrapped in the hub header and footer. The levels and God's Kingdom footers now say blakeidle.com forwards here. Credit is equal. Nothing under /beta/ changed. CNAME is unchanged.
