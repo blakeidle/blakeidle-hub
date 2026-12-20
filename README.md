@@ -9,6 +9,7 @@ Static site for https://hub.blakeidle.com: shared public apps and concepts in on
 - `wiki/` is the public Blake Idle wiki: who he is, what he has built, his theory work, and what he took on in December 2026.
 - `wire/` is The Wire, the Saturday, Dec 19, 2026 edition of free activities and collaboration opportunities across nine proximity rings.
 - `weakest-link/` is a teaching guide and live scorer: a high average cannot hide one badly hurt party, and claims are checked against named sources.
+- `tree/` is the subject tree page: two maps of verified hub pages and Grok work, with live links.
 - `levels/` is the spark page. It stays self-contained: the spark math runs in the browser and is not sent anywhere.
 - `gods-kingdom/` is God's Kingdom: Universal Bible & Visual Learning.
 - `music/` is the song correlation page.

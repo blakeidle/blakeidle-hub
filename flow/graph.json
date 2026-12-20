@@ -17,7 +17,8 @@
     {"id": "pe", "label": "PE course", "shape": "triangle", "color": "#009E73", "path": "/pe/", "note": "Gravitational PE, elastic PE, and wasted entry."},
     {"id": "converters", "label": "Converters", "shape": "diamond", "color": "#8B63C9", "path": "/converters/", "note": "Five families of encoders, decoders, codecs, and converters."},
     {"id": "lego", "label": "Lego", "shape": "triangle", "color": "#E69F00", "path": "/lego/", "note": "Open staging page for a Lego build spec."},
-    {"id": "weakest", "label": "Weakest link", "shape": "diamond", "color": "#8B63C9", "path": "/weakest-link/", "note": "Teaching guide and live scorer."}
+    {"id": "weakest", "label": "Weakest link", "shape": "diamond", "color": "#8B63C9", "path": "/weakest-link/", "note": "Teaching guide and live scorer."},
+    {"id": "tree", "label": "Subject tree", "shape": "circle", "color": "#3B82F6", "path": "/tree/", "note": "Two subject trees of verified hub pages."}
   ],
   "edges": [
     {"from": "hub", "to": "levels", "source": "index.html", "href": "/levels/#spark", "note": "Home links to /levels/#spark"},
@@ -65,6 +66,9 @@
     {"from": "weakest", "to": "hub", "source": "weakest-link/index.html", "href": "/", "note": "Weakest-link guide links back to the hub"},
     {"from": "weakest", "to": "wire", "source": "weakest-link/index.html", "href": "/wire/", "note": "Weakest-link guide links to the Wire page"},
     {"from": "wire", "to": "weakest", "source": "wire/index.html", "href": "/weakest-link/", "note": "Wire links to the weakest-link guide"},
-    {"from": "gaps", "to": "weakest", "source": "open-gaps/index.html", "href": "/weakest-link/", "note": "Open gaps lists the weakest-link guide"}
+    {"from": "gaps", "to": "weakest", "source": "open-gaps/index.html", "href": "/weakest-link/", "note": "Open gaps lists the weakest-link guide"},
+    {"from": "hub", "to": "tree", "source": "index.html", "href": "/tree/", "note": "Home links to the subject tree"},
+    {"from": "tree", "to": "hub", "source": "tree/index.html", "href": "/", "note": "Subject tree links back to the hub"},
+    {"from": "gaps", "to": "tree", "source": "open-gaps/index.html", "href": "/tree/", "note": "Open gaps lists the subject tree"}
   ]
 }
