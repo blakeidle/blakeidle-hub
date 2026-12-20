@@ -101,7 +101,7 @@
       heading = selected.cat.name;
       selected.cat.subtopics.forEach(function (sub) {
         sub.entries.forEach(function (entry) {
-          if (!query || subMatches(sub) && (matches(sub.name) || entryMatches(entry) || matches(selected.cat.name))) {
+          if (!query || matches(selected.cat.name) || matches(sub.name) || entryMatches(entry)) {
             entries.push(entry);
           }
         });
@@ -109,7 +109,9 @@
     } else if (selected.kind === "sub" && selected.sub) {
       heading = selected.sub.name;
       selected.sub.entries.forEach(function (entry) {
-        if (!query || entryMatches(entry) || matches(selected.sub.name)) entries.push(entry);
+        if (!query || matches(selected.cat.name) || matches(selected.sub.name) || entryMatches(entry)) {
+          entries.push(entry);
+        }
       });
     } else {
       tree.categories.forEach(function (cat) {
@@ -341,15 +343,15 @@
     });
 
     if (selected.kind === "cat" && selected.cat) {
-      var still = tree.categories.filter(function (c) { return c.id === selected.cat.id; })[0];
+      var still = visibleCats.filter(function (c) { return c.id === selected.cat.id; })[0];
       selected.cat = still || null;
       if (!still) selected = { kind: "root", cat: null, sub: null };
     }
     if (selected.kind === "sub" && selected.sub) {
       var found = null;
-      tree.categories.forEach(function (c) {
-        c.subtopics.forEach(function (s) {
-          if (s.id === selected.sub.id) found = { cat: c, sub: s };
+      layout.forEach(function (row) {
+        row.subs.forEach(function (s) {
+          if (s.id === selected.sub.id) found = { cat: row.cat, sub: s };
         });
       });
       if (found) {

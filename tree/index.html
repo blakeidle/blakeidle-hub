@@ -26,10 +26,10 @@ section{scroll-margin-top:96px;padding:2rem 0}
 #treeSvg{display:block;width:100%;min-width:720px;height:auto;background:#fff}
 .tree-node{cursor:pointer}
 .tree-node:focus{outline:none}
-.tree-node:focus-visible rect{stroke-width:3}
 .tree-edge{opacity:.9}
 .tree-node.is-off,.tree-edge.is-off{opacity:.28}
 .tree-node.is-on rect{stroke-width:2.5}
+.tree-node:focus-visible rect{stroke:#0B1F3A;stroke-width:3.5}
 .detail-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .detail-list li{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:10px}
 .detail-list a{text-decoration:none}
@@ -89,7 +89,7 @@ section{scroll-margin-top:96px;padding:2rem 0}
  <p class="small-muted" id="treeStatus" role="status" aria-live="polite"></p>
  <div class="tree-card mb-3" id="treeCard">
   <div class="tree-scroll">
-   <svg id="treeSvg" role="img" aria-labelledby="treeTitle treeSub"></svg>
+   <svg id="treeSvg" role="group" aria-labelledby="treeTitle treeSub"></svg>
   </div>
  </div>
  <div class="cardx" id="detailPanel">
@@ -186,14 +186,23 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
 (function(){
  var grok=document.getElementById('tab-grok');
  var hub=document.getElementById('tab-hub');
- var grokSec=document.getElementById('grok-tree');
- if(grok){
-  grok.addEventListener('click',function(){
-   if(grokSec) grokSec.scrollIntoView({block:'nearest'});
+ var treeSec=document.getElementById('hub-tree');
+ function showTree(){
+  if(treeSec) treeSec.scrollIntoView({block:'start'});
+ }
+ var grokNav=document.querySelector('.nav-link[href="#grok-tree"]');
+ if(grokNav&&grok){
+  grokNav.addEventListener('click',function(ev){
+   ev.preventDefault();
+   grok.click();
+   showTree();
   });
  }
  var hash=location.hash;
- if(hash==='#grok-tree'&&grok) grok.click();
+ if(hash==='#grok-tree'&&grok){
+  grok.click();
+  showTree();
+ }
  if(hash==='#hub-tree'&&hub) hub.click();
 })();
 </script>
