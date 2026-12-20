@@ -15,7 +15,7 @@ html,body{max-width:100%;overflow-x:hidden}
 body{padding-top:58px;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .tablewrap{max-width:100%}
 main{padding:18px 0 40px}
-section{scroll-margin-top:72px}
+section{scroll-margin-top:96px}
 h2.sec,h2{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
 .band button{background:#fff;color:var(--ink);border-color:#fff}
 @media (max-width:991.98px){body{padding-top:7.5rem}}
@@ -543,5 +543,21 @@ D.globalNews.forEach(function(g){if(g.source_url&&!seen[g.source_url]){seen[g.so
 $("srcList").innerHTML=srcs.map(function(s){return "<li>"+link(s[1],s[0])+"</li>";}).join("");
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+ function fitHubNav(){
+  var nav=document.querySelector('.navbar');
+  if(!nav) return;
+  document.body.style.paddingTop=nav.offsetHeight+'px';
+ }
+ fitHubNav();
+ window.addEventListener('resize', fitHubNav);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHubNav);
+ if(window.ResizeObserver){
+  var hubNav=document.querySelector('.navbar');
+  if(hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
+ }
+})();
+</script>
 </body>
 </html>

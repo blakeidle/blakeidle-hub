@@ -15,7 +15,7 @@ html{scroll-behavior:smooth}
 body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-top:58px}
 h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
 h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
-section{scroll-margin-top:72px;padding:2rem 0}
+section{scroll-margin-top:96px;padding:2rem 0}
 .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--teal)}
 .fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
 .band .fa-solid,.band .fas,.band .fa-brands,.btn-teal .fa-solid,.btn-teal .fas,.btn-teal .fa-brands{color:#fff}
@@ -771,6 +771,20 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visib
  window.addEventListener('keydown', release, {once:true});
  function pin(){ if(pinned && !location.hash) window.scrollTo(0,0); }
  frame.addEventListener('load', function(){ pin(); setTimeout(pin, 80); setTimeout(pin, 500); });
+})();
+(function(){
+ function fitHubNav(){
+  var nav=document.querySelector('.navbar');
+  if(!nav) return;
+  document.body.style.paddingTop=nav.offsetHeight+'px';
+ }
+ fitHubNav();
+ window.addEventListener('resize', fitHubNav);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHubNav);
+ if(window.ResizeObserver){
+  var hubNav=document.querySelector('.navbar');
+  if(hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
+ }
 })();
 </script>
 </body>

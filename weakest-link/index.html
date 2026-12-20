@@ -14,7 +14,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{padding-top:58px}
 @media (max-width:991.98px){body{padding-top:7.5rem}}
 h1,h2,h3,h4{letter-spacing:-.01em;color:var(--ink)}
-section{scroll-margin-top:88px;padding:2rem 0}
+section{scroll-margin-top:96px;padding:2rem 0}
 .band a{color:#fff}
 .tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);border-bottom:2px solid var(--teal)}
 .tbl td,.tbl th{overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
@@ -310,6 +310,20 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
    }
   });
  });
+})();
+(function(){
+ function fitHubNav(){
+  var nav=document.querySelector('.navbar');
+  if(!nav) return;
+  document.body.style.paddingTop=nav.offsetHeight+'px';
+ }
+ fitHubNav();
+ window.addEventListener('resize', fitHubNav);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHubNav);
+ if(window.ResizeObserver){
+  var hubNav=document.querySelector('.navbar');
+  if(hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
+ }
 })();
 </script>
 </body>

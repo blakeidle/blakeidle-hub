@@ -247,13 +247,20 @@
     $("claimList").addEventListener("click", function (e) {
       var rm = e.target.closest("[data-rm]");
       if (!rm) return;
-      state.claims.splice(+rm.dataset.rm, 1);
+      var removed = +rm.dataset.rm;
+      state.claims.splice(removed, 1);
       renderClaims();
+      var next = $("c" + Math.min(removed, state.claims.length - 1));
+      if (next) next.focus();
+      else $("newClaim").focus();
     });
     $("claimList").addEventListener("change", function (e) {
       if (e.target.dataset.i === undefined) return;
-      state.claims[+e.target.dataset.i].ok = e.target.checked;
+      var i = +e.target.dataset.i;
+      state.claims[i].ok = e.target.checked;
       renderClaims();
+      var box = $("c" + i);
+      if (box) box.focus();
     });
     function add() {
       var v = $("newClaim").value.trim();
