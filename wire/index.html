@@ -15,7 +15,7 @@ html,body{max-width:100%;overflow-x:hidden}
 body{padding-top:58px;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .tablewrap{max-width:100%}
 main{padding:18px 0 40px}
-section{scroll-margin-top:72px}
+section{scroll-margin-top:96px}
 h2.sec,h2{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
 .band button{background:#fff;color:var(--ink);border-color:#fff}
 @media (max-width:991.98px){body{padding-top:7.5rem}}
@@ -69,6 +69,7 @@ pre.spec{white-space:pre-wrap;background:var(--card);border:1px solid var(--rule
     <li class="nav-item"><a class="nav-link" href="/music/">Music</a></li>
     <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
     <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="/weakest-link/">Weakest link</a></li>
     <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
     <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
     <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
@@ -218,7 +219,7 @@ pre.spec{white-space:pre-wrap;background:var(--card);border:1px solid var(--rule
   <p class="lbl mb-2">Contributors</p>
   <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
   <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
-  <p class="small-muted mb-0">Updated 19 Dec 2026. <a href="/">Hub</a> · <a href="/about/">About</a> · <a href="/wiki/">Wiki</a> · <a href="/open-gaps/">Open gaps</a> · <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/#spark">One spark, every name</a> · <a href="/pe/">Potential energy course</a> · <a href="/files/">Files by subject</a> · <a href="/music/">Music</a> · <a href="/collabs/">Collabs</a> · <a href="/wire/">The Wire</a></p>
+  <p class="small-muted mb-0">Updated 20 Dec 2026. <a href="/">Hub</a> · <a href="/about/">About</a> · <a href="/wiki/">Wiki</a> · <a href="/open-gaps/">Open gaps</a> · <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/#spark">One spark, every name</a> · <a href="/pe/">Potential energy course</a> · <a href="/files/">Files by subject</a> · <a href="/music/">Music</a> · <a href="/collabs/">Collabs</a> · <a href="/wire/">The Wire</a> · <a href="/weakest-link/">Weakest link</a></p>
  </div>
 </footer>
 
@@ -542,5 +543,21 @@ D.globalNews.forEach(function(g){if(g.source_url&&!seen[g.source_url]){seen[g.so
 $("srcList").innerHTML=srcs.map(function(s){return "<li>"+link(s[1],s[0])+"</li>";}).join("");
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+ function fitHubNav(){
+  var nav=document.querySelector('.navbar');
+  if(!nav) return;
+  document.body.style.paddingTop=nav.offsetHeight+'px';
+ }
+ fitHubNav();
+ window.addEventListener('resize', fitHubNav);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHubNav);
+ if(window.ResizeObserver){
+  var hubNav=document.querySelector('.navbar');
+  if(hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
+ }
+})();
+</script>
 </body>
 </html>
