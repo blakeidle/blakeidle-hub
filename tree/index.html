@@ -187,33 +187,54 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  var grok=document.getElementById('tab-grok');
  var hub=document.getElementById('tab-hub');
  var treeSec=document.getElementById('hub-tree');
+ var applying=false;
  function showTree(){
   if(treeSec) treeSec.scrollIntoView({block:'start'});
  }
- function setHash(hash){
-  if(history.replaceState) history.replaceState(null,'',hash);
+ function writeHash(hash){
+  if(location.hash===hash) return;
+  if(history.pushState) history.pushState(null,'',hash);
   else location.hash=hash;
  }
+ function tabForHash(hash){
+  if(hash==='#grok-tree') return grok;
+  if(hash==='#hub-tree'||hash===''||hash==='#') return hub;
+  return null;
+ }
+ function applyHash(scroll){
+  var tab=tabForHash(location.hash);
+  if(!tab) return;
+  if(tab.getAttribute('aria-selected')!=='true'){
+   applying=true;
+   tab.click();
+   applying=false;
+  }
+  if(scroll) showTree();
+ }
  if(grok){
-  grok.addEventListener('click',function(){ setHash('#grok-tree'); });
- }
- if(hub){
-  hub.addEventListener('click',function(){ setHash('#hub-tree'); });
- }
- var grokNav=document.querySelector('.nav-link[href="#grok-tree"]');
- if(grokNav&&grok){
-  grokNav.addEventListener('click',function(ev){
-   ev.preventDefault();
-   grok.click();
-   showTree();
+  grok.addEventListener('click',function(){
+   if(!applying) writeHash('#grok-tree');
   });
  }
- var hash=location.hash;
- if(hash==='#grok-tree'&&grok){
-  grok.click();
-  showTree();
+ if(hub){
+  hub.addEventListener('click',function(){
+   if(!applying) writeHash('#hub-tree');
+  });
  }
- if(hash==='#hub-tree'&&hub) hub.click();
+ function bindTreeNav(selector,hash,tab){
+  var link=document.querySelector(selector);
+  if(!link||!tab) return;
+  link.addEventListener('click',function(ev){
+   ev.preventDefault();
+   writeHash(hash);
+   applyHash(true);
+  });
+ }
+ bindTreeNav('.nav-link[href="#hub-tree"]','#hub-tree',hub);
+ bindTreeNav('.nav-link[href="#grok-tree"]','#grok-tree',grok);
+ window.addEventListener('hashchange',function(){ applyHash(true); });
+ window.addEventListener('popstate',function(){ applyHash(true); });
+ applyHash(location.hash==='#grok-tree');
 })();
 </script>
 </body>
