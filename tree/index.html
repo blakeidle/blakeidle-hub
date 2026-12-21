@@ -79,7 +79,7 @@ section{scroll-margin-top:96px;padding:2rem 0}
  <p class="small-muted" id="treeSub">Loading the verified catalog.</p>
  <div class="tree-tabs" role="tablist" aria-label="Subject trees">
   <button type="button" role="tab" id="tab-hub" data-tree="hub" aria-selected="true" aria-controls="treeCard">Hub subject tree</button>
-  <button type="button" role="tab" id="tab-grok" data-tree="grok" aria-selected="false" aria-controls="treeCard">Grok work subject tree</button>
+  <button type="button" role="tab" id="grok-tree" data-tree="grok" aria-selected="false" aria-controls="treeCard">Grok work subject tree</button>
  </div>
  <div class="tree-tools">
   <label class="visually-hidden" for="treeSearch">Filter pages</label>
@@ -99,7 +99,7 @@ section{scroll-margin-top:96px;padding:2rem 0}
  <p class="small-muted mt-3 mb-0">Pages without JavaScript can still open the hub list: <a href="/">Hub</a>, <a href="/about/">About</a>, <a href="/wiki/">Wiki</a>, <a href="/flow/">Cross share</a>, <a href="/open-gaps/">Open gaps</a>, <a href="/weakest-link/">Weakest link</a>, <a href="/wire/">The Wire</a>, <a href="/music/">Music</a>, <a href="/collabs/">Collabs</a>.</p>
 </section>
 
-<section id="grok-tree">
+<section id="grok-notes">
  <div class="lbl mb-2">Plan continuity</div>
  <h2 class="sec">Grok work subject tree</h2>
  <p>This second tree groups verified deliverables already on this hub and in the published builds linked from it. Use the Grok work tab above. The copy stays plain: each item is a live page or repo a reader can open.</p>
@@ -184,53 +184,29 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  }
 })();
 (function(){
- var grok=document.getElementById('tab-grok');
+ var grok=document.getElementById('grok-tree');
  var hub=document.getElementById('tab-hub');
  var treeSec=document.getElementById('hub-tree');
  var applying=false;
  var traversing=false;
  var scrollGen=0;
- var scrollLock=0;
- var savedBehavior=null;
  var userMoved=false;
- var programmaticUntil=0;
  function showTree(){
   if(!treeSec) return;
-  programmaticUntil=Date.now()+120;
   treeSec.scrollIntoView({block:'start',behavior:'auto'});
- }
- function grokJumpPosition(){
-  var grokSec=document.getElementById('grok-tree');
-  if(!grokSec) return false;
-  var top=grokSec.getBoundingClientRect().top;
-  return top>=-20&&top<=220;
- }
- function restoreScrollBehavior(){
-  document.documentElement.style.scrollBehavior=savedBehavior||'';
-  savedBehavior=null;
-  scrollLock=0;
  }
  function cancelTreeScroll(){
   userMoved=true;
   scrollGen++;
-  if(!scrollLock) return;
-  restoreScrollBehavior();
  }
  function showTreeSoon(){
   var gen=++scrollGen;
-  var html=document.documentElement;
-  var tries=0;
-  if(!scrollLock) savedBehavior=html.style.scrollBehavior;
-  scrollLock=1;
-  html.style.scrollBehavior='auto';
-  function run(){
-   if(gen!==scrollGen) return;
+  userMoved=false;
+  showTree();
+  requestAnimationFrame(function(){
+   if(gen!==scrollGen||userMoved) return;
    showTree();
-   tries++;
-   if(tries<16) setTimeout(run,50);
-   else restoreScrollBehavior();
-  }
-  run();
+  });
  }
  function isScrollKey(key){
   return key==='ArrowUp'||key==='ArrowDown'||key==='PageUp'||key==='PageDown'||key==='Home'||key==='End'||key===' '||key==='Spacebar';
@@ -312,11 +288,9 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  });
  window.addEventListener('wheel',cancelTreeScroll,{passive:true});
  window.addEventListener('touchmove',cancelTreeScroll,{passive:true});
- window.addEventListener('scroll',function(){
-  if(Date.now()<programmaticUntil) return;
-  if(location.hash==='#grok-tree'&&grokJumpPosition()) return;
-  userMoved=true;
-  if(scrollLock) cancelTreeScroll();
+ window.addEventListener('pointerdown',function(ev){
+  if(isControlTarget(ev.target)) return;
+  cancelTreeScroll();
  },{passive:true});
  window.addEventListener('keydown',function(ev){
   if(!isScrollKey(ev.key)||isTypingTarget(ev.target)) return;
@@ -336,9 +310,7 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  window.addEventListener('load',function(){
   if(userMoved) return;
   if(location.hash!=='#grok-tree') return;
-  if(!grok||grok.getAttribute('aria-selected')!=='true') return;
-  if(treeSec&&treeSec.getBoundingClientRect().top>40&&treeSec.getBoundingClientRect().top<280) return;
-  showTreeSoon();
+  applyHash(true);
  });
 })();
 </script>
