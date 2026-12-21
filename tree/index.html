@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subject tree</title>
+<meta name="description" content="Two subject trees of verified hub pages and Grok work. Click a branch to open the live pages.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/share/hub.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{padding-top:58px}
+@media (max-width:991.98px){body{padding-top:7.5rem}}
+h1,h2,h3,h4{letter-spacing:-.01em;color:var(--ink)}
+section{scroll-margin-top:96px;padding:2rem 0}
+.band a{color:#fff}
+.tree-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem}
+.tree-tabs button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer}
+.tree-tabs button[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tree-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 1rem}
+.tree-tools input{flex:1 1 14rem;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink)}
+.tree-card{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:1rem}
+.tree-scroll{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#treeSvg{display:block;width:100%;min-width:720px;height:auto;background:#fff}
+.tree-node{cursor:pointer}
+.tree-node:focus{outline:none}
+.tree-edge{opacity:.9}
+.tree-node.is-off,.tree-edge.is-off{opacity:.28}
+.tree-node.is-on rect{stroke-width:2.5}
+.tree-node:focus-visible rect{stroke:#0B1F3A;stroke-width:3.5}
+.detail-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.detail-list li{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:10px}
+.detail-list a{text-decoration:none}
+.detail-list a:hover{text-decoration:underline}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.note{grid-template-columns:1fr}}
+.cols ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
+#treeStatus{min-height:1.3em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
+
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="#hub-tree">Hub tree</a></li>
+    <li class="nav-item"><a class="nav-link" href="#grok-tree">Grok work</a></li>
+    <li class="nav-item"><a class="nav-link" href="#checked">Checked</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="container" id="top">
+
+<section class="pb-0">
+ <div class="band rounded p-4">
+  <div class="lbl mb-2"><i class="fa-solid fa-sitemap"></i> Subject tree</div>
+  <h1 class="display-6 mb-3">Two maps of verified work</h1>
+  <p class="mb-3">Each tree lists real pages, apps, and connected sites. Click a category or a bar to open the live links. Credit is equal. Blake is a contributor here, not the owner. It's a we, not a me.</p>
+  <p class="mb-0">Free to use. Nothing on this page is sent to a server.</p>
+ </div>
+</section>
+
+<section id="hub-tree">
+ <div class="lbl mb-2">Hub subject tree</div>
+ <h2 class="sec" id="treeTitle">Hub subject tree</h2>
+ <p class="small-muted" id="treeSub">Loading the verified catalog.</p>
+ <div class="tree-tabs" role="tablist" aria-label="Subject trees">
+  <button type="button" role="tab" id="tab-hub" data-tree="hub" aria-selected="true" aria-controls="treeCard">Hub subject tree</button>
+  <button type="button" role="tab" id="grok-tree" data-tree="grok" aria-selected="false" aria-controls="treeCard">Grok work subject tree</button>
+ </div>
+ <div class="tree-tools">
+  <label class="visually-hidden" for="treeSearch">Filter pages</label>
+  <input type="search" id="treeSearch" placeholder="Filter by name, note, or link" autocomplete="off">
+  <button type="button" class="btn btn-outline-teal" id="downloadSvg"><i class="fa-solid fa-download"></i> Download SVG</button>
+ </div>
+ <p class="small-muted" id="treeStatus" role="status" aria-live="polite"></p>
+ <div class="tree-card mb-3" id="treeCard">
+  <div class="tree-scroll">
+   <svg id="treeSvg" role="group" aria-labelledby="treeTitle treeSub"></svg>
+  </div>
+ </div>
+ <div class="cardx" id="detailPanel">
+  <h3 class="h5" id="detailTitle">Hub library</h3>
+  <div id="detailList"></div>
+ </div>
+ <p class="small-muted mt-3 mb-0">Pages without JavaScript can still open the hub list: <a href="/">Hub</a>, <a href="/about/">About</a>, <a href="/wiki/">Wiki</a>, <a href="/flow/">Cross share</a>, <a href="/open-gaps/">Open gaps</a>, <a href="/weakest-link/">Weakest link</a>, <a href="/wire/">The Wire</a>, <a href="/music/">Music</a>, <a href="/collabs/">Collabs</a>.</p>
+</section>
+
+<section id="grok-notes">
+ <div class="lbl mb-2">Plan continuity</div>
+ <h2 class="sec">Grok work subject tree</h2>
+ <p>This second tree groups verified deliverables already on this hub and in the published builds linked from it. Use the Grok work tab above. The copy stays plain: each item is a live page or repo a reader can open.</p>
+ <p class="mb-0">The same open, collective, no-payment plan is visible on those pages. This tree does not add a ranking or a payment step.</p>
+</section>
+
+<section id="checked">
+ <div class="lbl mb-2">What it covers</div>
+ <h2 class="sec">Checked and not yet imported</h2>
+ <p>Keeping the map honest means separating what was opened and listed from what is still outside this tree.</p>
+ <div class="note">
+  <div class="cardx"><h3 class="h5">Checked</h3><ul>
+   <li>Live pages, apps, and connected repos verified in blakeidle/blakeidle-hub and Grok Bot's published builds.</li>
+   <li>Hub pages such as /about/, /files/, /levels/, /music/, /gods-kingdom/, /collabs/, /flow/, /techjelly/, /converters/, /lego/, /pe/, /wire/, and /weakest-link/.</li>
+   <li>Connected domains axonolgy.com, g2busa.com, axonstewardship.com, brief.blakeidle.com, and apply.blakeidle.com, each returning HTTP 200 on 20 Dec 2026.</li>
+   <li>Live Grok Build apps already listed on the hub home, plus https://one-organizer.apps.grok.bot, which also returned HTTP 200 on 20 Dec 2026.</li>
+  </ul></div>
+  <div class="cardx"><h3 class="h5">Not yet imported</h3><ul>
+   <li>Separate x.com/i/grok chats.</li>
+   <li>Claude exports.</li>
+   <li>Copilot exports.</li>
+   <li>Other individual AI logins.</li>
+  </ul>
+  <p class="small-muted mb-0">Those sources can slot into the same tree format, or sit side by side in #one, once they are exported and attached. They are not counted here.</p></div>
+ </div>
+</section>
+
+</main>
+
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">Hub</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 20 Dec 2026. <a href="/">Hub</a> · <a href="/wire/">The Wire</a> · <a href="/about/">About</a> · <a href="/wiki/">Blake Idle wiki</a> · <a href="/collabs/">Collabs</a> · <a href="/weakest-link/">Weakest link</a></p>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/tree/data.js"></script>
+<script src="/tree/tree.js"></script>
+<script>
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.body.setAttribute('data-bs-smooth-scroll','false');
+}
+(function(){
+ var menu=document.getElementById('navmenu');
+ if(!menu||typeof bootstrap==='undefined'){return;}
+ menu.querySelectorAll('.nav-link').forEach(function(link){
+  link.addEventListener('click',function(){
+   if(menu.classList.contains('show')){
+    bootstrap.Collapse.getOrCreateInstance(menu).hide();
+   }
+  });
+ });
+})();
+(function(){
+ function fitHubNav(){
+  var nav=document.querySelector('.navbar');
+  if(!nav) return;
+  document.body.style.paddingTop=nav.offsetHeight+'px';
+ }
+ fitHubNav();
+ window.addEventListener('resize', fitHubNav);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHubNav);
+ if(window.ResizeObserver){
+  var hubNav=document.querySelector('.navbar');
+  if(hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
+ }
+})();
+(function(){
+ var grok=document.getElementById('grok-tree');
+ var hub=document.getElementById('tab-hub');
+ var treeSec=document.getElementById('hub-tree');
+ var applying=false;
+ var traversing=false;
+ var scrollGen=0;
+ var userMoved=false;
+ function showTree(){
+  if(!treeSec) return;
+  treeSec.scrollIntoView({block:'start',behavior:'auto'});
+ }
+ function cancelTreeScroll(){
+  userMoved=true;
+  scrollGen++;
+ }
+ function showTreeSoon(){
+  var gen=++scrollGen;
+  userMoved=false;
+  showTree();
+  requestAnimationFrame(function(){
+   if(gen!==scrollGen||userMoved) return;
+   showTree();
+  });
+ }
+ function isScrollKey(key){
+  return key==='ArrowUp'||key==='ArrowDown'||key==='PageUp'||key==='PageDown'||key==='Home'||key==='End'||key===' '||key==='Spacebar';
+ }
+ function isTypingTarget(el){
+  if(!el||!el.tagName) return false;
+  var tag=el.tagName.toLowerCase();
+  return tag==='input'||tag==='textarea'||tag==='select'||el.isContentEditable;
+ }
+ function isControlTarget(el){
+  return !!(el&&el.closest&&el.closest('button,a,[role="button"],[role="tab"]'));
+ }
+ function writeHash(hash){
+  if(location.hash===hash) return;
+  if(history.pushState) history.pushState(null,'',hash);
+  else location.hash=hash;
+ }
+ function hashMatchesTab(hash,tab){
+  if(tab===grok) return hash==='#grok-tree';
+  if(tab===hub) return hash==='#hub-tree'||hash===''||hash==='#';
+  return false;
+ }
+ function tabForHash(hash){
+  if(hash==='#grok-tree') return grok;
+  if(hash==='#hub-tree'||hash===''||hash==='#') return hub;
+  return null;
+ }
+ function applyHash(scroll){
+  var tab=tabForHash(location.hash);
+  if(!tab) return;
+  if(tab.getAttribute('aria-selected')!=='true'){
+   applying=true;
+   tab.click();
+   applying=false;
+  }
+  if(scroll) showTreeSoon();
+ }
+ if(grok){
+  grok.addEventListener('click',function(){
+   if(applying||hashMatchesTab(location.hash,grok)) return;
+   writeHash('#grok-tree');
+  });
+ }
+ if(hub){
+  hub.addEventListener('click',function(){
+   if(applying||hashMatchesTab(location.hash,hub)) return;
+   writeHash('#hub-tree');
+  });
+ }
+ function bindTreeNav(selector,hash,tab){
+  var link=document.querySelector(selector);
+  if(!link||!tab) return;
+  link.addEventListener('click',function(ev){
+   ev.preventDefault();
+   writeHash(hash);
+   applyHash(true);
+  });
+ }
+ bindTreeNav('.nav-link[href="#hub-tree"]','#hub-tree',hub);
+ bindTreeNav('.nav-link[href="#grok-tree"]','#grok-tree',grok);
+ if(window.navigation&&window.navigation.addEventListener){
+  window.navigation.addEventListener('navigate',function(ev){
+   traversing=ev.navigationType==='traverse';
+  });
+ }
+ window.addEventListener('popstate',function(){
+  cancelTreeScroll();
+  applyHash(false);
+ });
+ window.addEventListener('hashchange',function(){
+  if(traversing){
+   cancelTreeScroll();
+   applyHash(false);
+   traversing=false;
+   return;
+  }
+  if(location.hash!=='#hub-tree'&&location.hash!=='#grok-tree') cancelTreeScroll();
+  applyHash(true);
+ });
+ window.addEventListener('wheel',cancelTreeScroll,{passive:true});
+ window.addEventListener('touchmove',cancelTreeScroll,{passive:true});
+ window.addEventListener('pointerdown',function(ev){
+  if(isControlTarget(ev.target)) return;
+  cancelTreeScroll();
+ },{passive:true});
+ window.addEventListener('keydown',function(ev){
+  if(!isScrollKey(ev.key)||isTypingTarget(ev.target)) return;
+  if((ev.key===' '||ev.key==='Spacebar')&&isControlTarget(ev.target)) return;
+  cancelTreeScroll();
+ });
+ document.querySelectorAll('.nav-link').forEach(function(link){
+  link.addEventListener('click',function(){
+   var href=link.getAttribute('href')||'';
+   if(href!=='#hub-tree'&&href!=='#grok-tree') cancelTreeScroll();
+  });
+ });
+ function restoreGrokHash(){
+  if(location.hash==='#grok-tree') applyHash(true);
+ }
+ restoreGrokHash();
+ window.addEventListener('load',function(){
+  if(userMoved) return;
+  if(location.hash!=='#grok-tree') return;
+  applyHash(true);
+ });
+})();
+</script>
+</body>
+</html>
