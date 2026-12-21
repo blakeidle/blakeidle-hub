@@ -193,9 +193,17 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  var scrollLock=0;
  var savedBehavior=null;
  var userMoved=false;
+ var programmaticUntil=0;
  function showTree(){
   if(!treeSec) return;
+  programmaticUntil=Date.now()+120;
   treeSec.scrollIntoView({block:'start',behavior:'auto'});
+ }
+ function grokJumpPosition(){
+  var grokSec=document.getElementById('grok-tree');
+  if(!grokSec) return false;
+  var top=grokSec.getBoundingClientRect().top;
+  return top>=-20&&top<=220;
  }
  function restoreScrollBehavior(){
   document.documentElement.style.scrollBehavior=savedBehavior||'';
@@ -303,7 +311,13 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
   applyHash(true);
  });
  window.addEventListener('wheel',cancelTreeScroll,{passive:true});
- window.addEventListener('touchstart',cancelTreeScroll,{passive:true});
+ window.addEventListener('touchmove',cancelTreeScroll,{passive:true});
+ window.addEventListener('scroll',function(){
+  if(Date.now()<programmaticUntil) return;
+  if(location.hash==='#grok-tree'&&grokJumpPosition()) return;
+  userMoved=true;
+  if(scrollLock) cancelTreeScroll();
+ },{passive:true});
  window.addEventListener('keydown',function(ev){
   if(!isScrollKey(ev.key)||isTypingTarget(ev.target)) return;
   if((ev.key===' '||ev.key==='Spacebar')&&isControlTarget(ev.target)) return;
@@ -323,6 +337,7 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
   if(userMoved) return;
   if(location.hash!=='#grok-tree') return;
   if(!grok||grok.getAttribute('aria-selected')!=='true') return;
+  if(treeSec&&treeSec.getBoundingClientRect().top>40&&treeSec.getBoundingClientRect().top<280) return;
   showTreeSoon();
  });
 })();
