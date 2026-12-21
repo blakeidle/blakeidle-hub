@@ -196,41 +196,42 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
   if(!treeSec) return;
   treeSec.scrollIntoView({block:'start',behavior:'auto'});
  }
- function releaseTreeScroll(){
-  if(!scrollLock) return;
-  scrollLock--;
-  if(scrollLock) return;
+ function restoreScrollBehavior(){
   document.documentElement.style.scrollBehavior=savedBehavior||'';
   savedBehavior=null;
+  scrollLock=0;
  }
  function cancelTreeScroll(){
   scrollGen++;
   if(!scrollLock) return;
-  scrollLock=0;
-  document.documentElement.style.scrollBehavior=savedBehavior||'';
-  savedBehavior=null;
+  restoreScrollBehavior();
  }
  function showTreeSoon(){
   var gen=++scrollGen;
   var html=document.documentElement;
   var tries=0;
   if(!scrollLock) savedBehavior=html.style.scrollBehavior;
-  scrollLock++;
+  scrollLock=1;
   html.style.scrollBehavior='auto';
   function run(){
-   if(gen!==scrollGen){
-    releaseTreeScroll();
-    return;
-   }
+   if(gen!==scrollGen) return;
    showTree();
    tries++;
    if(tries<16) setTimeout(run,50);
-   else releaseTreeScroll();
+   else restoreScrollBehavior();
   }
   run();
  }
  function isScrollKey(key){
   return key==='ArrowUp'||key==='ArrowDown'||key==='PageUp'||key==='PageDown'||key==='Home'||key==='End'||key===' '||key==='Spacebar';
+ }
+ function isTypingTarget(el){
+  if(!el||!el.tagName) return false;
+  var tag=el.tagName.toLowerCase();
+  return tag==='input'||tag==='textarea'||tag==='select'||el.isContentEditable;
+ }
+ function isControlTarget(el){
+  return !!(el&&el.closest&&el.closest('button,a,[role="button"],[role="tab"]'));
  }
  function writeHash(hash){
   if(location.hash===hash) return;
@@ -302,7 +303,9 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  window.addEventListener('wheel',cancelTreeScroll,{passive:true});
  window.addEventListener('touchstart',cancelTreeScroll,{passive:true});
  window.addEventListener('keydown',function(ev){
-  if(isScrollKey(ev.key)) cancelTreeScroll();
+  if(!isScrollKey(ev.key)||isTypingTarget(ev.target)) return;
+  if((ev.key===' '||ev.key==='Spacebar')&&isControlTarget(ev.target)) return;
+  cancelTreeScroll();
  });
  document.querySelectorAll('.nav-link').forEach(function(link){
   link.addEventListener('click',function(){
@@ -313,8 +316,7 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  function restoreGrokHash(){
   if(location.hash==='#grok-tree') applyHash(true);
  }
- if(document.readyState==='complete') restoreGrokHash();
- else window.addEventListener('load',restoreGrokHash);
+ restoreGrokHash();
 })();
 </script>
 </body>
