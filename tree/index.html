@@ -188,13 +188,43 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  var hub=document.getElementById('tab-hub');
  var treeSec=document.getElementById('hub-tree');
  var applying=false;
+ var traversing=false;
+ var scrollGen=0;
  function showTree(){
-  if(treeSec) treeSec.scrollIntoView({block:'start'});
+  if(!treeSec) return;
+  var html=document.documentElement;
+  var prev=html.style.scrollBehavior;
+  html.style.scrollBehavior='auto';
+  treeSec.scrollIntoView({block:'start',behavior:'auto'});
+  html.style.scrollBehavior=prev;
+ }
+ function showTreeSoon(){
+  var gen=++scrollGen;
+  var html=document.documentElement;
+  var prev=html.style.scrollBehavior;
+  var tries=0;
+  html.style.scrollBehavior='auto';
+  function run(){
+   if(gen!==scrollGen){
+    html.style.scrollBehavior=prev;
+    return;
+   }
+   showTree();
+   tries++;
+   if(tries<16) setTimeout(run,50);
+   else html.style.scrollBehavior=prev;
+  }
+  run();
  }
  function writeHash(hash){
   if(location.hash===hash) return;
   if(history.pushState) history.pushState(null,'',hash);
   else location.hash=hash;
+ }
+ function hashMatchesTab(hash,tab){
+  if(tab===grok) return hash==='#grok-tree';
+  if(tab===hub) return hash==='#hub-tree'||hash===''||hash==='#';
+  return false;
  }
  function tabForHash(hash){
   if(hash==='#grok-tree') return grok;
@@ -209,16 +239,18 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
    tab.click();
    applying=false;
   }
-  if(scroll) showTree();
+  if(scroll) showTreeSoon();
  }
  if(grok){
   grok.addEventListener('click',function(){
-   if(!applying) writeHash('#grok-tree');
+   if(applying||hashMatchesTab(location.hash,grok)) return;
+   writeHash('#grok-tree');
   });
  }
  if(hub){
   hub.addEventListener('click',function(){
-   if(!applying) writeHash('#hub-tree');
+   if(applying||hashMatchesTab(location.hash,hub)) return;
+   writeHash('#hub-tree');
   });
  }
  function bindTreeNav(selector,hash,tab){
@@ -232,9 +264,29 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  }
  bindTreeNav('.nav-link[href="#hub-tree"]','#hub-tree',hub);
  bindTreeNav('.nav-link[href="#grok-tree"]','#grok-tree',grok);
- window.addEventListener('hashchange',function(){ applyHash(true); });
- window.addEventListener('popstate',function(){ applyHash(true); });
- applyHash(location.hash==='#grok-tree');
+ if(window.navigation&&window.navigation.addEventListener){
+  window.navigation.addEventListener('navigate',function(ev){
+   traversing=ev.navigationType==='traverse';
+  });
+ }
+ window.addEventListener('popstate',function(){
+  scrollGen++;
+  applyHash(false);
+ });
+ window.addEventListener('hashchange',function(){
+  if(traversing){
+   scrollGen++;
+   applyHash(false);
+   traversing=false;
+   return;
+  }
+  applyHash(true);
+ });
+ function restoreGrokHash(){
+  if(location.hash==='#grok-tree') applyHash(true);
+ }
+ restoreGrokHash();
+ window.addEventListener('load',restoreGrokHash);
 })();
 </script>
 </body>
