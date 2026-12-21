@@ -190,31 +190,47 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  var applying=false;
  var traversing=false;
  var scrollGen=0;
+ var scrollLock=0;
+ var savedBehavior=null;
  function showTree(){
   if(!treeSec) return;
-  var html=document.documentElement;
-  var prev=html.style.scrollBehavior;
-  html.style.scrollBehavior='auto';
   treeSec.scrollIntoView({block:'start',behavior:'auto'});
-  html.style.scrollBehavior=prev;
+ }
+ function releaseTreeScroll(){
+  if(!scrollLock) return;
+  scrollLock--;
+  if(scrollLock) return;
+  document.documentElement.style.scrollBehavior=savedBehavior||'';
+  savedBehavior=null;
+ }
+ function cancelTreeScroll(){
+  scrollGen++;
+  if(!scrollLock) return;
+  scrollLock=0;
+  document.documentElement.style.scrollBehavior=savedBehavior||'';
+  savedBehavior=null;
  }
  function showTreeSoon(){
   var gen=++scrollGen;
   var html=document.documentElement;
-  var prev=html.style.scrollBehavior;
   var tries=0;
+  if(!scrollLock) savedBehavior=html.style.scrollBehavior;
+  scrollLock++;
   html.style.scrollBehavior='auto';
   function run(){
    if(gen!==scrollGen){
-    html.style.scrollBehavior=prev;
+    releaseTreeScroll();
     return;
    }
    showTree();
    tries++;
    if(tries<16) setTimeout(run,50);
-   else html.style.scrollBehavior=prev;
+   else releaseTreeScroll();
   }
   run();
+ }
+ function isScrollKey(key){
+  return key==='ArrowUp'||key==='ArrowDown'||key==='PageUp'||key==='PageDown'||key==='Home'||key==='End'||key===' '||key==='Spacebar';
  }
  function writeHash(hash){
   if(location.hash===hash) return;
@@ -270,23 +286,35 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
   });
  }
  window.addEventListener('popstate',function(){
-  scrollGen++;
+  cancelTreeScroll();
   applyHash(false);
  });
  window.addEventListener('hashchange',function(){
   if(traversing){
-   scrollGen++;
+   cancelTreeScroll();
    applyHash(false);
    traversing=false;
    return;
   }
+  if(location.hash!=='#hub-tree'&&location.hash!=='#grok-tree') cancelTreeScroll();
   applyHash(true);
+ });
+ window.addEventListener('wheel',cancelTreeScroll,{passive:true});
+ window.addEventListener('touchstart',cancelTreeScroll,{passive:true});
+ window.addEventListener('keydown',function(ev){
+  if(isScrollKey(ev.key)) cancelTreeScroll();
+ });
+ document.querySelectorAll('.nav-link').forEach(function(link){
+  link.addEventListener('click',function(){
+   var href=link.getAttribute('href')||'';
+   if(href!=='#hub-tree'&&href!=='#grok-tree') cancelTreeScroll();
+  });
  });
  function restoreGrokHash(){
   if(location.hash==='#grok-tree') applyHash(true);
  }
- restoreGrokHash();
- window.addEventListener('load',restoreGrokHash);
+ if(document.readyState==='complete') restoreGrokHash();
+ else window.addEventListener('load',restoreGrokHash);
 })();
 </script>
 </body>
