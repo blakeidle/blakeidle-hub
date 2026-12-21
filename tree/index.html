@@ -190,6 +190,16 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  function showTree(){
   if(treeSec) treeSec.scrollIntoView({block:'start'});
  }
+ function setHash(hash){
+  if(history.replaceState) history.replaceState(null,'',hash);
+  else location.hash=hash;
+ }
+ if(grok){
+  grok.addEventListener('click',function(){ setHash('#grok-tree'); });
+ }
+ if(hub){
+  hub.addEventListener('click',function(){ setHash('#hub-tree'); });
+ }
  var grokNav=document.querySelector('.nav-link[href="#grok-tree"]');
  if(grokNav&&grok){
   grokNav.addEventListener('click',function(ev){
