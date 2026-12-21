@@ -46,6 +46,9 @@ graph.edges.forEach(function (edge) {
 
 ["share/terms.js", "flow/flow.js", "flow/index.html", "share/terms.css", "flow/flow.css"].forEach(function (rel) {
   var text = fs.readFileSync(path.join(root, rel), "utf8").replace(/http:\/\/www\.w3\.org\/2000\/svg/g, "");
+  if (rel === "flow/index.html") {
+    text = text.replace(/https:\/\/x\.com\/(?:blakeidle|elonmusk)/g, "");
+  }
   check(!/https?:\/\//i.test(text), rel + " has no http URL");
   check(!/\beval\s*\(/.test(text), rel + " has no eval");
   check(!/document\.write/.test(text), rel + " has no document.write");

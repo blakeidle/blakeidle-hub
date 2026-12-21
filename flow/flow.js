@@ -332,4 +332,17 @@
       termList = (list || []).map(function (item) { return item.term; }).join(", ");
     });
   }
+
+  function fitHubNav() {
+    var nav = document.querySelector(".hubnav");
+    if (!nav) return;
+    document.body.style.paddingTop = nav.offsetHeight + "px";
+  }
+  fitHubNav();
+  window.addEventListener("resize", fitHubNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHubNav);
+  if (window.ResizeObserver) {
+    var hubNav = document.querySelector(".hubnav");
+    if (hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
+  }
 })();

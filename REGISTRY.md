@@ -42,12 +42,74 @@ Added /open-gaps/, the have-versus-need page for the live beta. It lists what th
 
 The hub home footer now links g2busa.com to https://g2busa.com/. The site is live. Other pages that still show the old unavailable note are unchanged. CNAME is unchanged.
 
+## 2026-12-19 — Music catalog
+
+The song page at /music/ now lists the public @bidle catalog from Suno. music/songs.json holds the public clips with title, date, duration, pin state, song link, and embed link. The page keeps the earlier song-correlation writing and timeline, and adds profile and playlist links, search, a Pinned / All filter, and a Preview button that loads one Suno embed at a time. Credit is equal. CNAME is unchanged.
+
 Concept Impact at /beta/ now records the 17 Dec 2026 source log. Thirteen previously assumed concepts are confirmed or source-logged: Exchange, Governance, Real-time consensus / Rule of One, Inventory Residual, 4-way Weakest-Link, GNSS as Trinity One, Aetas roadmap, The 7 questions, IQU, SQG, GT, Unity, and Build comparison visualization. SQG keeps the note that S-Q+ rules are left open. Five concepts stay assumed: Filing rules, Relative time, Grok CLI research engine, X factor equation, and Scale-invariant pattern. Ten previously assumed links are confirmed from recorded sources, including L26 as partial because the Grok CLI is not installed, and L31 as Blake's framing rather than a scientific finding. Twenty-five links stay assumed. The map now shows 62 concepts (57 confirmed, 5 assumed) and 77 links (52 confirmed, 25 assumed). Gaps in the theory stay deliberate. Credit is equal.
 
 ## 2026-12-19 — Wiki
 
 Added /wiki/, a public wiki on Blake Idle: who he is, what he has built, his theory work, and what he took on in December 2026. The hub home links to the page. Gaps named in the theory stay open. CNAME is unchanged.
 
-## 2026-12-19 — Potential energy course
+## 2026-12-19 — Footer links
 
-Added /pe/, a course desk for gravitational potential energy, elastic potential energy, and wasted entry. Gravitational PE is m g h, with zero at the floor. Elastic PE is ½ k x². Wasted entry is friction work. The hub home and the cross-share diagram link to the page. The ledger stays in the browser. Nothing is submitted. CNAME is unchanged.
+The hub home footer page list now links /about/. Collabs links back to the hub and About. Cross share has a footer with Hub, About, Wiki, and Collaboration on X. The TechJelly hub page footer links Hub, About, techjelly.com, and Collaboration on X. About lists connected sites, including the wiki, Design Rival Brief, BrandApply, Axonolgy, Axon Stewardship, G2B USA, TechJelly, and both X profiles. God's Kingdom now links axonstewardship.com, axonolgy.com, and @elonmusk. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Missing paths
+
+Added /404.html for GitHub Pages. Any missing path on this hub returns visitors to https://hub.blakeidle.com/. The About page Projects link now lands on the Current work section. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Wiki domains
+
+The Blake Idle wiki at /wiki/ now labels every At a glance row with a trailing colon, names the bio line Bio:, and adds inventor to that line. Early work lists 111 documented past domains from the 2010–2026 GoDaddy receipts and related name variants, grouped by category. Three personal-name domains are omitted from that list. foolink.org is omitted as the unrelated FooLink IRC Network. Historical names are plain text. The hub home top navigation now links About to /about/. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Hub cross-links
+
+The About page top navigation now links Hub to https://hub.blakeidle.com/ and Wiki to /wiki/. The hub home top navigation now links Wiki to /wiki/ and Beta to /beta/, beside About. The Concept Impact beta top navigation already links Hub to /. Hub back-links stay on the live site. The Dec 19 wiki-domains changelog now omits three personal-name domains without naming them. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Confirmed gaps
+
+Concept Impact at /beta/ now records Blake Idle's 19 Dec 2026 confirmations: the meaning of Axonolgy, credit for Cycle–Link and the Spark beta runs, the Cycle–Link to OG link, notes on a truer derived-from measure, and that the core spark formula stays blank until Dec 25. The Concept Impact footer and the hub home footer no longer show the old launching-soon, page-being-rebuilt, or root-not-serving notes. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Collabs
+
+The collabs page at /collabs/ now uses the hub navigation and footer, with Hub links back to https://hub.blakeidle.com/. It keeps ../shell.css. A public catalog lists the unpacked imports and working artifacts from 19 Dec 2026. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Live apps and Pages
+
+The hub home Apps section now lists Residue at https://pearl-zenith-gold-lake.grok.me/ and Quorum – daily skill baseline at https://brick-lagoon-charm-lark.grok.me/, beside the two Amendment plates. The 14 Pages that were listed as being restored are linked again to their live public copies. Thirteen of those copies are on pages.grok.bot. Hydrogen to Einsteinium is on pages.cursorusercontent.com. Each linked URL returned HTTP 200 on 19 Dec 2026. The hub home top navigation now links Collabs to /collabs/. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — The Wire
+
+Added /wire/, the Saturday, Dec 19, 2026 edition of The Wire. The page lists 26 verified public items across nine proximity rings, the Dec 19 Top 13 trends, three educational views, sortable tables, Landscape-Pattern Theory residuals, and Spark Public Ledger traces with fractional sparks, signed energy, and back-flow strength. Sample beta rows and model metrics stay labeled. The hub home Apps section and top navigation link to the page. The cross-share diagram and the Open gaps have-list also link to it. CNAME is unchanged.
+
+## 2026-12-19 — Hub links, shared style, and open gaps
+
+The hub home now lists combo-power at https://combo-power.apps.grok.bot/, with the note that it currently asks visitors to sign in with Grok Build. Files by subject stays at /files/. TechJelly — theory in practice is linked at /techjelly/#strain. God's Kingdom is linked at /gods-kingdom/#learn. One spark, every name is linked at /levels/#spark. Act–React stays at /act-react/. The potential energy course from the earlier /pe/ work is hosted at /pe/, with gravitational PE, elastic PE, and wasted entry updating in the browser. Music, Collabs, Wire, Residue, Quorum, and the 14 Pages stay on the hub home.
+
+Pages across the hub now share the hub home look: flat fills, regular 400 weight, no text shadows, the deep teal accent #0E7C7B, thin teal section rules, pale gray-teal cards with a teal top border, Bootstrap 5 breakpoints, and Font Awesome icons where they help. The About page is unchanged. Existing page content, calculators, data files, and hash anchors stay in place.
+
+The Open gaps page no longer marks the 14 restored Pages as being restored. Those Pages are listed as live, matching the hub home. Credit is equal. CNAME is unchanged.
+
+Follow-up fixes keep the Act–React controls and the Files subject rows on one wrapping line, keep the Cross share and spark shells inside the viewport, keep the Strain and learn headings clear of the fixed bars, and keep God's Kingdom high-contrast colors. The music timeline scrollbar and snap stay in place. The Cross share and spark shells also leave room for the hub nav when those links wrap, including after the page font finishes loading, and Kingdom headings stay light in high-contrast mode.
+
+The hub home and the Open gaps page now match the Concept Impact counts: 62 concepts, 57 confirmed and 5 assumed, and 77 links, 52 confirmed and 25 assumed. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — Hub theme, Grok Bots, and Wire
+
+The levels page, the collabs page, the TechJelly page, the music page, and The Wire now use the hub home theme: Bootstrap 5.3.3, Font Awesome 6.5.2, the shared hub stylesheet, a white page, near-black text, regular weight, flat fills, the deep teal accent, a navy hero band, pale gray-teal cards with a teal top border, the fixed hub navbar, and the standard footer with equal credit. The spark anchor, the strain anchor, the spark calculator, the TechJelly measurements, the Wire tables, filters, plates, and proximity rings stay in place. On the music page the catalog and the timeline now come right after the hero. The two notes on how the songs come together and why AI music is not something to fear now sit below the catalog, above the footer. Song loading, the timeline scrollbar, and snap stay in place.
+
+The hub home links One spark, every name at /levels/#spark and the About projects section at /about/#projects. The top navigation still opens About. A Grok Bots section lists the 52 bots by the documents they produce, with a cog beside each document icon. The TechJelly footer collaboration buttons keep their full labels. A Muse.ai Applications section links the 25 Muse.ai applications, starting with Universal Unity Currency (Spark), then Apps Dashboard Mockup, BTC Tape Charts, Collab Map: All Apps as One, Collective Timeline, Coriolis Effect, Energy In and Out by Site vs. the Moon, Free Tree Open Testing, Golden Rules, Landscape-Pattern Theory & APRT, Login Time Graph, Mass Production Ingredients, Oldschool, One Proof Framework, Polymarket Flash Study (Full 5), Proximity Opportunity Feed, Quantum Network, Quantum Plate, Reel Studio, Seven Days Sample Run, Spacetime Continuum, Spark Currency, Spark Residual Flow, TU, Pi, e, A (Plain Words), and Worlds Hub. The About page is unchanged. CNAME is unchanged.
+
+## 2026-12-19 — Builds, converters, and Lego
+
+Added a Builds section on the hub home, with cards for /converters/ and /lego/ and cross-links to Act–React, the potential energy course, spark share, and cross share. The converters page records five families that share the words encoder, decoder, codec, or converter: address decoders, display decoders, media codecs, signal converters, and electromechanical encoders. The Lego page is an open staging page for a set number, parts list, modular build notes, or interactive app. No set is on file yet. The hub home top navigation links Builds. The Open gaps have-list and the cross-share diagram link the two new pages. Credit is equal. CNAME is unchanged.
+
+## 2026-12-19 — GNSS template
+
+The missing GNSS entry now records Blake's GNSS and cellular telemetry JSON template at /open-gaps/gnss.json. The Open gaps page shows that template on the GNSS card. Concept Impact keeps the Trinity One mapping and records the same template on the GNSS concept. The notes field stays: Template values — no live GNSS/cellular hardware. Credit is equal. CNAME is unchanged.
+
+## 2026-12-20 — Weakest-link guide and remaining hub cross-links
+
+Added /weakest-link/, a teaching guide and live scorer. Six scores, Plan A versus Plan B, Gini, evenness, the harmonic mean, the product, the hybrid score S, the hard floor λ, and the bar τ all run in the browser. The claim-versus-source checklist, wording drift D, coverage C, the seven review questions, and the Checked / Not shown notes stay on the page. The hub home Apps section, top navigation, and footer link to the page. The Wire at /wire/ stays the Saturday, Dec 19, 2026 edition already on this hub, with the same 26 items, interactive views, filters, sortable tables, and SVG plates, wrapped in the hub header and footer. The levels and God's Kingdom footers now say blakeidle.com forwards here. The Open gaps have-list and the cross-share diagram also link to /weakest-link/. Credit is equal. Nothing under /beta/ changed. CNAME is unchanged.

@@ -5,71 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Song correlation</title>
 <meta name="description" content="How the songs come together, and a sourced timeline of music made with computers.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/share/hub.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
 <style>
-:root{
-  --bg:#fafaf7;--paper:#fff;--ink:#1f2430;--muted:#5b6778;--line:#e4e6e1;--accent:#155eef;--chip:#eef2fb;
-  --bs-body-bg:var(--bg);--bs-body-color:var(--ink);--bs-primary:var(--accent);--bs-border-color:var(--line);
-  --bs-secondary-color:var(--muted);--bs-link-color:var(--accent);--bs-link-hover-color:var(--accent);
-  color-scheme:light
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#121417;--paper:#1a1d21;--ink:#eceff3;--muted:#9aa4b2;--line:#2b2f35;--accent:#6b9bff;--chip:#1f2a40;
-    color-scheme:dark
-  }
-}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 72px}
-.crumb{margin:0 0 10px;font-size:14px}
-.crumb a{color:var(--accent);font-weight:600;text-decoration:none}
-.crumb a:hover,.crumb a:focus-visible{text-decoration:underline}
-h1{font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
-h2{font-size:22px;margin:36px 0 6px}
-.lede,.cap{color:var(--muted)}
-.lede{font-size:18px;max-width:680px;margin:0 0 8px}
-.cap{font-size:14px;margin:0 0 14px}
+body{padding-top:58px;background:#fff;color:var(--ink)}
+.wrap{max-width:1080px}
+section{scroll-margin-top:72px;padding:1.25rem 0}
+h2{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
+@media (max-width:991.98px){body{padding-top:7.5rem}}
+h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+.lede,.cap{color:var(--slate)}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;padding:0;margin:0 0 16px}
-.flow li{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
-.flow .join{background:transparent;border:0;padding:0 2px;color:var(--muted)}
-.flow i{color:var(--accent);width:1.1em;text-align:center}
-.accordion{--bs-accordion-bg:var(--paper);--bs-accordion-color:var(--ink);--bs-accordion-border-color:var(--line);--bs-accordion-btn-color:var(--ink);--bs-accordion-btn-bg:var(--paper);--bs-accordion-active-bg:var(--chip);--bs-accordion-active-color:var(--ink);--bs-accordion-btn-focus-box-shadow:0 0 0 2px var(--accent);--bs-accordion-border-radius:14px}
-.accordion-item{background:var(--paper);color:var(--ink);border-color:var(--line)}
-.accordion-button{font-weight:600;gap:8px}
-.accordion-button:not(.collapsed){box-shadow:none}
-.accordion-body{color:var(--ink)}
-.tag{display:inline-block;background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:600;margin:0 0 8px}
-.timeline-scroll{overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory}
-.timeline-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.flow li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:6px 12px;font-size:14px}
+.flow .join{background:transparent;border:0;padding:0 2px;color:var(--slate)}
+.flow i{color:var(--teal);width:1.1em;text-align:center}
+.accordion{--bs-accordion-bg:#fff;--bs-accordion-color:var(--ink);--bs-accordion-border-color:var(--rule);--bs-accordion-btn-color:var(--ink);--bs-accordion-btn-bg:#fff;--bs-accordion-active-bg:var(--card);--bs-accordion-active-color:var(--ink);--bs-accordion-border-radius:6px}
+.tag{display:inline-block;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:2px 9px;font-size:12.5px;margin:0 0 8px}
+.timeline-scroll{overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--slate) transparent}
+.timeline-scroll::-webkit-scrollbar{height:8px}
+.timeline-scroll::-webkit-scrollbar-thumb{background:var(--slate);border-radius:999px}
 .timeline{display:flex;gap:14px;list-style:none;padding:0;margin:0}
-.milestone{flex:0 0 270px;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.milestone h3{font-size:16.5px;margin:8px 0 6px}
-.year{font-size:13.5px;color:var(--muted);margin:0}
-.milestone p{margin:0 0 10px}
-.marker{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:16px}
-.marker:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-a{color:var(--accent)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.voice p{max-width:680px}
-footer{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
-footer a{text-decoration:none}
-footer a:hover,footer a:focus-visible{text-decoration:underline}
-@media (max-width:560px){h1{font-size:32px}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none}}
-</style>
-<style id="rules-fix">
-/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
-*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+.milestone{flex:0 0 270px;scroll-snap-align:start;background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:16px 18px}
+.year{font-size:13.5px;color:var(--slate);margin:0}
+.marker{width:42px;height:42px;border-radius:6px;border:1px solid var(--rule);background:var(--card);color:var(--teal);display:inline-flex;align-items:center;justify-content:center}
+.catalog-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 16px}
+.catalog-links a,.song-actions a,.song-actions button,.catalog-filter button{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none;font:inherit;cursor:pointer}
+.catalog-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.catalog-controls input[type="search"]{flex:1;min-width:200px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px}
+.catalog-filter{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.catalog-filter button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.catalog-status,.song-date,.song-duration{color:var(--slate);font-size:14px}
+.song-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.song-row{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:12px 14px}
+.song-main{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.song-title{flex:1;min-width:12rem;overflow-wrap:anywhere}
+.song-pin{display:inline-block;background:#fff;border:1px solid var(--rule);border-radius:3px;padding:1px 8px;font-size:12.5px}
+.song-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.song-embed{margin-top:10px}
+.song-embed iframe{display:block;width:100%;max-width:100%;height:240px;border:1px solid var(--rule);border-radius:6px;background:#fff}
 </style>
 </head>
 <body>
-<div class="wrap">
-<p class="crumb"><a href="../">Hub</a></p>
-<h1>Song correlation</h1>
-<p class="lede">How the songs come together, and a sourced timeline of music made with computers.</p>
-<p class="cap">The music account below uses only what has been said. The AI-tool step is labeled where Concepts added the framing. Blake is a contributor here, not the owner.</p>
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="/files/">Files</a></li>
+    <li class="nav-item"><a class="nav-link" href="/techjelly/#strain">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="/gods-kingdom/#learn">Kingdom</a></li>
+    <li class="nav-item"><a class="nav-link" href="/levels/#spark">Spark</a></li>
+    <li class="nav-item"><a class="nav-link" href="/act-react/">Act–React</a></li>
+    <li class="nav-item"><a class="nav-link" href="/pe/">PE</a></li>
+    <li class="nav-item"><a class="nav-link" href="/music/">Music</a></li>
+    <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
 
+<main class="container wrap" id="top">
+<div class="band rounded p-4 mb-3">
+ <div class="lbl mb-2"><i class="fa-solid fa-music"></i> Music</div>
+ <h1 class="display-6 mb-2">Song correlation</h1>
+ <p class="lede mb-1">How the songs come together, and a sourced timeline of music made with computers.</p>
+ <p class="cap mb-0">The music account below uses only what has been said. The AI-tool step is labeled where Concepts added the framing. Blake is a contributor here, not the owner.</p>
+</div>
+<section aria-labelledby="time">
+<h2 id="time">AI music over time</h2>
+<p class="cap"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Scroll sideways. Each year comes from the linked source. The marker tip repeats the short note.</p>
+<div class="timeline-scroll" tabindex="0" role="region" aria-label="AI music milestones. Scroll horizontally.">
+<ol class="timeline">
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Hiller and Isaacson composed the Illiac Suite with the ILLIAC I. A 1956 performance of the first three movements is recorded; the score is widely dated 1957." aria-label="Note on the Illiac Suite, 1956 to 1957"><i class="fa-solid fa-computer" aria-hidden="true"></i></button>
+<p class="year">1956–1957</p>
+<h3>Illiac Suite</h3>
+<p>Lejaren Hiller and Leonard Isaacson’s string quartet, made with the ILLIAC I at the University of Illinois.</p>
+<p><a href="https://distributedmuseum.illinois.edu/exhibit/illiac-suite/">Illinois Distributed Museum</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Cope wrote that he began Experiments in Musical Intelligence in 1981, after a stretch of composer’s block." aria-label="Note on Experiments in Musical Intelligence, 1981"><i class="fa-solid fa-brain" aria-hidden="true"></i></button>
+<p class="year">1981</p>
+<h3>Experiments in Musical Intelligence</h3>
+<p>David Cope began EMI in 1981, a program meant to compose in a musical style.</p>
+<p><a href="https://web.archive.org/web/20140802071849/http://artsites.ucsc.edu/faculty/cope/experiments.htm">David Cope’s account</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Flow Machines learned a style from existing songs. Benoît Carré arranged Daddy’s Car and wrote the lyrics." aria-label="Note on Daddy’s Car, 2016"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i></button>
+<p class="year">2016</p>
+<h3>Daddy’s Car</h3>
+<p>Sony CSL Paris and François Pachet released this Flow Machines song in the style of the Beatles.</p>
+<p><a href="https://www.francoispachet.fr/daddys-car/">François Pachet</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="OpenAI introduced Jukebox on April 30, 2020: a neural net that generates music, including rudimentary singing, as raw audio." aria-label="Note on Jukebox, 2020"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></button>
+<p class="year">2020</p>
+<h3>Jukebox</h3>
+<p>OpenAI introduced a neural net that generates music, including rudimentary singing, as raw audio.</p>
+<p><a href="https://openai.com/index/jukebox/">OpenAI</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="The MusicLM paper is dated January 26, 2023. It generates music from a text description." aria-label="Note on MusicLM, 2023"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></button>
+<p class="year">2023</p>
+<h3>MusicLM</h3>
+<p>Google researchers introduced MusicLM, a model that generates music from text.</p>
+<p><a href="https://arxiv.org/abs/2301.11325">arXiv</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Axios reported on December 20, 2023 that Suno came out of stealth, with a Microsoft Copilot integration the same day." aria-label="Note on Suno, 2023"><i class="fa-solid fa-headphones" aria-hidden="true"></i></button>
+<p class="year">2023</p>
+<h3>Suno</h3>
+<p>Suno came out of stealth on December 20, 2023, as an app for making songs from a prompt.</p>
+<p><a href="https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft">Axios</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Udio announced the public launch of its app on April 10, 2024." aria-label="Note on Udio, 2024"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+<p class="year">2024</p>
+<h3>Udio</h3>
+<p>Udio launched its public app on April 10, 2024, for making music from a written prompt.</p>
+<p><a href="https://www.prnewswire.com/news-releases/former-google-deepmind-researchers-assemble-luminaries-across-music-and-tech-to-launch-udio-a-new-ai-powered-app-that-allows-anyone-to-create-extraordinary-music-in-an-instant-302113166.html">Udio, via PR Newswire</a></p>
+</li>
+<li class="milestone">
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="On June 24, 2024, major labels sued Suno in Massachusetts and Udio in New York. The RIAA announced the cases." aria-label="Note on the 2024 lawsuits against Suno and Udio"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></button>
+<p class="year">2024</p>
+<h3>Lawsuits against Suno and Udio</h3>
+<p>On June 24, 2024, the RIAA announced copyright suits by major record labels against Suno and Udio.</p>
+<p><a href="https://www.reuters.com/technology/artificial-intelligence/music-labels-sue-ai-companies-suno-udio-us-copyright-infringement-2024-06-24/">Reuters</a></p>
+</li>
+</ol>
+</div>
+</section>
+
+<section class="catalog" aria-labelledby="catalog">
+<h2 id="catalog">@bidle Music Catalog</h2>
+<p class="cap">Public songs from <a href="https://suno.com/@bidle">@bidle on Suno</a>. Each title opens the song. Preview loads the Suno player only after a click.</p>
+<ul class="catalog-links">
+<li><a href="https://suno.com/@bidle">@bidle profile</a></li>
+<li><a href="https://suno.com/playlist/6f9fef86-999d-469a-957d-cb3e7787c188">☝️ (One ☝️ + Done ✅)</a></li>
+<li><a href="https://suno.com/playlist/7cd2037c-36c4-4220-bb3a-672e04136232">☝️</a></li>
+<li><a href="https://suno.com/playlist/959481e8-373d-456a-8cfe-8baa8b0a61f6">Hooks</a></li>
+<li><a href="https://suno.com/playlist/a3186804-ecc0-4eb6-937f-b277db2fa4d8">Pop</a></li>
+<li><a href="https://suno.com/playlist/3539ee8d-a5cf-4334-8056-8f50d7e035a5">Hip-Hop</a></li>
+<li><a href="https://suno.com/playlist/61a33673-6f7b-4f5d-a459-a34a61bad056">Instrumental</a></li>
+<li><a href="https://suno.com/playlist/9d4141cd-45d7-43fd-9377-a1e6f5ebbeb6">Techno</a></li>
+</ul>
+<div class="catalog-controls">
+<label class="shell-sr" for="catalog-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search songs</label>
+<input id="catalog-search" type="search" placeholder="Search songs" autocomplete="off">
+<div class="catalog-filter" role="group" aria-label="Show pinned songs or the full catalog">
+<button type="button" id="filter-all" aria-pressed="true">All</button>
+<button type="button" id="filter-pinned" aria-pressed="false">Pinned</button>
+</div>
+</div>
+<p class="catalog-status" id="catalog-status" aria-live="polite">Loading the public catalog.</p>
+<ol class="song-list" id="song-list"></ol>
+</section>
 <section aria-labelledby="how">
 <h2 id="how">How the music comes together</h2>
 <p>We have been writing music for a while. The writing draws on conversations with people on the street, and on pieces gathered from across the web.</p>
@@ -153,94 +252,241 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
 <p>Listening and kindness are still the heart of it. We believe in loving each other ❤️. Faith, for us, is staying close enough to hear someone. We are not afraid of a tool that helps us do that.</p>
 </section>
 
-<section aria-labelledby="time">
-<h2 id="time">AI music over time</h2>
-<p class="cap"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Scroll sideways. Each year comes from the linked source. The marker tip repeats the short note.</p>
-<div class="timeline-scroll" tabindex="0" role="region" aria-label="AI music milestones. Scroll horizontally.">
-<ol class="timeline">
-<li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Hiller and Isaacson composed the Illiac Suite with the ILLIAC I. A 1956 performance of the first three movements is recorded; the score is widely dated 1957." aria-label="Note on the Illiac Suite, 1956 to 1957"><i class="fa-solid fa-computer" aria-hidden="true"></i></button>
-<p class="year">1956–1957</p>
-<h3>Illiac Suite</h3>
-<p>Lejaren Hiller and Leonard Isaacson’s string quartet, made with the ILLIAC I at the University of Illinois.</p>
-<p><a href="https://distributedmuseum.illinois.edu/exhibit/illiac-suite/">Illinois Distributed Museum</a></p>
-</li>
-<li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Cope wrote that he began Experiments in Musical Intelligence in 1981, after a stretch of composer’s block." aria-label="Note on Experiments in Musical Intelligence, 1981"><i class="fa-solid fa-brain" aria-hidden="true"></i></button>
-<p class="year">1981</p>
-<h3>Experiments in Musical Intelligence</h3>
-<p>David Cope began EMI in 1981, a program meant to compose in a musical style.</p>
-<p><a href="https://web.archive.org/web/20140802071849/http://artsites.ucsc.edu/faculty/cope/experiments.htm">David Cope’s account</a></p>
-</li>
-<li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Flow Machines learned a style from existing songs. Benoît Carré arranged Daddy’s Car and wrote the lyrics." aria-label="Note on Daddy’s Car, 2016"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i></button>
-<p class="year">2016</p>
-<h3>Daddy’s Car</h3>
-<p>Sony CSL Paris and François Pachet released this Flow Machines song in the style of the Beatles.</p>
-<p><a href="https://www.francoispachet.fr/daddys-car/">François Pachet</a></p>
-</li>
-<li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="OpenAI introduced Jukebox on April 30, 2020: a neural net that generates music, including rudimentary singing, as raw audio." aria-label="Note on Jukebox, 2020"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></button>
-<p class="year">2020</p>
-<h3>Jukebox</h3>
-<p>OpenAI introduced a neural net that generates music, including rudimentary singing, as raw audio.</p>
-<p><a href="https://openai.com/index/jukebox/">OpenAI</a></p>
-</li>
-<li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="The MusicLM paper is dated January 26, 2023. It generates music from a text description." aria-label="Note on MusicLM, 2023"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></button>
-<p class="year">2023</p>
-<h3>MusicLM</h3>
-<p>Google researchers introduced MusicLM, a model that generates music from text.</p>
-<p><a href="https://arxiv.org/abs/2301.11325">arXiv</a></p>
-</li>
-<li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Axios reported on December 20, 2023 that Suno came out of stealth, with a Microsoft Copilot integration the same day." aria-label="Note on Suno, 2023"><i class="fa-solid fa-headphones" aria-hidden="true"></i></button>
-<p class="year">2023</p>
-<h3>Suno</h3>
-<p>Suno came out of stealth on December 20, 2023, as an app for making songs from a prompt.</p>
-<p><a href="https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft">Axios</a></p>
-</li>
-<li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Udio announced the public launch of its app on April 10, 2024." aria-label="Note on Udio, 2024"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
-<p class="year">2024</p>
-<h3>Udio</h3>
-<p>Udio launched its public app on April 10, 2024, for making music from a written prompt.</p>
-<p><a href="https://www.prnewswire.com/news-releases/former-google-deepmind-researchers-assemble-luminaries-across-music-and-tech-to-launch-udio-a-new-ai-powered-app-that-allows-anyone-to-create-extraordinary-music-in-an-instant-302113166.html">Udio, via PR Newswire</a></p>
-</li>
-<li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="On June 24, 2024, major labels sued Suno in Massachusetts and Udio in New York. The RIAA announced the cases." aria-label="Note on the 2024 lawsuits against Suno and Udio"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></button>
-<p class="year">2024</p>
-<h3>Lawsuits against Suno and Udio</h3>
-<p>On June 24, 2024, the RIAA announced copyright suits by major record labels against Suno and Udio.</p>
-<p><a href="https://www.reuters.com/technology/artificial-intelligence/music-labels-sue-ai-companies-suno-udio-us-copyright-infringement-2024-06-24/">Reuters</a></p>
-</li>
-</ol>
-</div>
-</section>
+</main>
 
-<footer>
-<p><a href="../">Hub</a> · organized by Concepts</p>
-<p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
-<p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0E7C7B">Related sites and collaboration</p>
-<ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem">
-<li><a href="https://techjelly.com/">techjelly.com</a></li>
-<li><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span style="color:#5b6778">root not serving; this hub is the live home</span></li>
-<li><a href="https://axonstewardship.com/">axonstewardship.com</a> <span style="color:#5b6778">Axon Stewardship, LLC — page being rebuilt</span></li>
-<li><a href="https://axonolgy.com/">axonolgy.com</a> <span style="color:#5b6778">Launching soon</span></li>
-<li><a href="https://g2busa.com/">g2busa.com</a></li>
-</ul>
-<p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0E7C7B">Collaboration on X</p>
-<p><a href="https://x.com/blakeidle">@blakeidle</a> · <a href="https://x.com/elonmusk">@elonmusk</a></p>
-<p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0E7C7B">Contributors</p>
-<p>Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
-<p>Shared work for learning and education, and a shared vision of a free economy.</p>
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 19 Dec 2026. <a href="/">Hub</a> · <a href="/about/">About</a> · <a href="/wiki/">Wiki</a> · <a href="/open-gaps/">Open gaps</a> · <a href="/flow/">Cross share</a> · <a href="/act-react/">Act–React</a> · <a href="/levels/#spark">One spark, every name</a> · <a href="/pe/">Potential energy course</a> · <a href="/files/">Files by subject</a> · <a href="/music/">Music</a> · <a href="/collabs/">Collabs</a> · <a href="/wire/">The Wire</a></p>
+ </div>
 </footer>
-</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 <script>
-document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
-  new bootstrap.Tooltip(el);
-});
+if (window.bootstrap && bootstrap.Tooltip) {
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+    new bootstrap.Tooltip(el);
+  });
+}
+
+(function () {
+  var listEl = document.getElementById("song-list");
+  var statusEl = document.getElementById("catalog-status");
+  var searchEl = document.getElementById("catalog-search");
+  var allBtn = document.getElementById("filter-all");
+  var pinnedBtn = document.getElementById("filter-pinned");
+  var songs = [];
+  var filter = "all";
+  var openId = null;
+
+  function formatDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso.slice(0, 10);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function formatDuration(seconds) {
+    var n = Number(seconds);
+    if (!isFinite(n) || n < 0) return "";
+    var total = Math.round(n);
+    var m = Math.floor(total / 60);
+    var s = total % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function safeSongUrl(song) {
+    var id = String(song.id || "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return "";
+    return "https://suno.com/song/" + id;
+  }
+
+  function safeEmbedUrl(song) {
+    var id = String(song.id || "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return "";
+    return "https://suno.com/embed/" + id;
+  }
+
+  function visibleSongs() {
+    var q = (searchEl.value || "").trim().toLowerCase();
+    return songs.filter(function (song) {
+      if (filter === "pinned" && !song.pinned) return false;
+      if (!q) return true;
+      return String(song.title || "").toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function setFilter(next) {
+    if (filter === next) return;
+    filter = next;
+    allBtn.setAttribute("aria-pressed", next === "all" ? "true" : "false");
+    pinnedBtn.setAttribute("aria-pressed", next === "pinned" ? "true" : "false");
+    render();
+  }
+
+  function closePreview(exceptId) {
+    listEl.querySelectorAll(".song-embed").forEach(function (box) {
+      if (exceptId && box.getAttribute("data-id") === exceptId) return;
+      box.remove();
+    });
+    listEl.querySelectorAll(".preview-btn").forEach(function (btn) {
+      if (exceptId && btn.getAttribute("data-id") === exceptId) return;
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "Preview";
+    });
+    if (!exceptId) openId = null;
+  }
+
+  function togglePreview(song, button, row) {
+    var existing = row.querySelector(".song-embed");
+    if (existing) {
+      existing.remove();
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "Preview";
+      openId = null;
+      return;
+    }
+    closePreview(song.id);
+    var embedUrl = safeEmbedUrl(song);
+    if (!embedUrl) return;
+    var box = document.createElement("div");
+    box.className = "song-embed";
+    box.setAttribute("data-id", song.id);
+    var iframe = document.createElement("iframe");
+    iframe.src = embedUrl;
+    iframe.title = "Preview of " + song.title;
+    iframe.loading = "lazy";
+    iframe.allow = "autoplay; encrypted-media";
+    iframe.setAttribute("allowfullscreen", "");
+    box.appendChild(iframe);
+    row.appendChild(box);
+    button.setAttribute("aria-expanded", "true");
+    button.textContent = "Hide preview";
+    openId = song.id;
+  }
+
+  function findRow(id) {
+    var match = null;
+    Array.prototype.forEach.call(listEl.querySelectorAll(".song-row"), function (row) {
+      if (row.getAttribute("data-id") === id) match = row;
+    });
+    return match;
+  }
+
+  function render() {
+    var shown = visibleSongs();
+    var savedEmbed = null;
+    if (openId) {
+      var openRow = findRow(openId);
+      savedEmbed = openRow && openRow.querySelector(".song-embed");
+      if (savedEmbed) savedEmbed.remove();
+    }
+    while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+    shown.forEach(function (song) {
+      var songUrl = safeSongUrl(song);
+      var item = document.createElement("li");
+      item.className = "song-row";
+      item.setAttribute("data-id", song.id);
+
+      var main = document.createElement("div");
+      main.className = "song-main";
+
+      var titleWrap = document.createElement("span");
+      titleWrap.className = "song-title";
+      var titleLink = document.createElement("a");
+      titleLink.href = songUrl || "#";
+      titleLink.textContent = song.title || "Untitled";
+      titleWrap.appendChild(titleLink);
+      main.appendChild(titleWrap);
+
+      if (song.pinned) {
+        var pin = document.createElement("span");
+        pin.className = "song-pin";
+        pin.textContent = "Pinned";
+        main.appendChild(pin);
+      }
+
+      var date = document.createElement("span");
+      date.className = "song-date";
+      date.textContent = formatDate(song.created_at);
+      main.appendChild(date);
+
+      var duration = formatDuration(song.duration);
+      if (duration) {
+        var durationEl = document.createElement("span");
+        durationEl.className = "song-duration";
+        durationEl.textContent = duration;
+        main.appendChild(durationEl);
+      }
+
+      var actions = document.createElement("div");
+      actions.className = "song-actions";
+      var openLink = document.createElement("a");
+      openLink.href = songUrl || "#";
+      openLink.textContent = "Open on Suno";
+      actions.appendChild(openLink);
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "preview-btn";
+      button.setAttribute("data-id", song.id);
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "Preview";
+      button.addEventListener("click", function () {
+        togglePreview(song, button, item);
+      });
+      actions.appendChild(button);
+
+      item.appendChild(main);
+      item.appendChild(actions);
+      listEl.appendChild(item);
+    });
+    if (openId) {
+      var restoredRow = findRow(openId);
+      var restoredBtn = restoredRow && restoredRow.querySelector(".preview-btn");
+      if (restoredRow && restoredBtn && savedEmbed) {
+        restoredRow.appendChild(savedEmbed);
+        restoredBtn.setAttribute("aria-expanded", "true");
+        restoredBtn.textContent = "Hide preview";
+      } else {
+        openId = null;
+      }
+    }
+    var label = shown.length === 1 ? "song" : "songs";
+    statusEl.textContent = shown.length + " " + label + (filter === "pinned" ? " pinned" : "") + " shown.";
+  }
+
+  allBtn.addEventListener("click", function () { setFilter("all"); });
+  pinnedBtn.addEventListener("click", function () { setFilter("pinned"); });
+  searchEl.addEventListener("input", render);
+
+  fetch("songs.json")
+    .then(function (res) {
+      if (!res.ok) throw new Error("catalog request failed");
+      return res.json();
+    })
+    .then(function (data) {
+      songs = Array.isArray(data) ? data : (data.songs || []);
+      render();
+    })
+    .catch(function () {
+      statusEl.textContent = "The catalog file could not be loaded. The Suno profile and playlist links above still work.";
+    });
+})();
 </script>
 </body>
 </html>
+
