@@ -192,6 +192,7 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  var scrollGen=0;
  var scrollLock=0;
  var savedBehavior=null;
+ var userMoved=false;
  function showTree(){
   if(!treeSec) return;
   treeSec.scrollIntoView({block:'start',behavior:'auto'});
@@ -202,6 +203,7 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
   scrollLock=0;
  }
  function cancelTreeScroll(){
+  userMoved=true;
   scrollGen++;
   if(!scrollLock) return;
   restoreScrollBehavior();
@@ -317,6 +319,12 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
   if(location.hash==='#grok-tree') applyHash(true);
  }
  restoreGrokHash();
+ window.addEventListener('load',function(){
+  if(userMoved) return;
+  if(location.hash!=='#grok-tree') return;
+  if(!grok||grok.getAttribute('aria-selected')!=='true') return;
+  showTreeSoon();
+ });
 })();
 </script>
 </body>
