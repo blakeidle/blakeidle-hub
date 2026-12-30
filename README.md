@@ -18,5 +18,8 @@ Static site for https://hub.blakeidle.com: shared public apps and concepts in on
 - `converters/` is the Converters, Encoders, Decoders & Codecs reference page.
 - `lego/` is the open Lego build staging page. No set is on file yet.
 - `CNAME` sets the custom domain for GitHub Pages (`hub.blakeidle.com`). Do not change it for another domain.
+- Short links send visitors to Grok-built apps. Each path is a folder with a tiny `index.html` (meta refresh, canonical, and a visible fallback link). To add another, copy a folder and change the path name and destination URL.
+  - `/books` → https://we-flow-books.apps.grok.bot
+  - `/combo` → https://combo-power.apps.grok.bot
 
 The home page and the hub pages load Bootstrap and Font Awesome from their public CDNs where those libraries fit the page. Cross share and TechJelly keep their local styles so those pages stay self-contained.
