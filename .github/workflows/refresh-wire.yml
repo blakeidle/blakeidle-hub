@@ -1,0 +1,52 @@
+name: Refresh The Wire
+
+on:
+  schedule:
+    - cron: "20 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    name: Refresh The Wire
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Refresh Wire from public sources
+        run: node scripts/refresh-wire.js
+
+      - name: Commit when content changed
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No Wire content change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wire/index.html wire/seed.json index.html open-gaps/index.html tree/data.js README.md
+          git commit -s -m "Refresh The Wire from public sources"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update refresh pull request
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="wire-refresh-${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          git push -u origin "$branch"
+          gh pr create --title "Refresh The Wire from public sources" --body "$(cat <<'EOF'
+          Scheduled refresh of The Wire from public library and city calendars plus ongoing public programs.
+
+          The edition date updates only when feed content changed. Sample and model labels stay visible.
+          EOF
+          )"

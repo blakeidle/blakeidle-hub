@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://hub.blakeidle.com/music/">
 <title>Song correlation</title>
 <meta name="description" content="How the songs come together, and a sourced timeline of music made with computers.">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/share/hub.css">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-
 <style>
 body{padding-top:58px;background:#fff;color:var(--ink)}
 .wrap{max-width:1080px}
@@ -21,7 +20,7 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;padding:0;margin:0 0 16px}
 .flow li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:6px 12px;font-size:14px}
 .flow .join{background:transparent;border:0;padding:0 2px;color:var(--slate)}
-.flow i{color:var(--teal);width:1.1em;text-align:center}
+.flow .hub-icon{color:var(--teal);width:1.1em;height:1.1em}
 .accordion{--bs-accordion-bg:#fff;--bs-accordion-color:var(--ink);--bs-accordion-border-color:var(--rule);--bs-accordion-btn-color:var(--ink);--bs-accordion-btn-bg:#fff;--bs-accordion-active-bg:var(--card);--bs-accordion-active-color:var(--ink);--bs-accordion-border-radius:6px}
 .tag{display:inline-block;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:2px 9px;font-size:12.5px;margin:0 0 8px}
 .timeline-scroll{overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--slate) transparent}
@@ -51,8 +50,8 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
 <body>
 <nav class="navbar navbar-expand-lg fixed-top" id="spy">
  <div class="container">
-  <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <a class="navbar-brand" href="/"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1.6 1.5 7.2V14h4.2V9.4h4.6V14H14.5V7.2L8 1.6z"/></svg> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.2h12v1.6H2zm0 4h12v1.6H2zm0 4h12v1.6H2z"/></svg></button>
   <div class="collapse navbar-collapse" id="navmenu">
    <ul class="navbar-nav ms-auto">
     <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
@@ -75,67 +74,67 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
 
 <main class="container wrap" id="top">
 <div class="band rounded p-4 mb-3">
- <div class="lbl mb-2"><i class="fa-solid fa-music"></i> Music</div>
+ <div class="lbl mb-2"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.6 2.2v8.3a2.3 2.3 0 1 1-1.5-2.2V5.1L6.4 6.3v5.2A2.3 2.3 0 1 1 4.9 9.4V4.4l7.7-2.2z"/></svg> Music</div>
  <h1 class="display-6 mb-2">Song correlation</h1>
  <p class="lede mb-1">How the songs come together, and a sourced timeline of music made with computers.</p>
  <p class="cap mb-0">The music account below uses only what has been said. The AI-tool step is labeled where Concepts added the framing. Blake is a contributor here, not the owner.</p>
 </div>
 <section aria-labelledby="time">
 <h2 id="time">AI music over time</h2>
-<p class="cap"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Scroll sideways. Each year comes from the linked source. The marker tip repeats the short note.</p>
+<p class="cap"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.4 3.4 1.6 6.2l2.8 2.8 1.1-1.1L4.2 6.6H12v-1.5H4.2l1.3-1.3-1.1-1.1zm7.2 4.6 1.1 1.1-1.3 1.3H4v1.5h7.6l-1.3 1.3 1.1 1.1 2.8-2.8-2.8-2.8z"/></svg> Scroll sideways. Each year comes from the linked source. The marker tip repeats the short note.</p>
 <div class="timeline-scroll" tabindex="0" role="region" aria-label="AI music milestones. Scroll horizontally.">
 <ol class="timeline">
 <li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Hiller and Isaacson composed the Illiac Suite with the ILLIAC I. A 1956 performance of the first three movements is recorded; the score is widely dated 1957." aria-label="Note on the Illiac Suite, 1956 to 1957"><i class="fa-solid fa-computer" aria-hidden="true"></i></button>
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Hiller and Isaacson composed the Illiac Suite with the ILLIAC I. A 1956 performance of the first three movements is recorded; the score is widely dated 1957." aria-label="Note on the Illiac Suite, 1956 to 1957"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.6h12v8.2H9.2V12h2.2v1.4H4.6V12h2.2v-1.2H2V2.6zm1.5 1.5v5.2h9V4.1h-9z"/></svg></button>
 <p class="year">1956–1957</p>
 <h3>Illiac Suite</h3>
 <p>Lejaren Hiller and Leonard Isaacson’s string quartet, made with the ILLIAC I at the University of Illinois.</p>
 <p><a href="https://distributedmuseum.illinois.edu/exhibit/illiac-suite/">Illinois Distributed Museum</a></p>
 </li>
 <li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Cope wrote that he began Experiments in Musical Intelligence in 1981, after a stretch of composer’s block." aria-label="Note on Experiments in Musical Intelligence, 1981"><i class="fa-solid fa-brain" aria-hidden="true"></i></button>
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Cope wrote that he began Experiments in Musical Intelligence in 1981, after a stretch of composer’s block." aria-label="Note on Experiments in Musical Intelligence, 1981"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.2 2.2A2.4 2.4 0 0 0 4 4.4c-.9.2-1.6 1-1.6 2 0 .5.2 1 .5 1.3-.4.4-.6.9-.6 1.5 0 1 .7 1.8 1.6 2 .1 1.2 1.1 2.1 2.3 2.1.4 0 .8-.1 1.1-.3V3.1c-.3-.5-.9-.9-1.5-.9H6.2zm3.6 0c-.6 0-1.2.4-1.5.9V13c.3.2.7.3 1.1.3 1.2 0 2.2-.9 2.3-2.1.9-.2 1.6-1 1.6-2 0-.6-.2-1.1-.6-1.5.3-.3.5-.8.5-1.3 0-1-.7-1.8-1.6-2A2.4 2.4 0 0 0 9.8 2.2z"/></svg></button>
 <p class="year">1981</p>
 <h3>Experiments in Musical Intelligence</h3>
 <p>David Cope began EMI in 1981, a program meant to compose in a musical style.</p>
 <p><a href="https://web.archive.org/web/20140802071849/http://artsites.ucsc.edu/faculty/cope/experiments.htm">David Cope’s account</a></p>
 </li>
 <li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Flow Machines learned a style from existing songs. Benoît Carré arranged Daddy’s Car and wrote the lyrics." aria-label="Note on Daddy’s Car, 2016"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i></button>
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Flow Machines learned a style from existing songs. Benoît Carré arranged Daddy’s Car and wrote the lyrics." aria-label="Note on Daddy’s Car, 2016"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zm0 4.2A2.3 2.3 0 1 1 8 10.3 2.3 2.3 0 0 1 8 5.7zm0 1.5A.8.8 0 1 0 8 8.8a.8.8 0 0 0 0-1.6z"/></svg></button>
 <p class="year">2016</p>
 <h3>Daddy’s Car</h3>
 <p>Sony CSL Paris and François Pachet released this Flow Machines song in the style of the Beatles.</p>
 <p><a href="https://www.francoispachet.fr/daddys-car/">François Pachet</a></p>
 </li>
 <li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="OpenAI introduced Jukebox on April 30, 2020: a neural net that generates music, including rudimentary singing, as raw audio." aria-label="Note on Jukebox, 2020"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></button>
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="OpenAI introduced Jukebox on April 30, 2020: a neural net that generates music, including rudimentary singing, as raw audio." aria-label="Note on Jukebox, 2020"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.6 8.8h2.2V4.2h3.4v7.6h1.6V4.2h3.4v4.6h2.2v1.5h-3.7V5.7H10.4v7.6H5.6V5.7H3.8v4.6H1.6V8.8z"/></svg></button>
 <p class="year">2020</p>
 <h3>Jukebox</h3>
 <p>OpenAI introduced a neural net that generates music, including rudimentary singing, as raw audio.</p>
 <p><a href="https://openai.com/index/jukebox/">OpenAI</a></p>
 </li>
 <li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="The MusicLM paper is dated January 26, 2023. It generates music from a text description." aria-label="Note on MusicLM, 2023"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></button>
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="The MusicLM paper is dated January 26, 2023. It generates music from a text description." aria-label="Note on MusicLM, 2023"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 1.5h5.2L13 5.3V14.5H4V1.5zm5 1.2V5.4h2.7L9 2.7zM5.6 7.2h5.2v1.2H5.6V7.2zm0 2.4h5.2v1.2H5.6V9.6zm0 2.4h3.6v1.2H5.6V12z"/></svg></button>
 <p class="year">2023</p>
 <h3>MusicLM</h3>
 <p>Google researchers introduced MusicLM, a model that generates music from text.</p>
 <p><a href="https://arxiv.org/abs/2301.11325">arXiv</a></p>
 </li>
 <li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Axios reported on December 20, 2023 that Suno came out of stealth, with a Microsoft Copilot integration the same day." aria-label="Note on Suno, 2023"><i class="fa-solid fa-headphones" aria-hidden="true"></i></button>
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Axios reported on December 20, 2023 that Suno came out of stealth, with a Microsoft Copilot integration the same day." aria-label="Note on Suno, 2023"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 2.2A5.6 5.6 0 0 0 2.4 7.8V12A1.8 1.8 0 0 0 4.2 13.8H5.4V8.6H4A4 4 0 0 1 12 8.6h-1.4v5.2h1.2A1.8 1.8 0 0 0 13.6 12V7.8A5.6 5.6 0 0 0 8 2.2z"/></svg></button>
 <p class="year">2023</p>
 <h3>Suno</h3>
 <p>Suno came out of stealth on December 20, 2023, as an app for making songs from a prompt.</p>
 <p><a href="https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft">Axios</a></p>
 </li>
 <li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Udio announced the public launch of its app on April 10, 2024." aria-label="Note on Udio, 2024"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="Udio announced the public launch of its app on April 10, 2024." aria-label="Note on Udio, 2024"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.2 2h1.5v4.1h1.2V7.6H4.7V14H3.2V7.6H2V6.1h1.2V2zm4.1 0h1.5v7.3H10V10.8H8.8V14H7.3v-3.2H6.1V9.3h1.2V2zm4.1 0H13v2.3h1.2v1.5H13V14h-1.5V5.8h-1.2V4.3h1.2V2z"/></svg></button>
 <p class="year">2024</p>
 <h3>Udio</h3>
 <p>Udio launched its public app on April 10, 2024, for making music from a written prompt.</p>
 <p><a href="https://www.prnewswire.com/news-releases/former-google-deepmind-researchers-assemble-luminaries-across-music-and-tech-to-launch-udio-a-new-ai-powered-app-that-allows-anyone-to-create-extraordinary-music-in-an-instant-302113166.html">Udio, via PR Newswire</a></p>
 </li>
 <li class="milestone">
-<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="On June 24, 2024, major labels sued Suno in Massachusetts and Udio in New York. The RIAA announced the cases." aria-label="Note on the 2024 lawsuits against Suno and Udio"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></button>
+<button type="button" class="marker" data-bs-toggle="tooltip" data-bs-title="On June 24, 2024, major labels sued Suno in Massachusetts and Udio in New York. The RIAA announced the cases." aria-label="Note on the 2024 lawsuits against Suno and Udio"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.3 1.6h1.4v2.1H13v1.4H8.7v8.2h2.6V15H4.7v-1.7h2.6V5.1H3V3.7h4.3V1.6zM3.4 6.2 1.5 10h3.8L3.4 6.2zm9.2 0L10.7 10h3.8l-1.9-3.8z"/></svg></button>
 <p class="year">2024</p>
 <h3>Lawsuits against Suno and Udio</h3>
 <p>On June 24, 2024, the RIAA announced copyright suits by major record labels against Suno and Udio.</p>
@@ -173,21 +172,21 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
 <h2 id="how">How the music comes together</h2>
 <p>We have been writing music for a while. The writing draws on conversations with people on the street, and on pieces gathered from across the web.</p>
 <ol class="flow" aria-label="From street conversations and the web to a song">
-<li><i class="fa-solid fa-comments" aria-hidden="true"></i> Street conversations</li>
-<li class="join" aria-hidden="true"><i class="fa-solid fa-plus"></i></li>
-<li><i class="fa-solid fa-globe" aria-hidden="true"></i> Pieces from the web</li>
-<li class="join" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
-<li><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Words and writing</li>
-<li class="join" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
-<li><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI tool, to sound</li>
-<li class="join" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
-<li><i class="fa-solid fa-music" aria-hidden="true"></i> A song</li>
+<li><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.4h8.4A1.6 1.6 0 0 1 12 4v4.2A1.6 1.6 0 0 1 10.4 9.8H6.2L3.4 12V9.8H2A1.6 1.6 0 0 1 .4 8.2V4A1.6 1.6 0 0 1 2 2.4zm5.2 8.2H14A1.6 1.6 0 0 0 15.6 9V5.6h-1.5V9c0 .1-.1.2-.2.2H7.2v1.4z"/></svg> Street conversations</li>
+<li class="join" aria-hidden="true"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.2 2.4h1.6v4.8H13.6v1.6H8.8v4.8H7.2V8.8H2.4V7.2h4.8V2.4z"/></svg></li>
+<li><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zM3.3 7.3h2.2c.1-1.5.5-2.8 1.1-3.8A4.9 4.9 0 0 0 3.3 7.3zm3.8 0h1.8c-.1-1.8-.6-3.3-1.3-4.2-.7.9-1.2 2.4-1.3 4.2h.8zm2.6 0h2.2A4.9 4.9 0 0 0 9.4 3.5c.6 1 1 2.3 1.1 3.8h-.8zM3.3 8.7A4.9 4.9 0 0 0 6.6 12.5c-.6-1-1-2.3-1.1-3.8H3.3zm3.8 0c.1 1.8.6 3.3 1.3 4.2.7-.9 1.2-2.4 1.3-4.2H7.1zm2.6 0c-.1 1.5-.5 2.8-1.1 3.8a4.9 4.9 0 0 0 3.3-3.8h-2.2z"/></svg> Pieces from the web</li>
+<li class="join" aria-hidden="true"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.6 2.8 13.8 8l-5.2 5.2-1.1-1.1L10.6 8.8H2.2V7.2h8.4L7.5 3.9l1.1-1.1z"/></svg></li>
+<li><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.8 1.8 14.2 5.2 7.4 12H4.2L3 10.8 10.8 1.8zM4.8 12.6 2 14.2l1.6-2.8 1.2 1.2z"/></svg> Words and writing</li>
+<li class="join" aria-hidden="true"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.6 2.8 13.8 8l-5.2 5.2-1.1-1.1L10.6 8.8H2.2V7.2h8.4L7.5 3.9l1.1-1.1z"/></svg></li>
+<li><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.6 1.6 13 3l-1.2 1.2L10.4 2.8l1.2-1.2zM3.2 3.4l1.1 1.1L3.2 5.6 2.1 4.5 3.2 3.4zm9.6 6.2 1.1 1.1-1.1 1.1-1.1-1.1 1.1-1.1zM9.4 4.2l2.4 2.4-7.2 7.2-2.4-2.4 7.2-7.2z"/></svg> AI tool, to sound</li>
+<li class="join" aria-hidden="true"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.6 2.8 13.8 8l-5.2 5.2-1.1-1.1L10.6 8.8H2.2V7.2h8.4L7.5 3.9l1.1-1.1z"/></svg></li>
+<li><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.6 2.2v8.3a2.3 2.3 0 1 1-1.5-2.2V5.1L6.4 6.3v5.2A2.3 2.3 0 1 1 4.9 9.4V4.4l7.7-2.2z"/></svg> A song</li>
 </ol>
 <div class="accordion" id="steps">
 <div class="accordion-item">
 <h3 class="accordion-header" id="h-street">
 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-street" aria-expanded="false" aria-controls="c-street">
-<i class="fa-solid fa-comments" aria-hidden="true"></i> Street conversations
+<svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.4h8.4A1.6 1.6 0 0 1 12 4v4.2A1.6 1.6 0 0 1 10.4 9.8H6.2L3.4 12V9.8H2A1.6 1.6 0 0 1 .4 8.2V4A1.6 1.6 0 0 1 2 2.4zm5.2 8.2H14A1.6 1.6 0 0 0 15.6 9V5.6h-1.5V9c0 .1-.1.2-.2.2H7.2v1.4z"/></svg> Street conversations
 </button>
 </h3>
 <div id="c-street" class="accordion-collapse collapse" aria-labelledby="h-street">
@@ -197,7 +196,7 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
 <div class="accordion-item">
 <h3 class="accordion-header" id="h-web">
 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-web" aria-expanded="false" aria-controls="c-web">
-<i class="fa-solid fa-globe" aria-hidden="true"></i> Pieces from the web
+<svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zM3.3 7.3h2.2c.1-1.5.5-2.8 1.1-3.8A4.9 4.9 0 0 0 3.3 7.3zm3.8 0h1.8c-.1-1.8-.6-3.3-1.3-4.2-.7.9-1.2 2.4-1.3 4.2h.8zm2.6 0h2.2A4.9 4.9 0 0 0 9.4 3.5c.6 1 1 2.3 1.1 3.8h-.8zM3.3 8.7A4.9 4.9 0 0 0 6.6 12.5c-.6-1-1-2.3-1.1-3.8H3.3zm3.8 0c.1 1.8.6 3.3 1.3 4.2.7-.9 1.2-2.4 1.3-4.2H7.1zm2.6 0c-.1 1.5-.5 2.8-1.1 3.8a4.9 4.9 0 0 0 3.3-3.8h-2.2z"/></svg> Pieces from the web
 </button>
 </h3>
 <div id="c-web" class="accordion-collapse collapse" aria-labelledby="h-web">
@@ -207,7 +206,7 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
 <div class="accordion-item">
 <h3 class="accordion-header" id="h-words">
 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-words" aria-expanded="false" aria-controls="c-words">
-<i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Words and writing
+<svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.8 1.8 14.2 5.2 7.4 12H4.2L3 10.8 10.8 1.8zM4.8 12.6 2 14.2l1.6-2.8 1.2 1.2z"/></svg> Words and writing
 </button>
 </h3>
 <div id="c-words" class="accordion-collapse collapse" aria-labelledby="h-words">
@@ -217,7 +216,7 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
 <div class="accordion-item">
 <h3 class="accordion-header" id="h-tool">
 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-tool" aria-expanded="false" aria-controls="c-tool">
-<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> An AI music tool
+<svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.6 1.6 13 3l-1.2 1.2L10.4 2.8l1.2-1.2zM3.2 3.4l1.1 1.1L3.2 5.6 2.1 4.5 3.2 3.4zm9.6 6.2 1.1 1.1-1.1 1.1-1.1-1.1 1.1-1.1zM9.4 4.2l2.4 2.4-7.2 7.2-2.4-2.4 7.2-7.2z"/></svg> An AI music tool
 </button>
 </h3>
 <div id="c-tool" class="accordion-collapse collapse" aria-labelledby="h-tool">
@@ -230,7 +229,7 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
 <div class="accordion-item">
 <h3 class="accordion-header" id="h-song">
 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-song" aria-expanded="false" aria-controls="c-song">
-<i class="fa-solid fa-music" aria-hidden="true"></i> A song
+<svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.6 2.2v8.3a2.3 2.3 0 1 1-1.5-2.2V5.1L6.4 6.3v5.2A2.3 2.3 0 1 1 4.9 9.4V4.4l7.7-2.2z"/></svg> A song
 </button>
 </h3>
 <div id="c-song" class="accordion-collapse collapse" aria-labelledby="h-song">
@@ -267,7 +266,7 @@ h1{font-size:clamp(1.8rem,4vw,2.4rem)}
   </ul>
   <p class="lbl mb-2">Collaboration on X</p>
   <p class="mb-2">Open sharing of information.</p>
-  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.3 7.1 13.8 2h-1.5L8.6 6.2 5.7 2H2.2l4.7 6.8L2.2 14h1.5l3.9-4.5L10.4 14h3.5L9.3 7.1zm-1.4 1.6-.5-.7L3.3 3.1h1.7l2.8 4 .5.7 3.8 5.4h-1.7L7.9 8.7z"/></svg> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.3 7.1 13.8 2h-1.5L8.6 6.2 5.7 2H2.2l4.7 6.8L2.2 14h1.5l3.9-4.5L10.4 14h3.5L9.3 7.1zm-1.4 1.6-.5-.7L3.3 3.1h1.7l2.8 4 .5.7 3.8 5.4h-1.7L7.9 8.7z"/></svg> @elonmusk</a></p>
   <p class="lbl mb-2">Contributors</p>
   <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
   <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>

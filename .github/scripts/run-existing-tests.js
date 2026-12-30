@@ -30,6 +30,20 @@ if (fs.existsSync(flowTest)) {
   ran += 1;
 }
 
+const wireTest = path.join(root, "tests", "check-wire.js");
+if (fs.existsSync(wireTest)) {
+  console.log("Running tests/check-wire.js");
+  run(process.execPath, [wireTest]);
+  ran += 1;
+}
+
+const iconsTest = path.join(root, "tests", "check-icons.js");
+if (fs.existsSync(iconsTest)) {
+  console.log("Running tests/check-icons.js");
+  run(process.execPath, [iconsTest]);
+  ran += 1;
+}
+
 const packageJsonPath = path.join(root, "package.json");
 if (fs.existsSync(packageJsonPath)) {
   const pkg = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));

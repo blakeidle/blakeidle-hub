@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://hub.blakeidle.com/beta/">
 <title>Concept Impact · collaboration app</title>
 <meta name="description" content="A shared map of recorded concepts and links.">
 <link rel="icon" href="/favicon.ico">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868}
 html{scroll-behavior:smooth}
@@ -16,8 +16,8 @@ h1,h2,h3,h4,h5{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
 h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
 section{scroll-margin-top:70px;padding:2rem 0}
 .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--teal)}
-.fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
-.band .fa-solid,.band .fas,.btn-teal .fa-solid,.btn-teal .fas,.navbar-dark .fa-solid{color:#fff}
+.hub-icon{color:var(--teal)}
+.band .hub-icon,.btn-teal .hub-icon,.navbar-dark .hub-icon{color:#fff}
 .navbar{background:#fff;border-bottom:1px solid var(--rule)}
 .navbar .navbar-brand{font-weight:800;color:var(--ink)}
 .navbar .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--slate)}
@@ -33,13 +33,13 @@ section{scroll-margin-top:70px;padding:2rem 0}
 .btn-teal:hover{background:#0a6564;border-color:#0a6564;color:#fff}
 .btn-outline-teal{border-color:var(--teal);color:var(--teal);background:#fff}
 .btn-outline-teal:hover,.btn-check:checked+.btn-outline-teal{background:var(--teal);color:#fff;border-color:var(--teal)}
-.btn-check:checked+.btn-outline-teal .fa-solid{color:#fff}
+.btn-check:checked+.btn-outline-teal .hub-icon{color:#fff}
 .stat{font-size:2rem;font-weight:800;line-height:1}
 .mark{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:.15rem .5rem;border-radius:3px;white-space:nowrap}
 .mark.confirmed{background:var(--teal);color:#fff;border:1px solid var(--teal)}
 .mark.assumed{background:#fff;color:var(--ink);border:1px dashed #5B6778}
 .mark.proposed{background:#FFF6DD;color:#5a4300;border:1px dashed #B58900}
-.mark i{color:inherit!important}
+.mark .hub-icon{color:inherit}
 .tbl{table-layout:fixed;width:100%}
 .tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);border-bottom:2px solid var(--teal)}
 .tbl td,.tbl th{overflow-wrap:anywhere;word-break:break-word;white-space:normal;vertical-align:top}
@@ -83,8 +83,8 @@ footer{border-top:2px solid var(--teal)}
 
 <nav class="navbar navbar-expand-md fixed-top" id="spy">
  <div class="container">
-  <a class="navbar-brand" href="#about"><i class="fa-solid fa-diagram-project"></i> Concept Impact</a>
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <a class="navbar-brand" href="#about"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2h4v4H2V2zm8 0h4v4h-4V2zM5 10h4v4H5v-4zM6 6v1.5h4V6h1.5v3H9.2L8 10.2 6.8 9H4.5V6H6z"/></svg> Concept Impact</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.2h12v1.6H2zm0 4h12v1.6H2zm0 4h12v1.6H2z"/></svg></button>
   <div class="collapse navbar-collapse" id="navmenu">
    <ul class="navbar-nav ms-auto">
     <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
@@ -106,7 +106,7 @@ footer{border-top:2px solid var(--teal)}
 
 <section id="about">
  <div class="band rounded p-4 mb-4">
-  <div class="lbl mb-2"><i class="fa-solid fa-link"></i> Collaboration copy · comparison fork</div>
+  <div class="lbl mb-2"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.4 9.6 5.3 10.7a2.4 2.4 0 0 1-3.4-3.4L4.3 4.9a2.4 2.4 0 0 1 3.4 0l.4.4-1.1 1.1-.4-.4a.9.9 0 0 0-1.2 0L3 8.4a.9.9 0 1 0 1.2 1.2l1.1-1.1 1.1 1.1zm3.2-3.2 1.1-1.1a2.4 2.4 0 1 1 3.4 3.4l-2.4 2.4a2.4 2.4 0 0 1-3.4 0l-.4-.4 1.1-1.1.4.4a.9.9 0 0 0 1.2 0L13 7.6a.9.9 0 1 0-1.2-1.2L10.7 7.5 9.6 6.4z"/></svg> Collaboration copy · comparison fork</div>
   <h1 class="display-6 fw-bold mb-2">Concept Impact Map</h1>
   <p class="mb-0" id="aboutSummary"></p>
  </div>
@@ -120,7 +120,7 @@ footer{border-top:2px solid var(--teal)}
    <div class="cardx h-100">
     <div class="lbl mb-1">Rules of this app</div>
     <ul class="mb-2" id="rules"></ul>
-    <div class="small-muted"><i class="fa-solid fa-scale-balanced"></i> <span id="principle"></span></div>
+    <div class="small-muted"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.3 1.6h1.4v2.1H13v1.4H8.7v8.2h2.6V15H4.7v-1.7h2.6V5.1H3V3.7h4.3V1.6zM3.4 6.2 1.5 10h3.8L3.4 6.2zm9.2 0L10.7 10h3.8l-1.9-3.8z"/></svg> <span id="principle"></span></div>
    </div>
   </div>
   <div class="col-12 col-lg-5">
@@ -145,19 +145,19 @@ footer{border-top:2px solid var(--teal)}
    <div class="lbl mb-1">Status</div>
    <div class="btn-group" role="group" aria-label="Status filter" id="statusGroup">
     <input type="radio" class="btn-check" name="st" id="st-all" value="all" checked><label class="btn btn-outline-teal btn-sm" for="st-all">All</label>
-    <input type="radio" class="btn-check" name="st" id="st-confirmed" value="confirmed"><label class="btn btn-outline-teal btn-sm" for="st-confirmed"><i class="fa-solid fa-circle-check"></i> Confirmed</label>
-    <input type="radio" class="btn-check" name="st" id="st-assumed" value="assumed"><label class="btn btn-outline-teal btn-sm" for="st-assumed"><i class="fa-regular fa-circle-question"></i> Assumed</label>
-    <input type="radio" class="btn-check" name="st" id="st-proposed" value="proposed"><label class="btn btn-outline-teal btn-sm" for="st-proposed"><i class="fa-solid fa-pen"></i> Proposed</label>
+    <input type="radio" class="btn-check" name="st" id="st-confirmed" value="confirmed"><label class="btn btn-outline-teal btn-sm" for="st-confirmed"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zm3.2 4.6L7.3 10.8 4.8 8.3l1.1-1.1 1.4 1.4 2.8-3.6 1.1.9z"/></svg> Confirmed</label>
+    <input type="radio" class="btn-check" name="st" id="st-assumed" value="assumed"><label class="btn btn-outline-teal btn-sm" for="st-assumed"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zm0 10.7a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM9.6 7.4c0 .7-.4 1.1-1 1.5-.4.3-.6.5-.6.9H6.5c0-1 .5-1.5 1.1-1.9.4-.3.6-.5.6-.9 0-.5-.4-.8-1-.8s-1 .3-1.1.9H4.6C4.8 5.8 5.8 5 7.2 5c1.5 0 2.4.9 2.4 2.4z"/></svg> Assumed</label>
+    <input type="radio" class="btn-check" name="st" id="st-proposed" value="proposed"><label class="btn btn-outline-teal btn-sm" for="st-proposed"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.4 1.8 14.2 4.6 5.8 13H3v-2.8l8.4-8.4zM4.4 11.6h.8l6.6-6.6-.8-.8-6.6 6.6v.8z"/></svg> Proposed</label>
    </div>
   </div>
   <div class="col-6 col-md-2"><label class="form-label mb-1" for="fOwner">Owner</label><select id="fOwner" class="form-select form-select-sm"></select></div>
   <div class="col-6 col-md-2"><label class="form-label mb-1" for="fImpact">Impact (judgment)</label><select id="fImpact" class="form-select form-select-sm"><option value="all">All</option><option>high</option><option>medium</option><option>low</option></select></div>
   <div class="col-12 col-md"><label class="form-label mb-1" for="fText">Search</label><input id="fText" class="form-control form-control-sm" type="search" placeholder="Name, summary, source"></div>
-  <div class="col-12 col-md-auto"><button class="btn btn-sm btn-outline-teal" id="resetF"><i class="fa-solid fa-rotate-left"></i> Reset</button></div>
+  <div class="col-12 col-md-auto"><button class="btn btn-sm btn-outline-teal" id="resetF"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 2.2A5.8 5.8 0 0 0 2.4 7H4A4.2 4.2 0 0 1 8 3.8 4.2 4.2 0 0 1 12.2 8h1.6A5.8 5.8 0 0 0 8 2.2zM2.8 2.4v3.4H6.2L4.9 4.5A4.8 4.8 0 0 1 8 3.4V2C6.5 2 5.1 2.5 4 3.4L2.8 2.4zM2.2 9A5.8 5.8 0 0 0 8 13.8 5.8 5.8 0 0 0 13.6 9H12A4.2 4.2 0 0 1 8 12.2 4.2 4.2 0 0 1 3.8 9H2.2z"/></svg> Reset</button></div>
  </div>
  <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
   <div class="small-muted" id="conceptCount" aria-live="polite"></div>
-  <button class="btn btn-sm btn-outline-teal" id="toggleHead" type="button" aria-pressed="false"><i class="fa-solid fa-table-columns"></i> <span>Collapse headers</span></button>
+  <button class="btn btn-sm btn-outline-teal" id="toggleHead" type="button" aria-pressed="false"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5h12V14H2V2.5zM3.4 4v8.6h3.8V4H3.4zm5.4 0v8.6h3.8V4H8.8z"/></svg> <span>Collapse headers</span></button>
  </div>
  <div class="mb-3">
   <div class="lbl mb-1">Top hubs (structural degree)</div>
@@ -176,7 +176,7 @@ footer{border-top:2px solid var(--teal)}
   <div class="col-6 col-md-3"><label class="form-label mb-1" for="mType">Link type</label><select id="mType" class="form-select form-select-sm"></select></div>
   <div class="col-6 col-md-3"><label class="form-label mb-1" for="mBasis">Basis</label><select id="mBasis" class="form-select form-select-sm"><option value="all">All</option><option>data</option><option>stated-by-Blake</option><option>analogy</option><option>inferred</option></select></div>
   <div class="col-12 col-md-auto"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="mDisplay"><label class="form-check-label small" for="mDisplay">Show display-only routing links</label></div></div>
-  <div class="col-12 col-md-auto"><button class="btn btn-sm btn-outline-teal" id="mClear"><i class="fa-solid fa-xmark"></i> Clear focus</button></div>
+  <div class="col-12 col-md-auto"><button class="btn btn-sm btn-outline-teal" id="mClear"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.4 2.3 8 6.9l4.6-4.6 1.1 1.1L9.1 8l4.6 4.6-1.1 1.1L8 9.1l-4.6 4.6-1.1-1.1L6.9 8 2.3 3.4l1.1-1.1z"/></svg> Clear focus</button></div>
  </div>
  <div class="svgwrap mb-2"><svg id="mapSvg" viewBox="-220 0 1240 800" width="100%" role="img" aria-label="Connection map of concepts and links"></svg></div>
  <div class="legend mb-3">
@@ -198,9 +198,9 @@ footer{border-top:2px solid var(--teal)}
  <h2 class="sec">Two-track timeline</h2>
  <p class="small-muted">Left track: what is recorded, as written. Right track: how it was interpreted. A fork marker appears wherever the interpretation adds meaning that is not confirmed. Step forward and backward, or drag the slider. Seed states come from records on the Impact page. Proposed states are added from the form below.</p>
  <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
-  <button class="btn btn-sm btn-outline-teal" id="tPrev" aria-label="Previous state"><i class="fa-solid fa-backward-step"></i> Back</button>
+  <button class="btn btn-sm btn-outline-teal" id="tPrev" aria-label="Previous state"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 3h1.6v10H3V3zm9.4.4v9.2L6.2 8l6.2-4.6z"/></svg> Back</button>
   <input type="range" class="form-range flex-grow-1" id="tRange" min="0" max="0" value="0" aria-label="Timeline position" style="min-width:140px">
-  <button class="btn btn-sm btn-outline-teal" id="tNext" aria-label="Next state">Forward <i class="fa-solid fa-forward-step"></i></button>
+  <button class="btn btn-sm btn-outline-teal" id="tNext" aria-label="Next state">Forward <svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.4 3H13v10h-1.6V3zM3.6 3.4 9.8 8 3.6 12.6V3.4z"/></svg></button>
   <span class="small-muted" id="tPos"></span>
  </div>
  <div class="row g-3" id="tracks"></div>
@@ -227,7 +227,7 @@ footer{border-top:2px solid var(--teal)}
 <section id="propose">
  <h2 class="sec">Propose an addition</h2>
  <div class="band rounded p-3 mb-3">
-  <div class="lbl mb-1"><i class="fa-solid fa-shield-halved"></i> Traced and verified</div>
+  <div class="lbl mb-1"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1.5 2.4 3.6v4.1c0 3.3 2.3 5.8 5.6 6.8 3.3-1 5.6-3.5 5.6-6.8V3.6L8 1.5zM8 3.2l4 1.4v3.1c0 2.3-1.5 4.2-4 5.1V3.2z"/></svg> Traced and verified</div>
   <div>Additions are saved only in this browser (localStorage) and are always marked <strong>proposed, unconfirmed</strong>. Each carries a timestamp, a source, and a hash chained to the one before it. Export the JSON so the proposal can be reviewed and verified by a person. Nothing here changes a confirmed or assumed record.</div>
  </div>
  <div class="row g-3">
@@ -273,7 +273,7 @@ footer{border-top:2px solid var(--teal)}
      <div class="col-12"><label class="form-label" for="pSource">Source (required: where this comes from)</label><input id="pSource" class="form-control form-control-sm" maxlength="400" required></div>
     </div>
     <div class="mt-3 d-flex gap-2 flex-wrap align-items-center">
-     <button class="btn btn-teal btn-sm" type="submit"><i class="fa-solid fa-plus"></i> Save as proposed</button>
+     <button class="btn btn-teal btn-sm" type="submit"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.2 2.4h1.6v4.8H13.6v1.6H8.8v4.8H7.2V8.8H2.4V7.2h4.8V2.4z"/></svg> Save as proposed</button>
      <span class="small-muted" id="formMsg" role="status" aria-live="polite"></span>
     </div>
    </form>
@@ -283,9 +283,9 @@ footer{border-top:2px solid var(--teal)}
     <div class="lbl mb-1">Your proposals (this browser)</div>
     <div id="propList" class="mb-3"></div>
     <div class="d-flex flex-wrap gap-2">
-     <button class="btn btn-teal btn-sm" id="exportBtn"><i class="fa-solid fa-file-export"></i> Export JSON</button>
-     <button class="btn btn-outline-teal btn-sm" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy JSON</button>
-     <button class="btn btn-outline-teal btn-sm" id="clearBtn"><i class="fa-solid fa-trash"></i> Clear</button>
+     <button class="btn btn-teal btn-sm" id="exportBtn"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.5 1.5h5.2L12.5 5.3V8H11V5.4H8.2V2.7H5v10.6h4.2V15H3.5V1.5zM10 9.2h3.2l-1.2-1.2 1.1-1.1L16 9.8l-2.9 2.9-1.1-1.1 1.2-1.2H10V9.2z"/></svg> Export JSON</button>
+     <button class="btn btn-outline-teal btn-sm" id="copyBtn"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.2 1.6h7.2V11H11V3.1H5.2V1.6zM3 4.2h7.2V14H3V4.2zm1.5 1.5v6.8h4.2V5.7H4.5z"/></svg> Copy JSON</button>
+     <button class="btn btn-outline-teal btn-sm" id="clearBtn"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 1.6h4l.5 1.2H14v1.5H2V2.8h3.5L6 1.6zM3.4 5.2h9.2L12 14.4H4L3.4 5.2z"/></svg> Clear</button>
     </div>
     <div class="small-muted mt-2" id="chainMsg"></div>
    </div>
@@ -346,7 +346,7 @@ footer{border-top:2px solid var(--teal)}
    <li class="list-inline-item"><a href="https://g2busa.com/">g2busa.com</a></li>
   </ul>
   <p class="lbl mb-2">Collaboration on X</p>
-  <p class="mb-2"><a href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <span class="mx-2">·</span> <a href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="mb-2"><a href="https://x.com/blakeidle"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.3 7.1 13.8 2h-1.5L8.6 6.2 5.7 2H2.2l4.7 6.8L2.2 14h1.5l3.9-4.5L10.4 14h3.5L9.3 7.1zm-1.4 1.6-.5-.7L3.3 3.1h1.7l2.8 4 .5.7 3.8 5.4h-1.7L7.9 8.7z"/></svg> @blakeidle</a> <span class="mx-2">·</span> <a href="https://x.com/elonmusk"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.3 7.1 13.8 2h-1.5L8.6 6.2 5.7 2H2.2l4.7 6.8L2.2 14h1.5l3.9-4.5L10.4 14h3.5L9.3 7.1zm-1.4 1.6-.5-.7L3.3 3.1h1.7l2.8 4 .5.7 3.8 5.4h-1.7L7.9 8.7z"/></svg> @elonmusk</a></p>
   <p class="lbl mb-2">Contributors</p>
   <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
   <p class="mb-0">Shared work for learning and education, and a shared vision of a free economy.</p>
@@ -368,7 +368,8 @@ var D=null, P=[]; // data, proposals
 var $=function(s,r){return (r||document).querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function el(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild}
-function mark(st){var ic={confirmed:'fa-circle-check',assumed:'fa-circle-question',proposed:'fa-pen'}[st]||'fa-circle';var txt=st==='proposed'?'proposed, unconfirmed':st;return '<span class="mark '+st+'"><i class="fa-solid '+ic+'"></i>'+esc(txt)+'</span>'}
+function iconSvg(name){var p={ 'circle-check':'<path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zm3.2 4.6L7.3 10.8 4.8 8.3l1.1-1.1 1.4 1.4 2.8-3.6 1.1.9z"/>','circle-question':'<path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zm0 10.7a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM9.6 7.4c0 .7-.4 1.1-1 1.5-.4.3-.6.5-.6.9H6.5c0-1 .5-1.5 1.1-1.9.4-.3.6-.5.6-.9 0-.5-.4-.8-1-.8s-1 .3-1.1.9H4.6C4.8 5.8 5.8 5 7.2 5c1.5 0 2.4.9 2.4 2.4z"/>','pen':'<path fill="currentColor" d="M11.4 1.8 14.2 4.6 5.8 13H3v-2.8l8.4-8.4zM4.4 11.6h.8l6.6-6.6-.8-.8-6.6 6.6v.8z"/>','circle':'<path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zm0 1.6A4.9 4.9 0 1 1 8 12.9 4.9 4.9 0 0 1 8 3.1z"/>'};return '<svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false">'+(p[name]||p.circle)+'</svg>'}
+function mark(st){var ic={confirmed:'circle-check',assumed:'circle-question',proposed:'pen'}[st]||'circle';var txt=st==='proposed'?'proposed, unconfirmed':st;return '<span class="mark '+st+'">'+iconSvg(ic)+esc(txt)+'</span>'}
 function loadProps(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
 function saveProps(){try{localStorage.setItem(KEY,JSON.stringify(P));return true}catch(e){return false}}
 
@@ -503,7 +504,7 @@ function renderMap(){
   var cm=allConceptsById();
   fb.innerHTML='<div class="lbl">Focused</div><div class="fw-bold mb-1">'+esc(c.name)+' '+mark(c.status)+'</div><div class="small-muted mb-2">'+inc.length+' links pass the current filters.</div>'+
    inc.map(function(l){var o=l.from===M.focus?l.to:l.from;return '<span class="chip">'+esc(l.type)+' · '+esc((cm[o]||{}).name||o)+' · '+esc(l.status)+'</span>'}).join('')+
-   '<div class="mt-2"><button class="btn btn-sm btn-outline-teal" data-open="'+esc(c.id)+'"><i class="fa-solid fa-up-right-from-square"></i> Open detail</button></div>';
+   '<div class="mt-2"><button class="btn btn-sm btn-outline-teal" data-open="'+esc(c.id)+'"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.6 2H14v5.4h-1.5V4.6L7.2 9.9 6.1 8.8l5.3-5.3H8.6V2zM3 4.6h4.2V6H4.5v5.5H10V9.8h1.5V13H3V4.6z"/></svg> Open detail</button></div>';
  }
  renderMatrix();
 }
@@ -524,9 +525,9 @@ function renderTimeline(){
  $('#tPos').textContent='State '+(T.i+1)+' of '+st.length;
  $('#tPrev').disabled=T.i<=0;$('#tNext').disabled=T.i>=st.length-1;
  var s=st[T.i];
- $('#tracks').innerHTML='<div class="col-12 col-md-6"><div class="track orig"><div class="lbl mb-1"><i class="fa-solid fa-file-lines"></i> Recorded</div><div class="small-muted mb-1">'+esc(s.when)+' '+mark(s.status)+'</div><div class="pre">'+esc(s.known)+'</div></div></div>'+
-  '<div class="col-12 col-md-6"><div class="track interp"><div class="lbl mb-1" style="color:#4B5868"><i class="fa-solid fa-comment-dots" style="color:#4B5868"></i> Interpretation</div>'+
-  (s.interpretation?'<div class="mb-1"><span class="fork"><i class="fa-solid fa-code-fork" style="color:#5a4300"></i> fork: meaning not confirmed</span></div><div class="pre">'+esc(s.interpretation)+'</div>':'<div class="small-muted">No interpretation recorded for this state. No fork.</div>')+
+ $('#tracks').innerHTML='<div class="col-12 col-md-6"><div class="track orig"><div class="lbl mb-1"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 1.5h5.2L13 5.3V14.5H4V1.5zm5 1.2V5.4h2.7L9 2.7zM5.6 7.2h5.2v1.2H5.6V7.2zm0 2.4h5.2v1.2H5.6V9.6zm0 2.4h3.6v1.2H5.6V12z"/></svg> Recorded</div><div class="small-muted mb-1">'+esc(s.when)+' '+mark(s.status)+'</div><div class="pre">'+esc(s.known)+'</div></div></div>'+
+  '<div class="col-12 col-md-6"><div class="track interp"><div class="lbl mb-1" style="color:#4B5868"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.2 2.4h11.6A1.6 1.6 0 0 1 15.4 4v6.2a1.6 1.6 0 0 1-1.6 1.6H7.2L3.6 14.4v-2.6H2.2A1.6 1.6 0 0 1 .6 10.2V4A1.6 1.6 0 0 1 2.2 2.4zM5 6.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm3 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm3 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg> Interpretation</div>'+
+  (s.interpretation?'<div class="mb-1"><span class="fork"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.2 1.8a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7.6 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM8 10.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM4.2 5.8h1.2c0 1.8.8 2.8 2.1 3.4V10H6.2c-1.8-.8-3-2.4-3-4.2h1zm7.6 0h-1.2c0 1.8-.8 2.8-2.1 3.4V10h1.3c1.8-.8 3-2.4 3-4.2h-1z"/></svg> fork: meaning not confirmed</span></div><div class="pre">'+esc(s.interpretation)+'</div>':'<div class="small-muted">No interpretation recorded for this state. No fork.</div>')+
   '<div class="small-muted mt-2">Source: '+esc(s.source)+'</div></div></div>';
  $('#tBody').innerHTML=st.map(function(x,i){return '<tr class="clickrow '+(i===T.i?'table-active':'')+'" data-ti="'+i+'" tabindex="0" role="button"><td data-label="When">'+esc(x.when)+'</td><td data-label="Status">'+mark(x.status)+'</td><td data-label="Recorded (known)">'+esc(x.known)+'</td><td data-label="Interpretation">'+esc(x.interpretation||'—')+'</td><td data-label="Fork">'+(x.interpretation?'<span class="fork">fork</span>':'—')+'</td></tr>'}).join('');
 }
@@ -560,7 +561,7 @@ function openDetail(id){
 }
 // ---- proposals
 function renderProps(){
- $('#propList').innerHTML=P.length?P.map(function(p,i){var t=p.kind==='concept'?p.concept.name:(p.kind==='link'?p.link.type+': '+p.link.from+' → '+p.link.to:p.state.when);return '<div class="mb-2 p-2 border rounded bg-white"><div class="d-flex justify-content-between gap-2"><div><span class="chip">'+esc(p.kind)+'</span>'+mark('proposed')+'<div class="fw-bold" style="overflow-wrap:anywhere">'+esc(t)+'</div><div class="small-muted">by '+esc(p.proposedBy)+' · '+esc(p.createdAt)+'</div></div><button class="btn btn-sm btn-outline-teal align-self-start" data-del="'+i+'" aria-label="Remove proposal"><i class="fa-solid fa-xmark"></i></button></div></div>'}).join(''):'<div class="small-muted">None yet.</div>';
+ $('#propList').innerHTML=P.length?P.map(function(p,i){var t=p.kind==='concept'?p.concept.name:(p.kind==='link'?p.link.type+': '+p.link.from+' → '+p.link.to:p.state.when);return '<div class="mb-2 p-2 border rounded bg-white"><div class="d-flex justify-content-between gap-2"><div><span class="chip">'+esc(p.kind)+'</span>'+mark('proposed')+'<div class="fw-bold" style="overflow-wrap:anywhere">'+esc(t)+'</div><div class="small-muted">by '+esc(p.proposedBy)+' · '+esc(p.createdAt)+'</div></div><button class="btn btn-sm btn-outline-teal align-self-start" data-del="'+i+'" aria-label="Remove proposal"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.4 2.3 8 6.9l4.6-4.6 1.1 1.1L9.1 8l4.6 4.6-1.1 1.1L8 9.1l-4.6 4.6-1.1-1.1L6.9 8 2.3 3.4l1.1-1.1z"/></svg></button></div></div>'}).join(''):'<div class="small-muted">None yet.</div>';
  verifyChain().then(function(m){$('#chainMsg').textContent=m});
 }
 function sha(s){

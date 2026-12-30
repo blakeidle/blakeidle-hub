@@ -272,7 +272,7 @@
             id: "wire-bots",
             name: "Wire and bots",
             entries: [
-              e("The Wire", "/wire/", "Saturday, Dec 19, 2026 edition of free activities across nine proximity rings."),
+              e("The Wire", "/wire/", "Wednesday, Dec 30, 2026 edition of free activities across nine proximity rings."),
               e("Grok Bots on the hub", "/#bots", "52 Grok Bots grouped by the documents they produce."),
               e("Muse.ai on the hub", "/#muse", "25 Muse.ai applications listed on the hub home.")
             ]
@@ -369,7 +369,7 @@
             id: "wire",
             name: "The Wire",
             entries: [
-              e("The Wire", "/wire/", "Saturday, Dec 19, 2026 proximity feed."),
+              e("The Wire", "/wire/", "Wednesday, Dec 30, 2026 proximity feed."),
               e("Proximity Wire snapshot", "https://github.com/blakeidle/spark-news-proximity-wire", "Public snapshot repository listed on the hub home."),
               e("Proximity Opportunity Feed", "https://muse.ai/s/proximity-opportunity-feed-xhxc6x0j1txvixtxp/Bkicl0x9Rm3fyYjvZwpUf9Sl4CqG97vHw7quzCBe6aQ", "Muse.ai application listed on the hub home.")
             ]

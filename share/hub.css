@@ -18,8 +18,9 @@ body{
 h1,h2,h3,h4,h5,h6{letter-spacing:-.01em;color:var(--ink)}
 h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
 .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
-.fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
-.band .fa-solid,.band .fas,.band .fa-brands,.btn-teal .fa-solid,.btn-teal .fas,.btn-teal .fa-brands{color:#fff}
+.hub-icon{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;fill:currentColor;color:var(--teal);flex-shrink:0}
+.band .hub-icon,.btn-teal .hub-icon,.btn-check:checked+.btn-outline-teal .hub-icon{color:#fff}
+.btn-outline-teal:hover .hub-icon,.btn-outline-light:hover .hub-icon{color:inherit}
 .navbar{background:#fff;border-bottom:1px solid var(--rule)}
 .navbar .navbar-brand{color:var(--ink)}
 .navbar .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate)}

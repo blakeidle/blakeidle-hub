@@ -30,5 +30,11 @@ jobs:
       - name: Verify local HTML links
         run: node .github/scripts/check-html-links.js
 
+      - name: Verify https canonicals
+        run: node .github/scripts/check-canonicals.js
+
+      - name: Verify redirect targets
+        run: node .github/scripts/check-redirects.js
+
       - name: Scan for leaked secrets
         run: node .github/scripts/check-secrets.js

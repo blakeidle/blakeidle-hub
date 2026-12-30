@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://hub.blakeidle.com/open-gaps/">
 <title>Open gaps — where we need help</title>
 <meta name="description" content="Have versus need on the live beta: five named package pieces still empty, a GNSS JSON template, plus what is verified so far.">
 <link rel="icon" href="/favicon.ico">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868}
 html{scroll-behavior:smooth}
@@ -16,8 +16,8 @@ h1,h2,h3,h4{letter-spacing:-.01em;color:var(--ink)}
 h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
 section{scroll-margin-top:72px;padding:2rem 0}
 .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
-.fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
-.band .fa-solid,.band .fas,.btn-teal .fa-solid{color:#fff}
+.hub-icon{color:var(--teal)}
+.band .hub-icon,.btn-teal .hub-icon{color:#fff}
 .navbar{background:#fff;border-bottom:1px solid var(--rule)}
 .navbar .navbar-brand{color:var(--ink)}
 .navbar .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate)}
@@ -58,8 +58,8 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
 
 <nav class="navbar navbar-expand-md fixed-top" id="spy">
  <div class="container">
-  <a class="navbar-brand" href="#top"><i class="fa-solid fa-circle-question"></i> Open gaps</a>
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <a class="navbar-brand" href="#top"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5zm0 10.7a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM9.6 7.4c0 .7-.4 1.1-1 1.5-.4.3-.6.5-.6.9H6.5c0-1 .5-1.5 1.1-1.9.4-.3.6-.5.6-.9 0-.5-.4-.8-1-.8s-1 .3-1.1.9H4.6C4.8 5.8 5.8 5 7.2 5c1.5 0 2.4.9 2.4 2.4z"/></svg> Open gaps</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.2h12v1.6H2zm0 4h12v1.6H2zm0 4h12v1.6H2z"/></svg></button>
   <div class="collapse navbar-collapse" id="navmenu">
    <ul class="navbar-nav ms-auto">
     <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
@@ -77,7 +77,7 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
 
 <section>
  <div class="band rounded p-4 mb-3">
-  <div class="lbl mb-2"><i class="fa-solid fa-link"></i> Live beta · have compared with need</div>
+  <div class="lbl mb-2"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.4 9.6 5.3 10.7a2.4 2.4 0 0 1-3.4-3.4L4.3 4.9a2.4 2.4 0 0 1 3.4 0l.4.4-1.1 1.1-.4-.4a.9.9 0 0 0-1.2 0L3 8.4a.9.9 0 1 0 1.2 1.2l1.1-1.1 1.1 1.1zm3.2-3.2 1.1-1.1a2.4 2.4 0 1 1 3.4 3.4l-2.4 2.4a2.4 2.4 0 0 1-3.4 0l-.4-.4 1.1-1.1.4.4a.9.9 0 0 0 1.2 0L13 7.6a.9.9 0 1 0-1.2-1.2L10.7 7.5 9.6 6.4z"/></svg> Live beta · have compared with need</div>
   <h1 class="display-6 mb-3">Open gaps — where we need help</h1>
   <p class="mb-2">This page lists what the live beta already has, and what the sources name but do not contain. Five package pieces stay named and empty. GNSS has a recorded JSON template. Template values — no live GNSS/cellular hardware. Gaps in the theory are deliberate. This page does not fill them in.</p>
   <p class="mb-0">blakeidle.com forwards to this hub. Credit is equal. Blake is a contributor here, not the owner. It's a we, not a me.</p>
@@ -109,7 +109,7 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
   <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="https://combo-power.apps.grok.bot/">combo-power</a></h3><p class="small-muted mb-0">A Grok Build app. It currently asks visitors to sign in with Grok Build.</p></div></div>
   <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/about/">About</a></h3><p class="small-muted mb-0">A biography of Blake Idle. The recognition section names contributors together, with equal credit.</p></div></div>
   <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/wiki/">Blake Idle wiki</a></h3><p class="small-muted mb-0">A public wiki: who he is, what he has built, his theory work, and what he took on in December 2026.</p></div></div>
-  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/wire/">The Wire</a></h3><p class="small-muted mb-0">Saturday, Dec 19, 2026 edition of free activities and collaboration opportunities across nine proximity rings.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/wire/">The Wire</a></h3><p class="small-muted mb-0">Wednesday, Dec 30, 2026 edition of free activities and collaboration opportunities across nine proximity rings.</p></div></div>
   <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/converters/">Converters, Encoders, Decoders &amp; Codecs</a></h3><p class="small-muted mb-0">Five families that share those words and do different jobs: address decoders, display decoders, media codecs, signal converters, and electromechanical encoders.</p></div></div>
   <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/lego/">Lego build</a></h3><p class="small-muted mb-0">Open staging page for a set number, parts list, modular build notes, or an interactive app. The slots stay empty until a spec is recorded.</p></div></div>
   <div class="col-md-6"><div class="cardx"><span class="mark have">Have</span><h3 class="h6 mt-2"><a href="/weakest-link/">Scoring a plan by its weakest link</a></h3><p class="small-muted mb-0">A teaching guide and live scorer. A high average cannot hide one badly hurt party. Claims are checked against named sources.</p></div></div>
@@ -139,7 +139,7 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
   <div class="col-md-6"><div class="cardx"><span class="mark need">Need · not on file</span><h3 class="h6 mt-2">4-way Weakest-Link</h3><p class="small-muted mb-0">Named document. No file, definition, or measured data was supplied.</p></div></div>
   <div class="col-12"><div class="cardx">
    <span class="mark need">Need · template only</span>
-   <h3 class="h6 mt-2"><i class="fa-solid fa-satellite"></i> GNSS</h3>
+   <h3 class="h6 mt-2"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.8 1.8 14.2 6.2l-1.2 1.2-1.1-1.1-1.6 1.6 2.3 2.3-1.2 1.2-2.3-2.3-1.3 1.3 1.1 1.1-1.2 1.2-4.4-4.4 1.2-1.2 1.1 1.1 1.3-1.3-2.3-2.3 1.2-1.2 2.3 2.3 1.6-1.6-1.1-1.1 1.2-1.2zM3.2 11.2l1.6 1.6-1.8 1.8-1.6-1.6 1.8-1.8z"/></svg> GNSS</h3>
    <p class="small-muted mb-2">Blake mapped GNSS to Trinity One. A GNSS and cellular telemetry JSON template is on file. Template values — no live GNSS/cellular hardware.</p>
    <pre class="tpl mb-2" id="gnssTemplate">{
   "timestamp": "2026-11-09T20:58:23Z",
@@ -223,7 +223,7 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
    <li>Gaps in the theory are deliberate. Do not fill them in.</li>
   </ul>
  </div>
- <p class="mt-3"><a class="btn btn-teal" href="/beta/"><i class="fa-solid fa-diagram-project"></i> Open the Concept Impact map</a></p>
+ <p class="mt-3"><a class="btn btn-teal" href="/beta/"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2h4v4H2V2zm8 0h4v4h-4V2zM5 10h4v4H5v-4zM6 6v1.5h4V6h1.5v3H9.2L8 10.2 6.8 9H4.5V6H6z"/></svg> Open the Concept Impact map</a></p>
 </section>
 
 </main>
@@ -242,7 +242,7 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
   </ul>
   <p class="lbl mb-2">Collaboration on X</p>
   <p class="mb-2">Open sharing of information.</p>
-  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.3 7.1 13.8 2h-1.5L8.6 6.2 5.7 2H2.2l4.7 6.8L2.2 14h1.5l3.9-4.5L10.4 14h3.5L9.3 7.1zm-1.4 1.6-.5-.7L3.3 3.1h1.7l2.8 4 .5.7 3.8 5.4h-1.7L7.9 8.7z"/></svg> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><svg class="hub-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.3 7.1 13.8 2h-1.5L8.6 6.2 5.7 2H2.2l4.7 6.8L2.2 14h1.5l3.9-4.5L10.4 14h3.5L9.3 7.1zm-1.4 1.6-.5-.7L3.3 3.1h1.7l2.8 4 .5.7 3.8 5.4h-1.7L7.9 8.7z"/></svg> @elonmusk</a></p>
   <p class="lbl mb-2">Contributors</p>
   <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
   <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>

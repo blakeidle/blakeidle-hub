@@ -1,0 +1,694 @@
+{
+  "ongoing": [
+    {
+      "id": "W18",
+      "t": "PSLinLights and Noche Buena at The Port",
+      "cats": [
+        "culture",
+        "tourists",
+        "entertainment"
+      ],
+      "when": "Nightly through Dec 31, dusk to 9:00 PM ET",
+      "d": "2026-12-19",
+      "place": "The Port District, Port St. Lucie",
+      "dist": 54.9,
+      "url": "https://www.cityofpsl.com/Government/Your-City-Government/Departments/Communications/Community-Engagement/PSLinLights/PSLinLights-at-The-Port-District",
+      "free": 1,
+      "state": "kinetic",
+      "src": "City page: cost free; train ride $5",
+      "age": "All ages",
+      "ethics": "Open / inclusive",
+      "religion": "Holiday / seasonal (Noche Buena)",
+      "culture": "Latin American holiday (Noche Buena)",
+      "hobbies": "Light displays; music; dancing",
+      "gender": "Open to all genders",
+      "family": "Families welcome",
+      "land": "Public park and botanical gardens",
+      "assets": "None required",
+      "income": "Free entry; train $5",
+      "residence": "Regional visitors",
+      "ring": 108,
+      "code": "108",
+      "ri": 3,
+      "scope": "regional",
+      "trends": [],
+      "ip": {
+        "locates": 0.55,
+        "repairs": 0.2,
+        "maintains": 0.65,
+        "strengthens": 0.4
+      },
+      "ipScore": 0.45,
+      "ipTop": "maintains",
+      "avail": 0.812,
+      "pot": 0.18,
+      "act": 1,
+      "corr": 0.616,
+      "calname": "Open day",
+      "bits": "0100000000011110",
+      "hex": "401E",
+      "prev": "407ae0d0c460f8b3143efc0fa1657e589b350080afe7935f6f308dccd69a0352",
+      "hash": "3d492fdf996d12d51678280abe05949d1a14527aa145ca91770865ba45a664e6",
+      "residual": false,
+      "spark": false,
+      "day": "Ongoing nightly through Dec 31",
+      "payload": 0.04707350379159723,
+      "energy": 2.8997278335623893,
+      "hashResidual": 0.23939799494110048,
+      "lptItem": 0.03484,
+      "sunday": false,
+      "whenKey": "2026-12-19T1260",
+      "ringLpt": -0.024303266271956073,
+      "fracRaw": 0.02899727833562389,
+      "frac": 0.04091795568459195,
+      "signed": -0.05648820454991672,
+      "backflow": 0.05799455667124778
+    },
+    {
+      "id": "W24",
+      "t": "Audubon Christmas Bird Count",
+      "cats": [
+        "STEM",
+        "travel",
+        "scholars"
+      ],
+      "when": "Season runs mid-Dec to early Jan (count day set by local circle)",
+      "d": "2026-12-20",
+      "place": "Local count circles across the Americas",
+      "dist": null,
+      "url": "https://www.audubon.org/community-science/christmas-bird-count",
+      "free": 1,
+      "state": "potential",
+      "src": "Audubon page: volunteer community science",
+      "age": "All ages",
+      "ethics": "Conservation-focused",
+      "religion": "Open / secular",
+      "culture": "Community science",
+      "hobbies": "Birding; outdoors",
+      "gender": "Open to all genders",
+      "family": "Families and groups",
+      "land": "Outdoor count circles",
+      "assets": "Binoculars helpful",
+      "income": "Zero-cost / all income",
+      "residence": "Any residence",
+      "ring": 2916,
+      "code": "2916",
+      "ri": 6,
+      "scope": "national",
+      "trends": [
+        12
+      ],
+      "ip": {
+        "locates": 0.6,
+        "repairs": 0.2,
+        "maintains": 0.45,
+        "strengthens": 0.7
+      },
+      "ipScore": 0.487,
+      "ipTop": "strengthens",
+      "avail": 0.625,
+      "pot": 0.495,
+      "act": 0.8,
+      "corr": 0.625,
+      "calname": "Open day",
+      "bits": "0111010110011110",
+      "hex": "759E",
+      "prev": "bfece68ba1855186c63147cfda36e5dcec2781693d0f0cfd1367a4a8f68802d5",
+      "hash": "97c5703283a28401f5e367fc457c0ad9fad01f9dae2c0f9d9d09b46f1f1c9a00",
+      "residual": false,
+      "spark": false,
+      "day": "Sunday Dec 20",
+      "payload": 0.027626623659052076,
+      "energy": 1.7266639786907547,
+      "hashResidual": 0.5928564188070595,
+      "lptItem": 0.03634,
+      "sunday": true,
+      "whenKey": "2026-12-20T1440",
+      "ringLpt": 0.02304292128557709,
+      "fracRaw": 0.017266639786907546,
+      "frac": 0.024364893609843476,
+      "signed": -0.21825032690651128,
+      "backflow": 0.03453327957381509
+    },
+    {
+      "id": "W26",
+      "t": "Google Summer of Code 2027 (org applications open Jan 18)",
+      "cats": [
+        "AI agents",
+        "builds",
+        "scholars",
+        "educators"
+      ],
+      "when": "Org applications Jan 18-Feb 2, 2027",
+      "d": "2027-01-18",
+      "place": "Online, worldwide",
+      "dist": null,
+      "url": "https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html",
+      "free": 1,
+      "state": "potential",
+      "src": "Google Open Source Blog, Dec 9",
+      "age": "Adults; students and new contributors",
+      "ethics": "Open source",
+      "religion": "Open / secular",
+      "culture": "Open-source community",
+      "hobbies": "Coding; open source",
+      "gender": "Open to all genders",
+      "family": "Individual",
+      "land": "Online",
+      "assets": "Computer and internet",
+      "income": "Zero-cost / all income",
+      "residence": "Any residence",
+      "ring": 26244,
+      "code": "26244",
+      "ri": 8,
+      "scope": "global",
+      "trends": [
+        1,
+        6
+      ],
+      "ip": {
+        "locates": 0.3,
+        "repairs": 0.3,
+        "maintains": 0.45,
+        "strengthens": 0.85
+      },
+      "ipScore": 0.475,
+      "ipTop": "strengthens",
+      "avail": 0.5,
+      "pot": 0.79,
+      "act": 0.8,
+      "corr": 0.706,
+      "calname": "Open day",
+      "bits": "1001100000111110",
+      "hex": "983E",
+      "prev": "97c5703283a28401f5e367fc457c0ad9fad01f9dae2c0f9d9d09b46f1f1c9a00",
+      "hash": "f0b75fe3a36ddb7ef5cbaa3e25c9535527a5d435433a8bb25f44c71258541461",
+      "residual": false,
+      "spark": false,
+      "day": "Open / potential",
+      "payload": 0.014440632180037168,
+      "energy": 1.0195086319106241,
+      "hashResidual": 0.9402980736922473,
+      "lptItem": 0.0368,
+      "sunday": false,
+      "whenKey": "2027-01-18T1440",
+      "ringLpt": 0.07423357251399515,
+      "fracRaw": 0.01019508631910624,
+      "frac": 0.01438624981894541,
+      "signed": 0.001925417624004904,
+      "backflow": 0.030585258957318718
+    },
+    {
+      "id": "W27",
+      "t": "NASA Citizen Science projects (49 open projects)",
+      "cats": [
+        "STEM",
+        "scholars"
+      ],
+      "when": "Ongoing",
+      "d": "2026-12-18",
+      "place": "Online, worldwide",
+      "dist": null,
+      "url": "https://science.nasa.gov/citizen-science/",
+      "free": 1,
+      "state": "potential",
+      "src": "NASA: open to everyone, no citizenship required",
+      "age": "All ages",
+      "ethics": "Open science",
+      "religion": "Open / secular",
+      "culture": "Global science",
+      "hobbies": "Astronomy; citizen science",
+      "gender": "Open to all genders",
+      "family": "Individuals and families",
+      "land": "Online; orbital data",
+      "assets": "Computer and internet",
+      "income": "Zero-cost / all income",
+      "residence": "Any residence",
+      "ring": 26244,
+      "code": "26244",
+      "ri": 8,
+      "scope": "global",
+      "trends": [
+        9,
+        12
+      ],
+      "ip": {
+        "locates": 0.5,
+        "repairs": 0.2,
+        "maintains": 0.45,
+        "strengthens": 0.8
+      },
+      "ipScore": 0.488,
+      "ipTop": "strengthens",
+      "avail": 0.5,
+      "pot": 0.795,
+      "act": 0.8,
+      "corr": 0.708,
+      "calname": "Open day",
+      "bits": "1001010100111110",
+      "hex": "953E",
+      "prev": "f0b75fe3a36ddb7ef5cbaa3e25c9535527a5d435433a8bb25f44c71258541461",
+      "hash": "84ba6b1d0893fd4797353cdbcfa45b050d2a231aba94433f20223cc1a02aed5f",
+      "residual": false,
+      "spark": false,
+      "day": "Open / potential",
+      "payload": 0.014440632180037168,
+      "energy": 1.0223967583466314,
+      "hashResidual": 0.5184695192147046,
+      "lptItem": 0.0368,
+      "sunday": false,
+      "whenKey": "2026-12-18T1440",
+      "ringLpt": 0.07423357251399515,
+      "fracRaw": 0.010223967583466314,
+      "frac": 0.01442700406772429,
+      "signed": 0.00481354406001234,
+      "backflow": 0.030671902750398942
+    },
+    {
+      "id": "W28",
+      "t": "Hour of AI activities",
+      "cats": [
+        "AI agents",
+        "educators",
+        "kids opportunities"
+      ],
+      "when": "Ongoing; one-hour activities",
+      "d": "2026-12-18",
+      "place": "Online, worldwide",
+      "dist": null,
+      "url": "https://code.org/en-US/hour-of-ai",
+      "free": 1,
+      "state": "potential",
+      "src": "CodeAI: free activities",
+      "age": "Grades 3-12",
+      "ethics": "Open / inclusive",
+      "religion": "Open / secular",
+      "culture": "Computing education",
+      "hobbies": "Coding; AI",
+      "gender": "Open to all genders",
+      "family": "Families, classrooms, community groups",
+      "land": "Online or classroom",
+      "assets": "Computer and internet",
+      "income": "Zero-cost / all income",
+      "residence": "Any residence",
+      "ring": 26244,
+      "code": "26244",
+      "ri": 8,
+      "scope": "global",
+      "trends": [
+        4,
+        8,
+        10
+      ],
+      "ip": {
+        "locates": 0.3,
+        "repairs": 0.2,
+        "maintains": 0.45,
+        "strengthens": 0.8
+      },
+      "ipScore": 0.438,
+      "ipTop": "strengthens",
+      "avail": 0.5,
+      "pot": 0.775,
+      "act": 0.8,
+      "corr": 0.7,
+      "calname": "Open day",
+      "bits": "1001100010011110",
+      "hex": "989E",
+      "prev": "84ba6b1d0893fd4797353cdbcfa45b050d2a231aba94433f20223cc1a02aed5f",
+      "hash": "a9ea21e21323fe4fa2f65382d5b95a864ccf1339118081886964c0ee68e8449f",
+      "residual": false,
+      "spark": false,
+      "day": "Open / potential",
+      "payload": 0.014440632180037168,
+      "energy": 1.0108442526026016,
+      "hashResidual": 0.663728826213628,
+      "lptItem": 0.0368,
+      "sunday": false,
+      "whenKey": "2026-12-18T1440",
+      "ringLpt": 0.07423357251399515,
+      "fracRaw": 0.010108442526026017,
+      "frac": 0.014263987072608762,
+      "signed": -0.006738961684017405,
+      "backflow": 0.03032532757807805
+    }
+  ],
+  "trends": [
+    {
+      "n": 1,
+      "name": "DeepSeek V4.1 Flash: multimodal open-weights MoE, 552B backbone, up to 1M-token context",
+      "kind": "Open models",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "note": "verified-public: model card published Dec 14, 2026; refreshed Dec 19 release DeepSeek-V4.1-Flash-1214.",
+      "status": "verified-public",
+      "foreshadowing": "Open-weight multimodal models keep widening free local AI options."
+    },
+    {
+      "n": 2,
+      "name": "Claude Code v2.1.353 and Claude updates",
+      "kind": "AI coding",
+      "url": "https://www.syntorak.com/ai-news/2026-12-19",
+      "note": "verified-public: Dec 19 AI news lists skills from MCP servers made generally available.",
+      "status": "verified-public",
+      "foreshadowing": "Coding agents keep absorbing MCP skills and connected-app tools."
+    },
+    {
+      "n": 3,
+      "name": "Google Gemini Helium: faster, cheaper successor to Gemini Hydrogen",
+      "kind": "Frontier models",
+      "url": "https://www.syntorak.com/ai-news/2026-12-19",
+      "note": "verified-public: over 40% fewer output tokens than Hydrogen; live in Gemini app, Search, AI Studio, API.",
+      "status": "verified-public",
+      "foreshadowing": "Cheaper fast models push parallel subagents into everyday workloads."
+    },
+    {
+      "n": 4,
+      "name": "OpenAI GPT-Live-1.2: full-duplex voice and live video",
+      "kind": "AI agents / voice",
+      "url": "https://www.syntorak.com/ai-news/2026-12-19",
+      "note": "verified-public: default voice model for paid ChatGPT plans; lighter Quip model for Free and Go.",
+      "status": "verified-public",
+      "foreshadowing": "Full-duplex voice and video become the default for live assistants."
+    },
+    {
+      "n": 5,
+      "name": "MCP servers: skills from MCP servers generally available in Claude Code; Box plugin adopts MCP File Uploads",
+      "kind": "AI agents / tooling",
+      "url": "https://www.syntorak.com/ai-news/2026-12-19",
+      "note": "verified-public: Syntorak Dec 19 and quidproquo Dec 19 daily.",
+      "status": "verified-public",
+      "foreshadowing": "MCP servers become the common connector between agents and apps."
+    },
+    {
+      "n": 6,
+      "name": "Coding agents: stablyai/orca runs a fleet of bots on your own subscription",
+      "kind": "AI coding",
+      "url": "https://github.com/stablyai/orca",
+      "note": "verified-public: public GitHub repo exists; not confirmed as a Dec 19-dated headline. Existence verified; Dec 19 dating not confirmed.",
+      "status": "verified-public",
+      "foreshadowing": "Fleets of coding bots on personal subscriptions spread."
+    },
+    {
+      "n": 7,
+      "name": "RAG / vector search: one year of pgvector in production, as a checklist",
+      "kind": "RAG / vector",
+      "url": "https://thecontext.dev/en/briefing/2026-12-19/",
+      "note": "verified-public: The Context briefing dated Dec 19.",
+      "status": "verified-public",
+      "foreshadowing": "Production RAG checklists standardize vector index maintenance."
+    },
+    {
+      "n": 8,
+      "name": "Agent frameworks: Microsoft Agent Framework python-1.29.0 adds token, cost and time budgets",
+      "kind": "AI agents",
+      "url": "https://quidproquo.cc/posts/daily/2026-12-19-ai-agent-daily-en/",
+      "note": "verified-public: listed in the Dec 19 agent daily; release page itself undated.",
+      "status": "verified-public",
+      "foreshadowing": "Agent frameworks add budgets and guardrails for long agent loops."
+    },
+    {
+      "n": 9,
+      "name": "Anthropic open-sources Rattle, a Rust-like language for end-to-end proofs",
+      "kind": "Verified software",
+      "url": "https://thecontext.dev/en/briefing/2026-12-19/",
+      "note": "verified-public: Apache-2.0; about 6k GitHub stars in a day.",
+      "status": "verified-public",
+      "foreshadowing": "Proof-carrying code gains attention for verifying agent-written software."
+    },
+    {
+      "n": 10,
+      "name": "Free AI stacks",
+      "kind": "Open / free AI",
+      "url": "",
+      "note": "user-prompt-sample: no specific Dec 19 public source confirmed in the quick check.",
+      "status": "user-prompt-sample",
+      "foreshadowing": "Free AI stacks stay a sample topic until a public source confirms the trend."
+    },
+    {
+      "n": 11,
+      "name": "Anthropic FlashProve: prototype for provable AI inference, up to 30x more efficient",
+      "kind": "AI security / verification",
+      "url": "https://www.syntorak.com/ai-news/2026-12-19",
+      "note": "verified-public: Dec 19 AI news.",
+      "status": "verified-public",
+      "foreshadowing": "Provable inference becomes a selling point for hosted models."
+    },
+    {
+      "n": 12,
+      "name": "Anthropic Claude Conjectures: biology hypotheses, up to $100M to test them",
+      "kind": "AI for science",
+      "url": "https://quidproquo.cc/posts/daily/2026-12-19-ai-agent-daily-en/",
+      "note": "verified-public: listed in the Dec 19 agent daily; hypotheses not independently verified.",
+      "status": "verified-public",
+      "foreshadowing": "Labs keep funding outside scientists to test AI-generated hypotheses."
+    },
+    {
+      "n": 13,
+      "name": "AI chip and market rally: semiconductors up more than 15% over three sessions",
+      "kind": "Industrial / chips",
+      "url": "https://theedgemalaysia.com/node/830395",
+      "note": "verified-public: Reuters, Dec 19.",
+      "status": "verified-public",
+      "foreshadowing": "Chip demand and AI market swings keep shaping capacity."
+    }
+  ],
+  "consensus": [
+    [
+      "AI agent builders and software developers",
+      "Full-duplex voice agents, agent frameworks with budgets",
+      "AI boom: GPT-Live-1.2 and Gemini Helium launches; Anthropic tops $2T valuation",
+      "T4, T8, T3",
+      "W23 AI Kickback; W26 GSoC; W28 Hour of AI"
+    ],
+    [
+      "Open-source maintainers and ML engineers",
+      "Open-weight model releases",
+      "AI boom: DeepSeek V4.1 Flash open weights; Anthropic open-sources Rattle",
+      "T1, T9",
+      "W16 TIC open hours; W26 GSoC"
+    ],
+    [
+      "Researchers and scholars",
+      "AI-assisted science and verification",
+      "Anthropic Claude Conjectures; Rattle proofs",
+      "T9, T12",
+      "W27 NASA Citizen Science; W24 Christmas Bird Count"
+    ],
+    [
+      "Security and privacy engineers",
+      "Provable inference and AI security",
+      "Anthropic FlashProve; valuation buoyed by enterprise AI defense",
+      "T11",
+      "No direct feed item; watch list"
+    ],
+    [
+      "Writers, educators and librarians",
+      "AI writing and MCP-connected apps",
+      "Claude Code and Claude changelog updates",
+      "T2, T5",
+      "W09 Saturday Writers Studio; W02 Bones to Books"
+    ],
+    [
+      "Artists, musicians and designers",
+      "Creative community events",
+      "Local culture listings; no Dec 19 AI creative headline checked",
+      "\u2014",
+      "W11 Artist Market; W29 Winter Solstice Family Festival; W30 African Christmas"
+    ],
+    [
+      "Makers, engineers and manufacturers",
+      "AI hardware and chip supply",
+      "AI boom: semiconductors up more than 15% over three sessions; Micron flags US export controls",
+      "T13",
+      "W05 3D Printing; W14 Holiday STEM; W22 Freeside Atlanta"
+    ],
+    [
+      "Trade, logistics and manufacturing workers",
+      "Tariff and supply-chain exposure",
+      "Tariffs: December 2026 coverage of new US tariffs (no Dec 19-dated headline confirmed)",
+      "\u2014",
+      "W10 Open Fabric Studio"
+    ],
+    [
+      "Finance and economics professionals",
+      "Rates and currency moves",
+      "BoJ rate: Bank of Japan delivers an expected hike; yen briefly strengthens",
+      "\u2014",
+      "No direct feed item; watch list"
+    ],
+    [
+      "General search users and students",
+      "Free AI access",
+      "Free AI stacks (user-prompt sample); OpenAI GPT-Live-1.2 Quip for Free and Go users",
+      "T10, T4",
+      "W06 Game Day for Teens"
+    ]
+  ],
+  "calendar": [
+    [
+      1,
+      "Sat Dec 12, 10:00 AM ET",
+      "Jupiter Creamery Open Farm Day Christmas Market",
+      "Completed (planned)",
+      "Real calendar entry",
+      "Chained Saturday stop 1 of 3"
+    ],
+    [
+      2,
+      "Sat Dec 12, 12:00 PM ET",
+      "12 Guitars of Christmas, Double Roads Tavern",
+      "Completed (planned)",
+      "Real calendar entry",
+      "Stop 2 of 3; toy drop for Toys for Tots"
+    ],
+    [
+      3,
+      "Sat Dec 12, 3:00 PM ET",
+      "There's Snow Place Like Jupiter, Abacoa Community Park",
+      "Completed (planned)",
+      "Real calendar entry",
+      "Stop 3 of 3; free"
+    ],
+    [
+      4,
+      "Sat Dec 12, 8:00 PM ET",
+      "Geminid stargazing, clearest night",
+      "Completed (planned)",
+      "Real calendar entry",
+      "Solo close to the chained Saturday"
+    ],
+    [
+      5,
+      "Wed Nov 18, 5:00 PM ET",
+      "Jupiter Beach Erosion Control Line Hearing",
+      "Completed (planned)",
+      "Real calendar entry",
+      "Civic hearing"
+    ],
+    [
+      6,
+      "Thu Jan 21, 2027, 1:00 PM ET",
+      "Rubrik Data Recovery Summit 2027",
+      "Planned",
+      "Real calendar entry",
+      "Upcoming"
+    ],
+    [
+      7,
+      "Thu Dec 24, all day",
+      "Christmas Eve (holiday calendar)",
+      "Observance",
+      "Real calendar entry",
+      "Listed, does not block time"
+    ],
+    [
+      8,
+      "Fri Dec 25, all day",
+      "Christmas Day (holiday calendar)",
+      "Observance",
+      "Real calendar entry",
+      "Listed, does not block time"
+    ],
+    [
+      9,
+      "Sat Dec 19, 1:00 PM ET",
+      "Bones to Books, Boynton Beach City Library",
+      "Planned",
+      "Sample beta data",
+      "Pairs with W02"
+    ],
+    [
+      10,
+      "Sat Dec 19, 10:30 AM ET",
+      "Artist Market, Delray Beach",
+      "Planned",
+      "Sample beta data",
+      "Pairs with W11"
+    ],
+    [
+      11,
+      "Sun Dec 20, 9:00 AM ET",
+      "Good Day Market group outing",
+      "Planned",
+      "Sample beta data",
+      "Pairs with W04; Sunday group-game slot"
+    ],
+    [
+      12,
+      "Mon Dec 21, 5:00 PM ET",
+      "Introduction to 3D Printing",
+      "Planned",
+      "Sample beta data",
+      "Pairs with W05"
+    ],
+    [
+      13,
+      "Tue Dec 22, 2:00 PM ET",
+      "Holiday STEM with the Gingerbread Man (family)",
+      "Planned",
+      "Sample beta data",
+      "Pairs with W14"
+    ]
+  ],
+  "globalNews": [
+    {
+      "topic": "AI boom",
+      "status": "verified-public",
+      "detail": "Semiconductors up more than 15% over three sessions; Nasdaq's biggest three-day gain since April 2025.",
+      "source_url": "https://theedgemalaysia.com/node/830395"
+    },
+    {
+      "topic": "Anthropic valuation",
+      "status": "verified-public",
+      "detail": "Anthropic closed Dec 18 above $2 trillion market cap ($2.07T); joins Nasdaq-100 before Dec 21 open.",
+      "source_url": "https://www.businesstoday.in/markets/story/anthropic-tops-2-trillion-valuation-ahead-of-nasdaq-100-debut-overtakes-meta-tsmc-574486-2026-12-19"
+    },
+    {
+      "topic": "BoJ rate",
+      "status": "verified-public",
+      "detail": "Bank of Japan delivered an expected interest rate hike; yen briefly strengthened.",
+      "source_url": "https://theedgemalaysia.com/node/830395"
+    },
+    {
+      "topic": "Tariffs",
+      "status": "partially-verified",
+      "detail": "December 2026 coverage of new US tariffs exists; no Dec 19-dated tariff headline confirmed in the quick check.",
+      "source_url": "https://international.astroawani.com/business-news/trumps-new-tariffs-aim-prise-global-trade-chinas-grip"
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Agents, coding, tooling and RAG",
+      "trends": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "sector": "Formal proofs, verification and science",
+      "trends": [
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "sector": "Open weights, free stacks and chips",
+      "trends": [
+        1,
+        10,
+        13
+      ]
+    },
+    {
+      "sector": "Frontier models",
+      "trends": [
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: Link check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  schedule:
+    - cron: "40 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    name: Lychee link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check local HTML links
+        run: node .github/scripts/check-html-links.js
+
+      - name: Check canonicals and redirects
+        run: |
+          node .github/scripts/check-canonicals.js
+          node .github/scripts/check-redirects.js
+
+      - name: Lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --verbose
+            --no-progress
+            --accept 200,204,206,301,302,303,307,308,401,403,429
+            --exclude-path node_modules
+            --exclude-path _site
+            --exclude-path .git
+            './**/*.html'
+            './**/*.md'
+
+      - name: Check external links for 404s
+        run: node .github/scripts/check-external-links.js
