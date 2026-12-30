@@ -36,6 +36,7 @@ jobs:
             --verbose
             --no-progress
             --accept 200,204,206,301,302,303,307,308,401,403,429
+            --root-dir .
             --exclude-path node_modules
             --exclude-path _site
             --exclude-path .git

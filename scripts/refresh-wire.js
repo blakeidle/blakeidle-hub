@@ -153,12 +153,24 @@ function parseBoyntonRss(xml) {
 }
 
 function decodeXml(value) {
-  return value
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+  return String(value).replace(/&(#39|#x27|quot|apos|lt|gt|amp);/gi, function (entity, name) {
+    switch (String(name).toLowerCase()) {
+      case "#39":
+      case "#x27":
+      case "apos":
+        return "'";
+      case "quot":
+        return '"';
+      case "lt":
+        return "<";
+      case "gt":
+        return ">";
+      case "amp":
+        return "&";
+      default:
+        return entity;
+    }
+  });
 }
 
 function parseUsDate(text) {
