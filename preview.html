@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub</title>
+<meta name="description" content="Shared apps and concepts. Free to use.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="share/terms.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--teal:#0E7C7B;--ink:#101418;--navy:#0B1F3A;--card:#F1F6F6;--rule:#D5E3E3;--slate:#4B5868}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-top:58px}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin-bottom:1rem}
+section{scroll-margin-top:96px;padding:2rem 0}
+.lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--teal)}
+.fa-solid,.fa-regular,.fas,.far,.fa-brands{color:var(--teal)}
+.band .fa-solid,.band .fas,.band .fa-brands,.btn-teal .fa-solid,.btn-teal .fas,.btn-teal .fa-brands{color:#fff}
+.navbar{background:#fff;border-bottom:1px solid var(--rule)}
+.navbar .navbar-brand{font-weight:800;color:var(--ink)}
+.navbar .nav-link{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--slate)}
+.navbar .nav-link.active{color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal)}
+@media (max-width:991.98px){.navbar .nav-link.active{box-shadow:none;border-left:3px solid var(--teal);padding-left:.6rem}}
+.band{background:var(--navy);color:#fff}
+.band .lbl{color:#7fd6d4}
+.band h1,.band h2,.band h3{color:#fff}
+.cardx{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem;height:100%}
+.cardx a{font-weight:800;text-decoration:none}
+.cardx a:hover{text-decoration:underline}
+.btn-teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-teal:hover,.btn-teal:focus{background:#0a6564;border-color:#0a6564;color:#fff}
+.btn-outline-teal{border-color:var(--teal);color:var(--teal);background:#fff}
+.btn-outline-teal:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-outline-light:hover .fa-brands{color:var(--navy)}
+.stat{font-size:1.7rem;font-weight:800;line-height:1}
+.mark{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:.15rem .5rem;border-radius:3px}
+.mark.hold{background:#fff;color:var(--ink);border:1px dashed #5B6778}
+.tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);border-bottom:2px solid var(--teal)}
+.frame{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;overflow:hidden}
+.frame iframe{display:block;width:100%;height:960px;border:0;background:#fff}
+@media (max-width:767.98px){.frame iframe{height:720px}}
+.small-muted{color:var(--slate);font-size:.85rem}
+a{color:var(--teal)}
+footer{border-top:2px solid var(--teal)}
+</style>
+<style id="rules-fix">
+/* Blake's rules: regular weight, no text shadows, flat fills. Appended so the original rules above stay as they were. */
+*, *::before, *::after { font-weight: 400 !important; text-shadow: none !important; }
+a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visible, .navbar-toggler:focus-visible, .navbar-brand:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (min-width: 992px) { .navbar .nav-link.active { box-shadow: none !important; border-bottom: 2px solid var(--teal); } }
+</style>
+<style id="collabs-hero-style">
+#collabs-hero{padding:1rem 0 0}
+#collabs-hero .collabs-hero-image{position:relative;width:100%;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+#collabs-hero .collabs-hero-image img{display:block;width:100%;height:100%;object-fit:contain}
+#collabs-hero .collabs-hero-links{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#collabs-hero .collabs-hero-links a,#collabs-hero .collabs-hero-links .hit{cursor:pointer}
+#collabs-hero .collabs-hero-links a{outline:none;pointer-events:auto}
+#collabs-hero .collabs-hero-links .hit{fill:transparent;stroke:transparent;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:all;touch-action:manipulation}
+#collabs-hero .collabs-hero-links a:hover .hit{fill:rgba(14,124,123,.10);stroke:var(--teal);stroke-width:2}
+#collabs-hero .collabs-hero-links a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#collabs-hero .collabs-hero-links a:focus-visible .hit{fill:rgba(14,124,123,.14);stroke:var(--navy);stroke-width:4;stroke-dasharray:8 3}
+#cs-log{scroll-margin-top:96px}
+.collabs-hero-mobile{display:none}
+@media (max-width:767.98px){
+ #collabs-hero{padding-top:.5rem}
+ .collabs-hero-mobile{display:block;margin-top:.5rem}
+ .collabs-hero-mobile summary{cursor:pointer;min-height:44px;padding:.6rem 0;color:var(--teal)}
+ .collabs-hero-mobile summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+ .collabs-hero-mobile ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+ .collabs-hero-mobile li{margin:0}
+ .collabs-hero-mobile a{display:flex;align-items:center;min-height:44px;height:100%;padding:.5rem .65rem;border:1px solid var(--rule);border-radius:6px;background:var(--card);text-decoration:none;font-size:.9rem;overflow-wrap:anywhere}
+ .collabs-hero-mobile .collabs-hero-note{margin:.25rem 0 0;color:var(--slate);font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+ .collabs-hero-mobile li:has(> .collabs-hero-note) > a{height:auto}
+ @media (min-width:360px){.collabs-hero-mobile li:nth-child(odd):has(> .collabs-hero-note)+li>a,.collabs-hero-mobile li:nth-child(odd):has(+li>.collabs-hero-note)>a{height:auto}}
+}
+@media (max-width:359.98px){.collabs-hero-mobile ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>
+(function(){
+ var original=window.fetch.bind(window);
+ window.fetch=function(input,init){
+   if(typeof input==='string' && input.charAt(0)==='/' && input.charAt(1)!=='/'){
+     input=new URL(input.slice(1),document.baseURI).href;
+   }
+   return original(input,init);
+ };
+})();
+<\/script>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
+
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="#top"><i class="fa-solid fa-house"></i> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="#cascade-sample">Cascade</a></li>
+    <li class="nav-item"><a class="nav-link" href="#live">Live</a></li>
+    <li class="nav-item"><a class="nav-link" href="#gaps">Gaps</a></li>
+    <li class="nav-item"><a class="nav-link" href="#apps">Apps</a></li>
+    <li class="nav-item"><a class="nav-link" href="#builds">Builds</a></li>
+    <li class="nav-item"><a class="nav-link" href="#pages">Pages</a></li>
+    <li class="nav-item"><a class="nav-link" href="#bots">Grok</a></li>
+    <li class="nav-item"><a class="nav-link" href="#muse">Muse</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/techjelly/#strain">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/files/">Files</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/pe/">PE</a></li>
+    <li class="nav-item"><a class="nav-link" href="#collaboration">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/collabs/">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/beta/">Beta</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://hub.blakeidle.com/weakest-link/">Weakest</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="container" id="top">
+<section id="collabs-hero" aria-label="Collabs and credits">
+ <div class="collabs-hero-image">
+  <img src="collabs/collab-project-visual.svg" width="1920" height="1080" fetchpriority="high" alt="Collabs and credits: It's a we, not a me. Everything here was built together — all-encompassing and free for participating in the vision, with equal credit and no ranking. Free to participate. Core principles: Faith, Hope, Love. Built-in foundation: Transparency, Security, Moral floor. Automatic improvements: Education, Health, Science, STEM. 01 Open policy, 02 Open transfers, 03 Open communication, 04 Open voting, 05 Open currency, and everything traced and verified.">
+  <svg class="collabs-hero-links" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Areas in the Collabs image">
+     <a href="https://hub.blakeidle.com/collabs/" aria-label="Collaboration formed Worlds — Collabs and credits" title="Collaboration formed Worlds"><rect class="hit" x="96" y="76" width="620" height="42" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/collabs/#people" aria-label="It&#x27;s a we, not a me. — Collabs: people. Will without the &#x27;W&#x27; is just ill. &#x27;We&#x27; makes &#x27;me&#x27; upside down or right side up." title="It&#x27;s a we, not a me.: Will without the &#x27;W&#x27; is just ill. &#x27;We&#x27; makes &#x27;me&#x27; upside down or right side up."><rect class="hit" x="96" y="124" width="480" height="224" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/collabs/#built" aria-label="Encompassing — Collabs: built together" title="Encompassing"><rect class="hit" x="96" y="362" width="904" height="86" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/beta/#map" aria-label="Singularity — Concept Impact connection map. Connected to the Whole" title="Singularity: Connected to the Whole"><circle class="hit" cx="1520" cy="308" r="236"/></a>
+     <a href="https://hub.blakeidle.com/collabs/#everyone" aria-label="Lucky? — Collabs: everyone else" title="Lucky?"><rect class="hit" x="100" y="469.7" width="270" height="51" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/gods-kingdom/#learn" aria-label="Faith (core principles) — God&#x27;s Kingdom lessons"><rect class="hit" x="370" y="469.7" width="230" height="51" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/about/#recognition" aria-label="Hope (core principles) — About: recognition"><rect class="hit" x="600" y="469.7" width="71" height="51" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/levels/#respect" aria-label="Love (core principles) — One spark: Love and R.E.S.P.E.C.T."><rect class="hit" x="671" y="469.7" width="80.1" height="51" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="Verifiable Process — Cascade sample. Security, Opportunity, Community, Communication built all into one." title="Verifiable Process: Security, Opportunity, Community, Communication built all into one."><rect class="hit" x="100" y="586" width="762.4" height="46" rx="6"/><rect class="hit" x="100" y="678" width="762.4" height="50.6" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/wire/#ledger" aria-label="Transparency — The Wire: public ledger"><rect class="hit" x="124" y="632" width="192" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/collabs/#built" aria-label="Security — Collabs: built together (includes Spark Security)"><rect class="hit" x="316" y="632" width="126" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/weakest-link/#scorer" aria-label="Golden Rule — Weakest-link scorer. Golden Rule, Intentions &amp; Purpose, 10 Commandments" title="Golden Rule: Golden Rule, Intentions &amp; Purpose, 10 Commandments"><rect class="hit" x="442" y="632" width="160" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/levels/#levels" aria-label="Measured Autonomous Gate Asynchronous — One spark: learning levels" title="Measured Autonomous Gate Asynchronous"><rect class="hit" x="882.4" y="586" width="937.6" height="46" rx="6"/><rect class="hit" x="882.4" y="678" width="937.6" height="50.6" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/wire/#views" aria-label="Learn — The Wire: educational views" title="Learn"><rect class="hit" x="906" y="632" width="145" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/collabs/#unpacked" aria-label="Health — Collabs: public catalog"><rect class="hit" x="1051" y="632" width="103" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/beta/#data" aria-label="Science — Concept Impact: data-backed correlations"><rect class="hit" x="1154" y="632" width="123" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/pe/" aria-label="STEM — Potential energy course"><rect class="hit" x="1277" y="632" width="96" height="46" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="Open — Cascade sample, starting at Policy" title="Open" data-cascade="policy"><rect class="hit" x="100" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="Exchange — Cascade sample, starting at Transfers" title="Exchange" data-cascade="transfers"><rect class="hit" x="447.2" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="Communication — Cascade sample, starting at Communication. Individualized, tailored to each user&#x27;s direction or environmental limits. Correlated to the whole group, but separate for individual needs or wants tied to material needs or available resources." title="Communication: Individualized, tailored to each user&#x27;s direction or environmental limits. Correlated to the whole group, but separate for individual needs or wants tied to material needs or available resources." data-cascade="communication"><rect class="hit" x="794.4" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="1:1 vote / soul — Cascade sample, starting at Voting. direct impact %" title="1:1 vote / soul: direct impact %" data-cascade="voting"><rect class="hit" x="1141.6" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/wire/#ledger" aria-label="Transparent Flow — The Wire: Spark public ledger" title="Transparent Flow"><rect class="hit" x="1488.8" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="#cs-log" aria-label="And everything traced and verified — Cascade trace log"><rect class="hit" x="96" y="890" width="424" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/gods-kingdom/#learn" aria-label="Faith (guided by) — God&#x27;s Kingdom lessons"><rect class="hit" x="1468" y="890" width="200" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/about/#recognition" aria-label="Hope (guided by) — About: recognition"><rect class="hit" x="1668" y="890" width="84" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/levels/#respect" aria-label="Love (guided by) — One spark: Love and R.E.S.P.E.C.T."><rect class="hit" x="1752" y="890" width="72" height="46" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/collabs/#built" aria-label="Built together · Equal credit — Collabs: built together"><rect class="hit" x="96" y="1024" width="800" height="56" rx="6"/></a>
+     <a href="https://hub.blakeidle.com/collabs/" aria-label="Collab project — Collabs and credits"><rect class="hit" x="1624" y="1024" width="202" height="56" rx="6"/></a>
+  </svg>
+ </div>
+ <details class="collabs-hero-mobile" open>
+  <summary>Explore the areas in this image</summary>
+  <ul>
+    <li><a href="#cascade-sample" data-cascade="communication" aria-describedby="collabs-hero-note-3">Communication</a><p class="collabs-hero-note" id="collabs-hero-note-3">Individualized, tailored to each user&#x27;s direction or environmental limits. Correlated to the whole group, but separate for individual needs or wants tied to material needs or available resources.</p></li>
+    <li><a href="#cascade-sample" data-cascade="policy">Open</a></li>
+    <li><a href="#cascade-sample" data-cascade="transfers">Exchange</a></li>
+    <li><a href="#cascade-sample" data-cascade="voting" aria-describedby="collabs-hero-note-4">1:1 vote / soul</a><p class="collabs-hero-note" id="collabs-hero-note-4">direct impact %</p></li>
+    <li><a href="https://hub.blakeidle.com/wire/#ledger">Transparent Flow</a></li>
+    <li><a href="#cascade-sample" aria-describedby="collabs-hero-note-6">Verifiable Process</a><p class="collabs-hero-note" id="collabs-hero-note-6">Security, Opportunity, Community, Communication built all into one.</p></li>
+    <li><a href="https://hub.blakeidle.com/levels/#levels">Measured Autonomous Gate Asynchronous</a></li>
+    <li><a href="https://hub.blakeidle.com/collabs/">Collaboration formed Worlds</a></li>
+    <li><a href="https://hub.blakeidle.com/collabs/#people" aria-describedby="collabs-hero-note-10">It&#x27;s a we, not a me.</a><p class="collabs-hero-note" id="collabs-hero-note-10">Will without the &#x27;W&#x27; is just ill. &#x27;We&#x27; makes &#x27;me&#x27; upside down or right side up.</p></li>
+    <li><a href="https://hub.blakeidle.com/collabs/#built">Encompassing</a></li>
+    <li><a href="https://hub.blakeidle.com/beta/#map" aria-describedby="collabs-hero-note-12">Singularity</a><p class="collabs-hero-note" id="collabs-hero-note-12">Connected to the Whole</p></li>
+    <li><a href="https://hub.blakeidle.com/collabs/#everyone">Lucky?</a></li>
+    <li><a href="https://hub.blakeidle.com/gods-kingdom/#learn">Faith</a></li>
+    <li><a href="https://hub.blakeidle.com/about/#recognition">Hope</a></li>
+    <li><a href="https://hub.blakeidle.com/levels/#respect">Love</a></li>
+    <li><a href="https://hub.blakeidle.com/weakest-link/#scorer" aria-describedby="collabs-hero-note-14">Golden Rule</a><p class="collabs-hero-note" id="collabs-hero-note-14">Golden Rule, Intentions &amp; Purpose, 10 Commandments</p></li>
+    <li><a href="https://hub.blakeidle.com/wire/#views">Learn</a></li>
+    <li><a href="https://hub.blakeidle.com/collabs/#unpacked">Health</a></li>
+    <li><a href="https://hub.blakeidle.com/beta/#data">Science</a></li>
+    <li><a href="https://hub.blakeidle.com/pe/">STEM</a></li>
+    <li><a href="#cs-log">And everything traced and verified</a></li>
+  </ul>
+ </details>
+</section>
+
+
+
+<section id="home" class="pb-0">
+ <div class="band rounded p-4">
+  <div class="lbl mb-2"><i class="fa-solid fa-link"></i> Hub</div>
+  <h1 class="display-6 mb-3">Shared work</h1>
+  <p class="mb-3">Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <div class="d-flex flex-wrap gap-2">
+   <a class="btn btn-outline-light" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a>
+   <a class="btn btn-outline-light" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a>
+  </div>
+  <p class="lbl mt-3 mb-2">Contributors</p>
+  <p class="mb-0">Built together by many contributors, known and not yet known, including <a class="link-light" href="https://x.com/blakeidle">@blakeidle</a> and <a class="link-light" href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+ </div>
+ <div class="cardx mt-3">
+  <div class="lbl mb-1">A Christmas thank-you</div>
+  <p class="mb-2">To everyone who made this possible,</p>
+  <p class="mb-2">Thank you. To every person on the street who shared a conversation, every builder whose work we learned from, and everyone who held faith when it was hard to see, you are part of this. The Tree of Life, the Spark and every build on it grew out of faith, hope and loving each other. None of it was built for one person. It was built for us.</p>
+  <p class="mb-0">We are grateful for every one of you. Merry Christmas, and God bless.</p>
+  <p class="mb-0">With love ❤️</p>
+ </div>
+</section>
+
+<section id="cascade-sample" aria-labelledby="cs-title">
+<style>
+#cascade-sample{padding:0;margin:0 0 8px;color:#33404e;font-family:inherit}
+#cascade-sample *{box-sizing:border-box}
+#cascade-sample .cs-wrap{background:#f6f7f9;border:1px solid #b2c4d8;border-radius:6px;padding:8px;margin-top:16px}
+#cascade-sample .cs-lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#33404e;margin:0 0 4px}
+#cascade-sample h2{font-size:1.5rem;font-weight:800;color:#33404e;margin:0 0 8px;padding:0 0 6px;border-bottom:2px solid #b2c4d8}
+#cascade-sample p,#cascade-sample li{color:#33404e}
+#cascade-sample .cs-lines{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:8px}
+#cascade-sample .cs-lines li{background:#e9edf2;border-radius:6px;padding:8px;line-height:1.45}
+#cascade-sample .cs-quote{background:#dbe7f3;border:1px solid #b2c4d8;border-radius:6px;padding:8px;margin:0 0 12px;line-height:1.45}
+#cascade-sample .cs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#cascade-sample .cs-panel{background:#fff;border:1px solid #b2c4d8;border-radius:6px;padding:8px;min-width:0}
+#cascade-sample .cs-h{font-size:1rem;font-weight:700;margin:0 0 4px;color:#33404e}
+#cascade-sample .cs-note{font-size:.85rem;color:#33404e;margin:0 0 8px;line-height:1.4}
+#cascade-sample .cs-graph{position:relative}
+#cascade-sample svg{display:block;width:100%;height:auto;max-width:100%;background:#f6f7f9;border-radius:6px}
+#cascade-sample .cs-edge{stroke:#b2c4d8;stroke-width:2;fill:none;transition:stroke .25s}
+#cascade-sample .cs-edge.hit{stroke:#33404e;stroke-width:3}
+#cascade-sample .cs-node{cursor:pointer}
+#cascade-sample .cs-node rect{fill:#e9edf2;stroke:#b2c4d8;stroke-width:2;transition:fill .25s,stroke .25s}
+#cascade-sample .cs-node.hit rect{fill:#dbe7f3;stroke:#33404e}
+#cascade-sample .cs-node.start rect{fill:#b2c4d8;stroke:#33404e;stroke-width:3}
+#cascade-sample .cs-node text{fill:#33404e;font-size:14px;font-weight:400;text-anchor:middle;dominant-baseline:central;text-shadow:none;pointer-events:none;font-family:inherit}
+#cascade-sample .cs-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+#cascade-sample button{font:inherit;font-size:.95rem;color:#33404e;background:#dbe7f3;border:1px solid #b2c4d8;border-radius:6px;min-height:44px;padding:8px;cursor:pointer;text-align:center}
+#cascade-sample button:hover{background:#b2c4d8}
+#cascade-sample button:focus-visible{outline:3px solid #33404e;outline-offset:2px}
+#cascade-sample button[disabled],#cascade-sample button[aria-disabled="true"]{background:#e9edf2;color:#33404e;opacity:.6;cursor:not-allowed}
+#cascade-sample .cs-btns .cs-wide{grid-column:1 / -1}
+#cascade-sample .cs-tip{position:absolute;display:none;z-index:5;max-width:220px;padding:8px;font-size:.8rem;line-height:1.35;color:#33404e;background:rgba(246,247,249,.94);border:1px solid rgba(178,196,216,.85);border-radius:6px;pointer-events:none;text-shadow:none;font-weight:400}
+#cascade-sample .cs-log{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto;overflow-x:hidden;display:grid;gap:8px;align-content:start}
+#cascade-sample .cs-log li{background:#e9edf2;border-radius:6px;padding:8px;font-size:.85rem;line-height:1.4;overflow-wrap:anywhere;word-break:break-word}
+#cascade-sample .cs-log li.bad{background:#fff;border:1px dashed #33404e}
+#cascade-sample .cs-log .cs-head{font-weight:700}
+#cascade-sample .cs-log .cs-ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+#cascade-sample .cs-empty{background:#e9edf2;border-radius:6px;padding:8px;font-size:.85rem}
+#cascade-sample .cs-status{margin:8px 0 0;font-size:.85rem;min-height:1.3em}
+#cascade-sample .cs-more{margin:12px 0 0;font-size:.95rem}
+#cascade-sample .cs-more a{color:#33404e;font-weight:700;text-decoration:underline}
+#cascade-sample .cs-more a:focus-visible{outline:3px solid #33404e;outline-offset:2px}
+@media (min-width:576px){#cascade-sample .cs-wrap,#cascade-sample .cs-panel,#cascade-sample .cs-lines li,#cascade-sample .cs-quote,#cascade-sample .cs-log li,#cascade-sample .cs-empty{padding:12px}#cascade-sample .cs-btns{grid-template-columns:repeat(3,minmax(0,1fr))}#cascade-sample .cs-btns .cs-wide{grid-column:auto}}
+@media (min-width:768px){#cascade-sample .cs-wrap,#cascade-sample .cs-panel,#cascade-sample .cs-lines li,#cascade-sample .cs-quote,#cascade-sample .cs-log li,#cascade-sample .cs-empty{padding:16px}#cascade-sample .cs-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}#cascade-sample .cs-lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:992px){#cascade-sample .cs-wrap,#cascade-sample .cs-panel,#cascade-sample .cs-lines li,#cascade-sample .cs-quote,#cascade-sample .cs-log li,#cascade-sample .cs-empty{padding:20px}#cascade-sample .cs-grid{gap:20px}}
+@media (min-width:1200px){#cascade-sample .cs-wrap,#cascade-sample .cs-panel,#cascade-sample .cs-lines li,#cascade-sample .cs-quote,#cascade-sample .cs-log li,#cascade-sample .cs-empty{padding:24px}#cascade-sample .cs-grid{gap:24px}}
+@media (prefers-reduced-motion:reduce){#cascade-sample .cs-edge,#cascade-sample .cs-node rect{transition:none}}
+</style>
+<div class="cs-wrap">
+ <p class="cs-lbl">Cascade sample</p>
+ <h2 id="cs-title">See one action cascade, and be traced</h2>
+ <ul class="cs-lines">
+  <li>We are building a shared system where an action can be followed from its start to everyone it reaches.</li>
+  <li>In a cascade, one action moves through connected nodes, and each node passes it on.</li>
+  <li>Every step is written to a trace log and checked, so credit and responsibility stay visible.</li>
+  <li>It's a we, not a me. Credit goes to everyone who took part.</li>
+ </ul>
+ <p class="cs-quote">Open policy, open transfers, open communication, open voting, but everything is traced and verified.</p>
+ <div class="cs-grid">
+  <div class="cs-panel">
+   <h3 class="cs-h">Try it: pick a node to start an action</h3>
+   <p class="cs-note">This is a small example, not live data. Tap a node or a button and watch the action ripple through the connected nodes.</p>
+   <div class="cs-graph" id="cs-graph">
+    <svg viewBox="0 0 380 260" aria-hidden="true" focusable="false">
+     <g id="cs-edges"></g>
+     <g id="cs-nodes"></g>
+    </svg>
+    <div class="cs-tip" id="cs-tip" role="tooltip"></div>
+   </div>
+   <div class="cs-btns" id="cs-btns">
+    <button type="button" data-node="policy">Start: Policy</button>
+    <button type="button" data-node="transfers">Start: Transfers</button>
+    <button type="button" data-node="communication">Start: Communication</button>
+    <button type="button" data-node="voting">Start: Voting</button>
+    <button type="button" data-node="we" class="cs-wide">Start: We</button>
+   </div>
+   <p class="cs-status" id="cs-status" role="status" aria-live="polite">Pick a node to begin.</p>
+  </div>
+  <div class="cs-panel">
+   <h3 class="cs-h">Trace log</h3>
+   <p class="cs-note">Each step records the time on your device, the node, where it came from, and a reference linked to the step before it. The actions are examples.</p>
+   <ol class="cs-log" id="cs-log" role="log" aria-live="polite" aria-label="Trace log">
+    <li class="cs-empty" id="cs-empty">No steps yet. Start an action to fill the log.</li>
+   </ol>
+   <div class="cs-btns">
+    <button type="button" id="cs-verify" disabled>Verify trace</button>
+    <button type="button" id="cs-tamper" disabled>Edit step 2 (demo)</button>
+    <button type="button" id="cs-reset" disabled>Reset</button>
+   </div>
+  </div>
+ </div>
+ <p class="cs-more">See who is building this together: <a href="https://hub.blakeidle.com/collabs/">Collabs and credits</a></p>
+</div>
+<script>
+(function(){
+ var root=document.getElementById('cascade-sample');
+ if(!root||!document.createElementNS){return;}
+ var NS='http://www.w3.org/2000/svg';
+ var NODES={
+  policy:{label:'Policy',x:64,y:48,act:'propose a policy change',tip:'Policy: open to read. Any change is traced.'},
+  transfers:{label:'Transfers',x:316,y:48,act:'record a transfer',tip:'Transfers: open to see. Each one is traced and verified.'},
+  communication:{label:'Communication',x:316,y:212,act:'post an update',tip:'Communication: open to all. Every message is traced.'},
+  voting:{label:'Voting',x:64,y:212,act:'cast a vote',tip:'Voting: open to all. Each vote is traced and verified.'},
+  we:{label:'We',x:190,y:130,act:'credit everyone who took part',tip:'We: everyone who took part. Credit is shared.'}
+ };
+ var ORDER=['policy','transfers','communication','voting','we'];
+ var EDGES=[['policy','transfers'],['transfers','communication'],['communication','voting'],['voting','policy'],['we','policy'],['we','transfers'],['we','communication'],['we','voting']];
+ var W=116,H=46,MAXN=30;
+ var edgesG=document.getElementById('cs-edges'),nodesG=document.getElementById('cs-nodes');
+ var logEl=document.getElementById('cs-log'),emptyEl=document.getElementById('cs-empty');
+ var statusEl=document.getElementById('cs-status'),tip=document.getElementById('cs-tip'),graph=document.getElementById('cs-graph');
+ var bVerify=document.getElementById('cs-verify'),bTamper=document.getElementById('cs-tamper'),bReset=document.getElementById('cs-reset');
+ var startBtns=root.querySelectorAll('#cs-btns button');
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var edgeEls={},nodeEls={},entries=[],timers=[],running=false,tipTimer=null;
+ function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k]);}return e;}
+ function key(a,b){return a<b?a+'-'+b:b+'-'+a;}
+ EDGES.forEach(function(p){var a=NODES[p[0]],b=NODES[p[1]];var l=mk('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y});l.setAttribute('class','cs-edge');edgesG.appendChild(l);edgeEls[key(p[0],p[1])]=l;});
+ ORDER.forEach(function(id){
+  var n=NODES[id];var g=mk('g',{});g.setAttribute('class','cs-node');g.setAttribute('data-node',id);
+  g.appendChild(mk('rect',{x:n.x-W/2,y:n.y-H/2,width:W,height:H,rx:8,ry:8}));
+  var t=mk('text',{x:n.x,y:n.y});t.textContent=n.label;g.appendChild(t);
+  nodesG.appendChild(g);nodeEls[id]=g;
+  g.addEventListener('click',function(){start(id);});
+  g.addEventListener('mouseenter',function(){showTip(id,g);});
+  g.addEventListener('mouseleave',hideTip);
+ });
+ Array.prototype.forEach.call(startBtns,function(b){
+  var id=b.getAttribute('data-node');
+  b.addEventListener('click',function(){start(id);});
+  b.addEventListener('mouseenter',function(){showTip(id,nodeEls[id]);});
+  b.addEventListener('focus',function(){showTip(id,nodeEls[id]);});
+  b.addEventListener('mouseleave',hideTip);
+  b.addEventListener('blur',hideTip);
+ });
+ function showTip(id,el){
+  tip.textContent=NODES[id].tip;tip.style.display='block';
+  var gr=graph.getBoundingClientRect(),r=nodeEls[id].getBoundingClientRect();
+  var x=r.left-gr.left+r.width/2-tip.offsetWidth/2,y=r.top-gr.top-tip.offsetHeight-6;
+  if(y<0){y=r.bottom-gr.top+6;}
+  x=Math.max(0,Math.min(x,gr.width-tip.offsetWidth));
+  tip.style.left=x+'px';tip.style.top=y+'px';
+  clearTimeout(tipTimer);tipTimer=setTimeout(hideTip,3500);
+ }
+ function hideTip(){tip.style.display='none';clearTimeout(tipTimer);}
+ function pad(n){return n<10?'0'+n:''+n;}
+ function clock(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ('00000000'+(h>>>0).toString(16)).slice(-8);}
+ function body(e,prev){return [e.n,e.time,e.node,e.from,e.action,prev].join('|');}
+ function bfs(id){
+  var seen={},order=[{id:id,from:null}];seen[id]=true;var i=0;
+  while(i<order.length){
+   var cur=order[i++].id;
+   EDGES.forEach(function(p){var o=p[0]===cur?p[1]:(p[1]===cur?p[0]:null);if(o&&!seen[o]){seen[o]=true;order.push({id:o,from:cur});}});
+  }
+  return order;
+ }
+ function setStatus(t){statusEl.textContent=t;}
+ function clearMarks(){ORDER.forEach(function(id){nodeEls[id].setAttribute('class','cs-node');});Object.keys(edgeEls).forEach(function(k){edgeEls[k].setAttribute('class','cs-edge');});}
+ function lock(on){running=on;Array.prototype.forEach.call(startBtns,function(b){b.setAttribute('aria-disabled',on?'true':'false');});}
+ function start(id){
+  if(running){return;}
+  if(entries.length+5>MAXN){setStatus('The log is full for this demo. Press Reset to start again.');return;}
+  clearMarks();lock(true);
+  var order=bfs(id),action=NODES[id].act;
+  setStatus('Action started at '+NODES[id].label+': '+action+' (example).');
+  order.forEach(function(s,idx){
+   var f=function(){
+    nodeEls[s.id].setAttribute('class','cs-node '+(idx===0?'start':'hit'));
+    if(s.from){edgeEls[key(s.id,s.from)].setAttribute('class','cs-edge hit');}
+    addEntry(s.id,s.from,action);
+    if(idx===order.length-1){lock(false);setStatus('Done. '+order.length+' steps were traced. Press Verify trace to check them.');}
+   };
+   if(reduce||idx===0){f();}else{timers.push(setTimeout(f,idx*550));}
+  });
+ }
+ function addEntry(node,from,action){
+  var prev=entries.length?entries[entries.length-1].ref:'00000000';
+  var e={n:entries.length+1,time:clock(),node:NODES[node].label,from:from?NODES[from].label:'the start',action:action,prev:prev};
+  e.ref=hash(body(e,prev));
+  entries.push(e);
+  if(emptyEl.parentNode){logEl.removeChild(emptyEl);}
+  var li=document.createElement('li');li.id='cs-e'+e.n;
+  logEl.appendChild(li);render(e,true);
+  logEl.scrollTop=logEl.scrollHeight;
+  bVerify.disabled=false;bReset.disabled=false;bTamper.disabled=entries.length<2;
+ }
+ function render(e,ok){
+  var li=document.getElementById('cs-e'+e.n);if(!li){return;}
+  li.className=ok?'':'bad';
+  li.innerHTML='';
+  var a=document.createElement('div');a.className='cs-head';a.textContent='Step '+e.n+' at '+e.time+': '+e.node;
+  var b=document.createElement('div');b.textContent=(e.from==='the start'?'Started here: ':'Passed on from '+e.from+': ')+e.action+' (example action)';
+  var c=document.createElement('div');c.className='cs-ref';c.textContent='ref '+e.ref+' after '+e.prev+(ok?'  \u2713 verified':'  \u2717 does not match');
+  li.appendChild(a);li.appendChild(b);li.appendChild(c);
+ }
+ function verify(){
+  var bad=[];
+  entries.forEach(function(e,i){
+   var ok=hash(body(e,e.prev))===e.ref&&e.prev===(i?entries[i-1].ref:'00000000');
+   if(!ok){bad.push(e.n);}
+   render(e,ok);
+  });
+  if(bad.length){setStatus('Trace check: step '+bad.join(', ')+' does not match its reference. The change is caught and shown.');}
+  else{setStatus('Trace check: all '+entries.length+' steps match their references.');}
+ }
+ function tamper(){
+  if(entries.length<2){return;}
+  var e=entries[1];
+  if(e.action.indexOf('(edited)')<0){e.action=e.action+' (edited)';}
+  render(e,true);
+  setStatus('Step 2 was edited. Press Verify trace to see whether the log still checks out.');
+ }
+ function reset(){
+  timers.forEach(clearTimeout);timers=[];entries=[];lock(false);clearMarks();
+  logEl.innerHTML='';logEl.appendChild(emptyEl);
+  bVerify.disabled=true;bTamper.disabled=true;bReset.disabled=true;
+  setStatus('Pick a node to begin.');
+ }
+ bVerify.addEventListener('click',verify);bTamper.addEventListener('click',tamper);bReset.addEventListener('click',reset);
+})();
+</script>
+</section>
+
+<section id="live">
+ <div class="lbl mb-2">Live beta</div>
+ <h2 class="sec">Live beta: apps and pages in one place</h2>
+ <p>This is the live beta of our shared work: the apps, pages and builds made across the team, shown together as one set. It opens with the Concept Impact map, which shows how the recorded concepts connect and which links are confirmed or assumed. Blake is a contributor here, not the owner. It's a we, not a me.</p>
+
+ <h3 class="h4 mt-4">Impact and appreciation correlations</h3>
+ <p class="small-muted">Connection map of the recorded concepts, and the only links that carry a number. Cost is $0.</p>
+
+ <div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">62</div><div class="small-muted">concepts</div><div class="small-muted">57 confirmed, 5 assumed</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">77</div><div class="small-muted">links</div><div class="small-muted">52 confirmed, 25 assumed</div></div></div>
+  <div class="col-12 col-md-6"><div class="cardx"><div class="stat">5</div><div class="small-muted">numeric links, all Pearson</div><div class="small-muted">An example, not proof. Overlapping valid hours, 8 Nov 2026 11:00 UTC to 15 Nov 2026 10:00 UTC.</div></div></div>
+ </div>
+
+ <figure class="frame mb-3">
+  <iframe id="leadMap" src="beta/index.html?at=map" title="Concept Impact connection map"></iframe>
+ </figure>
+ <p class="small-muted">Concept Impact map. Impact levels are judgment labels, not measured effects. Every concept and link keeps its confirmed or assumed label. Solid teal nodes are confirmed, hollow dashed nodes are assumed. Solid lines are confirmed links, dashed lines are assumed links. The five Pearson correlations are an example, not proof.</p>
+ <p><a class="btn btn-teal" href="https://hub.blakeidle.com/beta/"><i class="fa-solid fa-diagram-project"></i> Open the Concept Impact map</a></p>
+
+ <h3 class="h4 mt-4">How one spark is shared</h3>
+ <p>A concept illustration. One spark starts in the center, splits into smaller shares by how near the next points are, and spirals outward until the whole picture holds it. The shares always add up to 1. It is a thought, not a measured result.</p>
+ <p><a class="btn btn-teal" href="https://hub.blakeidle.com/beta/spark-share/"><i class="fa-solid fa-circle-dot"></i> Open the spark share picture</a></p>
+
+ <h3 class="h5 mt-4">Data-backed <button type="button" class="term" data-term="correlation">correlations</button></h3>
+ <div class="table-responsive">
+  <table class="table tbl">
+   <thead><tr><th>Pair</th><th>r</th><th>n</th><th>Method</th></tr></thead>
+   <tbody>
+    <tr><td>NASA POWER vs Open-Meteo metro-weighted temperature, raw hourly</td><td>0.989</td><td>133</td><td>Pearson</td></tr>
+    <tr><td>dallas weather vs Dallas Open-Meteo temperature_2m, raw hourly</td><td>−0.682</td><td>168</td><td>Pearson</td></tr>
+    <tr><td>weather vs NASA POWER metro-weighted T2M, raw hourly</td><td>−0.656</td><td>133</td><td>Pearson</td></tr>
+    <tr><td>weather vs Open-Meteo metro-weighted temperature_2m, raw hourly</td><td>−0.553</td><td>168</td><td>Pearson</td></tr>
+    <tr><td>NASA POWER vs Open-Meteo metro-weighted precipitation, raw hourly</td><td>0.44</td><td>133</td><td>Pearson</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="small-muted mb-0">These five rows are the values shown in the Concept Impact app. They are an example, not proof.</p>
+</section>
+
+<section id="gaps">
+ <div class="lbl mb-2">Have compared with need</div>
+ <h2 class="sec">Open gaps — where we need help</h2>
+ <p>This is the live beta run: what the hub already has, set beside what the sources name and do not contain. Five package pieces stay named and empty. GNSS has a recorded JSON template. Template values — no live GNSS/cellular hardware. Gaps in the theory are deliberate. This comparison does not fill them in.</p>
+ <div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">62</div><div class="small-muted">concepts recorded</div><div class="small-muted">57 confirmed, 5 assumed</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">77</div><div class="small-muted">links recorded</div><div class="small-muted">52 confirmed, 25 assumed</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">5</div><div class="small-muted">numeric Pearson links</div><div class="small-muted">An example, not proof</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat">5</div><div class="small-muted">package pieces not on file</div><div class="small-muted">GNSS has a template only</div></div></div>
+ </div>
+ <div class="table-responsive mb-3">
+  <table class="table tbl">
+   <thead><tr><th>Area</th><th>Have</th><th>Need</th></tr></thead>
+   <tbody>
+    <tr><td>Public beta surface</td><td>Hub home and the apps listed below. blakeidle.com forwards here. The 14 Pages listed below are live again.</td><td>Working copies on this hub for the Pages that still need a local copy.</td></tr>
+    <tr><td>Concept graph</td><td>62 concepts, 77 links, map, timeline, and propose form.</td><td>Eight unlinked Sparks items, including the six named package documents.</td></tr>
+    <tr><td>Numeric evidence</td><td>Five Pearson example correlations, each with method and n.</td><td>Measured Spark, APRT, or LPT field data. No invented scores.</td></tr>
+    <tr><td>Theory core</td><td>Spark, APRT, LPT, Reactions, and PERIOD cards on the map.</td><td>The rest of the LPT write-up, the good-intent mechanism, and the rule of one.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p><a class="btn btn-teal" href="https://hub.blakeidle.com/open-gaps/"><i class="fa-solid fa-circle-question"></i> Open the have vs need page</a></p>
+</section>
+
+<section id="apps">
+ <h2 class="sec">Apps</h2>
+ <p>Each of these loaded when this page was updated on 19 Dec 2026. Everything listed here is free to use. Cost is $0.</p>
+ <div class="row g-3">
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Act–React</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/act-react/">hub.blakeidle.com/act-react/</a></p>
+    <p class="small-muted mb-0">A probability lab. Past, action, and reaction nodes, configurable trials, a speed control, and a live histogram against the theoretical odds. Free to use.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">This hub</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/">hub.blakeidle.com</a></p>
+    <p class="small-muted mb-0">Builds, the Concept Impact beta, and the Pages, in one place.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">One spark, every name</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/levels/#spark">hub.blakeidle.com/levels/#spark</a></p>
+    <p class="small-muted mb-0">A name, a date of birth, and a time of birth stay in the browser and always make the same spark.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">About — projects</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/about/#projects">hub.blakeidle.com/about/#projects</a></p>
+    <p class="small-muted mb-0">The projects section of the About page. The top navigation still opens About.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Design Rival Brief</div>
+    <p class="mb-1"><a href="https://brief.blakeidle.com/">brief.blakeidle.com</a></p>
+    <p class="small-muted mb-0">Weekly design-SaaS competitive brief, with an Issue #1 sample.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">BrandApply</div>
+    <p class="mb-1"><a href="https://apply.blakeidle.com/">apply.blakeidle.com</a></p>
+    <p class="small-muted mb-0">One-click brand kit in the browser, with PNG, SVG, and HTML export. Free to use.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Amendment, Plate 07</div>
+    <p class="mb-1"><a href="https://juniper-brave-fern-river.grok.me/">juniper-brave-fern-river.grok.me</a></p>
+    <p class="small-muted mb-0">The original Amendment plate (Cycle-Link, now superseded by APRT v0.1).</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Amendment expanded plate</div>
+    <p class="mb-1"><a href="https://quartz-heart-island-reef.grok.me/">quartz-heart-island-reef.grok.me</a></p>
+    <p class="small-muted mb-0">Expanded plate with APRT v0.1 and the CALE-LENS dashboard.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Residue</div>
+    <p class="mb-1"><a href="https://pearl-zenith-gold-lake.grok.me/">pearl-zenith-gold-lake.grok.me</a></p>
+    <p class="small-muted mb-0">Prime-number pattern recognition field guide.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Quorum – daily skill baseline</div>
+    <p class="mb-1"><a href="https://brick-lagoon-charm-lark.grok.me/">brick-lagoon-charm-lark.grok.me</a></p>
+    <p class="small-muted mb-0">Daily skill baseline.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">TechJelly</div>
+    <p class="mb-1"><a href="https://techjelly.com/">techjelly.com</a></p>
+    <p class="small-muted mb-0">Trend categories and consultations. Consultations are free. Cost is $0. The book, film, and app are coming soon.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Concept Impact beta</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/beta/">hub.blakeidle.com/beta/</a></p>
+    <p class="small-muted mb-0">Impact and appreciation correlations: 62 concepts, 77 links, and five Pearson correlations labeled an example, not proof.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Spark share</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/beta/spark-share/">hub.blakeidle.com/beta/spark-share/</a></p>
+    <p class="small-muted mb-0">One spark splits by closeness and spirals outward. The shares always add up to 1. A concept illustration, not a measured result.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">God's Kingdom: Universal Bible &amp; Visual Learning</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/gods-kingdom/#learn">hub.blakeidle.com/gods-kingdom/#learn</a></p>
+    <p class="small-muted mb-0">Sacred texts side by side by common thread, taught through visual learning. Every quote is a public-domain translation. Organized by Concepts. Free to use.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Song correlation</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/music/">hub.blakeidle.com/music/</a></p>
+    <p class="small-muted mb-0">How the songs come together, and a sourced timeline of music made with computers.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Cross share</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/flow/">hub.blakeidle.com/flow/</a></p>
+    <p class="small-muted mb-0">Definitions on hover, a chat that stays in the browser, a ledger of one line per action, and a diagram of which hub pages link to each other.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Files by subject</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/files/">hub.blakeidle.com/files/</a></p>
+    <p class="small-muted mb-0">Counts and sizes of Downloads and Desktop files by subject. No file names.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Open gaps — where we need help</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/open-gaps/">hub.blakeidle.com/open-gaps/</a></p>
+    <p class="small-muted mb-0">Have compared with need on the live beta. Five package pieces the sources name but do not contain. GNSS has a recorded JSON template. Template values — no live GNSS/cellular hardware.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Blake Idle wiki</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/wiki/">hub.blakeidle.com/wiki/</a></p>
+    <p class="small-muted mb-0">A public wiki: who Blake Idle is, what he has built, his theory work, and what he took on in December 2026.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">The Wire</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/wire/">hub.blakeidle.com/wire/</a></p>
+    <p class="small-muted mb-0">Saturday, Dec 19, 2026 edition. Free activities and collaboration opportunities across nine proximity rings, with sortable tables, educational views, and ledger traces. Sample and model labels stay visible.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Scoring a plan by its weakest link</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/weakest-link/">hub.blakeidle.com/weakest-link/</a></p>
+    <p class="small-muted mb-0">A teaching guide and live scorer. A high average cannot hide one badly hurt party. Claims are checked against what a named source actually says. Free to use.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Subject tree</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/tree/">hub.blakeidle.com/tree/</a></p>
+    <p class="small-muted mb-0">Two subject trees of verified hub pages and Grok work. Click a branch to open the live pages.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">combo-power</div>
+    <p class="mb-1"><a href="https://combo-power.apps.grok.bot/">combo-power.apps.grok.bot</a></p>
+    <p class="small-muted mb-0">A Grok Build app. It currently asks visitors to sign in with Grok Build.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">TechJelly — theory in practice</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/techjelly/#strain">hub.blakeidle.com/techjelly/#strain</a></p>
+    <p class="small-muted mb-0">Landscape-Pattern Theory and the sparks economy, shown with live measured data. The Strain section is at #strain.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1">Potential energy course</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/pe/">hub.blakeidle.com/pe/</a></p>
+    <p class="small-muted mb-0">A course desk for gravitational PE, elastic PE, and wasted entry. Change the lift or the spring and the joules update in this browser. Free to use.</p>
+   </div>
+  </div>
+ </div>
+ <div class="cardx mt-3">
+  <div class="lbl mb-1">Source</div>
+  <ul class="mb-0">
+   <li><a href="https://github.com/blakeidle/brandapply">brandapply</a> — source for BrandApply.</li>
+   <li><a href="https://github.com/blakeidle/design-rival-brief">design-rival-brief</a> — source for Design Rival Brief.</li>
+   <li><a href="https://github.com/blakeidle/spark-news-proximity-wire">spark-news-proximity-wire</a> — Spark News, Proximity Wire public snapshot.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="builds">
+ <div class="lbl mb-2"><i class="fa-solid fa-hammer"></i> Builds</div>
+ <h2 class="sec">Builds</h2>
+ <p>Reference pages and open staging pages for shared builds. Free to use. Credit is equal.</p>
+ <div class="row g-3">
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-right-left"></i> Converters</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/converters/">hub.blakeidle.com/converters/</a></p>
+    <p class="small-muted mb-0">Converters, Encoders, Decoders &amp; Codecs. Five families that share those words and do different jobs: address decoders, display decoders, media codecs, signal converters, and electromechanical encoders.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-cubes"></i> Lego</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/lego/">hub.blakeidle.com/lego/</a></p>
+    <p class="small-muted mb-0">Open staging page for a Lego build spec: set number, parts list, modular build notes, or an interactive app. No set is on file yet.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-flask"></i> Act–React</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/act-react/">hub.blakeidle.com/act-react/</a></p>
+    <p class="small-muted mb-0">A probability lab already on this hub. Past, action, and reaction nodes, with a live histogram against the theoretical odds.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-weight-hanging"></i> Potential energy course</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/pe/">hub.blakeidle.com/pe/</a></p>
+    <p class="small-muted mb-0">A course desk already on this hub. Gravitational PE, elastic PE, and wasted entry update in the browser.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-circle-dot"></i> Spark share</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/beta/spark-share/">hub.blakeidle.com/beta/spark-share/</a></p>
+    <p class="small-muted mb-0">A concept illustration already on this hub. One spark splits by closeness and spirals outward. The shares always add up to 1.</p>
+   </div>
+  </div>
+  <div class="col-md-6">
+   <div class="cardx">
+    <div class="lbl mb-1"><i class="fa-solid fa-share-nodes"></i> Cross share</div>
+    <p class="mb-1"><a href="https://hub.blakeidle.com/flow/">hub.blakeidle.com/flow/</a></p>
+    <p class="small-muted mb-0">A hub build already on this site. Definitions on hover, a local chat, a ledger, and a diagram of which hub pages link to each other.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="pages">
+ <h2 class="sec">Pages</h2>
+ <p>These 14 Pages are live again as of 19 Dec 2026. Two of them also have a working copy on this hub: the Concept Impact beta, and the Open gaps page.</p>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://open-gaps-where-we-need-help-vgt6.pages.grok.bot/">Open gaps — where we need help</a></h3><p class="small-muted mb-0">Six pieces the sources name but do not contain, plus what is verified so far, for collaborators. The working copy is the <a href="https://hub.blakeidle.com/open-gaps/">Open gaps page</a>.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://aprt-v0-1-interactive-explorer-and-3-udvc.pages.grok.bot/">APRT (bi)</a></h3><p class="small-muted mb-0">Interactive explorer and parameter laboratory for frozen APRT v0.1.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://amendment-impact-spec-and-scoring-model-kxut.pages.grok.bot/">Amendment Impact spec</a></h3><p class="small-muted mb-0">Would the amended rule change the verdict a plain average would give? Spec and scoring model, v0.2 draft.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://lpt-plus-aprt-rework-stress-test-skas.pages.grok.bot/">LPT + APRT</a></h3><p class="small-muted mb-0">Landscape-Pattern Theory (page-1 draft) beside frozen APRT v0.1, with a combined framework.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://spark-unity-economy-model-beta-qylv.pages.grok.bot/">Spark: Unity E (1.1)</a></h3><p class="small-muted mb-0">Step-by-step model of Spark with synthetic beta runs and a priorities list.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://spark-two-branches-one-difference-one-wyrn.pages.grok.bot/">Spark: two branches, one difference, one invariant</a></h3><p class="small-muted mb-0">Spark rules mapped onto two mirrored branches, a residual and an invariant.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://actions-nudge-prototype-7767.pages.grok.bot/">Act - React</a></h3><p class="small-muted mb-0">The Spark value system (pre-v0.1) and the Actions nudge prototype.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://concept-impact-map-vswr.pages.grok.bot/">Concept Impact (earlier Page)</a></h3><p class="small-muted mb-0">The earlier public Page of this map. The working copy is the <a href="https://hub.blakeidle.com/beta/">Concept Impact beta</a>.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://polymarket-kalshi-btc-case-evidence-2dig.pages.grok.bot/">Polymarket / Kalshi BTC Case — Evidence Archive</a></h3><p class="small-muted mb-0">Archive of case materials, published Dec 7, 2026.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://one-fraction-four-lenses-reading-tu-pi-e-wrje.pages.grok.bot/">One fraction, four lenses</a></h3><p class="small-muted mb-0">Tu ~Pi* E x A */Li~ oT read through music, alphabet, primes and a timeline.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://what-still-holds-at-any-distance-xpu4.pages.grok.bot/">Distance</a></h3><p class="small-muted mb-0">Thirteen connections scored on six reweightable PERIOD components.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://bot-team-lineage-nov-5-14-2026-dohq.pages.grok.bot/">Bot Lines</a></h3><p class="small-muted mb-0">Where work clusters started and how they moved between bots.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://blake-idle-wiki-draft-v2-qczg.pages.grok.bot/">Build for everyone</a></h3><p class="small-muted mb-0">A short statement of building for everyone.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><h3 class="h6 mt-2"><a href="https://hydrogen-to-einsteinium-ytur.pages.cursorusercontent.com/">Hydrogen to Einsteinium</a></h3><p class="small-muted mb-0">League ladder from Hydrogen to Einsteinium with a periodic-table layout.</p></div></div>
+ </div>
+</section>
+
+<section id="techjelly">
+ <h2 class="sec">TechJelly</h2>
+ <p><a href="https://techjelly.com/">techjelly.com</a> lists 18 trend categories and two frameworks on the methodology page: Landscape-Pattern Theory, and the Intelligence Leverage Framework. Consultations are free. Cost is $0. The hub page is <a href="https://hub.blakeidle.com/techjelly/#strain">TechJelly — theory in practice</a>.</p>
+ <div class="cardx mb-3">
+  <div class="lbl mb-2">18 trend categories</div>
+  <p class="mb-0">Artificial Intelligence, Google Searches, Global News, Social Media, Economy, History, Mathematics, Web Metrics, SEO, Finance, Cryptocurrency, Architecture, Urban Planning, Art &amp; Culture, Space, Quantum Computing, Travel, Global Connectivity.</p>
+ </div>
+ <div class="row g-3 mb-3">
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Landscape-Pattern Theory</div><p class="mb-0">The methodology page states the formula P = Σ Inv(bᵢ | L). It describes P as an invariant sequential pattern, each bᵢ as a partial bit, and L as the local landscape that distorts the bit.</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1">Intelligence Leverage Framework</div><p class="mb-0">The methodology page states Signal Leverage = P(ceiling signal) − Field Consensus Ownership.</p></div></div>
+ </div>
+ <h3 class="h5">Consultations — $0 (free)</h3>
+ <p>Six services were on the consultations page. Each one is free.</p>
+ <div class="table-responsive mb-4">
+  <table class="table tbl">
+   <thead><tr><th>Service</th><th>Length</th><th>Cost</th></tr></thead>
+   <tbody>
+    <tr><td>Landscape-Pattern Analysis Session</td><td>60 min</td><td>$0 (free)</td></tr>
+    <tr><td>Signal Leverage Audit</td><td>90 min</td><td>$0 (free)</td></tr>
+    <tr><td>Trend Intelligence Deep Dive</td><td>90 min</td><td>$0 (free)</td></tr>
+    <tr><td>Open-Spiral Growth Strategy</td><td>120 min</td><td>$0 (free)</td></tr>
+    <tr><td>Anti-Fragility Signal Design</td><td>60 min</td><td>$0 (free)</td></tr>
+    <tr><td>Full Platform Intelligence Onboarding</td><td>180 min</td><td>$0 (free)</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <h3 class="h5">Coming soon — free</h3>
+ <p>The launch page names three works. They are coming soon, and they are free. The countdown on that page targets 1 Jan 2027, 00:00 UTC.</p>
+ <ul>
+  <li><strong>The Intelligence Codex</strong> — a book introducing Landscape-Pattern Theory.</li>
+  <li><strong>Signal &amp; Noise</strong> — a film. The archived launch page marked it in production.</li>
+  <li><strong>TechJelly Intelligence</strong> — an app for the Pattern Index.</li>
+ </ul>
+ <p class="small-muted">The travel page shows 12 corridors. The TechJelly /about route showed “Page Not Found” when the site was archived on 11 Dec 2026, so this hub does not invent an About page. The live TechJelly site is still the one at techjelly.com. This summary is the free statement for the hub.</p>
+</section>
+
+<section id="bots">
+ <div class="lbl mb-2"><i class="fa-solid fa-gears"></i> Grok Bots</div>
+ <h2 class="sec">Grok Bots</h2>
+ <p>52 Grok Bots created on this team, grouped by the documents and outputs they produce. Each group pairs a cog with the icon for that kind of document. Credit is equal for <a href="https://x.com/blakeidle">@blakeidle</a>, <a href="https://x.com/elonmusk">@elonmusk</a>, and all collaborators.</p>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-2"><i class="fa-solid fa-gears"></i> <i class="fa-solid fa-diagram-project"></i> Project &amp; Coordination Specs</div><p class="mb-1">G2b — project ops &amp; Notion task routing</p><p class="mb-1">Gold — project boards &amp; channels</p><p class="mb-1">Alfred — org audits &amp; governance briefs</p><p class="mb-1">Chicken — bot specs &amp; designs</p><p class="mb-0">Import — tool migration blueprints</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-2"><i class="fa-solid fa-gear"></i> <i class="fa-solid fa-sitemap"></i> Infrastructure &amp; Spark Architecture Docs</div><p class="mb-1">Sparks — Spark family-tree &amp; infrastructure docs</p><p class="mb-1">Thought, Integration, Boots, Unity, 213</p><p class="mb-1">Spiral — shared infrastructure rebuilds</p><p class="mb-0">Velocity — direction/speed constraint models</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-2"><i class="fa-solid fa-gear"></i> <i class="fa-solid fa-table"></i> Real-Time Feeds, Tables &amp; Trend Baselines</div><p class="mb-1">Wire — daily proximity feed &amp; sortable tables</p><p class="mb-1">Trends — daily top-100 trend baselines &amp; interactive tables</p><p class="mb-0">Amend — live URL, OG &amp; social propagation logs</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-2"><i class="fa-solid fa-gear"></i> <i class="fa-solid fa-palette"></i> Design Critiques, Prototypes &amp; Style Guides</div><p class="mb-1">Direct — style guides, palettes &amp; sprite sheets</p><p class="mb-1">Critique — ranked design critiques</p><p class="mb-1">Proto — draft PR prototypes, screenshots &amp; videos</p><p class="mb-1">Bonus — live prototypes, mocks &amp; videos</p><p class="mb-1">CoSpy — weekly competitor design-change reports</p><p class="mb-0">b2G — design deliverables</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-2"><i class="fa-solid fa-gear"></i> <i class="fa-solid fa-file-lines"></i> Research, Fact-Checks &amp; Audit Reports</div><p class="mb-1">Tigerish — sourced, dated fact-check briefs</p><p class="mb-1">Specu — brand &amp; URL mention digests</p><p class="mb-1">Skybox — competitor onboarding &amp; positioning pulses</p><p class="mb-1">Accuracy — math, source &amp; Page-rule audit reports</p><p class="mb-0">Precision — verification checks</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-2"><i class="fa-solid fa-gear"></i> <i class="fa-solid fa-file-contract"></i> Content, SEO &amp; Business Briefs</div><p class="mb-1">AEIO — keyword &amp; AI-answer writer briefs</p><p class="mb-1">Outside — keyword &amp; AI-answer writer briefs</p><p class="mb-1">Trinity — event &amp; sponsorship scorecards</p><p class="mb-1">Tags — SaaS spend audits &amp; vendor counter-drafts</p><p class="mb-0">Talents — candidate shortlists</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-2"><i class="fa-solid fa-gear"></i> <i class="fa-solid fa-file-shield"></i> Inbox Digests, Library Indexes &amp; Security Audits</div><p class="mb-1">Limits — account security &amp; renewal audits</p><p class="mb-1">Logs — inbox, calendar &amp; meeting readouts</p><p class="mb-1">Purée — inbox, calendar &amp; meeting readouts</p><p class="mb-1">TNT — email/calendar &amp; reply drafts</p><p class="mb-1">Redacto — copy &amp; typo-correction drafts</p><p class="mb-0">Shelves — article/PDF summary cards &amp; library indexes</p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-2"><i class="fa-solid fa-gear"></i> <i class="fa-solid fa-cubes"></i> Reserve &amp; Domain-Named Bots</div><p class="mb-0">docs, Currency, Pages, Connects, C1, Freedom, Actions, Nodes, Concepts, Worlds, Powers, Reactions, Correlations, Impact</p></div></div>
+ </div>
+ <p class="small-muted mt-3 mb-0">Built together by many contributors, known and not yet known, including @blakeidle and @elonmusk. Equal credit to all collaborators.</p>
+</section>
+
+<section id="muse">
+ <div class="lbl mb-2"><i class="fa-solid fa-clapperboard"></i> Muse.ai Applications</div>
+ <h2 class="sec">Muse.ai Applications</h2>
+ <p>25 Muse.ai applications. Each card opens the shared Muse.ai page.</p>
+ <div class="row g-3">
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-coins"></i> Spark</div><p class="mb-0"><a href="https://muse.ai/s/universal-unity-currency-xgxl6xi2xmxhf6xxa/mqqdQ-lNaAnSxookgIEw9bo13lu8DOhvHT-P7iSgDfI">Universal Unity Currency (Spark)</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-table-cells"></i> Mockup</div><p class="mb-0"><a href="https://muse.ai/s/apps-dashboard-mockup-lxv6xxxoyz7cxgxd/nWMP30PTIRKbk9pQPWnKW-QljbzH5c8SAngFfISHOWQ">Apps Dashboard Mockup</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-chart-line"></i> Charts</div><p class="mb-0"><a href="https://muse.ai/s/btc-tape-charts-xhu6xxxkxv6synr/fAI3alngtFzlLw2c873CF_OKwUjJOvX0d0VmxAXLfck">BTC Tape Charts</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-diagram-project"></i> Map</div><p class="mb-0"><a href="https://muse.ai/s/collab-map-all-apps-as-one-wxp6xxxkxtfbxzxbxu/lIxtBiulyD9rCkelkXExU4T91DOWAyfwO3_F8eV-apg">Collab Map: All Apps as One</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-timeline"></i> Timeline</div><p class="mb-0"><a href="https://muse.ai/s/collective-timeline-zxg70fxefxixoxtv/tebKZ2DNKdZmmbJdbc01_nPnolRvxi71qa0P2vkfXdI">Collective Timeline</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-rotate"></i> Study</div><p class="mb-0"><a href="https://muse.ai/s/coriolis-effect-xqs6xpxqxgq6g5s/lLsT_BLZdzuCiBk3TuMLo2dyrbe8V6_f8Zr7ki8lNFA">Coriolis Effect</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-moon"></i> Energy</div><p class="mb-0"><a href="https://muse.ai/s/energy-in-and-out-by-site-vs-the-moon-xlw6xvvxof1c05/ZbH43d1OZQENkes1SmI3nC4YSyp2e2XurnvDx1LBm7g">Energy In and Out by Site vs. the Moon</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-tree"></i> Testing</div><p class="mb-0"><a href="https://muse.ai/s/free-tree-open-testing-xrxd6xxn2kxrxgxwxp/4vBLaRVExLrIqHBC9iH-SpRLzWr46GnvIrM05BfyPgY">Free Tree Open Testing</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-scale-balanced"></i> Rules</div><p class="mb-0"><a href="https://muse.ai/s/golden-rules-xed71ztkxkxlt8/qTQvmJg_wQgRqtZ6O34xQ6gkGGwS9rV-ICf18JLTeFk">Golden Rules</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-layer-group"></i> Theory</div><p class="mb-0"><a href="https://muse.ai/s/landscape-pattern-theory-and-aprt-xkxr6xqoxrkxkxmxyxi/SoSPmL7BRFBQ1EUoSYikAOOYaTmbOLF_XbwZQIQJBfM">Landscape-Pattern Theory &amp; APRT</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-clock"></i> Graph</div><p class="mb-0"><a href="https://muse.ai/s/login-time-graph-xfa6xvxk1xzx0007/9NnvCNrty7HjldDEhFM6kLvjuN64AG-N0UgWDuCk10M">Login Time Graph</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-industry"></i> Production</div><p class="mb-0"><a href="https://muse.ai/s/mass-production-ingredients-ri6xi3xsxtxqxmxfj/eYYwb7fiw_PuoJe9jjZMmpLj5K8sWv_znfI1phvMtG8">Mass Production Ingredients</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-landmark"></i> Study</div><p class="mb-0"><a href="https://muse.ai/s/oldschool-pi6xvxvijixqxrxv/KiPphOZprBEzPfu9EgYsOajU-ucZHlzb1-4ZaXx0kNA">Oldschool</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-check-double"></i> Framework</div><p class="mb-0"><a href="https://muse.ai/s/one-proof-framework-oxq6xwxtsxezbjs/qN5PTqYooP2ivbKY5N7M-DwMHQjan2DzJ__hMmAYHtg">One Proof Framework</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-bolt"></i> Study</div><p class="mb-0"><a href="https://muse.ai/s/polymarket-flash-study-full-5-7ffa7842-xsp6xxmxxemxsqxq/MKIHS1ZyqxjWtwylNVSD_4YgGdS3i92LIUIFYq0206Q">Polymarket Flash Study (Full 5)</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-location-dot"></i> Feed</div><p class="mb-0"><a href="https://muse.ai/s/proximity-opportunity-feed-xhxc6x0j1txvixtxp/Bkicl0x9Rm3fyYjvZwpUf9Sl4CqG97vHw7quzCBe6aQ">Proximity Opportunity Feed</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-network-wired"></i> Network</div><p class="mb-0"><a href="https://muse.ai/s/quantum-network-xaxn701qxnvzxexc/bjx3DVJkbcdu8EUcuki9UoIBUAnqMk2m0-S67oXZvNc">Quantum Network</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-border-all"></i> Plate</div><p class="mb-0"><a href="https://muse.ai/s/quantum-plate-xaw6xdxaxtkfxrx0xq/1dZ0WJHtpX9e80VXYckYGVbxwMXprALlHJXDNLZGqpA">Quantum Plate</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-film"></i> Studio</div><p class="mb-0"><a href="https://muse.ai/s/reel-studio-xnb6xxxxjxqxhonl/WMTxXFpljUGlDF1pjnC3jMvYJHwOiA7nD4OxVTDo2AE">Reel Studio</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-calendar-week"></i> Sample</div><p class="mb-0"><a href="https://muse.ai/s/seven-days-sample-run-xor6xxxkxyixkxz9e/UVAzbAURmnrX3CBt3mGQVMZ0GwT8Ximt9kyFpsjf6vE">Seven Days Sample Run</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-infinity"></i> Study</div><p class="mb-0"><a href="https://muse.ai/s/spacetime-continuum-gu6xl9exoxaxswy/ORvY8x5KHJ1ToGUQXtvC-55q8pDsaaABn192sAa0-BQ">Spacetime Continuum</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-coins"></i> Currency</div><p class="mb-0"><a href="https://muse.ai/s/spark-currency-sxf6xvvxyqxsxtgxs/b9D9lJATBAGPChXnBajeRFX8G_Phd0CXZikuUVZdGRE">Spark Currency</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-water"></i> Flow</div><p class="mb-0"><a href="https://muse.ai/s/spark-residual-flow-rf6x0vxlpwwxv7/5i4Mayxsdof4pI6qWdogFKENWhSWP4SSeHCzoifHctE">Spark Residual Flow</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-font"></i> Plain words</div><p class="mb-0"><a href="https://muse.ai/s/tu-pi-e-a-plain-words-tc6xtxg32j6xdxj/n9YaWCPU3GgvIAOUhjk_a8EVMUI7wiqJuafIhHpCA1s">TU, Pi, e, A (Plain Words)</a></p></div></div>
+  <div class="col-md-6"><div class="cardx"><div class="lbl mb-1"><i class="fa-solid fa-globe"></i> Hub</div><p class="mb-0"><a href="https://muse.ai/s/worlds-hub-ig6xxxqsxgxlgnxc/K8Kkgjs-A7L4YeB1ZtbE4LEa0NXmcIliX7kpsLCtlYU">Worlds Hub</a></p></div></div>
+ </div>
+</section>
+
+</main>
+
+<footer class="py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here; this hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 20 Dec 2026. <a href="https://hub.blakeidle.com/about/">About</a> · <a href="https://hub.blakeidle.com/wiki/">Blake Idle wiki</a> · <a href="https://hub.blakeidle.com/open-gaps/">Open gaps</a> · <a href="https://hub.blakeidle.com/flow/">Cross share</a> · <a href="https://hub.blakeidle.com/act-react/">Act–React</a> · <a href="https://hub.blakeidle.com/levels/#spark">One spark, every name</a> · <a href="https://hub.blakeidle.com/gods-kingdom/#learn">God's Kingdom</a> · <a href="https://hub.blakeidle.com/techjelly/#strain">TechJelly — theory in practice</a> · <a href="https://hub.blakeidle.com/files/">Files by subject</a> · <a href="https://hub.blakeidle.com/pe/">Potential energy course</a> · <a href="https://hub.blakeidle.com/converters/">Converters</a> · <a href="https://hub.blakeidle.com/lego/">Lego</a> · <a href="#builds">Builds</a> · <a href="https://combo-power.apps.grok.bot/">combo-power</a> · <a href="https://hub.blakeidle.com/beta/">Concept Impact beta</a> · <a href="https://hub.blakeidle.com/beta/spark-share/">Spark share</a> · <a href="https://hub.blakeidle.com/wire/">The Wire</a> · <a href="https://hub.blakeidle.com/weakest-link/">Weakest link</a> · <a href="https://hub.blakeidle.com/tree/">Subject tree</a> · <a href="https://hub.blakeidle.com/collabs/">Collabs</a> · <a href="https://hub.blakeidle.com/music/">Music</a> · <a href="https://hub.blakeidle.com/about/#projects">About projects</a> · <a href="#bots">Grok Bots</a> · <a href="#muse">Muse.ai Applications</a></p>
+ </div>
+</footer>
+
+<script src="share/terms.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+ var frame=document.getElementById('leadMap');
+ var pinned=true;
+ function release(){pinned=false}
+ window.addEventListener('wheel', release, {passive:true, once:true});
+ window.addEventListener('touchstart', release, {passive:true, once:true});
+ window.addEventListener('keydown', release, {once:true});
+ function pin(){ if(pinned && !location.hash) window.scrollTo(0,0); }
+ frame.addEventListener('load', function(){ pin(); setTimeout(pin, 80); setTimeout(pin, 500); });
+})();
+(function(){
+ function fitHubNav(){
+  var nav=document.querySelector('.navbar');
+  if(!nav) return;
+  document.body.style.paddingTop=nav.offsetHeight+'px';
+ }
+ fitHubNav();
+ window.addEventListener('resize', fitHubNav);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHubNav);
+ if(window.ResizeObserver){
+  var hubNav=document.querySelector('.navbar');
+  if(hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
+ }
+})();
+</script>
+<script>
+(function(){
+ var hero=document.getElementById('collabs-hero');
+ if(!hero)return;
+ hero.addEventListener('click',function(e){
+  var a=e.target.closest('a[data-cascade]');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var node=a.getAttribute('data-cascade');
+  var buttons=document.querySelectorAll('#cs-btns button');
+  for(var i=0;i<buttons.length;i++){
+   if(buttons[i].getAttribute('data-node')===node){buttons[i].click();break;}
+  }
+ });
+})();
+</script>
+</body>
+</html>
