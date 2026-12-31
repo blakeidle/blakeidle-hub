@@ -52,6 +52,34 @@ footer{border-top:2px solid var(--teal)}
 a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visible, .navbar-toggler:focus-visible, .navbar-brand:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 @media (min-width: 992px) { .navbar .nav-link.active { box-shadow: none !important; border-bottom: 2px solid var(--teal); } }
 </style>
+<style id="collabs-hero-style">
+#collabs-hero{padding:1rem 0 0}
+#collabs-hero .collabs-hero-image{position:relative;width:100%;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+#collabs-hero .collabs-hero-image img{display:block;width:100%;height:100%;object-fit:contain}
+#collabs-hero .collabs-hero-links{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#collabs-hero .collabs-hero-links a,#collabs-hero .collabs-hero-links .hit{cursor:pointer}
+#collabs-hero .collabs-hero-links a{outline:none;pointer-events:auto}
+#collabs-hero .collabs-hero-links .hit{fill:transparent;stroke:transparent;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:all;touch-action:manipulation}
+#collabs-hero .collabs-hero-links a:hover .hit{fill:rgba(14,124,123,.10);stroke:var(--teal);stroke-width:2}
+#collabs-hero .collabs-hero-links a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#collabs-hero .collabs-hero-links a:focus-visible .hit{fill:rgba(14,124,123,.14);stroke:var(--navy);stroke-width:4;stroke-dasharray:8 3}
+#cs-log{scroll-margin-top:96px}
+.collabs-hero-mobile{display:none}
+@media (max-width:767.98px){
+ #collabs-hero{padding-top:.5rem}
+ .collabs-hero-mobile{display:block;margin-top:.5rem}
+ .collabs-hero-mobile summary{cursor:pointer;min-height:44px;padding:.6rem 0;color:var(--teal)}
+ .collabs-hero-mobile summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+ .collabs-hero-mobile ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+ .collabs-hero-mobile li{margin:0}
+ .collabs-hero-mobile a{display:flex;align-items:center;min-height:44px;height:100%;padding:.5rem .65rem;border:1px solid var(--rule);border-radius:6px;background:var(--card);text-decoration:none;font-size:.9rem;overflow-wrap:anywhere}
+ .collabs-hero-mobile .collabs-hero-note{margin:.25rem 0 0;color:var(--slate);font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+ .collabs-hero-mobile li:has(> .collabs-hero-note) > a{height:auto}
+ @media (min-width:360px){.collabs-hero-mobile li:nth-child(odd):has(> .collabs-hero-note)+li>a,.collabs-hero-mobile li:nth-child(odd):has(+li>.collabs-hero-note)>a{height:auto}}
+}
+@media (max-width:359.98px){.collabs-hero-mobile ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
 
@@ -61,30 +89,93 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visib
   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
   <div class="collapse navbar-collapse" id="navmenu">
    <ul class="navbar-nav ms-auto">
-    <li class="nav-item"><a class="nav-link" href="#cascade-sample">Cascade sample</a></li>
-    <li class="nav-item"><a class="nav-link" href="#live">Live beta</a></li>
-    <li class="nav-item"><a class="nav-link" href="#gaps">Have vs need</a></li>
+    <li class="nav-item"><a class="nav-link" href="#cascade-sample">Cascade</a></li>
+    <li class="nav-item"><a class="nav-link" href="#live">Live</a></li>
+    <li class="nav-item"><a class="nav-link" href="#gaps">Gaps</a></li>
     <li class="nav-item"><a class="nav-link" href="#apps">Apps</a></li>
     <li class="nav-item"><a class="nav-link" href="#builds">Builds</a></li>
     <li class="nav-item"><a class="nav-link" href="#pages">Pages</a></li>
-    <li class="nav-item"><a class="nav-link" href="#bots">Grok Bots</a></li>
-    <li class="nav-item"><a class="nav-link" href="#muse">Muse.ai</a></li>
+    <li class="nav-item"><a class="nav-link" href="#bots">Grok</a></li>
+    <li class="nav-item"><a class="nav-link" href="#muse">Muse</a></li>
     <li class="nav-item"><a class="nav-link" href="/techjelly/#strain">TechJelly</a></li>
     <li class="nav-item"><a class="nav-link" href="/files/">Files</a></li>
     <li class="nav-item"><a class="nav-link" href="/pe/">PE</a></li>
-    <li class="nav-item"><a class="nav-link" href="#collaboration">Collaboration</a></li>
+    <li class="nav-item"><a class="nav-link" href="#collaboration">Collabs</a></li>
     <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
     <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
     <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
     <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
     <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
-    <li class="nav-item"><a class="nav-link" href="/weakest-link/">Weakest link</a></li>
+    <li class="nav-item"><a class="nav-link" href="/weakest-link/">Weakest</a></li>
    </ul>
   </div>
  </div>
 </nav>
 
 <main class="container" id="top">
+<section id="collabs-hero" aria-label="Collabs and credits">
+ <div class="collabs-hero-image">
+  <img src="/collabs/collab-project-visual.svg" width="1920" height="1080" fetchpriority="high" alt="Collabs and credits: It's a we, not a me. Everything here was built together — all-encompassing and free for participating in the vision, with equal credit and no ranking. Free to participate. Core principles: Faith, Hope, Love. Built-in foundation: Transparency, Security, Moral floor. Automatic improvements: Education, Health, Science, STEM. 01 Open policy, 02 Open transfers, 03 Open communication, 04 Open voting, 05 Open currency, and everything traced and verified.">
+  <svg class="collabs-hero-links" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Areas in the Collabs image">
+     <a href="/collabs/" aria-label="Collaboration formed Worlds — Collabs and credits" title="Collaboration formed Worlds"><rect class="hit" x="96" y="76" width="620" height="42" rx="6"/></a>
+     <a href="/collabs/#people" aria-label="It&#x27;s a we, not a me. — Collabs: people. Will without the &#x27;W&#x27; is just ill. &#x27;We&#x27; makes &#x27;me&#x27; upside down or right side up." title="It&#x27;s a we, not a me.: Will without the &#x27;W&#x27; is just ill. &#x27;We&#x27; makes &#x27;me&#x27; upside down or right side up."><rect class="hit" x="96" y="124" width="480" height="224" rx="6"/></a>
+     <a href="/collabs/#built" aria-label="Encompassing — Collabs: built together" title="Encompassing"><rect class="hit" x="96" y="362" width="904" height="86" rx="6"/></a>
+     <a href="/beta/#map" aria-label="Singularity — Concept Impact connection map. Connected to the Whole" title="Singularity: Connected to the Whole"><circle class="hit" cx="1520" cy="308" r="236"/></a>
+     <a href="/collabs/#everyone" aria-label="Lucky? — Collabs: everyone else" title="Lucky?"><rect class="hit" x="100" y="469.7" width="270" height="51" rx="6"/></a>
+     <a href="/gods-kingdom/#learn" aria-label="Faith (core principles) — God&#x27;s Kingdom lessons"><rect class="hit" x="370" y="469.7" width="230" height="51" rx="6"/></a>
+     <a href="/about/#recognition" aria-label="Hope (core principles) — About: recognition"><rect class="hit" x="600" y="469.7" width="71" height="51" rx="6"/></a>
+     <a href="/levels/#respect" aria-label="Love (core principles) — One spark: Love and R.E.S.P.E.C.T."><rect class="hit" x="671" y="469.7" width="80.1" height="51" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="Verifiable Process — Cascade sample. Security, Opportunity, Community, Communication built all into one." title="Verifiable Process: Security, Opportunity, Community, Communication built all into one."><rect class="hit" x="100" y="586" width="762.4" height="46" rx="6"/><rect class="hit" x="100" y="678" width="762.4" height="50.6" rx="6"/></a>
+     <a href="/wire/#ledger" aria-label="Transparency — The Wire: public ledger"><rect class="hit" x="124" y="632" width="192" height="46" rx="6"/></a>
+     <a href="/collabs/#built" aria-label="Security — Collabs: built together (includes Spark Security)"><rect class="hit" x="316" y="632" width="126" height="46" rx="6"/></a>
+     <a href="/weakest-link/#scorer" aria-label="Golden Rule — Weakest-link scorer. Golden Rule, Intentions &amp; Purpose, 10 Commandments" title="Golden Rule: Golden Rule, Intentions &amp; Purpose, 10 Commandments"><rect class="hit" x="442" y="632" width="160" height="46" rx="6"/></a>
+     <a href="/levels/#levels" aria-label="Measured Autonomous Gate Asynchronous — One spark: learning levels" title="Measured Autonomous Gate Asynchronous"><rect class="hit" x="882.4" y="586" width="937.6" height="46" rx="6"/><rect class="hit" x="882.4" y="678" width="937.6" height="50.6" rx="6"/></a>
+     <a href="/wire/#views" aria-label="Learn — The Wire: educational views" title="Learn"><rect class="hit" x="906" y="632" width="145" height="46" rx="6"/></a>
+     <a href="/collabs/#unpacked" aria-label="Health — Collabs: public catalog"><rect class="hit" x="1051" y="632" width="103" height="46" rx="6"/></a>
+     <a href="/beta/#data" aria-label="Science — Concept Impact: data-backed correlations"><rect class="hit" x="1154" y="632" width="123" height="46" rx="6"/></a>
+     <a href="/pe/" aria-label="STEM — Potential energy course"><rect class="hit" x="1277" y="632" width="96" height="46" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="Open — Cascade sample, starting at Policy" title="Open" data-cascade="policy"><rect class="hit" x="100" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="Exchange — Cascade sample, starting at Transfers" title="Exchange" data-cascade="transfers"><rect class="hit" x="447.2" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="Communication — Cascade sample, starting at Communication. Individualized, tailored to each user&#x27;s direction or environmental limits. Correlated to the whole group, but separate for individual needs or wants tied to material needs or available resources." title="Communication: Individualized, tailored to each user&#x27;s direction or environmental limits. Correlated to the whole group, but separate for individual needs or wants tied to material needs or available resources." data-cascade="communication"><rect class="hit" x="794.4" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="#cascade-sample" aria-label="1:1 vote / soul — Cascade sample, starting at Voting. direct impact %" title="1:1 vote / soul: direct impact %" data-cascade="voting"><rect class="hit" x="1141.6" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="/wire/#ledger" aria-label="Transparent Flow — The Wire: Spark public ledger" title="Transparent Flow"><rect class="hit" x="1488.8" y="768" width="331.2" height="96" rx="6"/></a>
+     <a href="#cs-log" aria-label="And everything traced and verified — Cascade trace log"><rect class="hit" x="96" y="890" width="424" height="46" rx="6"/></a>
+     <a href="/gods-kingdom/#learn" aria-label="Faith (guided by) — God&#x27;s Kingdom lessons"><rect class="hit" x="1468" y="890" width="200" height="46" rx="6"/></a>
+     <a href="/about/#recognition" aria-label="Hope (guided by) — About: recognition"><rect class="hit" x="1668" y="890" width="84" height="46" rx="6"/></a>
+     <a href="/levels/#respect" aria-label="Love (guided by) — One spark: Love and R.E.S.P.E.C.T."><rect class="hit" x="1752" y="890" width="72" height="46" rx="6"/></a>
+     <a href="/collabs/#built" aria-label="Built together · Equal credit — Collabs: built together"><rect class="hit" x="96" y="1024" width="800" height="56" rx="6"/></a>
+     <a href="/collabs/" aria-label="Collab project — Collabs and credits"><rect class="hit" x="1624" y="1024" width="202" height="56" rx="6"/></a>
+  </svg>
+ </div>
+ <details class="collabs-hero-mobile" open>
+  <summary>Explore the areas in this image</summary>
+  <ul>
+    <li><a href="#cascade-sample" data-cascade="communication" aria-describedby="collabs-hero-note-3">Communication</a><p class="collabs-hero-note" id="collabs-hero-note-3">Individualized, tailored to each user&#x27;s direction or environmental limits. Correlated to the whole group, but separate for individual needs or wants tied to material needs or available resources.</p></li>
+    <li><a href="#cascade-sample" data-cascade="policy">Open</a></li>
+    <li><a href="#cascade-sample" data-cascade="transfers">Exchange</a></li>
+    <li><a href="#cascade-sample" data-cascade="voting" aria-describedby="collabs-hero-note-4">1:1 vote / soul</a><p class="collabs-hero-note" id="collabs-hero-note-4">direct impact %</p></li>
+    <li><a href="/wire/#ledger">Transparent Flow</a></li>
+    <li><a href="#cascade-sample" aria-describedby="collabs-hero-note-6">Verifiable Process</a><p class="collabs-hero-note" id="collabs-hero-note-6">Security, Opportunity, Community, Communication built all into one.</p></li>
+    <li><a href="/levels/#levels">Measured Autonomous Gate Asynchronous</a></li>
+    <li><a href="/collabs/">Collaboration formed Worlds</a></li>
+    <li><a href="/collabs/#people" aria-describedby="collabs-hero-note-10">It&#x27;s a we, not a me.</a><p class="collabs-hero-note" id="collabs-hero-note-10">Will without the &#x27;W&#x27; is just ill. &#x27;We&#x27; makes &#x27;me&#x27; upside down or right side up.</p></li>
+    <li><a href="/collabs/#built">Encompassing</a></li>
+    <li><a href="/beta/#map" aria-describedby="collabs-hero-note-12">Singularity</a><p class="collabs-hero-note" id="collabs-hero-note-12">Connected to the Whole</p></li>
+    <li><a href="/collabs/#everyone">Lucky?</a></li>
+    <li><a href="/gods-kingdom/#learn">Faith</a></li>
+    <li><a href="/about/#recognition">Hope</a></li>
+    <li><a href="/levels/#respect">Love</a></li>
+    <li><a href="/weakest-link/#scorer" aria-describedby="collabs-hero-note-14">Golden Rule</a><p class="collabs-hero-note" id="collabs-hero-note-14">Golden Rule, Intentions &amp; Purpose, 10 Commandments</p></li>
+    <li><a href="/wire/#views">Learn</a></li>
+    <li><a href="/collabs/#unpacked">Health</a></li>
+    <li><a href="/beta/#data">Science</a></li>
+    <li><a href="/pe/">STEM</a></li>
+    <li><a href="#cs-log">And everything traced and verified</a></li>
+  </ul>
+ </details>
+</section>
+
+
 
 <section id="home" class="pb-0">
  <div class="band rounded p-4">
@@ -792,6 +883,21 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visib
   var hubNav=document.querySelector('.navbar');
   if(hubNav) new ResizeObserver(fitHubNav).observe(hubNav);
  }
+})();
+</script>
+<script>
+(function(){
+ var hero=document.getElementById('collabs-hero');
+ if(!hero)return;
+ hero.addEventListener('click',function(e){
+  var a=e.target.closest('a[data-cascade]');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var node=a.getAttribute('data-cascade');
+  var buttons=document.querySelectorAll('#cs-btns button');
+  for(var i=0;i<buttons.length;i++){
+   if(buttons[i].getAttribute('data-node')===node){buttons[i].click();break;}
+  }
+ });
 })();
 </script>
 </body>
