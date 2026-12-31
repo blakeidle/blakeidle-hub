@@ -29,6 +29,7 @@ Labels used below:
 7. **Audit workflows with zizmor** if installed.
    - DATA: zizmor 1.34.0 reports 20 findings on `main` and 29 on the PR #41 branch, mostly `unpinned-uses`.
    - INFERENCE: Making zizmor fail the run would block every push until the existing workflows are pinned, so zizmor findings are warnings unless `PRECHECK_ZIZMOR_BLOCK=1`.
+   - UPDATE: the existing workflows on this branch are now pinned and hardened, and zizmor reports 0 findings, so zizmor findings now fail the run by default. Set `PRECHECK_ZIZMOR_BLOCK=0` to make them warnings again.
 8. **Write the manifest** `.precheck/manifest.json`: the git tree hash of the working tree without the manifest files, a sha256 for each checked file, each check's status and tool version, and the overall result.
    - INFERENCE: The manifest leaves out timestamps and the HEAD commit, because both change between the local run and the commit and would cause false drift.
 9. **Hook it to pre-push** (`hooks/pre-push`, enabled with `git config core.hooksPath hooks`). It blocks the push if the check fails, and blocks it if a committed manifest changed after the last commit.
@@ -89,4 +90,4 @@ Free installs, only if wanted: lychee, gitleaks and zizmor release binaries from
 - Review the 74 baseline escape entries and the 7 semgrep baseline warnings, or decide to fix them.
 - Decide whether zizmor should block, and whether to pin existing workflow actions.
 - Decide whether `.precheck/manifest.json` should be committed. The CI cross-check needs it committed.
-- The push tool may not keep the executable bit on `scripts/precheck.sh` and `hooks/pre-push`. Running them with `bash <file>` works either way.
+- Executable bit: the push tool saved `scripts/precheck.sh` and `hooks/pre-push` as mode 100644, and no available connector can set a file mode. Every caller (the hook, the CI workflow, the tests and this plan) runs them through `bash`, so the mode does not matter for those. Git itself only starts a hook if it is executable, so to restore the bit on the branch, run once and commit: `git update-index --chmod=+x hooks/pre-push scripts/precheck.sh`.

@@ -26,8 +26,8 @@
       "tool": "semgrep 1.190.0 + built-in grep rules"
     },
     "workflows": {
-      "findings": 20,
-      "status": "warn",
+      "findings": 0,
+      "status": "pass",
       "tool": "zizmor 1.34.0"
     }
   },
@@ -37,16 +37,16 @@
     ".github/scripts/check-js-syntax.js": "e9d30b8d00845020458656482d6ddafcfe344095fac1529aab0e5fd1e365845c",
     ".github/scripts/check-secrets.js": "f7b6608823d1f6d4ad518b2d00081116a4d7e7317cc910cee19f7f040953adf1",
     ".github/scripts/run-existing-tests.js": "473bc82983cb810673a3c044d4c23c2d01b9d2515ec0ea6e4cab91bf4d52fcf7",
-    ".github/workflows/codeql.yml": "7ea4f86f544def7ab35500555f6c549d97635804ae680db438a0ba3dd055dda6",
-    ".github/workflows/jekyll-gh-pages.yml": "fd3d53d4ebbbfc6b7616ca857a63e157aaabcdc6dba0673e622894358db033f8",
-    ".github/workflows/pr-checks.yml": "2f3542148c07b29e5141ab625ead97484c5913da85c00a886f2af5766a4abf32",
+    ".github/workflows/codeql.yml": "bf0c43855b416234930db1574174081e11f5bcbdffccdd746d9efbf060f27578",
+    ".github/workflows/jekyll-gh-pages.yml": "0a81f72a0f132ded0cedff151234cee31f6af5dbbfe4034ac822a607d139de3b",
+    ".github/workflows/pr-checks.yml": "a8a5569560a151488ed7d1770265ad6f867aa13bed686172b9a3e2eb80046814",
     ".github/workflows/precheck-verify.yml": "db57493d70bceff578fe9e6573f00fd2f08b25f0dfec0b8a6a69ab734137a762",
-    ".precheck/escape-allowlist.txt": "6621c0511765b84a8b1c070c06f6ff0c90f740c0bc7403a5cbcb7d6a2094e416",
+    ".precheck/escape-allowlist.txt": "da3b2609be73b1f531eb03a6184ba54c82ef59fef653031ebff9695baf0d25b9",
     ".precheck/gitleaks.toml": "da1c868805366d70a5ffab97d7100bb1e7cbfced1e1de921acd1bc528cdeebce",
-    ".precheck/static-baseline.txt": "f877c65f50375147d90f280bf8374880cf1e635d9392b3d1244027b4a6f4f285",
+    ".precheck/static-baseline.txt": "d3f42eaa9887d22eaad82a5b24a6396d53775c02cefc8612aed67ba92cd89dee",
     "404.html": "3d68455e03b63e2392eca70586f59bdc96de163ca48a66cb3f2be45a5f46f2af",
     "CNAME": "ea50d3242bb578cb1a9eb899094463902ca44aae4bb15bdd8b2f69ae506095db",
-    "PLAN.md": "31f428c4ad826a9110568ca2435ca04cf38d9dd3ae2e9eadbf984269848f9dbe",
+    "PLAN.md": "437a907f721ccde333618baf27d5cc2b6cdce73fc0204021cd758875118bd466",
     "README.md": "b1125e8a6f08d93456ae1da3cfa135b2ac4abe0d30aad536347a85ff172fe286",
     "REGISTRY.md": "b10056731cc969232d13f3aebcc082f2e3b0dac6fc33be20cf092a3339f7b6a4",
     "SECURITY.md": "ba9643955bfcb04524a6fe5a8c2929b54abc2e67bb3480ce806e742d506e4dc9",
@@ -77,7 +77,7 @@
     "gods-kingdom/index.html": "aead4c0efd49ae82009109618e3b1b6cca189962d43fa2580be437f5b89656c8",
     "gods-kingdom/js/app.js": "62efdbb0f405f9aef7aafb074ce97b71e8de4e28176a38dba42a757056a5e13f",
     "gods-kingdom/js/data.js": "3703d3a6d893a6140b13ce84bc2d3fa21db1281a0a7926c4bc665a0a75e97acd",
-    "hooks/pre-push": "e6745d95b995f963d7d74ebdc181cf92b69896abaff321697a0b55143c187338",
+    "hooks/pre-push": "9ada0522bfdad2b17eb22d936c7ada79fe26f5e4814e7c1a8a2232cece0ea904",
     "index.html": "8c954bcde0a197c5af412a02babe6da753e0b5db359d0ba2cae2a9be6fbcbd62",
     "lego/index.html": "4c5d94d55772d18b2cbd9701be2b0e10eed3661e68171ccac834c631d9b115ef",
     "levels/index.html": "7ee6c5e1c1a3e6e21fc865cbfbfa954389029bd386089842f2908c93f922221d",
@@ -89,7 +89,7 @@
     "pe/index.html": "01841f361b8ef9d4b696ed32f1c86ef84e2d0627bef10f4d16d326e0290d690e",
     "pe/model.mjs": "f5f9a577650c9915a7936d29835702e03d786fcc23fba2bca579f1df86bc406a",
     "pe/styles.css": "57d8cac606e668c7ad1f5200539e41d204cc4d718995623490b0947e00c09630",
-    "scripts/precheck.sh": "aab08c50fd780e61152c223f9f8b90a0cfae819453c683ed1cdbd7f3865ee0dd",
+    "scripts/precheck.sh": "1b9ce159a3359be3aff2edd19a833deaff6ca5b35652728b47a7355f39cbdc85",
     "scripts/precheck/escape_check.py": "09c52ca59acbcdf8d4f61861c4a1b9225f21ef109106802f751ced7bb095fad2",
     "scripts/precheck/links_internal.py": "23125e6096b9c0f0c64dff42453ee438090d6dd1c0a3eedf49c829e5c87413b8",
     "scripts/precheck/verify_manifest.py": "7a16587bdbd4da1f81dee53c44f9580aac39086a2ada81e071c323d9f4f110fc",
@@ -114,10 +114,10 @@
     "weakest-link/app.js": "13a1f7ae32d3a20d2afc517285636f8c4ba619bd043836c0dc54fb5fc71bf096",
     "weakest-link/index.html": "b1217a49a9980a3f7fb623be3c9a9230e385390b0080848ae44a743ac8cc3281",
     "wiki/index.html": "524b5074338a946be64d9da8eae9ff83da70fbaae0ca28d742efc9d0e8ad81e7",
-    "wire/index.html": "f2e4bb158e391831b4eac62b52c9818f0a8133eb9e7697f9721f5f4a7031a7ab"
+    "wire/index.html": "2dec7027174426282dc6bea3d9995e1b731f6adbfe61130fda62854193983114"
   },
   "online_links": false,
   "result": "pass",
   "schema": "precheck-manifest/1",
-  "tree_hash": "329ad452c9a564bf1738cd384e323f26a21a7f47"
+  "tree_hash": "92e2c5e4b84ca808c45ba5bdf59a7e5e44cfc663"
 }

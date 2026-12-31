@@ -15,8 +15,8 @@
 # Exit 0 = pass, 1 = findings, 2 = usage or internal error.
 #
 # Usage: scripts/precheck.sh [--root DIR] [--online] [--manifest PATH] [--no-manifest] [--quiet]
-# Env:   PRECHECK_ZIZMOR_BLOCK=1  make zizmor findings fail the run (default: warn only,
-#                                 because existing workflows already have findings)
+# Env:   PRECHECK_ZIZMOR_BLOCK=0  make zizmor findings warn only (default: blocking,
+#                                 since the workflows on this branch have no zizmor findings)
 set -u
 export PYTHONDONTWRITEBYTECODE=1
 
@@ -263,8 +263,8 @@ if have zizmor && [ -d .github/workflows ]; then
   [ -n "$total" ] || total=0
   ZV="zizmor $(zizmor --version | awk '{print $2}')"
   if [ "$rc" = 0 ]; then say "  ok    workflows (zizmor)"; record workflows pass 0 "$ZV"
-  elif [ "${PRECHECK_ZIZMOR_BLOCK:-0}" = 1 ]; then say "  FAIL  workflows (zizmor: $total finding(s))"; record workflows fail "$total" "$ZV"
-  else say "  warn  workflows (zizmor: $total finding(s); warning only, set PRECHECK_ZIZMOR_BLOCK=1 to fail)"; record workflows warn "$total" "$ZV"; fi
+  elif [ "${PRECHECK_ZIZMOR_BLOCK:-1}" = 0 ]; then say "  warn  workflows (zizmor: $total finding(s); warning only because PRECHECK_ZIZMOR_BLOCK=0)"; record workflows warn "$total" "$ZV"
+  else say "  FAIL  workflows (zizmor: $total finding(s))"; grep -E '^(error|warning)\[' "$WORK/zizmor.log" | sort | uniq -c | sed 's/^/        /' | while IFS= read -r l; do say "$l"; done; record workflows fail "$total" "$ZV"; fi
 elif [ ! -d .github/workflows ]; then
   record workflows skipped 0 "no workflows"
 else

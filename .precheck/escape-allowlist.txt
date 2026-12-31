@@ -1,81 +1,65 @@
-# Escape-check allowlist (baseline).
-# Each entry: <path> <sha256 of whitespace-normalised statement>  # location and note
-# These are the sinks already present on main (5a2d077) and on the PR #41 branch (01a35be)
-# when this draft was made. They are NOT reviewed yet: listing them only stops old code from
-# blocking every push. Review them, then delete entries that should be fixed.
+# Escape-check allowlist (reviewed).
+# Each entry: <path> <sha256 of whitespace-normalised statement>  # location: reason
+# Reviewed on draft/local-precheck against main 5a2d077. Entries that no longer matched a statement were removed.
 # Editing a statement changes its hash, so it gets flagged again.
 # Add "helper: name" lines to trust more escaping helpers.
-act-react/index.html 2f35647323774345634717718a3e86d90f8af7832db2fb7051a33db72be5a939  # line 330, unreviewed baseline
-act-react/index.html 3a393f60467202fb0f04612783953281c4177842710e56671b7e0a1ff476997a  # line 314, unreviewed baseline
-act-react/index.html 48651798a3d11b369d392299422804d520a63ffeaeb9161fc54ac453a5fce395  # line 348, unreviewed baseline
-act-react/index.html 53b001766b2b02310593363b734ed74f3e4ef14fd3fb2ea8ef6d730c4fd555e1  # line 379, unreviewed baseline
-act-react/index.html c63fe8832ef62e82ddc8e8b40a78f8ba947f4c9445688e7475d3cd0725c169bd  # line 336, unreviewed baseline
-act-react/index.html cca32693c8b607e6b5a1bf7d3fc9a70dc5e95bf0b6dd319c807faa4aa17f7be7  # line 374, unreviewed baseline
-act-react/index.html db3160624c5b272d03ef54de390a75841552b3d708b01eb529ffc13b98b491e8  # line 309, unreviewed baseline
-beta/index.html 0a207dde4e5f1a5962f6830d6c3cbcf84fedd8f688a6867a5ed0937ae806addd  # line 527, unreviewed baseline
-beta/index.html 264f10a81aaed630c6df6f9c2c3003add68889bb5164cde4d50493f5b665af89  # line 496, unreviewed baseline
-beta/index.html 3b1b5df034b307933a4e98c127452c6ac5c24f578f777d75ecff871180c86c4a  # line 404, unreviewed baseline
-beta/index.html 442aecdcf090c89b9ddfbf2a1481e96b6326470e01d1974cdeba93d9c6aba18b  # line 514, unreviewed baseline
-beta/index.html 4f19349416c6a67d6f21cad3eda7ebed0963d01b2b110921df327ba658c15817  # line 452, unreviewed baseline
-beta/index.html 5020e8bd22b9f15caaed328ed391f21efe11b7c08fbaf0b2c24f578dc684bac3  # line 611, unreviewed baseline
-beta/index.html 75653372644d8c5e95e29f0a6a22049424de879479983c6716670450f17ddb0d  # line 564, unreviewed baseline
-beta/index.html 7bcbacb42f3ecd31f7c2b85960c805847d4716332bfd6f23c360a0f53c452fae  # line 528, unreviewed baseline
-beta/index.html 89073f3687c96cb0fdade0b728c3733332e4ddc7c84c3f2da4665659a3a6f8d6  # line 424, unreviewed baseline
-beta/index.html 89794187ff696759f64338aa42dec4bb188f0e5fae21d4c6bdbf825d593e4edb  # line 370, unreviewed baseline
-beta/index.html 9c947fc3fa77a8ec914169a25c3d03dc61980be8aeb6135864c76a7cd7f3294e  # line 531, unreviewed baseline
-beta/index.html 9f21753676644bba4f0fdc0051dabc3ae2de3ff36fe85c067259a1eb86b26674  # line 535, unreviewed baseline
-beta/index.html ae3309588c3e238e6994089bac458d402b1864ce3cc2d20a06d58e611151d181  # line 441, unreviewed baseline
-beta/index.html b0d1e74d42fbe51bbf8af15f25b1be52ef45b586185a41a4980fb754cf4dff98  # line 557, unreviewed baseline
-beta/index.html bfe86fe35972bba371a585bf17ba0472370fda4e262ec5438a45a59927f9c122  # line 505, unreviewed baseline
-beta/index.html c8758d2832f397817de8b7b1dcd6e778a8faf74542e140c90614d68716b8679d  # line 504, unreviewed baseline
-beta/index.html d60cd9efde9775a168e4e1d8cec905d18dabb3a7b31b260040a346dadc206296  # line 538, unreviewed baseline
-beta/index.html f4cc2cbf85a0a851e8e34f89870b374238d5c0f067aac00ab4fe63d57c74dbfb  # line 563, unreviewed baseline
-files/index.html 579ab6aa27a1545ec27bece905ff20f856dbbf6eb002b8a33c4755e68618dda4  # line 899, unreviewed baseline
-files/index.html 9bca939d56acd1550871cbbf9151c53a91000fe92e4946de41dd4422289b6642  # line 898, unreviewed baseline
-gods-kingdom/js/app.js 14366b13e071f4ce85c3e5dc6fd91e9d801e3326af69089f42ae00210c2b3514  # line 244, unreviewed baseline
-gods-kingdom/js/app.js 55f4d259078e4088c2af14fa4e04a79519866be287b56a6d7a618a24c63876da  # line 152, unreviewed baseline
-gods-kingdom/js/app.js 8960cebc098f9d05e7568d5631a82b8e55771d97cfa2fcb0810a123f26997e3a  # line 207, unreviewed baseline
-gods-kingdom/js/app.js 92d992a46c11e414eed9488373268a21d0b0edab946205facad83a400c8b05a7  # line 223, unreviewed baseline
-gods-kingdom/js/app.js 9d791bf0e05a0cc2b7ca4c64e03554581e2e0f9ede743e6db9248f7373767574  # line 122, unreviewed baseline
-gods-kingdom/js/app.js f7176e8531f1ac5200e774cc621d43e5fdf3bc9352996d6eeec30383a7217bd8  # line 178, unreviewed baseline
-levels/index.html 0c53252d06ac16609e33f822461d7467c62aa9fb5ac1ab412d68eee881b5b2f1  # line 390, unreviewed baseline
-levels/index.html 4b58bd70229544de560876c71db25b8b2031049c8eba7e14b66eed20e4652262  # line 363, unreviewed baseline
-weakest-link/app.js 454fc460114940baea900b8126f875222eaf4513496893e65b704b05c244c32d  # line 196, unreviewed baseline
-weakest-link/app.js 47f0d589bc8e9bbd0bbfa9570bb20b235d909841fbda03689a7ccc05209ec271  # line 108, unreviewed baseline
-weakest-link/app.js 6ad2dc566d6bf47bb3b22d42c1abd8be786c71c4ad975b2367990393be43b819  # line 111, unreviewed baseline
-weakest-link/app.js 6c1574b6d22427b7d127023d6d9dcb53afa6ff93fe9167841e0d438449c0e1a6  # line 200, unreviewed baseline
-weakest-link/app.js 71e70e92f5ead13a82272875ca0f54718f2db25c6e1e52df7956ea1a564d854a  # line 147, unreviewed baseline
-weakest-link/app.js a64c428838ed4ba220d001347d2add048f7297c3dd25404317fbf1206d8a914b  # line 167, unreviewed baseline
-weakest-link/app.js b9d38ab961ffddfad0a656ca4480f36bf86fe9acae7403d23e666280cc00ca01  # line 98, unreviewed baseline
-weakest-link/app.js c13916e82ea99ee861039ed0c2131e181d3fe0e389f4ea140187ad93e452ac70  # line 153, unreviewed baseline
-weakest-link/app.js d7b9e4d49fc08e4bda1350522c5931386440b1d7e53afe2b62c71f9235a322aa  # line 94, unreviewed baseline
-weakest-link/app.js deb3acbda1007b5cd73cbf393fdda3f03160ca8e174cdf3672149c2221c4c29f  # line 188, unreviewed baseline
-wire/index.html 0f491a15bbc85eb429899432d0a9d40928813a42f0987e5bf3b4c3c663293a30  # line 504, unreviewed baseline
-wire/index.html 0faeb2043a610a9219dc8f7caa7fc075e9fdf2ed6c2f2533fc649a9945e9f8cd  # line 467, unreviewed baseline
-wire/index.html 0ff62705e2617a458a59ee3026905108f11a7c7f96fd0aee24430d19085f8435  # line 478, unreviewed baseline
-wire/index.html 10cc7571943a2366684cbbb7664dfbc1789d6600ed1206d96dca79e741cf3ea1  # line 378, unreviewed baseline
-wire/index.html 1c6b09e794627238f4cd8cbb78fb7057673308fbb03c9c812fb67dedd3c4bfad  # line 268, unreviewed baseline
-wire/index.html 1fc8667763e080a893b9cc20115f1fe6bca1af7ccb6571648402a562d252c7e1  # line 476, unreviewed baseline
-wire/index.html 24a0300822709f1c34c1c816b1453b16a7cd66674d9bcb8ac7b407394fd37301  # line 367, unreviewed baseline
-wire/index.html 3208716d8019d0e2c5a9f20edc364278431cfc490281bf6c7d1c14bea5aacd3b  # line 543, unreviewed baseline
-wire/index.html 474201eb21421b1bcb48a3b2f077dae769d3d9c7c3bf3386c5384b1935b2248f  # line 495, unreviewed baseline
-wire/index.html 49aefca8dbe6ed437b0b419bc32c7057cc561edb7ac4cc779c3dce985961df03  # line 507, unreviewed baseline
-wire/index.html 49c3555a6f46b8035bb27bd0d8ae0f88f32ea393efdb519b82636719d2a348b6  # line 484, unreviewed baseline
-wire/index.html 547941d84ef1df4855dd2baa2b8fc17080c64979ce64385851e7a768ae7d4fd8  # line 446, unreviewed baseline
-wire/index.html 5a3bf1fd2460c39e68da126f499c5fbef84490d4fa7fc134bf8bbb53044844c6  # line 376, unreviewed baseline
-wire/index.html 61b5e65a79a0d407099fa74b72804e66b858d1fee14f90756041f3e91694175f  # line 509, unreviewed baseline
-wire/index.html 6940891d7d2113152141590f55a37efa1ad54630fdd4765d0ddfaee9678a7a2d  # line 486, unreviewed baseline
-wire/index.html 771ec675aef52885b78c7e8179b7655e40f6adcd8032f32b345f0b69a8c4605c  # line 537, unreviewed baseline
-wire/index.html 777b03644f7df9c99a2a31b7d18652affb08bd28e1d135ed3eb19405180da9b7  # line 505, unreviewed baseline
-wire/index.html 7ed182b97d4aaf920bb9da3bfdbe19fdf3cd81e03cf7c57af1af0512062a3d3d  # line 497, unreviewed baseline
-wire/index.html 87707cccbd00a2a539f1dd97acfc0bbc2273a776f65e57153b0ca2589281b1e2  # line 366, unreviewed baseline
-wire/index.html 8f3ba8bae874da4f3c52c833f9aa6759f56578c1f0d2856e6f6e759ef75b5f80  # line 490, unreviewed baseline
-wire/index.html 95704fda1fcda045d507bea0bd6a5903df33854973189e1d58b79ef2b5aa1208  # line 512, unreviewed baseline
-wire/index.html 9c55f4cc8a65f5033428e6455bfd0513b9f3cf2268daf518cbf78f7b52bad5e4  # line 501, unreviewed baseline
-wire/index.html b0d1e74d42fbe51bbf8af15f25b1be52ef45b586185a41a4980fb754cf4dff98  # line 407, unreviewed baseline
-wire/index.html b372aa697bb6f3fab2d7cc6a5f20bbf0dcc31b5248887d58145a478953f9454d  # line 469, unreviewed baseline
-wire/index.html b98175922061716a2bb83b6f0e0719d627106e48d2b4a9bb590a4e0dbb7cbc49  # line 366, unreviewed baseline
-wire/index.html cc534fe1b2213340bb0b8478d21ba0c47b0869bd4b2bc837bfc42b04441fba03  # line 507, unreviewed baseline
-wire/index.html d0c62d125cc2f800b985850829aa87ef37fe588ac8a20282f35f1b8f163b7d02  # line 445, unreviewed baseline
-wire/index.html eec8d2341fcd3e14631f617488d718181ec50b8b8d523c186acd4af61347ce5b  # line 494, unreviewed baseline
-wire/index.html fafbb81450128d2dfce711643b3e116a289b827aa221354f340255dab16462a0  # line 492, unreviewed baseline
+act-react/index.html db3160624c5b272d03ef54de390a75841552b3d708b01eb529ffc13b98b491e8  # line 309: safe: PRESETS ids/names are page constants; class and suffix are fixed strings
+act-react/index.html 3a393f60467202fb0f04612783953281c4177842710e56671b7e0a1ff476997a  # line 314: safe: face()/slider() insert preset label constants and numbers from range inputs
+act-react/index.html 2f35647323774345634717718a3e86d90f8af7832db2fb7051a33db72be5a939  # line 330: safe: group() builds bars from counts and preset label constants
+act-react/index.html c63fe8832ef62e82ddc8e8b40a78f8ba947f4c9445688e7475d3cd0725c169bd  # line 336: safe: row() inserts preset label constants and formatted numbers
+act-react/index.html 48651798a3d11b369d392299422804d520a63ffeaeb9161fc54ac453a5fce395  # line 348: safe: showPhi() and lessons() build text from preset label constants and formatted numbers
+act-react/index.html cca32693c8b607e6b5a1bf7d3fc9a70dc5e95bf0b6dd319c807faa4aa17f7be7  # line 374: safe: n comes from the constant list [1,20,100,500,2000]
+act-react/index.html 53b001766b2b02310593363b734ed74f3e4ef14fd3fb2ea8ef6d730c4fd555e1  # line 379: safe: s comes from the constant list [study,teach,run,burst]
+beta/index.html 89794187ff696759f64338aa42dec4bb188f0e5fae21d4c6bdbf825d593e4edb  # line 370: safe: el() helper is defined but never called on this page
+beta/index.html 3b1b5df034b307933a4e98c127452c6ac5c24f578f777d75ecff871180c86c4a  # line 404: safe: rule text passes through esc(); D is the page data object
+beta/index.html 89073f3687c96cb0fdade0b728c3733332e4ddc7c84c3f2da4665659a3a6f8d6  # line 424: safe: t comes from a constant list of link types
+beta/index.html ae3309588c3e238e6994089bac458d402b1864ce3cc2d20a06d58e611151d181  # line 441: safe: text fields pass through esc(); deg is a number; mark() escapes its text
+beta/index.html 4f19349416c6a67d6f21cad3eda7ebed0963d01b2b110921df327ba658c15817  # line 452: safe: text fields pass through esc(); degree and betweenness are numbers
+beta/index.html 264f10a81aaed630c6df6f9c2c3003add68889bb5164cde4d50493f5b665af89  # line 496: safe: s is SVG markup built with esc() on every data value and numeric coordinates
+beta/index.html c8758d2832f397817de8b7b1dcd6e778a8faf74542e140c90614d68716b8679d  # line 504: safe: text fields pass through esc(); mark() escapes its text; counts are numbers
+beta/index.html 442aecdcf090c89b9ddfbf2a1481e96b6326470e01d1974cdeba93d9c6aba18b  # line 514: safe: h is matrix markup built with esc() on labels and numeric cell values
+beta/index.html 0a207dde4e5f1a5962f6830d6c3cbcf84fedd8f688a6867a5ed0937ae806addd  # line 527: safe: text fields pass through esc(); mark() escapes its text
+beta/index.html 9c947fc3fa77a8ec914169a25c3d03dc61980be8aeb6135864c76a7cd7f3294e  # line 531: safe: text fields pass through esc(); mark() escapes its text; i is a row index
+beta/index.html 9f21753676644bba4f0fdc0051dabc3ae2de3ff36fe85c067259a1eb86b26674  # line 535: safe: text fields pass through esc(); d.n is a number
+beta/index.html d60cd9efde9775a168e4e1d8cec905d18dabb3a7b31b260040a346dadc206296  # line 538: safe: title and detail pass through esc(); i is a row index
+beta/index.html b0d1e74d42fbe51bbf8af15f25b1be52ef45b586185a41a4980fb754cf4dff98  # line 557: safe: h is detail markup built with esc() on every data value
+beta/index.html f4cc2cbf85a0a851e8e34f89870b374238d5c0f067aac00ab4fe63d57c74dbfb  # line 563: safe: proposal fields pass through esc(); i is a row index
+beta/index.html 5020e8bd22b9f15caaed328ed391f21efe11b7c08fbaf0b2c24f578dc684bac3  # line 611: safe: opts is built with esc() on concept ids and names
+files/index.html 9bca939d56acd1550871cbbf9151c53a91000fe92e4946de41dd4422289b6642  # line 898: safe: values are numbers formatted by fmtCount()/fmtSize()
+files/index.html 579ab6aa27a1545ec27bece905ff20f856dbbf6eb002b8a33c4755e68618dda4  # line 899: safe: chart() escapes year labels and uses numeric widths and counts
+gods-kingdom/js/app.js 9d791bf0e05a0cc2b7ca4c64e03554581e2e0f9ede743e6db9248f7373767574  # line 122: safe: titles pass through esc(); ids are slug constants; i is an index
+gods-kingdom/js/app.js 55f4d259078e4088c2af14fa4e04a79519866be287b56a6d7a618a24c63876da  # line 152: safe: titles pass through esc(); body is built by helpers that escape; counters are numbers
+gods-kingdom/js/app.js f7176e8531f1ac5200e774cc621d43e5fdf3bc9352996d6eeec30383a7217bd8  # line 178: safe: head and rows are built with esc() on titles and slug ids; tip() escapes
+gods-kingdom/js/app.js 8960cebc098f9d05e7568d5631a82b8e55771d97cfa2fcb0810a123f26997e3a  # line 207: safe: pills, chips, cols and trInfo are built with esc(); ids are slug constants
+gods-kingdom/js/app.js 92d992a46c11e414eed9488373268a21d0b0edab946205facad83a400c8b05a7  # line 223: safe: saved wishes pass through esc(); n is 1, 2 or 3
+gods-kingdom/js/app.js 14366b13e071f4ce85c3e5dc6fd91e9d801e3326af69089f42ae00210c2b3514  # line 244: safe: passage text and names pass through esc(); speakBtn() escapes its attributes
+levels/index.html 4b58bd70229544de560876c71db25b8b2031049c8eba7e14b66eed20e4652262  # line 363: safe: glyph() builds SVG from numbers only
+levels/index.html 0c53252d06ac16609e33f822461d7467c62aa9fb5ac1ab412d68eee881b5b2f1  # line 390: safe: h is built from level numbers, formatted numbers and constant markup
+weakest-link/app.js d7b9e4d49fc08e4bda1350522c5931386440b1d7e53afe2b62c71f9235a322aa  # line 94: safe: values are numbers; class is a fixed string
+weakest-link/app.js b9d38ab961ffddfad0a656ca4480f36bf86fe9acae7403d23e666280cc00ca01  # line 98: safe: f2() formats numbers; verdict is one of two constant badges
+weakest-link/app.js 47f0d589bc8e9bbd0bbfa9570bb20b235d909841fbda03689a7ccc05209ec271  # line 108: safe: preset ids and names are page constants
+weakest-link/app.js 6ad2dc566d6bf47bb3b22d42c1abd8be786c71c4ad975b2367990393be43b819  # line 111: safe: criterion names and descriptions are page constants; i is an index
+weakest-link/app.js 71e70e92f5ead13a82272875ca0f54718f2db25c6e1e52df7956ea1a564d854a  # line 147: safe: rung labels and titles are constants; values are numbers
+weakest-link/app.js c13916e82ea99ee861039ed0c2131e181d3fe0e389f4ea140187ad93e452ac70  # line 153: safe: f2() formats numbers
+weakest-link/app.js a64c428838ed4ba220d001347d2add048f7297c3dd25404317fbf1206d8a914b  # line 167: safe: bd() returns constant badges; reasons are built from constant names and numbers
+weakest-link/app.js deb3acbda1007b5cd73cbf393fdda3f03160ca8e174cdf3672149c2221c4c29f  # line 188: safe: claim text passes through esc(); i is an index
+weakest-link/app.js 454fc460114940baea900b8126f875222eaf4513496893e65b704b05c244c32d  # line 196: safe: values are numbers or counts formatted by f2()
+weakest-link/app.js 6c1574b6d22427b7d127023d6d9dcb53afa6ff93fe9167841e0d438449c0e1a6  # line 200: safe: values are numbers formatted by f2(); classes are fixed strings
+wire/index.html 1c6b09e794627238f4cd8cbb78fb7057673308fbb03c9c812fb67dedd3c4bfad  # line 268: safe: metric values are numbers formatted by f3()/f4(); labels pass through esc()
+wire/index.html 87707cccbd00a2a539f1dd97acfc0bbc2273a776f65e57153b0ca2589281b1e2  # line 366: safe: spiral(), ortho() and iso() build SVG from numbers, constants and esc() values
+wire/index.html f9839be9a5e3257689a6ff3d18b01ce354f7d5b1842d4c46c20a91ed0afe1e63  # line 367: safe: ring code now passes through esc(); other values are numbers or fixed class/label strings
+wire/index.html 5a3bf1fd2460c39e68da126f499c5fbef84490d4fa7fc134bf8bbb53044844c6  # line 378: safe: text fields and link() pass through esc(); codes are escaped or numeric; formatters return numbers
+wire/index.html b0d1e74d42fbe51bbf8af15f25b1be52ef45b586185a41a4980fb754cf4dff98  # line 407: safe: h is built from formatted numbers, constant state names (escaped) and esc() values
+wire/index.html d0c62d125cc2f800b985850829aa87ef37fe588ac8a20282f35f1b8f163b7d02  # line 445: safe: column keys and labels are constants; labels pass through esc()
+wire/index.html 547941d84ef1df4855dd2baa2b8fc17080c64979ce64385851e7a768ae7d4fd8  # line 446: safe: cell() escapes text and link(); numeric cells are formatted numbers
+wire/index.html 0faeb2043a610a9219dc8f7caa7fc075e9fdf2ed6c2f2533fc649a9945e9f8cd  # line 469: safe: group value and ring list now pass through esc(); other values are numbers
+wire/index.html 1fc8667763e080a893b9cc20115f1fe6bca1af7ccb6571648402a562d252c7e1  # line 478: safe: ids, titles and codes pass through esc() or link(); counts are numbers
+wire/index.html 56cf4abc9941a0af5196cb70c58a33370ba77fa2232c8dc55177db97d850f7e4  # line 486: safe: ring code and place pass through esc(); other values are numbers or fixed labels
+wire/index.html eec8d2341fcd3e14631f617488d718181ec50b8b8d523c186acd4af61347ce5b  # line 494: safe: sector passes through esc(); trend numbers are numbers
+wire/index.html f0e45dbb9e5b1ee40d2eb4f540245ab82a5b19f76970b4db52391b0091f50776  # line 497: safe: link() escapes; kind, note and linked ids pass through esc(); counts are numbers
+wire/index.html 9c55f4cc8a65f5033428e6455bfd0513b9f3cf2268daf518cbf78f7b52bad5e4  # line 501: safe: consensus cells pass through esc(); NP is a constant string
+wire/index.html 0f491a15bbc85eb429899432d0a9d40928813a42f0987e5bf3b4c3c663293a30  # line 504: safe: every calendar cell passes through esc()
+wire/index.html 777b03644f7df9c99a2a31b7d18652affb08bd28e1d135ed3eb19405180da9b7  # line 507: fixed: id, code, bits, hex and hash slices now pass through esc()
+wire/index.html 49aefca8dbe6ed437b0b419bc32c7057cc561edb7ac4cc779c3dce985961df03  # line 509: safe: id and title pass through esc(); code now passes through esc(); other values are numbers
+wire/index.html 771ec675aef52885b78c7e8179b7655e40f6adcd8032f32b345f0b69a8c4605c  # line 537: safe: amendment time and text pass through esc()
+wire/index.html 3208716d8019d0e2c5a9f20edc364278431cfc490281bf6c7d1c14bea5aacd3b  # line 543: safe: link() escapes both the URL and the label

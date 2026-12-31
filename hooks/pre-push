@@ -6,6 +6,12 @@
 # or copy it:
 #   cp hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
 #
+# Git runs a hook only if the file is executable. If the executable bit was lost
+# (for example when files were pushed through an API), restore it once with:
+#   git update-index --chmod=+x hooks/pre-push scripts/precheck.sh
+# The hook itself calls scripts/precheck.sh through bash, so that file does not
+# need the executable bit.
+#
 # Bypass once (not recommended): git push --no-verify
 set -u
 ROOT="$(git rev-parse --show-toplevel)"

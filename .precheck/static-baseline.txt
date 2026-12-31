@@ -1,2 +1,5 @@
-# Semgrep baseline: <path> <rule>. Existing findings when the draft was made, not yet reviewed.
+# Semgrep baseline: <path> <rule>.
+# Reviewed on draft/local-precheck against main 5a2d077: the 7 raw-html-concat warnings in
+# gods-kingdom/js/app.js (lines 136, 147, 149, 153, 189, 197, 208) concatenate constants,
+# slug ids (bible, kjv, p01...) or values already passed through esc(); tip() escapes tooltip text.
 gods-kingdom/js/app.js raw-html-concat
