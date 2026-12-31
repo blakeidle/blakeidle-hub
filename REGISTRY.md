@@ -121,3 +121,7 @@ Added /tree/, an interactive subject tree page. One tab maps verified hub pages,
 ## 2026-12-31 — Concept Impact sources
 
 Concept Impact at /beta/ now marks the link between the state-array fork timeline and Landscape-Pattern Theory (LPT) as confirmed, based on Blake Idle's own earlier message. Four assumed battery charge-stress to human productive-stress analogy links were merged into one assumed link, keeping all four facets. Other items without a clear source remain assumed. The map now shows 62 concepts (57 confirmed, 5 assumed) and 74 links (53 confirmed, 21 assumed). Gaps in the theory stay deliberate. Credit is equal.
+
+## 2026-12-31 — One metric proposal
+
+Added One metric (Universal 'One' Metric) to Concept Impact at /beta/ as an assumed concept with no links. Source: God's Compendium {t}: Universal 'One' Metric, draft of 12 Dec 2026, a private draft shared by Blake Idle. Credits: everyone, @canva, @dropbox, @X. The map now shows 63 concepts (57 confirmed, 6 assumed) and 74 links (53 confirmed, 21 assumed). Credit is equal.

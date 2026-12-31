@@ -15,9 +15,9 @@
   "Gaps in the theory are deliberate. Do not fill them in."
  ],
  "counts": {
-  "concepts": 62,
+  "concepts": 63,
   "confirmedConcepts": 57,
-  "assumedConcepts": 5,
+  "assumedConcepts": 6,
   "links": 74,
   "confirmedLinks": 53,
   "assumedLinks": 21,
@@ -26,8 +26,8 @@
   "dataWithStrength": 5,
   "dataBasis": 5,
   "clusters": 5,
-  "singletons": 9,
-  "orphans": 8,
+  "singletons": 10,
+  "orphans": 9,
   "crossBotBridges": 19
  },
  "concepts": [
@@ -1149,6 +1149,24 @@
    "degree": 1,
    "betweenness": 0,
    "cluster": "cluster-06"
+  },
+  {
+   "id": "sparks.one-metric",
+   "name": "One metric (Universal 'One' Metric)",
+   "owner": "Sparks",
+   "summary": "PROPOSAL: companion metrics, such as Standing, Opportunity density, Nearest neighbor proximity, Weakest link need, and Reaction balance, feed one universal metric through a proposed reaction weight across 13 proximity rings. All formulas are proposals, and the sample numbers are example data.",
+   "source": "God's Compendium {t}: Universal 'One' Metric, draft of 12 Dec 2026. Private draft shared by Blake Idle. Credits: everyone, @canva, @dropbox, @X.",
+   "status": "assumed",
+   "impact": "—",
+   "why": "Draft proposal added on 31 Dec 2026; impact has not been rated.",
+   "tags": [
+    "proposal",
+    "example-data-not-proof"
+   ],
+   "parent": null,
+   "degree": 0,
+   "betweenness": 0,
+   "cluster": "cluster-18"
   }
  ],
  "links": [
@@ -2237,6 +2255,19 @@
    },
    "confirmed": 1,
    "assumed": 0
+  },
+  {
+   "id": "cluster-18",
+   "label": "Singleton · One metric (Universal 'One' Metric)",
+   "size": 1,
+   "members": [
+    "sparks.one-metric"
+   ],
+   "owners": {
+    "Sparks": 1
+   },
+   "confirmed": 0,
+   "assumed": 1
   }
  ],
  "clusterTitle": {
@@ -2523,9 +2554,9 @@
   }
  ],
  "pageText": {
-  "summary": "A drill-down of 62 concepts and 74 links across the shared work, parsed from Purée's graph. Impact levels are Purée's judgment, not measured effects. Numeric strength is shown only on Pearson links that include a method and n.",
+  "summary": "A drill-down of 63 concepts and 74 links across the shared work, parsed from Purée's graph. Impact levels are Purée's judgment, not measured effects. Numeric strength is shown only on Pearson links that include a method and n.",
   "howToRead": "Impact levels are Purée's judgment, not measured effects. Assumed links are drawn dashed and muted in tables. Strength numbers appear only where the data has a method and n — everywhere else the link shows its basis (data, analogy, stated-by-Blake, or inferred), never a fake score. Eight part_of / depends_on links into the Correlations parsing hub are display routing only; they are hidden from rankings, clusters, and the default network, and can be turned back on with the toggle.",
-  "direction": "This page compares the concepts and links recorded across the shared work: 62 concepts and 74 links. Each concept is marked confirmed or assumed, and the only numeric links are five Pearson correlations in the trends–weather comparison, which the page labels an example, not proof. This comparison fork adds the seven recorded parent links, so that comparison is the branch point for its series.",
+  "direction": "This page compares the concepts and links recorded across the shared work: 63 concepts and 74 links. Each concept is marked confirmed or assumed, and the only numeric links are five Pearson correlations in the trends–weather comparison, which the page labels an example, not proof. This comparison fork adds the seven recorded parent links, so that comparison is the branch point for its series.",
   "dataNote": "Strongest agreement: NASA POWER vs Open-Meteo metro-weighted temperature, r = 0.989, n = 133. Strongest weather-search relationship: hourly \"dallas weather\" search interest vs Dallas Open-Meteo temperature, r = −0.682, n = 168. These series are not linked to Spark — the parent card is labeled as an example, not proof — and they form three small clusters of their own, because parent_id is not represented as a graph edge.",
   "hubNote": "Spark (pre-v0.1) has the most neighbors (13). Landscape-Pattern Theory has fewer neighbors (6) but the second-highest betweenness (0.166), because it sits on paths between Actions, Boots, Connections, and Purée. PERIOD's degree is mostly its six child components. Unique-neighbor degree is used so two analogy links between the same battery and human nodes do not look like a two-neighbor hub.",
   "parseNotes": [
@@ -2538,8 +2569,8 @@
     "detail": "The requested schema includes parent_id, but 42 records in Purée's file leave the key off instead of setting null. This page records parent: null on those 42, matching the cleaned graph. Not a dangling-reference problem."
    },
    {
-    "title": "Orphan nodes (8 on this fork)",
-    "detail": "Eight Sparks concepts still have no links: Exchange, Governance, Inventory Residual, 4-way Weakest-Link, GNSS, Aetas roadmap, The 7 questions, Filing rules. After the 17 Dec 2026 source log, seven of those are confirmed or source-logged; Filing rules remains assumed. On this comparison fork, Trends–weather comparison is the branch point: seven part_of links run from its series to it, taken from the recorded parent_id. Those links are inferred, confirmed, and have no strength. The three Pearson clusters and the parent now sit in one cluster of 8."
+    "title": "Orphan nodes (9 on this fork)",
+    "detail": "Nine Sparks concepts still have no links: Exchange, Governance, Inventory Residual, 4-way Weakest-Link, GNSS, Aetas roadmap, The 7 questions, Filing rules, One metric. After the 17 Dec 2026 source log, seven of those are confirmed or source-logged; Filing rules remains assumed. One metric was added on 31 Dec 2026 as assumed, with no links, because its draft does not name a connection to an existing concept. On this comparison fork, Trends–weather comparison is the branch point: seven part_of links run from its series to it, taken from the recorded parent_id. Those links are inferred, confirmed, and have no strength. The three Pearson clusters and the parent now sit in one cluster of 8."
    },
    {
     "title": "Intentional multi-edges (info, not errors)",
