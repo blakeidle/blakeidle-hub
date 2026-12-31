@@ -1,0 +1,72 @@
+# DRAFT for Blake's review — do not publish until reviewed.
+# Target canonical hosts: https://hub.blakeidle.com and https://blakeidle.com
+#
+# Normal search engine crawling is allowed.
+User-agent: *
+Allow: /
+
+# Sitemap locations
+# Checked 30 Dec 2026: /sitemap.xml and /sitemap_index.xml currently return 404
+# on both hosts, and https://blakeidle.com 301-redirects to https://hub.blakeidle.com/.
+# [PENDING: publish sitemap.xml on hub.blakeidle.com before or when deploying this file]
+Sitemap: https://hub.blakeidle.com/sitemap.xml
+# Uncomment below only if blakeidle.com serves its own sitemap instead of redirecting to hub.blakeidle.com:
+# Sitemap: https://blakeidle.com/sitemap.xml
+
+# ---------------------------------------------------------------------------
+# Optional: AI training crawler blocks (OFF by default — uncomment to enable)
+# ---------------------------------------------------------------------------
+
+# GPTBot — OpenAI web crawler used to collect data for AI model training.
+# User-agent: GPTBot
+# Disallow: /
+
+# Google-Extended — Google opt-out for Gemini/Vertex AI training (does not affect Google Search indexing).
+# User-agent: Google-Extended
+# Disallow: /
+
+# CCBot — Common Crawl bot whose public web archives are widely used in AI training datasets.
+# User-agent: CCBot
+# Disallow: /
+
+# ClaudeBot — Anthropic web crawler used to collect data for AI model training.
+# User-agent: ClaudeBot
+# Disallow: /
+
+# Applebot-Extended — Apple opt-out for Apple Intelligence model training (does not affect Apple Search).
+# User-agent: Applebot-Extended
+# Disallow: /
+
+# Bytespider — ByteDance web crawler used for AI training and content indexing.
+# User-agent: Bytespider
+# Disallow: /
+
+# Meta-ExternalAgent — Meta web crawler used for AI model training and product features.
+# User-agent: Meta-ExternalAgent
+# Disallow: /
+
+# Amazonbot — Amazon web crawler used for Alexa answers and AI model training.
+# User-agent: Amazonbot
+# Disallow: /
+
+## Terms in short
+## Content: CC BY-NC-SA 4.0 - share and change it, give credit, do not use it to make money.
+##   https://creativecommons.org/licenses/by-nc-sa/4.0/
+## Code: PolyForm Noncommercial 1.0.0 - free to use, not for profit.
+##   https://polyformproject.org/licenses/noncommercial/1.0.0
+## One rule: Do to others what you would have them do to you. (Matthew 7:12)
+## The same rule, across faiths: https://hub.blakeidle.com/gods-kingdom/#read/golden
+## Credit: @blakeidle, @elonmusk and all collaborators, equally.
+## No donations. No money collected.
+##
+## The Golden Rule, same meaning in every language:
+## en: Do to others what you would have them do to you.
+## es: Haz a los demás lo que quieras que te hagan a ti.
+## fr: Fais aux autres ce que tu voudrais qu'on te fasse.
+## pt: Faça aos outros o que você gostaria que fizessem a você.
+## de: Behandle andere so, wie du selbst behandelt werden möchtest.
+## it: Fai agli altri ciò che vorresti fosse fatto a te.
+## zh: 你们愿意人怎样待你们，你们也要怎样待人。
+## ja: 人にしてもらいたいと思うことは何でも、あなたがたも人にしなさい。
+## ar: عامل الناس كما تحب أن يعاملوك
+## hi: दूसरों के साथ वैसा ही व्यवहार करो जैसा तुम अपने साथ चाहते हो।
