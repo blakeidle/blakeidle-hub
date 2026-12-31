@@ -1,4 +1,3 @@
-# DRAFT for Blake's review — do not publish until reviewed.
 # Target canonical hosts: https://hub.blakeidle.com and https://blakeidle.com
 #
 # Normal search engine crawling is allowed.
@@ -6,12 +5,7 @@ User-agent: *
 Allow: /
 
 # Sitemap locations
-# Checked 30 Dec 2026: /sitemap.xml and /sitemap_index.xml currently return 404
-# on both hosts, and https://blakeidle.com 301-redirects to https://hub.blakeidle.com/.
-# [PENDING: publish sitemap.xml on hub.blakeidle.com before or when deploying this file]
 Sitemap: https://hub.blakeidle.com/sitemap.xml
-# Uncomment below only if blakeidle.com serves its own sitemap instead of redirecting to hub.blakeidle.com:
-# Sitemap: https://blakeidle.com/sitemap.xml
 
 # ---------------------------------------------------------------------------
 # Optional: AI training crawler blocks (OFF by default — uncomment to enable)
