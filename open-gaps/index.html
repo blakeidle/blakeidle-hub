@@ -83,8 +83,8 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
   <p class="mb-0">blakeidle.com forwards to this hub. Credit is equal. Blake is a contributor here, not the owner. It's a we, not a me.</p>
  </div>
  <div class="row g-3" id="stats">
-  <div class="col-6 col-md-3"><div class="cardx"><div class="stat" id="statConcepts">63</div><div class="small-muted">concepts recorded</div><div class="small-muted" id="statConceptsNote">57 confirmed, 6 assumed</div></div></div>
-  <div class="col-6 col-md-3"><div class="cardx"><div class="stat" id="statLinks">74</div><div class="small-muted">links recorded</div><div class="small-muted" id="statLinksNote">53 confirmed, 21 assumed</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat" id="statConcepts">63</div><div class="small-muted">concepts recorded</div><div class="small-muted" id="statConceptsNote">59 confirmed, 4 assumed</div></div></div>
+  <div class="col-6 col-md-3"><div class="cardx"><div class="stat" id="statLinks">74</div><div class="small-muted">links recorded</div><div class="small-muted" id="statLinksNote">56 confirmed, 5 assumed, 13 closed</div></div></div>
   <div class="col-6 col-md-3"><div class="cardx"><div class="stat">5</div><div class="small-muted">numeric Pearson links</div><div class="small-muted">An example, not proof</div></div></div>
   <div class="col-6 col-md-3"><div class="cardx"><div class="stat">5</div><div class="small-muted">package pieces not on file</div><div class="small-muted">GNSS has a template only</div></div></div>
  </div>
@@ -202,7 +202,7 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
    <thead><tr><th>Area</th><th>Have</th><th>Need</th></tr></thead>
    <tbody>
     <tr><td data-label="Area">Public beta surface</td><td data-label="Have">Hub home, the apps listed above, and the 14 Pages that are live again. blakeidle.com forwards here.</td><td data-label="Need">Working copies on this hub for the Pages that still need a local copy.</td></tr>
-    <tr><td data-label="Area">Concept graph</td><td data-label="Have">63 concepts, 74 links, filters, map, and timeline. Every concept and link is marked confirmed or assumed.</td><td data-label="Need">The nine unlinked Sparks items, or a recorded reason to leave them as orphans.</td></tr>
+    <tr><td data-label="Area">Concept graph</td><td data-label="Have">63 concepts, 74 links, filters, map, and timeline. Every concept and link is marked confirmed or assumed, except closed links that make no claim.</td><td data-label="Need">The nine unlinked Sparks items, or a recorded reason to leave them as orphans.</td></tr>
     <tr><td data-label="Area">Numeric evidence</td><td data-label="Have">Five Pearson example correlations, each with method and n.</td><td data-label="Need">Measured Spark, APRT, or LPT field data. No invented scores.</td></tr>
     <tr><td data-label="Area">Theory core</td><td data-label="Have">Spark, APRT, LPT, Reactions, and PERIOD cards on the map.</td><td data-label="Need">The rest of the LPT write-up, the good-intent mechanism, and the rule of one.</td></tr>
     <tr><td data-label="Area">Six package pieces</td><td data-label="Have">The names. GNSS has a recorded JSON template. Template values — no live GNSS/cellular hardware. Blake mapped GNSS to Trinity One.</td><td data-label="Need">Live GNSS and cellular hardware for GNSS, and the other five documents from a source a person can check.</td></tr>
@@ -215,7 +215,7 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
  <div class="cardx mt-3">
   <div class="lbl mb-1">Standing rules from the beta</div>
   <ul class="mb-0">
-   <li>Every concept and link is marked confirmed or assumed.</li>
+   <li>Every concept and link is marked confirmed or assumed, except closed links that make no claim.</li>
    <li>Impact levels are judgment, not measured effects.</li>
    <li>Numeric strength appears only on Pearson links that carry a method and n. No fake scores.</li>
    <li>The Trends–weather comparison is an example, not proof.</li>
@@ -263,7 +263,7 @@ pre.tpl{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.
   if(concepts&&c.concepts!=null)concepts.textContent=String(c.concepts);
   if(links&&c.links!=null)links.textContent=String(c.links);
   if(cn&&c.confirmedConcepts!=null&&c.assumedConcepts!=null)cn.textContent=c.confirmedConcepts+' confirmed, '+c.assumedConcepts+' assumed';
-  if(ln&&c.confirmedLinks!=null&&c.assumedLinks!=null)ln.textContent=c.confirmedLinks+' confirmed, '+c.assumedLinks+' assumed';
+  if(ln&&c.confirmedLinks!=null&&c.assumedLinks!=null)ln.textContent=c.confirmedLinks+' confirmed, '+c.assumedLinks+' assumed'+(c.closedLinks?', '+c.closedLinks+' closed':'');
  }).catch(function(){});
  fetch('/open-gaps/gnss.json').then(function(r){return r.ok?r.text():null}).then(function(t){
   var el=document.getElementById('gnssTemplate');

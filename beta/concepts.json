@@ -7,7 +7,7 @@
  },
  "principle": "Open policy, open communication, but everything traced and verified.",
  "rules": [
-  "Every concept and link is marked confirmed or assumed.",
+  "Every concept and link is marked confirmed or assumed, except closed links: retained for display routing or reference only, with no conceptual claim.",
   "Impact levels are Purée's judgment, not measured effects.",
   "Numeric strength appears only on Pearson links that carry a method and n. No fake scores.",
   "The Trends–weather comparison is an example, not proof.",
@@ -16,19 +16,20 @@
  ],
  "counts": {
   "concepts": 63,
-  "confirmedConcepts": 57,
-  "assumedConcepts": 6,
+  "confirmedConcepts": 59,
+  "assumedConcepts": 4,
   "links": 74,
-  "confirmedLinks": 53,
-  "assumedLinks": 21,
-  "displayOnly": 8,
-  "structural": 66,
+  "confirmedLinks": 56,
+  "assumedLinks": 5,
+  "displayOnly": 13,
+  "structural": 61,
   "dataWithStrength": 5,
   "dataBasis": 5,
-  "clusters": 5,
-  "singletons": 10,
+  "clusters": 6,
+  "singletons": 13,
   "orphans": 9,
-  "crossBotBridges": 19
+  "crossBotBridges": 18,
+  "closedLinks": 13
  },
  "concepts": [
   {
@@ -47,7 +48,7 @@
    ],
    "parent": null,
    "degree": 13,
-   "betweenness": 0.2427,
+   "betweenness": 0.1574,
    "cluster": "cluster-01"
   },
   {
@@ -65,8 +66,8 @@
     "also-listed-by:Sparks,Actions,213,Connections"
    ],
    "parent": null,
-   "degree": 8,
-   "betweenness": 0.061,
+   "degree": 7,
+   "betweenness": 0.0321,
    "cluster": "cluster-01"
   },
   {
@@ -86,7 +87,7 @@
    ],
    "parent": null,
    "degree": 6,
-   "betweenness": 0.1655,
+   "betweenness": 0.0544,
    "cluster": "cluster-01"
   },
   {
@@ -124,7 +125,7 @@
    ],
    "parent": null,
    "degree": 4,
-   "betweenness": 0.0158,
+   "betweenness": 0.0123,
    "cluster": "cluster-01"
   },
   {
@@ -317,7 +318,7 @@
    ],
    "parent": null,
    "degree": 3,
-   "betweenness": 0.0202,
+   "betweenness": 0.0153,
    "cluster": "cluster-01"
   },
   {
@@ -335,7 +336,7 @@
    ],
    "parent": "actions.spark-pre-v0.1",
    "degree": 2,
-   "betweenness": 0.0202,
+   "betweenness": 0.0153,
    "cluster": "cluster-01"
   },
   {
@@ -394,11 +395,11 @@
    "id": "actions.relative-time",
    "name": "Relative time",
    "owner": "Actions",
-   "summary": "Time relative to position, referenced to UTC by proximity to a measurable energy field. Actions marks this pending: Blake has not defined which field, so it is not modeled. Sparks also listed relative time t (energy field undefined) as open or missing.",
-   "source": "Actions reply, 2026-11-15; Sparks open/missing list; Actions links it to the nudge t axis.",
-   "status": "assumed",
+   "summary": "Time relative to position, referenced to UTC by proximity to a measurable energy field, as Blake proposed on 15 Nov 2026. Confirmed as Blake's stated concept. Blake has not defined which field, so it is not modeled.",
+   "source": "Blake, Actions chat, 2026-11-15 (transcript position 81). Previously: Actions reply, 2026-11-15; Sparks open/missing list; Actions links it to the nudge t axis.",
+   "status": "confirmed",
    "impact": "medium",
-   "why": "Would anchor the t axis if a field were defined; it is not modeled.",
+   "why": "Stated by Blake as a relative measure of time. Would anchor a time axis if a field were defined; it is not modeled.",
    "tags": [
     "impact:purée-judgment",
     "missing"
@@ -406,7 +407,10 @@
    "parent": null,
    "degree": 1,
    "betweenness": 0,
-   "cluster": "cluster-01"
+   "cluster": "cluster-01",
+   "confirmedBy": "Blake Idle",
+   "confirmedAt": "2026-12-31",
+   "confirmSource": "Actions chat, 15 Nov 2026, Blake's message (transcript position 81): Blake proposed making the time calculation relative to where one is in time, referenced to UTC by proximity to a measurable energy field. Confirmed as Blake's stated concept; the energy field remains undefined."
   },
   {
    "id": "actions.iqu",
@@ -492,7 +496,7 @@
    ],
    "parent": null,
    "degree": 7,
-   "betweenness": 0.009,
+   "betweenness": 0.0085,
    "cluster": "cluster-02"
   },
   {
@@ -651,9 +655,9 @@
     "impact:purée-judgment"
    ],
    "parent": null,
-   "degree": 1,
+   "degree": 0,
    "betweenness": 0,
-   "cluster": "cluster-01"
+   "cluster": "cluster-20"
   },
   {
    "id": "puree.employment-transition-ecosystem",
@@ -669,8 +673,8 @@
     "inactive"
    ],
    "parent": null,
-   "degree": 3,
-   "betweenness": 0.0585,
+   "degree": 2,
+   "betweenness": 0.0153,
    "cluster": "cluster-01"
   },
   {
@@ -687,8 +691,8 @@
     "inactive"
    ],
    "parent": "puree.employment-transition-ecosystem",
-   "degree": 2,
-   "betweenness": 0.0202,
+   "degree": 1,
+   "betweenness": 0,
    "cluster": "cluster-01"
   },
   {
@@ -705,9 +709,9 @@
     "illustrative"
    ],
    "parent": null,
-   "degree": 1,
+   "degree": 0,
    "betweenness": 0,
-   "cluster": "cluster-01"
+   "cluster": "cluster-22"
   },
   {
    "id": "puree.handbook-outline-map",
@@ -722,9 +726,9 @@
     "impact:purée-judgment"
    ],
    "parent": null,
-   "degree": 1,
+   "degree": 0,
    "betweenness": 0,
-   "cluster": "cluster-01"
+   "cluster": "cluster-21"
   },
   {
    "id": "puree.state-array-fork-timeline",
@@ -739,8 +743,8 @@
     "impact:purée-judgment"
    ],
    "parent": null,
-   "degree": 3,
-   "betweenness": 0.1536,
+   "degree": 2,
+   "betweenness": 0.0296,
    "cluster": "cluster-01"
   },
   {
@@ -828,7 +832,7 @@
    "parent": null,
    "degree": 1,
    "betweenness": 0,
-   "cluster": "cluster-01"
+   "cluster": "cluster-19"
   },
   {
    "id": "213.parallel-compare",
@@ -845,9 +849,9 @@
     "illustrative"
    ],
    "parent": "213.idle-draft",
-   "degree": 4,
-   "betweenness": 0.076,
-   "cluster": "cluster-01"
+   "degree": 3,
+   "betweenness": 0.0016,
+   "cluster": "cluster-19"
   },
   {
    "id": "213.h-constraint-solver",
@@ -864,8 +868,8 @@
    ],
    "parent": null,
    "degree": 3,
-   "betweenness": 0.0202,
-   "cluster": "cluster-01"
+   "betweenness": 0.0016,
+   "cluster": "cluster-19"
   },
   {
    "id": "213.x-factor-equation",
@@ -882,7 +886,7 @@
    "parent": null,
    "degree": 1,
    "betweenness": 0,
-   "cluster": "cluster-01"
+   "cluster": "cluster-19"
   },
   {
    "id": "213.m-money-time-exchange",
@@ -899,7 +903,7 @@
    "parent": null,
    "degree": 2,
    "betweenness": 0,
-   "cluster": "cluster-01"
+   "cluster": "cluster-19"
   },
   {
    "id": "connections.connection-strength",
@@ -916,7 +920,7 @@
    ],
    "parent": null,
    "degree": 4,
-   "betweenness": 0.1445,
+   "betweenness": 0.1018,
    "cluster": "cluster-01"
   },
   {
@@ -934,7 +938,7 @@
    ],
    "parent": null,
    "degree": 8,
-   "betweenness": 0.1213,
+   "betweenness": 0.0899,
    "cluster": "cluster-01"
   },
   {
@@ -1060,7 +1064,7 @@
    ],
    "parent": null,
    "degree": 2,
-   "betweenness": 0.0082,
+   "betweenness": 0.0058,
    "cluster": "cluster-01"
   },
   {
@@ -1083,20 +1087,23 @@
   },
   {
    "id": "connections.scale-invariant-pattern-link",
-   "name": "Scale-invariant pattern (assumed LPT link)",
+   "name": "Scale-invariant pattern",
    "owner": "Connections",
-   "summary": "The page caption nods to scale-invariant pattern recognition in LPT, but Connections says nothing has been formally mapped. Possible links to LPT and to APRT's weighted-score structure are assumed. APRT also has weakest-link terms, which S does not.",
-   "source": "Connections reply, 2026-11-15, about the Page caption.",
-   "status": "assumed",
+   "summary": "Scale-invariant pattern recognition as described in Blake's Landscape-Pattern Theory (LPT): the same relation applies across scales. Confirmed as part of LPT. No formal mapping between Connections or PERIOD distance-invariance and LPT is defined, and the possible link to APRT's weighted-score structure remains assumed.",
+   "source": "Blake Idle, Landscape-Pattern Theory: Open-Spiral Residual Extraction and Scale-Invariant Pattern Recognition, October 2026. Previously: Connections reply, 2026-11-15, about the Page caption.",
+   "status": "confirmed",
    "impact": "low",
-   "why": "An unmapped resemblance, not a formal correspondence.",
+   "why": "Part of LPT as Blake describes it; the relationship to distance-invariance remains an open question.",
    "tags": [
     "impact:purée-judgment"
    ],
    "parent": null,
    "degree": 2,
    "betweenness": 0,
-   "cluster": "cluster-01"
+   "cluster": "cluster-01",
+   "confirmedBy": "Blake Idle",
+   "confirmedAt": "2026-12-31",
+   "confirmSource": "Blake Idle, Landscape-Pattern Theory: Open-Spiral Residual Extraction and Scale-Invariant Pattern Recognition (research paper, October 2026), abstract: LPT is a scale-invariant framework. Cross-check: Blake Idle's Landscape-Pattern Theory deck, which describes residual extraction applied at every scale, from quarks to parsecs. This confirms scale-invariant pattern recognition within LPT only; no mapping from Connections or PERIOD distance-invariance is defined."
   },
   {
    "id": "correlations.parsing-hub",
@@ -1177,9 +1184,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
-   "status": "assumed",
+   "status": "closed",
    "displayOnly": true,
-   "strength": null
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed review: retained for display routing only. This is not a conceptual claim."
   },
   {
    "from": "actions.spark-pre-v0.1",
@@ -1188,9 +1197,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
-   "status": "assumed",
+   "status": "closed",
    "displayOnly": true,
-   "strength": null
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed review: retained for display routing only. This is not a conceptual claim."
   },
   {
    "from": "boots.aprt-v0.1",
@@ -1199,9 +1210,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
-   "status": "assumed",
+   "status": "closed",
    "displayOnly": true,
-   "strength": null
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed review: retained for display routing only. This is not a conceptual claim."
   },
   {
    "from": "puree.employment-transition-ecosystem",
@@ -1210,9 +1223,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
-   "status": "assumed",
+   "status": "closed",
    "displayOnly": true,
-   "strength": null
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed review: retained for display routing only. This is not a conceptual claim."
   },
   {
    "from": "tigerish.live-search-only-research",
@@ -1221,9 +1236,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
-   "status": "assumed",
+   "status": "closed",
    "displayOnly": true,
-   "strength": null
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed review: retained for display routing only. This is not a conceptual claim."
   },
   {
    "from": "213.idle-draft",
@@ -1232,9 +1249,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
-   "status": "assumed",
+   "status": "closed",
    "displayOnly": true,
-   "strength": null
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed review: retained for display routing only. This is not a conceptual claim."
   },
   {
    "from": "connections.connection-strength",
@@ -1243,9 +1262,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Display routing only: routed to Correlations for parsing. Not a claim of conceptual dependence or ownership.",
-   "status": "assumed",
+   "status": "closed",
    "displayOnly": true,
-   "strength": null
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed review: retained for display routing only. This is not a conceptual claim."
   },
   {
    "from": "actions.good-intent-measurement",
@@ -1327,13 +1348,20 @@
   {
    "from": "actions.good-intent-measurement",
    "to": "sparks.rule-of-one",
-   "type": "depends_on",
-   "direction": "directed",
+   "type": "correlates_with",
+   "direction": "undirected",
    "basis": "stated-by-Blake",
-   "evidence": "Actions: single rule of one is group-defined later; Impacts the reward release gate.",
-   "status": "assumed",
+   "evidence": "Blake describes measuring good intent through real-time consensus under a single ruleset, the rule of one, to be defined more clearly by the group. Previously recorded as a directed depends_on link; shown as an undirected association because the direction of dependence is not settled.",
+   "status": "confirmed",
    "displayOnly": false,
-   "strength": null
+   "strength": null,
+   "confirmedBy": "Blake Idle",
+   "confirmedAt": "2026-12-31",
+   "confirmSource": "Actions chat, Blake's answer to open question 1, Measuring good intent (transcript position 51): good intent is measured by real-time consensus, reported to the platform that provides the single ruleset, the rule of one. Cross-checks: Spark card, intent measurement; Actions build https://actions-nudge-prototype-7767.pages.grok.bot/. Confirmed as a stated association; no dependency direction is claimed.",
+   "previousRelation": {
+    "type": "depends_on",
+    "direction": "directed"
+   }
   },
   {
    "from": "sparks.reactions-model",
@@ -1506,10 +1534,13 @@
    "type": "correlates_with",
    "direction": "undirected",
    "basis": "inferred",
-   "evidence": "Boots: the APRT–LPT link is assumed from shared notes.",
-   "status": "assumed",
+   "evidence": "Blake's engine order (21 Nov 2026) places APRT v0.1 first and LPT second. APRT and LPT are distinct engines. Boots withdrew its earlier confirmation on 9 Dec 2026 because its own notes did not show a separate link; this confirmation rests on Blake's recorded engine order.",
+   "status": "confirmed",
    "displayOnly": false,
-   "strength": null
+   "strength": null,
+   "confirmedBy": "Blake Idle",
+   "confirmedAt": "2026-12-31",
+   "confirmSource": "Blake's engine order, 21 Nov 2026, recorded in the theory version registry (updated 5 Dec 2026) and the Nine-Concept Canonical Glossary and Conceptual Architecture (25 Dec 2026): APRT v0.1 first (score and good-intent gate), then LPT (reversal / residual framing). Confirmed as an ordered use of two distinct engines, not as equivalence."
   },
   {
    "from": "boots.aprt-v0.1",
@@ -1529,9 +1560,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Boots: placeholder visualization was meant to link to APRT and Correlations; it was not built.",
-   "status": "assumed",
-   "displayOnly": false,
-   "strength": null
+   "status": "closed",
+   "displayOnly": true,
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed as superseded. Blake, 17 Dec 2026, identified this concept with the World News flow diagram (https://claude.ai/artifact/D3mJe9uMUv2yWnnpNkY3EG). The earlier placeholder links belonged to a visualization that was never built. No dependency on APRT is claimed."
   },
   {
    "from": "boots.build-comparison-visualization",
@@ -1540,9 +1573,11 @@
    "direction": "directed",
    "basis": "inferred",
    "evidence": "Boots: placeholder links to Correlations. Display intent only; visualization was not built.",
-   "status": "assumed",
+   "status": "closed",
    "displayOnly": true,
-   "strength": null
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed as superseded. Blake, 17 Dec 2026, identified this concept with the World News flow diagram (https://claude.ai/artifact/D3mJe9uMUv2yWnnpNkY3EG). The earlier placeholder links belonged to a visualization that was never built."
   },
   {
    "from": "connections.connection-strength",
@@ -1660,10 +1695,13 @@
    "type": "analogous_to",
    "direction": "undirected",
    "basis": "analogy",
-   "evidence": "Connections: page caption nods to LPT scale-invariant pattern recognition; nothing formally mapped.",
-   "status": "assumed",
+   "evidence": "Blake's LPT paper and deck describe scale-invariant pattern recognition as part of LPT. This does not establish a mapping between Connections or PERIOD distance-invariance and LPT.",
+   "status": "confirmed",
    "displayOnly": false,
-   "strength": null
+   "strength": null,
+   "confirmedBy": "Blake Idle",
+   "confirmedAt": "2026-12-31",
+   "confirmSource": "Blake Idle, Landscape-Pattern Theory: Open-Spiral Residual Extraction and Scale-Invariant Pattern Recognition (research paper, October 2026), abstract: LPT is a scale-invariant framework. Cross-check: Blake Idle's Landscape-Pattern Theory deck, which describes residual extraction applied at every scale, from quarks to parsecs. This confirms scale-invariant pattern recognition within LPT only; no mapping from Connections or PERIOD distance-invariance is defined."
   },
   {
    "from": "connections.scale-invariant-pattern-link",
@@ -1760,9 +1798,11 @@
    "direction": "undirected",
    "basis": "analogy",
    "evidence": "Both keep parallel branches without replacing the source. Analogy by Purée; not claimed by 213.",
-   "status": "assumed",
-   "displayOnly": false,
-   "strength": null
+   "status": "closed",
+   "displayOnly": true,
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed as a partial analogy by Purée; 213 described it as only partly matching. Retained for reference, not as a claim that the two concepts are related."
   },
   {
    "from": "tigerish.live-search-only-research",
@@ -1793,9 +1833,11 @@
    "direction": "undirected",
    "basis": "inferred",
    "evidence": "Handbook category-to-stage assignments are proposed structuring added on the Page, not relationships stated in the PDF.",
-   "status": "assumed",
-   "displayOnly": false,
-   "strength": null
+   "status": "closed",
+   "displayOnly": true,
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed as proposed structuring added to a page. The handbook outline supplied by Blake does not state this relationship."
   },
   {
    "from": "puree.uart-weighted-whole",
@@ -1804,9 +1846,11 @@
    "direction": "undirected",
    "basis": "inferred",
    "evidence": "Co-located on the same Page only. The UART model is an illustrative analogy and is not employment evidence.",
-   "status": "assumed",
-   "displayOnly": false,
-   "strength": null
+   "status": "closed",
+   "displayOnly": true,
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed because the two concepts only appear on the same page. UART is an illustrative analogy, not employment evidence."
   },
   {
    "from": "puree.state-array-fork-timeline",
@@ -1851,9 +1895,11 @@
    "direction": "undirected",
    "basis": "analogy",
    "evidence": "Correlations: SEI/electrolyte wear ↔ allostatic load; heat ↔ inflammation/poor sleep; top-ups ↔ regular recovery; capacity fade ↔ biological aging. Assumed analogies, not measured pairings.",
-   "status": "assumed",
-   "displayOnly": false,
-   "strength": null
+   "status": "closed",
+   "displayOnly": true,
+   "strength": null,
+   "closedAt": "2026-12-31",
+   "closedReason": "Closed as an illustrative analogy. Correlations stated on 9 Dec 2026 that all four pairings were its own and had no source. All four facets are retained for reference; the separate confirmed battery link is unchanged."
   },
   {
    "from": "actions.series-weather-search",
@@ -2023,14 +2069,9 @@
  "clusters": [
   {
    "id": "cluster-01",
-   "label": "Spark (pre-v0.1) cluster · 39 concepts (Actions 11, Connections 11, 213 5, Purée 5, Sparks 4, Boots 3)",
-   "size": 39,
+   "label": "Spark (pre-v0.1) cluster · 31 concepts (Actions 11, Connections 11, Sparks 4, Purée 3, Boots 2)",
+   "size": 31,
    "members": [
-    "213.h-constraint-solver",
-    "213.idle-draft",
-    "213.m-money-time-exchange",
-    "213.parallel-compare",
-    "213.x-factor-equation",
     "actions.good-intent-measurement",
     "actions.gt",
     "actions.iqu",
@@ -2044,7 +2085,6 @@
     "actions.wwwwwh-autonomous-linking",
     "boots.aprt-3-rule-benchmark",
     "boots.aprt-v0.1",
-    "boots.build-comparison-visualization",
     "connections.connection-strength",
     "connections.distance-invariant-connections",
     "connections.period",
@@ -2057,25 +2097,78 @@
     "connections.scale-invariant-pattern-link",
     "connections.shared-component-links",
     "puree.employment-transition-ecosystem",
-    "puree.handbook-outline-map",
     "puree.readiness-gates",
     "puree.state-array-fork-timeline",
-    "puree.uart-weighted-whole",
     "sparks.cycle-link-pre-v0.1",
     "sparks.landscape-pattern-theory",
     "sparks.reactions-model",
     "sparks.rule-of-one"
    ],
    "owners": {
-    "213": 5,
     "Actions": 11,
-    "Boots": 3,
+    "Boots": 2,
     "Connections": 11,
-    "Purée": 5,
+    "Purée": 3,
     "Sparks": 4
    },
-   "confirmed": 36,
-   "assumed": 3
+   "confirmed": 31,
+   "assumed": 0
+  },
+  {
+   "id": "cluster-19",
+   "label": "Parallel compare / bi-fork cluster · 5 concepts (213 5)",
+   "size": 5,
+   "members": [
+    "213.h-constraint-solver",
+    "213.idle-draft",
+    "213.m-money-time-exchange",
+    "213.parallel-compare",
+    "213.x-factor-equation"
+   ],
+   "owners": {
+    "213": 5
+   },
+   "confirmed": 4,
+   "assumed": 1
+  },
+  {
+   "id": "cluster-20",
+   "label": "Singleton · Build comparison visualization",
+   "size": 1,
+   "members": [
+    "boots.build-comparison-visualization"
+   ],
+   "owners": {
+    "Boots": 1
+   },
+   "confirmed": 1,
+   "assumed": 0
+  },
+  {
+   "id": "cluster-21",
+   "label": "Singleton · Handbook outline map (9 headings)",
+   "size": 1,
+   "members": [
+    "puree.handbook-outline-map"
+   ],
+   "owners": {
+    "Purée": 1
+   },
+   "confirmed": 1,
+   "assumed": 0
+  },
+  {
+   "id": "cluster-22",
+   "label": "Singleton · UART idle-bit weighted-whole model",
+   "size": 1,
+   "members": [
+    "puree.uart-weighted-whole"
+   ],
+   "owners": {
+    "Purée": 1
+   },
+   "confirmed": 1,
+   "assumed": 0
   },
   {
    "id": "cluster-02",
@@ -2287,7 +2380,7 @@
    "status": "confirmed",
    "impact": "high",
    "degree_structural": 13,
-   "betweenness_structural": 0.243
+   "betweenness_structural": 0.157
   },
   {
    "id": "connections.period",
@@ -2296,7 +2389,7 @@
    "status": "confirmed",
    "impact": "high",
    "degree_structural": 8,
-   "betweenness_structural": 0.121
+   "betweenness_structural": 0.09
   },
   {
    "id": "boots.aprt-v0.1",
@@ -2304,8 +2397,8 @@
    "owner_bot": "Boots",
    "status": "confirmed",
    "impact": "high",
-   "degree_structural": 8,
-   "betweenness_structural": 0.061
+   "degree_structural": 7,
+   "betweenness_structural": 0.032
   },
   {
    "id": "actions.trends-weather-example",
@@ -2314,7 +2407,7 @@
    "status": "confirmed",
    "impact": "low",
    "degree_structural": 7,
-   "betweenness_structural": 0.009
+   "betweenness_structural": 0.008
   },
   {
    "id": "sparks.landscape-pattern-theory",
@@ -2323,7 +2416,7 @@
    "status": "confirmed",
    "impact": "high",
    "degree_structural": 6,
-   "betweenness_structural": 0.166
+   "betweenness_structural": 0.054
   },
   {
    "id": "connections.connection-strength",
@@ -2332,16 +2425,7 @@
    "status": "confirmed",
    "impact": "high",
    "degree_structural": 4,
-   "betweenness_structural": 0.144
-  },
-  {
-   "id": "213.parallel-compare",
-   "name": "Parallel compare / bi-fork",
-   "owner_bot": "213",
-   "status": "confirmed",
-   "impact": "medium",
-   "degree_structural": 4,
-   "betweenness_structural": 0.076
+   "betweenness_structural": 0.102
   },
   {
    "id": "sparks.reactions-model",
@@ -2350,16 +2434,25 @@
    "status": "confirmed",
    "impact": "high",
    "degree_structural": 4,
-   "betweenness_structural": 0.016
+   "betweenness_structural": 0.012
   },
   {
-   "id": "puree.state-array-fork-timeline",
-   "name": "State-array and known-vs-assumed fork timeline",
-   "owner_bot": "Purée",
+   "id": "actions.nudge-implied-reasoning",
+   "name": "Nudge / implied-reasoning view",
+   "owner_bot": "Actions",
    "status": "confirmed",
    "impact": "medium",
    "degree_structural": 3,
-   "betweenness_structural": 0.154
+   "betweenness_structural": 0.015
+  },
+  {
+   "id": "213.parallel-compare",
+   "name": "Parallel compare / bi-fork",
+   "owner_bot": "213",
+   "status": "confirmed",
+   "impact": "medium",
+   "degree_structural": 3,
+   "betweenness_structural": 0.002
   }
  ],
  "dataCorrelations": [
@@ -2426,7 +2519,7 @@
    "Boots": 0,
    "Connections": 0,
    "Correlations": 0,
-   "Purée": 1,
+   "Purée": 0,
    "Sparks": 0,
    "Tigerish": 0
   },
@@ -2443,7 +2536,7 @@
   "Boots": {
    "213": 0,
    "Actions": 3,
-   "Boots": 2,
+   "Boots": 1,
    "Connections": 1,
    "Correlations": 0,
    "Purée": 0,
@@ -2465,24 +2558,24 @@
    "Actions": 0,
    "Boots": 0,
    "Connections": 0,
-   "Correlations": 2,
+   "Correlations": 1,
    "Purée": 0,
    "Sparks": 0,
    "Tigerish": 0
   },
   "Purée": {
-   "213": 1,
+   "213": 0,
    "Actions": 0,
    "Boots": 0,
    "Connections": 0,
    "Correlations": 0,
-   "Purée": 4,
+   "Purée": 2,
    "Sparks": 1,
    "Tigerish": 0
   },
   "Sparks": {
    "213": 0,
-   "Actions": 7,
+   "Actions": 8,
    "Boots": 3,
    "Connections": 2,
    "Correlations": 0,
@@ -2555,10 +2648,10 @@
  ],
  "pageText": {
   "summary": "A drill-down of 63 concepts and 74 links across the shared work, parsed from Purée's graph. Impact levels are Purée's judgment, not measured effects. Numeric strength is shown only on Pearson links that include a method and n.",
-  "howToRead": "Impact levels are Purée's judgment, not measured effects. Assumed links are drawn dashed and muted in tables. Strength numbers appear only where the data has a method and n — everywhere else the link shows its basis (data, analogy, stated-by-Blake, or inferred), never a fake score. Eight part_of / depends_on links into the Correlations parsing hub are display routing only; they are hidden from rankings, clusters, and the default network, and can be turned back on with the toggle.",
+  "howToRead": "Impact levels are Purée's judgment, not measured effects. Assumed links are drawn dashed and muted in tables. Strength numbers appear only where the data has a method and n — everywhere else the link shows its basis (data, analogy, stated-by-Blake, or inferred), never a fake score. 8 links into the Correlations parsing hub and 5 other closed links are display only; they are hidden from rankings, clusters, and the default network, and can be turned back on with the toggle.",
   "direction": "This page compares the concepts and links recorded across the shared work: 63 concepts and 74 links. Each concept is marked confirmed or assumed, and the only numeric links are five Pearson correlations in the trends–weather comparison, which the page labels an example, not proof. This comparison fork adds the seven recorded parent links, so that comparison is the branch point for its series.",
   "dataNote": "Strongest agreement: NASA POWER vs Open-Meteo metro-weighted temperature, r = 0.989, n = 133. Strongest weather-search relationship: hourly \"dallas weather\" search interest vs Dallas Open-Meteo temperature, r = −0.682, n = 168. These series are not linked to Spark — the parent card is labeled as an example, not proof — and they form three small clusters of their own, because parent_id is not represented as a graph edge.",
-  "hubNote": "Spark (pre-v0.1) has the most neighbors (13). Landscape-Pattern Theory has fewer neighbors (6) but the second-highest betweenness (0.166), because it sits on paths between Actions, Boots, Connections, and Purée. PERIOD's degree is mostly its six child components. Unique-neighbor degree is used so two analogy links between the same battery and human nodes do not look like a two-neighbor hub.",
+  "hubNote": "Spark (pre-v0.1) has the most neighbors (13) and the highest betweenness (0.157), followed by Connection Strength S (0.102). PERIOD has 8 neighbors, mostly its six child components. Unique-neighbor degree is used, and closed or display-only links are excluded.",
   "parseNotes": [
    {
     "title": "Schema error resolved",
@@ -2574,7 +2667,7 @@
    },
    {
     "title": "Intentional multi-edges (info, not errors)",
-    "detail": "Two distinct correlates_with links join Spark and APRT (one stated-by-Blake and confirmed, one inferred and confirmed). Two distinct analogous_to links join battery charge-stress and human productive-stress, covering different facets of the analogy (load, allostatic load, heat, recovery, aging). The charge ↔ stress load facet is confirmed as Blake's framing, not as a scientific finding. On 31 Dec 2026, the other four facets were merged into one link, which remains assumed and keeps all four facets in its evidence."
+    "detail": "Two distinct correlates_with links join Spark and APRT (one stated-by-Blake and confirmed, one inferred and confirmed). Two distinct analogous_to links join battery charge-stress and human productive-stress, covering different facets of the analogy (load, allostatic load, heat, recovery, aging). The charge ↔ stress load facet is confirmed as Blake's framing, not as a scientific finding. On 31 Dec 2026, the other four facets were merged into one link, which is now closed as an illustrative analogy and keeps all four facets in its evidence."
    },
    {
     "title": "Unused types and merges",
@@ -2582,7 +2675,11 @@
    },
    {
     "title": "Display-only hub links",
-    "detail": "Eight routing links into correlations.parsing-hub are inferred and assumed, and are documented as display only. They are excluded from hub rankings and connected components so the hub does not glue the whole graph into one component."
+    "detail": "8 routing links into correlations.parsing-hub are retained for display only. They, and 5 other links closed during the 31 Dec 2026 review, are marked closed and excluded from hub rankings and connected components. Closed links make no conceptual claim; each records the reason it was closed."
+   },
+   {
+    "title": "Review of 31 Dec 2026",
+    "detail": "Reviewed against Blake's documents, bot documents, the master file index, and Grok builds. Confirmations record their source, and closed links record the reason they were closed. Remaining assumed items await Blake's review. Gaps in the theory stay deliberate."
    }
   ]
  }
