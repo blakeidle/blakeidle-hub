@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# pre-push hook: runs the local self-check before anything is sent to GitHub.
+#
+# Install once (from the repo root):
+#   git config core.hooksPath hooks
+# or copy it:
+#   cp hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+#
+# Bypass once (not recommended): git push --no-verify
+set -u
+ROOT="$(git rev-parse --show-toplevel)"
+# pre-push receives "<local ref> <local sha> <remote ref> <remote sha>" lines on stdin.
+# If every local sha is all zeros, this push only deletes remote branches: skip.
+only_deletes=1
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in
+    ""|*[!0]*) only_deletes=0 ;;
+  esac
+done
+[ "$only_deletes" = 1 ] && exit 0
+
+if ! bash "$ROOT/scripts/precheck.sh"; then
+  echo "pre-push: local precheck failed. Fix the findings above before pushing." >&2
+  echo "pre-push: if .precheck/manifest.json changed, commit it with your change." >&2
+  exit 1
+fi
+if git -C "$ROOT" ls-files --error-unmatch .precheck/manifest.json >/dev/null 2>&1; then
+  if ! git -C "$ROOT" diff --quiet -- .precheck/manifest.json; then
+    echo "pre-push: .precheck/manifest.json changed after the last commit." >&2
+    echo "pre-push: commit it so CI can compare source and execution." >&2
+    exit 1
+  fi
+else
+  echo "pre-push: note: .precheck/manifest.json is not committed yet (fine while this draft is under review)." >&2
+fi
+exit 0

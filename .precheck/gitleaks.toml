@@ -1,0 +1,9 @@
+# gitleaks config for scripts/precheck.sh
+# Uses the default free gitleaks rules, and skips the generated manifest, whose
+# sha256 file hashes otherwise look like generic API keys.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "generated precheck manifests"
+paths = ['''(^|/)\.precheck/(manifest|ci-manifest)\.json$''']

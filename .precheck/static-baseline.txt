@@ -1,0 +1,2 @@
+# Semgrep baseline: <path> <rule>. Existing findings when the draft was made, not yet reviewed.
+gods-kingdom/js/app.js raw-html-concat

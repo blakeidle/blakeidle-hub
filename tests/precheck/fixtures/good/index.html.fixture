@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Good fixture</title></head>
+<body>
+<a href="about.html">About</a>
+<ul id="list"></ul>
+<script>
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+var items = ["one", "two"];
+document.getElementById("list").innerHTML = items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+document.getElementById("list").outerHTML = "<ul id=\"list\"></ul>";
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bad escape fixture</title></head>
+<body>
+<div id="out"></div>
+<script>
+var params = new URLSearchParams(location.search);
+var name = params.get("name");
+document.getElementById("out").innerHTML = "<p>Hello " + name + "</p>";
+document.getElementById("out").insertAdjacentHTML("beforeend", `<b>${name}</b>`);
+</script>
+</body></html>
