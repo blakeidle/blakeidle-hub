@@ -117,3 +117,7 @@ Added /weakest-link/, a teaching guide and live scorer. Six scores, Plan A versu
 ## 2026-12-20 — Subject tree
 
 Added /tree/, an interactive subject tree page. One tab maps verified hub pages, apps, and connected sites. The other tab maps verified Grok work already linked from this hub. Category pills and subtopic bars open a detail panel of live links. A filter and an SVG download sit above the drawing. A Checked / Not yet imported box lists what was verified and which chat exports are still outside the tree. The hub home, the Open gaps have-list, and the cross-share diagram link to /tree/. Credit is equal. Nothing under /beta/ changed. CNAME is unchanged.
+
+## 2026-12-31 — Muse.ai applications
+
+Added seven publicly shared Muse.ai pages to the Muse.ai Applications section on the hub home, in preview.html, and in /tree/: (LPT) Landscape Pattern Theory, A/C altruistic currency, Amendment Measuring Tape, Concept Visualization Learning Guide, Contest Statement, Less Strain, More Possibility, Masterpiece of Concepts. The list now has 32 entries, up from 25. Each new title is the title shown on its Muse.ai page, and all 32 links returned HTTP 200 on 31 Dec 2026. Existing entries are unchanged.
