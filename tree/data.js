@@ -37,7 +37,8 @@
     e("Concept Visualization Learning Guide", "https://muse.ai/s/concept-visualization-learning-guide-fxj6xexcxyfxmuxvxx/e8gp0nJSUZGHb4bneCKirZWwyrQuOvUljr2s41Xz1MY", "Muse.ai application listed on the hub home."),
     e("Contest Statement", "https://muse.ai/s/contest-statement-pr74exyb3xelp/FpGJTYQdromviyHH5Ozcrfw-VKJ0Mnm1jixzKHU6rOY", "Muse.ai application listed on the hub home."),
     e("Less Strain, More Possibility", "https://muse.ai/s/less-strain-more-possibility-xek6xikxrxjxbxw8m/Dl1JM-ZY0uHPW9tjDYxycLlrjCiPOiHDYBS1cKn700k", "Muse.ai application listed on the hub home."),
-    e("Masterpiece of Concepts", "https://muse.ai/s/masterpiece-of-concepts-pw6xvvxotxui2xp/RCSJLjY6Vzu47CeykYgTxfWDoyNDS60C_qiAjoP8N2o", "Muse.ai application listed on the hub home.")
+    e("Masterpiece of Concepts", "https://muse.ai/s/masterpiece-of-concepts-pw6xvvxotxui2xp/RCSJLjY6Vzu47CeykYgTxfWDoyNDS60C_qiAjoP8N2o", "Muse.ai application listed on the hub home."),
+    e("Amendment Plate 07", "https://muse.ai/s/amendment-plate-07-xgr79xg9xp4oxkg/Bzc41PmtT2d0LPn0cHAQqMyJIcVw3GYz3wdXJxsuKj0", "Muse.ai application listed on the hub home.")
   ];
 
   var hub = {
@@ -281,7 +282,7 @@
             entries: [
               e("The Wire", "/wire/", "Saturday, Dec 19, 2026 edition of free activities across nine proximity rings."),
               e("Grok Bots on the hub", "/#bots", "52 Grok Bots grouped by the documents they produce."),
-              e("Muse.ai on the hub", "/#muse", "32 Muse.ai applications listed on the hub home.")
+              e("Muse.ai on the hub", "/#muse", "33 Muse.ai applications listed on the hub home.")
             ]
           }
         ]
