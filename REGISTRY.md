@@ -117,3 +117,7 @@ Added /weakest-link/, a teaching guide and live scorer. Six scores, Plan A versu
 ## 2026-12-20 — Subject tree
 
 Added /tree/, an interactive subject tree page. One tab maps verified hub pages, apps, and connected sites. The other tab maps verified Grok work already linked from this hub. Category pills and subtopic bars open a detail panel of live links. A filter and an SVG download sit above the drawing. A Checked / Not yet imported box lists what was verified and which chat exports are still outside the tree. The hub home, the Open gaps have-list, and the cross-share diagram link to /tree/. Credit is equal. Nothing under /beta/ changed. CNAME is unchanged.
+
+## 2026-12-31 — Concept Impact sources
+
+Concept Impact at /beta/ now marks the link between the state-array fork timeline and Landscape-Pattern Theory (LPT) as confirmed, based on Blake Idle's own earlier message. Four assumed battery charge-stress to human productive-stress analogy links were merged into one assumed link, keeping all four facets. Other items without a clear source remain assumed. The map now shows 62 concepts (57 confirmed, 5 assumed) and 74 links (53 confirmed, 21 assumed). Gaps in the theory stay deliberate. Credit is equal.
