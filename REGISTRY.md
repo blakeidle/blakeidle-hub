@@ -121,3 +121,7 @@ Added /tree/, an interactive subject tree page. One tab maps verified hub pages,
 ## 2026-12-31 — Muse.ai applications
 
 Added seven publicly shared Muse.ai pages to the Muse.ai Applications section on the hub home, in preview.html, and in /tree/: (LPT) Landscape Pattern Theory, A/C altruistic currency, Amendment Measuring Tape, Concept Visualization Learning Guide, Contest Statement, Less Strain, More Possibility, Masterpiece of Concepts. The list now has 32 entries, up from 25. Each new title is the title shown on its Muse.ai page, and all 32 links returned HTTP 200 on 31 Dec 2026. Existing entries are unchanged.
+
+## 2026-12-31 — Muse.ai Amendment Plate 07
+
+Added Amendment Plate 07 (https://muse.ai/s/amendment-plate-07-xgr79xg9xp4oxkg/Bzc41PmtT2d0LPn0cHAQqMyJIcVw3GYz3wdXJxsuKj0) to the Muse.ai Applications section on the hub home, in preview.html, and in /tree/. The list now has 33 entries, up from 32. The title is the one shown on its Muse.ai page, which returned HTTP 200 on 31 Dec 2026. Existing entries are unchanged.
