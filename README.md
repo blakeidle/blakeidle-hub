@@ -15,6 +15,7 @@ Static site for https://hub.blakeidle.com: shared public apps and concepts in on
 - `music/` is the song correlation page.
 - `files/` is the counts-only files-by-subject page. It shows counts and sizes, not file names.
 - `pe/` is the potential energy course. Gravitational PE, elastic PE, and wasted entry update in the browser. Nothing is submitted.
+- `free-square/` is Free Square, a speculative conversations explorer. Capture stays in the browser. Drawing sheets are illustrative, not findings.
 - `converters/` is the Converters, Encoders, Decoders & Codecs reference page.
 - `lego/` is the open Lego build staging page. No set is on file yet.
 - `gdp/` is the Global GDP architecture page. About $128.0 trillion of world output split by supply, demand, region, sector and age cohort. Figures are as written in the attached baseline.
