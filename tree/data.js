@@ -30,7 +30,15 @@
     e("Spark Currency", "https://muse.ai/s/spark-currency-sxf6xvvxyqxsxtgxs/b9D9lJATBAGPChXnBajeRFX8G_Phd0CXZikuUVZdGRE", "Muse.ai application listed on the hub home."),
     e("Spark Residual Flow", "https://muse.ai/s/spark-residual-flow-rf6x0vxlpwwxv7/5i4Mayxsdof4pI6qWdogFKENWhSWP4SSeHCzoifHctE", "Muse.ai application listed on the hub home."),
     e("TU, Pi, e, A (Plain Words)", "https://muse.ai/s/tu-pi-e-a-plain-words-tc6xtxg32j6xdxj/n9YaWCPU3GgvIAOUhjk_a8EVMUI7wiqJuafIhHpCA1s", "Muse.ai application listed on the hub home."),
-    e("Worlds Hub", "https://muse.ai/s/worlds-hub-ig6xxxqsxgxlgnxc/K8Kkgjs-A7L4YeB1ZtbE4LEa0NXmcIliX7kpsLCtlYU", "Muse.ai application listed on the hub home.")
+    e("Worlds Hub", "https://muse.ai/s/worlds-hub-ig6xxxqsxgxlgnxc/K8Kkgjs-A7L4YeB1ZtbE4LEa0NXmcIliX7kpsLCtlYU", "Muse.ai application listed on the hub home."),
+    e("(LPT) Landscape Pattern Theory", "https://muse.ai/s/landscape-pattern-xal71xgmxhaxcxzk/pzdeAU_XPPICWa935H83lpivi7_oTH4iibBcvnZrl48", "Muse.ai application listed on the hub home."),
+    e("A/C altruistic currency", "https://muse.ai/s/free-exchange-xjh6xvvxoxcxvxk8f/GT8bizKBa-4FeL7rn3TGqNy33xusT4Txmh-XHyasl2g", "Muse.ai application listed on the hub home."),
+    e("Amendment Measuring Tape", "https://muse.ai/s/amendment-measuring-tape-xzw6xvvxoouxcon/Ea7UpieKBr6jJhY7GmDPHzC-0urx01DzGXxU1-7zjx4", "Muse.ai application listed on the hub home."),
+    e("Concept Visualization Learning Guide", "https://muse.ai/s/concept-visualization-learning-guide-fxj6xexcxyfxmuxvxx/e8gp0nJSUZGHb4bneCKirZWwyrQuOvUljr2s41Xz1MY", "Muse.ai application listed on the hub home."),
+    e("Contest Statement", "https://muse.ai/s/contest-statement-pr74exyb3xelp/FpGJTYQdromviyHH5Ozcrfw-VKJ0Mnm1jixzKHU6rOY", "Muse.ai application listed on the hub home."),
+    e("Less Strain, More Possibility", "https://muse.ai/s/less-strain-more-possibility-xek6xikxrxjxbxw8m/Dl1JM-ZY0uHPW9tjDYxycLlrjCiPOiHDYBS1cKn700k", "Muse.ai application listed on the hub home."),
+    e("Masterpiece of Concepts", "https://muse.ai/s/masterpiece-of-concepts-pw6xvvxotxui2xp/RCSJLjY6Vzu47CeykYgTxfWDoyNDS60C_qiAjoP8N2o", "Muse.ai application listed on the hub home."),
+    e("Amendment Plate 07", "https://muse.ai/s/amendment-plate-07-xgr79xg9xp4oxkg/Bzc41PmtT2d0LPn0cHAQqMyJIcVw3GYz3wdXJxsuKj0", "Muse.ai application listed on the hub home.")
   ];
 
   var hub = {
@@ -274,7 +282,7 @@
             entries: [
               e("The Wire", "/wire/", "Saturday, Dec 19, 2026 edition of free activities across nine proximity rings."),
               e("Grok Bots on the hub", "/#bots", "52 Grok Bots grouped by the documents they produce."),
-              e("Muse.ai on the hub", "/#muse", "25 Muse.ai applications listed on the hub home.")
+              e("Muse.ai on the hub", "/#muse", "33 Muse.ai applications listed on the hub home.")
             ]
           }
         ]
