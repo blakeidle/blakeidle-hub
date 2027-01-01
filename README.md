@@ -18,6 +18,7 @@ Static site for https://hub.blakeidle.com: shared public apps and concepts in on
 - `free-square/` is Free Square, a speculative conversations explorer. Capture stays in the browser. Drawing sheets are illustrative, not findings.
 - `converters/` is the Converters, Encoders, Decoders & Codecs reference page.
 - `lego/` is the open Lego build staging page. No set is on file yet.
+- `gdp/` is the Global GDP architecture page. About $128.0 trillion of world output split by supply, demand, region, sector and age cohort. Figures are as written in the attached baseline.
 - `CNAME` sets the custom domain for GitHub Pages (`hub.blakeidle.com`). Do not change it for another domain.
 
 The home page and the hub pages load Bootstrap and Font Awesome from their public CDNs where those libraries fit the page. Cross share and TechJelly keep their local styles so those pages stay self-contained.
