@@ -141,3 +141,7 @@ Reviewed the remaining assumed items at /beta/ against Blake Idle's documents an
 ## 2027-01-01 — Discoveries timeline
 
 Added /discoveries/, a vertical timeline of the signed record "The discoveries — from the record, in date order", in Blake Douglas Idle's own words. The page keeps the notes on work that is not his and on the accounts behind the list, and links to related hub pages. The hub home Apps section links to /discoveries/ beside the Blake Idle wiki. Sources: Shared by Blake Douglas Idle, 1 Jan 2027 (from his Muse.ai records). Credit is equal.
+
+## 2027-01-01 — Free Square
+
+Added /free-square/, a speculative conversations explorer. A transcript desk stores conversations in the browser. A fixed lexicon extracts concepts such as free square, signal, bismuth storage, landscape pattern, and PE, and shows them as numbered callouts. Drawing sheets cover an Archimedean spiral, a free square field of herd and open cells, bismuth layered storage with orthographic and exploded views, a signal round trip, and an illustrative PE curve. The seed transcript and every number are labeled illustrative and speculative, not findings. The hub home Apps section and top navigation link to the page. Credit is equal. CNAME is unchanged.

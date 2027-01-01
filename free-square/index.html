@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Square</title>
+<meta name="description" content="A speculative conversations explorer. Capture a transcript, extract concepts, and read the ideas as technical drawings. Illustrative only.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#capture">Skip to capture</a>
+
+<nav class="navbar navbar-expand-lg fixed-top" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="collapse navbar-collapse" id="navmenu">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="/files/">Files</a></li>
+    <li class="nav-item"><a class="nav-link" href="/techjelly/#strain">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="/gods-kingdom/#learn">Kingdom</a></li>
+    <li class="nav-item"><a class="nav-link" href="/levels/#spark">Spark</a></li>
+    <li class="nav-item"><a class="nav-link" href="/act-react/">Act–React</a></li>
+    <li class="nav-item"><a class="nav-link" href="/pe/">PE</a></li>
+    <li class="nav-item"><a class="nav-link" href="/music/">Music</a></li>
+    <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link active" href="/free-square/" aria-current="page">Free Square</a></li>
+    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="wrap" id="top">
+ <header class="sheet" id="mast">
+  <div class="sheet-head">
+   <div>
+    <p class="kicker">Speculative conversations explorer</p>
+    <h1>Free Square</h1>
+    <p class="note">Capture a transcript, extract named concepts, and read the ideas as drawing sheets. Drawn by we. Equal credit.</p>
+   </div>
+   <p class="tiny">NTS · SHEET SET</p>
+  </div>
+  <div class="title-block" aria-label="Title block">
+   <div><span>Title</span>Free Square</div>
+   <div><span>Sheet</span><b id="sheet-no">01</b></div>
+   <div><span>Scale</span>NTS</div>
+   <div><span>Date</span>1 JAN 2027</div>
+   <div><span>Drawn by</span>we</div>
+  </div>
+ </header>
+
+ <p class="banner" id="disclaimer">Illustrative and speculative. The seed transcript and every number on these sheets are sketches, not findings, not measurements, and not a propulsion result.</p>
+
+ <section class="sheet" id="capture">
+  <div class="sheet-head">
+   <div>
+    <p class="kicker">Sheet 01 · Capture</p>
+    <h2>Transcript desk</h2>
+   </div>
+  </div>
+  <div class="panel capture-grid">
+   <div>
+    <label class="field" for="transcript">Paste or type speaker lines such as Blake: ...</label>
+    <textarea id="transcript" spellcheck="true"></textarea>
+    <div class="row-actions">
+     <button type="button" class="accent" id="save-btn">Save</button>
+     <button type="button" id="seed-btn">Load seed</button>
+     <button type="button" id="extract-btn">Extract concepts</button>
+    </div>
+    <p class="note" id="save-note">Saved conversations stay in this browser. Nothing is sent.</p>
+   </div>
+   <div>
+    <p class="kicker">Saved in this browser</p>
+    <ul class="saved-list" id="saved-list"></ul>
+    <p class="note" id="saved-empty">No saved conversations yet. The seed loads by default.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sheet" id="concepts">
+  <div class="sheet-head">
+   <div>
+    <p class="kicker">Sheet 02 · Concepts</p>
+    <h2>Numbered callouts</h2>
+    <p class="note">A fixed lexicon plus repeated or capitalized terms. Click a callout to mark its places in the transcript.</p>
+   </div>
+  </div>
+  <div class="panel work-grid">
+   <div>
+    <p class="kicker">Marked transcript</p>
+    <div class="transcript" id="marked" tabindex="0"></div>
+   </div>
+   <div>
+    <ol class="callouts" id="callouts"></ol>
+   </div>
+  </div>
+ </section>
+
+ <section class="sheet" id="views">
+  <div class="sheet-head">
+   <div>
+    <p class="kicker">Drawing sheets</p>
+    <h2>Idea views</h2>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="tabs" role="tablist" aria-label="Drawing sheets">
+    <button type="button" class="tab" role="tab" id="tab-spiral" aria-controls="view-spiral" aria-selected="true">Spiral</button>
+    <button type="button" class="tab" role="tab" id="tab-field" aria-controls="view-field" aria-selected="false">Free square field</button>
+    <button type="button" class="tab" role="tab" id="tab-bismuth" aria-controls="view-bismuth" aria-selected="false">Bismuth storage</button>
+    <button type="button" class="tab" role="tab" id="tab-signal" aria-controls="view-signal" aria-selected="false">Signal round trip</button>
+    <button type="button" class="tab" role="tab" id="tab-pe" aria-controls="view-pe" aria-selected="false">PE</button>
+   </div>
+
+   <div id="view-spiral" role="tabpanel" aria-labelledby="tab-spiral">
+    <p class="note">Archimedean spiral, r = a + bθ. Concepts sit in the order they first appear. Numbers match the callouts.</p>
+    <svg class="drawing" id="svg-spiral" viewBox="0 0 720 640" role="img" aria-label="Archimedean spiral of extracted concepts"></svg>
+   </div>
+
+   <div id="view-field" role="tabpanel" aria-labelledby="tab-field" class="hidden">
+    <p class="note">Ink marks the herd, occupied cells sampled from the extracted concepts. Open cells are free squares. Click a cell to toggle it.</p>
+    <div class="view-tools">
+     <label>Herd density <input id="density" type="range" min="10" max="90" value="52"></label>
+     <button type="button" class="accent" id="find-free">Find free squares</button>
+     <button type="button" id="reset-field">Reset field</button>
+    </div>
+    <p class="counts" id="field-counts">Herd 0 · Free 0</p>
+    <svg class="drawing" id="svg-field" viewBox="0 0 720 520" role="img" aria-label="Free square field of herd and open cells"></svg>
+   </div>
+
+   <div id="view-bismuth" role="tabpanel" aria-labelledby="tab-bismuth" class="hidden">
+    <p class="note">Orthographic front, top, and side of a layered porous slab. Field lines bend around the diamagnetic body. Illustrative only.</p>
+    <div class="view-tools">
+     <button type="button" id="explode-btn" aria-pressed="false">Exploded view</button>
+    </div>
+    <svg class="drawing" id="svg-bismuth" viewBox="0 0 720 520" role="img" aria-label="Bismuth layered storage orthographic views"></svg>
+   </div>
+
+   <div id="view-signal" role="tabpanel" aria-labelledby="tab-signal" class="hidden">
+    <p class="note">A signal leaves the sender, meets a reflector, and returns. The log is a round-trip record. Illustrative timing only.</p>
+    <svg class="drawing" id="svg-signal" viewBox="0 0 720 520" role="img" aria-label="Signal round trip diagram"></svg>
+   </div>
+
+   <div id="view-pe" role="tabpanel" aria-labelledby="tab-pe" class="hidden">
+    <p class="note">Potential-to-kinetic sketch for PE pages. Illustrative curve, not a lab trace. See the <a href="/pe/">potential energy course</a>.</p>
+    <div class="view-tools">
+     <label>Release <input id="pe-release" type="range" min="0" max="100" value="35"></label>
+    </div>
+    <svg class="drawing" id="svg-pe" viewBox="0 0 720 520" role="img" aria-label="Illustrative potential to kinetic curve"></svg>
+   </div>
+  </div>
+  <div class="title-block" aria-label="Sheet title block">
+   <div><span>Title</span><b id="sheet-title">Archimedean spiral</b></div>
+   <div><span>Sheet</span><b id="sheet-no-2">03</b></div>
+   <div><span>Scale</span>NTS</div>
+   <div><span>Date</span>1 JAN 2027</div>
+   <div><span>Drawn by</span>we</div>
+  </div>
+ </section>
+
+ <section class="sheet" id="related">
+  <div class="sheet-head">
+   <div>
+    <p class="kicker">Related hub pages</p>
+    <h2>Links out</h2>
+   </div>
+  </div>
+  <div class="panel">
+   <ul class="related">
+    <li><a href="/">Hub home</a></li>
+    <li><a href="https://blakeidle.com/">blakeidle.com</a></li>
+    <li><a href="/pe/">PE course</a></li>
+    <li><a href="/levels/#spark">Spark</a></li>
+    <li><a href="/wiki/#theory">LPT on the wiki</a></li>
+    <li><a href="/wire/#lpt">LPT residuals on The Wire</a></li>
+    <li><a href="/techjelly/#theory">Landscape pattern on TechJelly</a></li>
+    <li><a href="/music/">Music</a></li>
+    <li><a href="/beta/spark-share/">Spark share</a></li>
+   </ul>
+   <p class="note">blakeidle.com forwards to this hub. Landscape pattern notes already live on the wiki, The Wire, and TechJelly.</p>
+  </div>
+ </section>
+</main>
+
+<footer class="site-foot py-4 mt-2" id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">Hub</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here. This hub is the live home</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC</span></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://axonolgy.com/">axonolgy.com</a></li>
+   <li class="list-inline-item me-3 mb-2"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn btn-outline-teal me-2 mb-2" href="https://x.com/blakeidle"><i class="fa-brands fa-x-twitter"></i> @blakeidle</a> <a class="btn btn-outline-teal mb-2" href="https://x.com/elonmusk"><i class="fa-brands fa-x-twitter"></i> @elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 1 Jan 2027. <a href="/">Hub</a> · <a href="/pe/">PE</a> · <a href="/levels/#spark">Spark</a> · <a href="/wiki/#theory">LPT</a> · <a href="/about/">About</a> · <a href="/wiki/">Blake Idle wiki</a> · <a href="/collabs/">Collabs</a></p>
+ </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
