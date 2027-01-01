@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global GDP architecture</title>
+<meta name="description" content="About $128.0 trillion of world output split by supply, demand, region, sector and age cohort.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/share/hub.css">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;padding-top:58px;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:400}
+@media (max-width:991.98px){body{padding-top:7.5rem}}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 12px}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:58px;gap:.5rem}
+.navbar-brand{color:var(--ink);text-decoration:none;padding:.4rem 0}
+.navbar-toggler{display:none;min-height:44px;min-width:44px;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:6px;cursor:pointer}
+.navmenu{display:flex}
+.navbar-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 .15rem;list-style:none;margin:0;padding:0}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .45rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);text-decoration:none}
+.nav-link.active{color:var(--teal);border-bottom:2px solid var(--teal)}
+@media (max-width:991.98px){
+ .navbar-toggler{display:inline-flex;align-items:center;justify-content:center}
+ .navmenu{display:none;width:100%;padding:.25rem 0 .75rem}
+ .navmenu.open{display:block}
+ .navbar-nav{flex-direction:column;align-items:stretch}
+ .nav-link.active{border-bottom:0;border-left:3px solid var(--teal);padding-left:.6rem}
+}
+h1,h2,h3,h4{letter-spacing:-.01em;color:var(--ink);font-weight:400}
+h1{font-size:clamp(1.8rem,4vw,2.4rem);margin:0 0 .75rem}
+h2.sec{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--teal);margin:0 0 1rem}
+section{scroll-margin-top:88px;padding:2rem 0}
+.band{background:var(--navy);color:#fff;border-radius:6px;padding:1.5rem}
+.band .lbl{color:#7fd6d4}
+.band h1,.band p,.band a{color:#fff}
+.lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.glyph{display:inline-block;margin-right:.3rem}
+.lede{margin:0}
+.small-muted,.cap{color:var(--slate);font-size:.85rem}
+.cardx{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:1rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:767.98px){.split{grid-template-columns:1fr}}
+.bars{display:flex;flex-direction:column;gap:.65rem}
+.bar-row{display:grid;grid-template-columns:minmax(7.5rem,11rem) minmax(0,1fr) 4.6rem;gap:.5rem;align-items:center}
+.bar-name{font-size:.9rem}
+.track{background:#ececec;height:16px;border-radius:2px}
+.fill{height:16px;background:#b7b7b7;border-radius:2px}
+.fill.hot{background:var(--teal)}
+.bar-val{font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.subbar{padding-left:1rem}
+.table-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:.55rem .45rem;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}
+.tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);border-bottom:2px solid var(--teal)}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:767.98px){
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl thead{display:none}
+ .tbl tr{border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;margin-bottom:.75rem;padding:.4rem .6rem;background:var(--card)}
+ .tbl td{border:0;padding:.25rem 0;text-align:left;white-space:normal}
+ .tbl td[data-label]::before{content:attr(data-label);display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+ .bar-row{grid-template-columns:minmax(0,1fr) 4.2rem;grid-template-areas:"name val" "track track"}
+ .bar-name{grid-area:name}
+ .bar-val{grid-area:val}
+ .track{grid-area:track}
+}
+.note{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:6px;padding:1rem;margin:0}
+.tree{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.85rem;line-height:1.55;white-space:pre;overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1rem;margin:.75rem 0 0}
+details.tree-box{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:6px;padding:.75rem 1rem}
+details.tree-box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--teal)}
+.btn-outline-teal{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .75rem;border:1px solid var(--teal);border-radius:6px;color:var(--teal);background:#fff;text-decoration:none}
+.btn-outline-teal:hover{background:var(--teal);color:#fff}
+.list-inline{list-style:none;padding:0;margin:0 0 1rem}
+.list-inline-item{display:inline-block;margin:0 1rem .5rem 0}
+footer{border-top:2px solid var(--teal);padding:1.5rem 0;margin-top:.5rem}
+a{color:var(--teal)}
+.mb-0{margin-bottom:0}
+.mb-1{margin-bottom:.25rem}
+.mb-2{margin-bottom:.5rem}
+.mb-3{margin-bottom:1rem}
+.pt-0{padding-top:0}
+.pb-0{padding-bottom:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="spy">
+ <div class="container">
+  <a class="navbar-brand" href="/"><span class="glyph" aria-hidden="true">⌂</span> Hub</a>
+  <button class="navbar-toggler" type="button" id="navtoggle" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation"><span aria-hidden="true">☰</span></button>
+  <div class="navmenu" id="navmenu">
+   <ul class="navbar-nav">
+    <li class="nav-item"><a class="nav-link" href="/">Hub</a></li>
+    <li class="nav-item"><a class="nav-link" href="/files/">Files</a></li>
+    <li class="nav-item"><a class="nav-link" href="/techjelly/#strain">TechJelly</a></li>
+    <li class="nav-item"><a class="nav-link" href="/gods-kingdom/#learn">Kingdom</a></li>
+    <li class="nav-item"><a class="nav-link" href="/levels/#spark">Spark</a></li>
+    <li class="nav-item"><a class="nav-link" href="/act-react/">Act–React</a></li>
+    <li class="nav-item"><a class="nav-link" href="/pe/">PE</a></li>
+    <li class="nav-item"><a class="nav-link" href="/music/">Music</a></li>
+    <li class="nav-item"><a class="nav-link" href="/collabs/">Collabs</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wire/">Wire</a></li>
+    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li>
+    <li class="nav-item"><a class="nav-link" href="/beta/">Beta</a></li>
+    <li class="nav-item"><a class="nav-link active" href="/gdp/" aria-current="page">GDP</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="container" id="top">
+
+<section class="pb-0">
+ <div class="band">
+  <div class="lbl mb-2"><span class="glyph" aria-hidden="true">▣</span> Global GDP architecture</div>
+  <h1>Global GDP architecture</h1>
+  <p class="lede">About $128.0 trillion of world output split by supply, demand, region, sector and age cohort.</p>
+ </div>
+</section>
+
+<section id="supply-demand">
+ <div class="lbl mb-2">Supply and demand</div>
+ <h2 class="sec">Supply and demand</h2>
+ <p>World output is about $128.0 trillion. Supply is the production split. Demand is the expenditure split. Net exports sum to about 0% at the world level. Gross global trade volume equals about 29 to 30% of world GDP.</p>
+ <div class="split">
+  <div class="cardx">
+   <div class="lbl mb-2">Global supply</div>
+   <div class="bars">
+    <div class="bar-row"><div class="bar-name">Services</div><div class="track"><div class="fill" style="width:70%"></div></div><div class="bar-val">~70.0%</div></div>
+    <div class="bar-row"><div class="bar-name">Industry</div><div class="track"><div class="fill" style="width:26%"></div></div><div class="bar-val">~26.0%</div></div>
+    <div class="bar-row subbar"><div class="bar-name">Manufacturing</div><div class="track"><div class="fill" style="width:16%"></div></div><div class="bar-val">~16.0%</div></div>
+    <div class="bar-row"><div class="bar-name">Agriculture, forestry and fishing</div><div class="track"><div class="fill" style="width:4%"></div></div><div class="bar-val">~4.0%</div></div>
+   </div>
+  </div>
+  <div class="cardx">
+   <div class="lbl mb-2">Global demand</div>
+   <div class="bars">
+    <div class="bar-row"><div class="bar-name">Household consumption</div><div class="track"><div class="fill" style="width:56.5%"></div></div><div class="bar-val">~56.5%</div></div>
+    <div class="bar-row"><div class="bar-name">Gross capital formation</div><div class="track"><div class="fill" style="width:26.5%"></div></div><div class="bar-val">~26.5%</div></div>
+    <div class="bar-row"><div class="bar-name">Government final consumption</div><div class="track"><div class="fill" style="width:17%"></div></div><div class="bar-val">~17.0%</div></div>
+    <div class="bar-row"><div class="bar-name">Net exports</div><div class="track"><div class="fill" style="width:0%"></div></div><div class="bar-val">~0%</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="regions">
+ <div class="lbl mb-2">Regions</div>
+ <h2 class="sec">Share of global GDP by region</h2>
+ <p>Eight regions. Bar lengths are scaled to North America, the largest share. The highlighted bar is North America. The other bars are neutral gray.</p>
+ <div class="cardx" style="margin-bottom:1rem">
+  <div class="bars">
+   <div class="bar-row"><div class="bar-name">North America</div><div class="track"><div class="fill hot" style="width:100%"></div></div><div class="bar-val">29.3%</div></div>
+   <div class="bar-row"><div class="bar-name">Europe</div><div class="track"><div class="fill" style="width:86.3%"></div></div><div class="bar-val">25.3%</div></div>
+   <div class="bar-row"><div class="bar-name">East Asia</div><div class="track"><div class="fill" style="width:79.2%"></div></div><div class="bar-val">23.2%</div></div>
+   <div class="bar-row"><div class="bar-name">Latin America and Caribbean</div><div class="track"><div class="fill" style="width:21.8%"></div></div><div class="bar-val">6.4%</div></div>
+   <div class="bar-row"><div class="bar-name">Middle East and Central Asia</div><div class="track"><div class="fill" style="width:15.0%"></div></div><div class="bar-val">4.4%</div></div>
+   <div class="bar-row"><div class="bar-name">South Asia</div><div class="track"><div class="fill" style="width:14.0%"></div></div><div class="bar-val">4.1%</div></div>
+   <div class="bar-row"><div class="bar-name">Southeast Asia</div><div class="track"><div class="fill" style="width:11.9%"></div></div><div class="bar-val">3.5%</div></div>
+   <div class="bar-row"><div class="bar-name">Sub-Saharan Africa</div><div class="track"><div class="fill" style="width:6.8%"></div></div><div class="bar-val">2.0%</div></div>
+  </div>
+  <p class="cap" style="margin:.75rem 0 0">North America is the largest share, 29.3%, about $37.4T.</p>
+ </div>
+ <div class="table-wrap">
+  <table class="tbl">
+   <thead>
+    <tr>
+     <th>Region</th>
+     <th class="num">Share</th>
+     <th class="num">Output</th>
+     <th class="num">Median age</th>
+     <th class="num">Urban</th>
+     <th>Services / industry / agriculture</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td data-label="Region">North America</td>
+     <td class="num" data-label="Share">~29.3%</td>
+     <td class="num" data-label="Output">~$37.4T</td>
+     <td class="num" data-label="Median age">~38.8</td>
+     <td class="num" data-label="Urban">~83%</td>
+     <td data-label="Mix">~79% Services, ~19% Industry, ~1% Agriculture</td>
+    </tr>
+    <tr>
+     <td data-label="Region">Europe</td>
+     <td class="num" data-label="Share">~25.3%</td>
+     <td class="num" data-label="Output">~$32.4T</td>
+     <td class="num" data-label="Median age">~42.8</td>
+     <td class="num" data-label="Urban">~76%</td>
+     <td data-label="Mix">~74% Services, ~24% Industry, ~2% Agriculture</td>
+    </tr>
+    <tr>
+     <td data-label="Region">East Asia</td>
+     <td class="num" data-label="Share">~23.2%</td>
+     <td class="num" data-label="Output">~$29.6T</td>
+     <td class="num" data-label="Median age">~39.5</td>
+     <td class="num" data-label="Urban">~67%</td>
+     <td data-label="Mix">~58% Services, ~37% Industry, ~5% Agriculture</td>
+    </tr>
+    <tr>
+     <td data-label="Region">Latin America and Caribbean</td>
+     <td class="num" data-label="Share">~6.4%</td>
+     <td class="num" data-label="Output">~$8.2T</td>
+     <td class="num" data-label="Median age">~31.8</td>
+     <td class="num" data-label="Urban">~82%</td>
+     <td data-label="Mix">~65% Services, ~29% Industry/Mining, ~6% Agriculture</td>
+    </tr>
+    <tr>
+     <td data-label="Region">Middle East and Central Asia</td>
+     <td class="num" data-label="Share">~4.4%</td>
+     <td class="num" data-label="Output">~$5.7T</td>
+     <td class="num" data-label="Median age">~28.5</td>
+     <td class="num" data-label="Urban">~72%</td>
+     <td data-label="Mix">~54% Services, ~41% Industry/Hydrocarbons, ~5% Agriculture</td>
+    </tr>
+    <tr>
+     <td data-label="Region">South Asia</td>
+     <td class="num" data-label="Share">~4.1%</td>
+     <td class="num" data-label="Output">~$5.2T</td>
+     <td class="num" data-label="Median age">~28.8</td>
+     <td class="num" data-label="Urban">~37%</td>
+     <td data-label="Mix">~55% Services, ~28% Industry, ~17% Agriculture</td>
+    </tr>
+    <tr>
+     <td data-label="Region">Southeast Asia</td>
+     <td class="num" data-label="Share">~3.5%</td>
+     <td class="num" data-label="Output">~$4.5T</td>
+     <td class="num" data-label="Median age">~30.8</td>
+     <td class="num" data-label="Urban">~52%</td>
+     <td data-label="Mix">~53% Services, ~37% Industry, ~10% Agriculture</td>
+    </tr>
+    <tr>
+     <td data-label="Region">Sub-Saharan Africa</td>
+     <td class="num" data-label="Share">~2.0%</td>
+     <td class="num" data-label="Output">~$2.6T</td>
+     <td class="num" data-label="Median age">~19.2</td>
+     <td class="num" data-label="Urban">~44%</td>
+     <td data-label="Mix">~53% Services, ~27% Industry/Mining, ~20% Agriculture</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="macro">
+ <div class="lbl mb-2">Macro sub-sectors</div>
+ <h2 class="sec">Top 16 macro sub-sectors</h2>
+ <p>The top 16 macro sub-sectors cover ~94.2% of world GDP. The rest cover ~5.8%, including textiles, wood and paper, basic metals, arts and recreation, and household services.</p>
+ <div class="table-wrap">
+  <table class="tbl">
+   <thead>
+    <tr>
+     <th class="num">Rank</th>
+     <th>Name</th>
+     <th class="num">% of world GDP</th>
+     <th>Role</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td class="num" data-label="Rank">1</td><td data-label="Name">Real Estate, Rental and Leasing</td><td class="num" data-label="% of world GDP">11.5%</td><td data-label="Role">Demand (Housing consumption and asset wealth)</td></tr>
+    <tr><td class="num" data-label="Rank">2</td><td data-label="Name">Wholesale and Retail Trade</td><td class="num" data-label="% of world GDP">11.2%</td><td data-label="Role">Demand (Final consumer goods distribution)</td></tr>
+    <tr><td class="num" data-label="Rank">3</td><td data-label="Name">Healthcare and Social Assistance</td><td class="num" data-label="% of world GDP">9.8%</td><td data-label="Role">Demand (Non-discretionary and public spending)</td></tr>
+    <tr><td class="num" data-label="Rank">4</td><td data-label="Name">Financial and Insurance Activities</td><td class="num" data-label="% of world GDP">7.8%</td><td data-label="Role">Supply/Demand (Capital allocation and credit)</td></tr>
+    <tr><td class="num" data-label="Rank">5</td><td data-label="Name">Public Administration and Defense</td><td class="num" data-label="% of world GDP">7.6%</td><td data-label="Role">Demand (Government expenditure and security)</td></tr>
+    <tr><td class="num" data-label="Rank">6</td><td data-label="Name">Construction and Infrastructure</td><td class="num" data-label="% of world GDP">6.2%</td><td data-label="Role">Supply/Demand (Fixed capital formation)</td></tr>
+    <tr><td class="num" data-label="Rank">7</td><td data-label="Name">Professional, Scientific and Tech Services</td><td class="num" data-label="% of world GDP">5.9%</td><td data-label="Role">Supply (B2B productivity, R&amp;D, legal/consulting)</td></tr>
+    <tr><td class="num" data-label="Rank">8</td><td data-label="Name">Information, Telecom and Software</td><td class="num" data-label="% of world GDP">5.6%</td><td data-label="Role">Supply (Digital infrastructure, AI, cloud, media)</td></tr>
+    <tr><td class="num" data-label="Rank">9</td><td data-label="Name">Transportation, Logistics and Storage</td><td class="num" data-label="% of world GDP">5.1%</td><td data-label="Role">Supply (Global trade and supply chain movement)</td></tr>
+    <tr><td class="num" data-label="Rank">10</td><td data-label="Name">Education Services</td><td class="num" data-label="% of world GDP">4.6%</td><td data-label="Role">Demand (Human capital and public/private spend)</td></tr>
+    <tr><td class="num" data-label="Rank">11</td><td data-label="Name">Crop, Livestock and Fishery Production</td><td class="num" data-label="% of world GDP">4.0%</td><td data-label="Role">Supply (Primary food and raw bio-feedstock)</td></tr>
+    <tr><td class="num" data-label="Rank">12</td><td data-label="Name">Accommodation and Food Services</td><td class="num" data-label="% of world GDP">3.4%</td><td data-label="Role">Demand (Discretionary consumer and tourism spend)</td></tr>
+    <tr><td class="num" data-label="Rank">13</td><td data-label="Name">Industrial Machinery, Auto and Transport Equip.</td><td class="num" data-label="% of world GDP">3.2%</td><td data-label="Role">Supply (Capital goods and durable mobility)</td></tr>
+    <tr><td class="num" data-label="Rank">14</td><td data-label="Name">Mining, Oil, Gas and Quarrying</td><td class="num" data-label="% of world GDP">3.1%</td><td data-label="Role">Supply (Primary energy and critical minerals)</td></tr>
+    <tr><td class="num" data-label="Rank">15</td><td data-label="Name">Utilities (Electricity, Gas, Water)</td><td class="num" data-label="% of world GDP">2.6%</td><td data-label="Role">Supply (Grid power, electrification, industrial load)</td></tr>
+    <tr><td class="num" data-label="Rank">16</td><td data-label="Name">Chemicals, Pharma and Plastics Mfg.</td><td class="num" data-label="% of world GDP">2.5%</td><td data-label="Role">Supply (Industrial inputs and medical therapeutics)</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="granular">
+ <div class="lbl mb-2">Granular sub-sectors</div>
+ <h2 class="sec">Top 16 granular sub-sectors</h2>
+ <p>These rows sit one tier under the macro list. They mark where supply bottlenecks and marginal demand growth show up.</p>
+ <div class="table-wrap">
+  <table class="tbl">
+   <thead>
+    <tr>
+     <th class="num">Rank</th>
+     <th>Name</th>
+     <th class="num">% of world GDP</th>
+     <th>Role</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td class="num" data-label="Rank">1</td><td data-label="Name">Residential Property and Housing Services</td><td class="num" data-label="% of world GDP">7.8%</td><td data-label="Role">Demand-led. Driven by household formation, mortgage rates, and urban migration.</td></tr>
+    <tr><td class="num" data-label="Rank">2</td><td data-label="Name">Commercial Banking and Lending</td><td class="num" data-label="% of world GDP">4.4%</td><td data-label="Role">Intermediary. Bridges household savings (supply of capital) to corporate/consumer loans.</td></tr>
+    <tr><td class="num" data-label="Rank">3</td><td data-label="Name">Hospital and Clinical Medical Care</td><td class="num" data-label="% of world GDP">4.1%</td><td data-label="Role">Demand-led. Inelastic demand rising sharply with global 65+ demographic cohorts.</td></tr>
+    <tr><td class="num" data-label="Rank">4</td><td data-label="Name">Enterprise Software, Cloud and AI Compute</td><td class="num" data-label="% of world GDP">2.9%</td><td data-label="Role">Supply-led. High-margin productivity infrastructure. Massive capex cycle in data centers.</td></tr>
+    <tr><td class="num" data-label="Rank">5</td><td data-label="Name">Motor Vehicles, EVs and Auto Parts</td><td class="num" data-label="% of world GDP">2.6%</td><td data-label="Role">Supply/Demand. Cyclical durable demand. Supply shifting toward East Asian EV chains.</td></tr>
+    <tr><td class="num" data-label="Rank">6</td><td data-label="Name">Crude Petroleum and Natural Gas Extraction</td><td class="num" data-label="% of world GDP">2.4%</td><td data-label="Role">Supply-led. Geopolitically concentrated supply. Steady demand from transport/petrochemicals.</td></tr>
+    <tr><td class="num" data-label="Rank">7</td><td data-label="Name">Food and Beverage Processing</td><td class="num" data-label="% of world GDP">2.3%</td><td data-label="Role">Demand-led. Staple inelastic demand scaling with emerging-market middle-class growth.</td></tr>
+    <tr><td class="num" data-label="Rank">8</td><td data-label="Name">Civil Engineering and Heavy Infrastructure</td><td class="num" data-label="% of world GDP">2.2%</td><td data-label="Role">Demand-led. State-funded energy grids, transit, and ports across developing Asia and West.</td></tr>
+    <tr><td class="num" data-label="Rank">9</td><td data-label="Name">Pharmaceuticals and Biotechnology</td><td class="num" data-label="% of world GDP">1.7%</td><td data-label="Role">Supply/Demand. IP-heavy supply (US/EU/Switzerland) meeting aging global healthcare demand.</td></tr>
+    <tr><td class="num" data-label="Rank">10</td><td data-label="Name">Semiconductors and Electronic Components</td><td class="num" data-label="% of world GDP">1.5%</td><td data-label="Role">Supply-led. Highly concentrated foundry supply (Taiwan/Korea/US) powering all tech demand.</td></tr>
+    <tr><td class="num" data-label="Rank">11</td><td data-label="Name">Electric Power Generation and Transmission</td><td class="num" data-label="% of world GDP">1.5%</td><td data-label="Role">Supply-led. Surging industrial demand from AI data centers, EVs, and heat pumps.</td></tr>
+    <tr><td class="num" data-label="Rank">12</td><td data-label="Name">E-Commerce and Omnichannel Retail</td><td class="num" data-label="% of world GDP">1.4%</td><td data-label="Role">Demand-led. Capturing global retail share. Driven by mobile-first Millennials and Gen Z.</td></tr>
+    <tr><td class="num" data-label="Rank">13</td><td data-label="Name">Maritime Shipping, Air Freight and Warehousing</td><td class="num" data-label="% of world GDP">1.4%</td><td data-label="Role">Supply-led. Physical arterial network balancing Asian manufacturing supply with Western demand.</td></tr>
+    <tr><td class="num" data-label="Rank">14</td><td data-label="Name">Commercial and Industrial Real Estate</td><td class="num" data-label="% of world GDP">1.3%</td><td data-label="Role">Supply/Demand. Shifting from traditional office space toward logistics hubs and data centers.</td></tr>
+    <tr><td class="num" data-label="Rank">15</td><td data-label="Name">Aerospace, Defense and Space Systems</td><td class="num" data-label="% of world GDP">1.2%</td><td data-label="Role">Demand-led. Driven by sovereign defense budgets and commercial fleet replacement cycles.</td></tr>
+    <tr><td class="num" data-label="Rank">16</td><td data-label="Name">Industrial Chemicals and Fertilizers</td><td class="num" data-label="% of world GDP">1.1%</td><td data-label="Role">Supply-led. Essential upstream inputs for global agriculture yields and manufacturing.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="cohorts">
+ <div class="lbl mb-2">Age cohorts</div>
+ <h2 class="sec">Demand by age cohort</h2>
+ <p>These four cohorts govern distinct slices of the ~56.5% household consumption share and the ~17.0% government spending share of global GDP.</p>
+ <div class="table-wrap">
+  <table class="tbl">
+   <thead>
+    <tr>
+     <th>Cohort</th>
+     <th>Ages</th>
+     <th>Share of world population</th>
+     <th>Share of consumer demand</th>
+     <th>Notes</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td data-label="Cohort">Gen Z and youth</td>
+     <td data-label="Ages">0 to 27</td>
+     <td data-label="Share of world population">~42%</td>
+     <td data-label="Share of consumer demand">~18 to 20%</td>
+     <td data-label="Notes">Concentrated in South Asia, Sub-Saharan Africa, and Latin America. Weighted toward education, mobile/digital services, entry-level apparel, and food staples.</td>
+    </tr>
+    <tr>
+     <td data-label="Cohort">Millennials</td>
+     <td data-label="Ages">28 to 43</td>
+     <td data-label="Share of world population">~23%</td>
+     <td data-label="Share of consumer demand">~34 to 36%</td>
+     <td data-label="Notes">Peak household-formation and earning-growth cohort. Dominates residential real estate, durable goods, childcare, e-commerce, and travel.</td>
+    </tr>
+    <tr>
+     <td data-label="Cohort">Gen X</td>
+     <td data-label="Ages">44 to 59</td>
+     <td data-label="Share of world population">~19%</td>
+     <td data-label="Share of consumer demand">~27 to 29%</td>
+     <td data-label="Notes">Peak income and tax-contribution cohort in North America, Europe, and East Asia. Anchors financial services, higher education tuition, automotive upgrades, and discretionary retail.</td>
+    </tr>
+    <tr>
+     <td data-label="Cohort">Baby boomers and seniors</td>
+     <td data-label="Ages">60+</td>
+     <td data-label="Share of world population">~16%</td>
+     <td data-label="Share of consumer demand">~18 to 20%</td>
+     <td data-label="Notes">Concentrated in Europe, Japan, North America, and China. Controls over 45%+ of global household net worth and drives the majority of public healthcare and pension expenditure.</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="tree">
+ <div class="lbl mb-2">File tree</div>
+ <h2 class="sec">Full file tree</h2>
+ <details class="tree-box">
+  <summary>Open the Global GDP file tree</summary>
+  <pre class="tree">Global GDP, about $128.0T
+├─ Global supply
+│  ├─ Services about 70.0%
+│  ├─ Industry about 26.0%
+│  │  └─ Manufacturing about 16.0%
+│  └─ Agriculture, forestry and fishing about 4.0%
+├─ Global demand
+│  ├─ Household consumption about 56.5%
+│  ├─ Gross capital formation about 26.5%
+│  ├─ Government final consumption about 17.0%
+│  └─ Net exports about 0% at world level
+├─ 1. Regions
+│  ├─ North America 29.3%, about $37.4T
+│  ├─ Europe 25.3%, about $32.4T
+│  ├─ East Asia 23.2%, about $29.6T
+│  ├─ Latin America and Caribbean 6.4%, about $8.2T
+│  ├─ Middle East and Central Asia 4.4%, about $5.7T
+│  ├─ South Asia 4.1%, about $5.2T
+│  ├─ Southeast Asia 3.5%, about $4.5T
+│  └─ Sub-Saharan Africa 2.0%, about $2.6T
+├─ 2. Top 16 macro sub-sectors about 94.2% of world GDP
+│  ├─ Real estate, rental and leasing 11.5%
+│  ├─ Wholesale and retail trade 11.2%
+│  ├─ Healthcare and social assistance 9.8%
+│  ├─ Financial and insurance 7.8%
+│  ├─ Public administration and defense 7.6%
+│  ├─ Construction and infrastructure 6.2%
+│  ├─ Professional, scientific and tech services 5.9%
+│  ├─ Information, telecom and software 5.6%
+│  ├─ Transportation, logistics and storage 5.1%
+│  ├─ Education services 4.6%
+│  ├─ Crop, livestock and fishery 4.0%
+│  ├─ Accommodation and food services 3.4%
+│  ├─ Industrial machinery, auto and transport equipment 3.2%
+│  ├─ Mining, oil, gas and quarrying 3.1%
+│  ├─ Utilities 2.6%
+│  ├─ Chemicals, pharma and plastics 2.5%
+│  └─ Everything else about 5.8%
+├─ 3. Top 16 granular sub-sectors
+│  ├─ Residential property and housing services 7.8%
+│  ├─ Commercial banking and lending 4.4%
+│  ├─ Hospital and clinical medical care 4.1%
+│  ├─ Enterprise software, cloud and AI compute 2.9%
+│  ├─ Motor vehicles, EVs and auto parts 2.6%
+│  ├─ Crude petroleum and natural gas extraction 2.4%
+│  ├─ Food and beverage processing 2.3%
+│  ├─ Civil engineering and heavy infrastructure 2.2%
+│  ├─ Pharmaceuticals and biotechnology 1.7%
+│  ├─ Semiconductors and electronic components 1.5%
+│  ├─ Electric power generation and transmission 1.5%
+│  ├─ E-commerce and omnichannel retail 1.4%
+│  ├─ Maritime shipping, air freight and warehousing 1.4%
+│  ├─ Commercial and industrial real estate 1.3%
+│  ├─ Aerospace, defense and space systems 1.2%
+│  └─ Industrial chemicals and fertilizers 1.1%
+└─ 4. Demand by age cohort
+   ├─ Gen Z and youth, ages 0 to 27 about 42% of population, about 18 to 20% of consumer demand
+   ├─ Millennials, ages 28 to 43 about 23% of population, about 34 to 36% of consumer demand
+   ├─ Gen X, ages 44 to 59 about 19% of population, about 27 to 29% of consumer demand
+   └─ Baby boomers and seniors, ages 60+ about 16% of population, about 18 to 20% of consumer demand</pre>
+ </details>
+</section>
+
+<section id="note">
+ <p class="note">Figures are as written in the attached baseline and were not rechecked against IMF or World Bank data.</p>
+</section>
+
+<section id="sources" class="pt-0">
+ <p class="small-muted mb-0">Sources: IMF World Economic Outlook, October 2026. World Bank national accounts.</p>
+</section>
+
+</main>
+
+<footer id="collaboration">
+ <div class="container">
+  <p class="lbl mb-2">Related sites and collaboration</p>
+  <p>Built for people who've been held back by limited resources and made-up barriers to entry. Free to use, open to everyone.</p>
+  <ul class="list-inline">
+   <li class="list-inline-item"><a href="https://hub.blakeidle.com/">Hub</a></li>
+   <li class="list-inline-item"><a href="https://techjelly.com/">techjelly.com</a></li>
+   <li class="list-inline-item"><a href="https://hub.blakeidle.com/">blakeidle.com</a> <span class="small-muted">forwards here. This hub is the live home</span></li>
+   <li class="list-inline-item"><a href="https://axonstewardship.com/">axonstewardship.com</a> <span class="small-muted">Axon Stewardship, LLC</span></li>
+   <li class="list-inline-item"><a href="https://axonolgy.com/">axonolgy.com</a></li>
+   <li class="list-inline-item"><a href="https://g2busa.com/">g2busa.com</a></li>
+  </ul>
+  <p class="lbl mb-2">Collaboration on X</p>
+  <p class="mb-2">Open sharing of information.</p>
+  <p class="mb-3"><a class="btn-outline-teal" href="https://x.com/blakeidle">@blakeidle</a> <a class="btn-outline-teal" href="https://x.com/elonmusk">@elonmusk</a></p>
+  <p class="lbl mb-2">Contributors</p>
+  <p class="mb-3">Built together by many contributors, known and not yet known, including <a href="https://x.com/blakeidle">@blakeidle</a> and <a href="https://x.com/elonmusk">@elonmusk</a>. Equal credit to all.</p>
+  <p class="mb-1">Shared work for learning and education, and a shared vision of a free economy.</p>
+  <p class="small-muted mb-0">Updated 1 Jan 2027. <a href="/">Hub</a> · <a href="/gdp/">Global GDP architecture</a> · <a href="/about/">About</a> · <a href="/wiki/">Blake Idle wiki</a> · <a href="/collabs/">Collabs</a></p>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var toggle=document.getElementById('navtoggle');
+ var menu=document.getElementById('navmenu');
+ if(!toggle||!menu){return;}
+ toggle.addEventListener('click',function(){
+  var open=menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open?'true':'false');
+ });
+ menu.querySelectorAll('.nav-link').forEach(function(link){
+  link.addEventListener('click',function(){
+   menu.classList.remove('open');
+   toggle.setAttribute('aria-expanded','false');
+  });
+ });
+ function fitHubNav(){
+  var nav=document.querySelector('.navbar');
+  if(!nav) return;
+  document.body.style.paddingTop=nav.offsetHeight+'px';
+ }
+ fitHubNav();
+ window.addEventListener('resize', fitHubNav);
+})();
+</script>
+</body>
+</html>
