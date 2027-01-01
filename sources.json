@@ -1,0 +1,1317 @@
+{
+  "generated_by": "build_sources.py",
+  "count_means": "Number of counted Pages that cite the source.",
+  "counted_pages": [
+    {
+      "key": "open-gaps",
+      "title": "Open gaps — where we need help",
+      "canvas_id": "c7b528ca-18f1-4f33-9663-7dedee635593",
+      "url": "https://open-gaps-where-we-need-help-vgt6.pages.grok.bot/",
+      "sources": []
+    },
+    {
+      "key": "aprt-bi",
+      "title": "APRT (bi)",
+      "canvas_id": "aaa8c7fb-915c-43cb-955a-ed39c51d06fb",
+      "url": "https://aprt-v0-1-interactive-explorer-and-3-udvc.pages.grok.bot/",
+      "sources": [
+        "aprt-v0-1"
+      ]
+    },
+    {
+      "key": "amendment-impact",
+      "title": "Amendment Impact spec",
+      "canvas_id": "fac168f6-7fc7-490b-a475-625b58cd1a7f",
+      "url": "https://amendment-impact-spec-and-scoring-model-kxut.pages.grok.bot/",
+      "sources": [
+        "amendment-impact-spec",
+        "lpt-research-paper",
+        "aprt-v0-2-draft",
+        "aprt-v0-1",
+        "versions-md",
+        "plate-07",
+        "amendment-links",
+        "concepts-report",
+        "lpt-card",
+        "spark-card"
+      ]
+    },
+    {
+      "key": "lpt-aprt",
+      "title": "LPT + APRT",
+      "canvas_id": "5f0a7ad1-d125-4a02-950f-b677c7974951",
+      "url": "https://lpt-plus-aprt-rework-stress-test-skas.pages.grok.bot/",
+      "sources": [
+        "concepts-report",
+        "amendment-impact-spec",
+        "healthcheck-24h",
+        "aprt-v0-1",
+        "uci-german-credit"
+      ]
+    },
+    {
+      "key": "spark-unity",
+      "title": "Spark: Unity E (1.1)",
+      "canvas_id": "54a567be-6e59-4578-933a-8a134f863275",
+      "url": "https://spark-unity-economy-model-beta-qylv.pages.grok.bot/",
+      "sources": [
+        "spark-card",
+        "aprt-v0-1",
+        "lpt-card",
+        "su-un-wpp-2024-population-with-projections-via-our-world-in-dat",
+        "su-population-by-country-2026-worldometer",
+        "su-continents-population-and-area-worldometer",
+        "su-world-bank-population-total-wdi",
+        "su-world-bank-land-area",
+        "su-world-bank-population-projections-world-2026-api",
+        "su-cia-world-factbook-data-json-mirror",
+        "su-census-vintage-2025-city-and-town-estimates",
+        "su-census-vintage-2025-metro-estimates",
+        "su-census-gazetteer-files-land-area",
+        "su-imf-world-economic-outlook-october-2026",
+        "su-imf-weo-2026-gdp-table-statisticstimes",
+        "su-world-broad-money-159-economies-m2-index",
+        "su-how-much-money-is-in-the-world-money2069-org",
+        "su-us-and-global-m2-streetstats",
+        "su-iif-global-debt-monitor",
+        "su-ubs-global-wealth-report-2026",
+        "su-ecb-reference-rates-2000-2026-frankfurter-api",
+        "su-household-food-security-in-the-united-states-in-2024-usda-er",
+        "su-naep-2024-reading-results-grades-4-and-8",
+        "su-low-performing-students-fall-farther-behind-the-pack-educati",
+        "su-poverty-in-states-and-metropolitan-areas-2024-census-acsbr-0",
+        "su-census-acs-2024-1-year-table-b08201-household-size-by-vehicl",
+        "su-us-youth-sports-participation-project-play-may-2026",
+        "su-ethiopian-statistical-service-population-projection-2026",
+        "su-hrsa-health-workforce-projections-dec-2026",
+        "su-us-census-bureau-international-database-november-2026-releas",
+        "su-un-statistics-division-m49-country-codes",
+        "su-prb-2026-world-population-data-sheet",
+        "su-imf-weo-population-ethiopia-via-ceic",
+        "su-cornell-pad-new-york-state-projections-2022-2050",
+        "su-cornell-pad-new-york-county-projections-2022-2050",
+        "su-2020-census-redistricting-data-pl-94-171-new-york-and-new-je",
+        "su-census-acs-2020-2024-5-year-table-b01003-total-population",
+        "su-nyc-planning-new-york-city-s-population-estimates-and-trends",
+        "su-population-by-continent-2026-world-population-review",
+        "su-2026-nsi-national-health-care-retention-rn-staffing-report",
+        "su-bls-jolts-job-openings-rate-health-care-and-social-assistanc",
+        "su-volpp-et-al-2009-nejm",
+        "su-halpern-et-al-2015-nejm",
+        "su-charness-gneezy-2009-econometrica",
+        "su-jones-marinescu-2022-aej-economic-policy",
+        "su-haushofer-shapiro-2016-qje",
+        "su-gneezy-rustichini-2000-journal-of-legal-studies",
+        "su-deci-koestner-ryan-1999-psychological-bulletin",
+        "su-campbell-1979-evaluation-and-program-planning",
+        "su-kostka-2019-new-media-society"
+      ]
+    },
+    {
+      "key": "spark-two-branches",
+      "title": "Spark: two branches, one difference, one invariant",
+      "canvas_id": "eff8b4de-0408-4183-98d8-63b399dd6c1b",
+      "url": "https://spark-two-branches-one-difference-one-wyrn.pages.grok.bot/",
+      "sources": [
+        "spark-card"
+      ]
+    },
+    {
+      "key": "act-react",
+      "title": "Act - React",
+      "canvas_id": "9e073b4f-2c92-494e-bc5e-00016f67e7d6",
+      "url": "https://actions-nudge-prototype-7767.pages.grok.bot/",
+      "sources": [
+        "google-trends",
+        "google-trends-help",
+        "nasa-power",
+        "open-meteo",
+        "nws-alerts",
+        "census-2020-metro"
+      ]
+    },
+    {
+      "key": "concept-impact",
+      "title": "Concept Impact (earlier Page)",
+      "canvas_id": "488c2d1e-29a5-4da1-b9fb-4731f302d051",
+      "url": "https://concept-impact-map-vswr.pages.grok.bot/",
+      "sources": [
+        "concept-graph-concepts",
+        "concept-graph-clean",
+        "concept-graph-parse-report"
+      ]
+    },
+    {
+      "key": "polymarket",
+      "title": "Polymarket / Kalshi BTC Case — Evidence Archive",
+      "canvas_id": "f551d443-fb8c-49be-974c-6d2dbc5c6acc",
+      "url": "https://polymarket-kalshi-btc-case-evidence-2dig.pages.grok.bot/",
+      "sources": [
+        "pm-final-findings",
+        "pm-dispute-letter",
+        "pm-tape-check",
+        "pm-regulator-draft",
+        "pm-solution",
+        "pm-distance-pdf",
+        "pm-memory",
+        "pm-soul"
+      ]
+    },
+    {
+      "key": "one-fraction",
+      "title": "One fraction, four lenses",
+      "canvas_id": "8da065cd-d0ea-46b4-8517-210a9ff0e5a2",
+      "url": "https://one-fraction-four-lenses-reading-tu-pi-e-wrje.pages.grok.bot/",
+      "sources": []
+    },
+    {
+      "key": "distance",
+      "title": "Distance",
+      "canvas_id": "1fd4bba7-a08c-4e41-b766-22ba767f139f",
+      "url": "https://what-still-holds-at-any-distance-xpu4.pages.grok.bot/",
+      "sources": []
+    },
+    {
+      "key": "bot-lines",
+      "title": "Bot Lines",
+      "canvas_id": "43ce7f03-c48f-4b5a-9ea7-6fdb49b1ee3c",
+      "url": "https://bot-team-lineage-nov-5-14-2026-dohq.pages.grok.bot/",
+      "sources": []
+    },
+    {
+      "key": "build-for-everyone",
+      "title": "Build for everyone",
+      "canvas_id": "69335725-9da0-48ac-894a-994882cb6416",
+      "url": "https://blake-idle-wiki-draft-v2-qczg.pages.grok.bot/",
+      "sources": []
+    },
+    {
+      "key": "hydrogen",
+      "title": "Hydrogen to Einsteinium",
+      "canvas_id": "284b329e-14d4-47e5-936e-e01723cba98a",
+      "url": "https://hydrogen-to-einsteinium-ytur.pages.cursorusercontent.com/",
+      "sources": [
+        "brilliant-leagues"
+      ]
+    },
+    {
+      "key": "universal",
+      "title": "Universal ONE Metric (private)",
+      "canvas_id": "5255696d-858e-4d21-82ba-a65357b443e9",
+      "url": null,
+      "sources": [
+        "codata-planck",
+        "compendium",
+        "nyu-margins",
+        "gics",
+        "nasdaq-10k",
+        "ftse-russell",
+        "sec-reg-g",
+        "csbs-compliance",
+        "aba-cecl",
+        "hu-cecl-ssrn",
+        "fasb-asu-2025-05",
+        "pwc-fasb-dates",
+        "fasb-pir-842"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "aprt-v0-1",
+      "title": "APRT v0.1 frozen specification and engine (spec_v0.1.json)",
+      "url": null,
+      "count": 4,
+      "pages": [
+        "APRT (bi)",
+        "Amendment Impact spec",
+        "LPT + APRT",
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "aprt-bi",
+        "amendment-impact",
+        "lpt-aprt",
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "spark-card",
+      "title": "Spark card (spark-pre-v0.1)",
+      "url": null,
+      "count": 3,
+      "pages": [
+        "Amendment Impact spec",
+        "Spark: Unity E (1.1)",
+        "Spark: two branches, one difference, one invariant"
+      ],
+      "page_keys": [
+        "amendment-impact",
+        "spark-unity",
+        "spark-two-branches"
+      ]
+    },
+    {
+      "id": "amendment-impact-spec",
+      "title": "Amendment Impact spec (spec v0.1 / v0.3)",
+      "url": null,
+      "count": 2,
+      "pages": [
+        "Amendment Impact spec",
+        "LPT + APRT"
+      ],
+      "page_keys": [
+        "amendment-impact",
+        "lpt-aprt"
+      ]
+    },
+    {
+      "id": "concepts-report",
+      "title": "LPT + APRT concepts report (concepts/REPORT.md)",
+      "url": null,
+      "count": 2,
+      "pages": [
+        "Amendment Impact spec",
+        "LPT + APRT"
+      ],
+      "page_keys": [
+        "amendment-impact",
+        "lpt-aprt"
+      ]
+    },
+    {
+      "id": "lpt-card",
+      "title": "LPT card (Landscape-Pattern Theory)",
+      "url": null,
+      "count": 2,
+      "pages": [
+        "Amendment Impact spec",
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "amendment-impact",
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-2020-census-redistricting-data-pl-94-171-new-york-and-new-je",
+      "title": "2020 Census redistricting data (PL 94-171), New York and New Jersey",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-2026-nsi-national-health-care-retention-rn-staffing-report",
+      "title": "2026 NSI National Health Care Retention & RN Staffing Report",
+      "url": "https://www.nsinursingsolutions.com/Documents/Library/NSI_National_Health_Care_Retention_Report.pdf",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "amendment-links",
+      "title": "Amendment links list (amendment-links/LINKS.md)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Amendment Impact spec"
+      ],
+      "page_keys": [
+        "amendment-impact"
+      ]
+    },
+    {
+      "id": "plate-07",
+      "title": "Amendment, Plate 07",
+      "url": "https://juniper-brave-fern-river.grok.me/",
+      "count": 1,
+      "pages": [
+        "Amendment Impact spec"
+      ],
+      "page_keys": [
+        "amendment-impact"
+      ]
+    },
+    {
+      "id": "aprt-v0-2-draft",
+      "title": "APRT v0.2 draft (reference only)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Amendment Impact spec"
+      ],
+      "page_keys": [
+        "amendment-impact"
+      ]
+    },
+    {
+      "id": "su-bls-jolts-job-openings-rate-health-care-and-social-assistanc",
+      "title": "BLS JOLTS job openings rate, health care and social assistance (via FRED)",
+      "url": "https://fred.stlouisfed.org/series/JTS6200JOR",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "brilliant-leagues",
+      "title": "Brilliant Help: What are Leagues and leaderboards?",
+      "url": "https://brilliant.org/help/features/what-are-leagues-and-leaderboards/",
+      "count": 1,
+      "pages": [
+        "Hydrogen to Einsteinium"
+      ],
+      "page_keys": [
+        "hydrogen"
+      ]
+    },
+    {
+      "id": "pm-tape-check",
+      "title": "BTC tape check (case file)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Polymarket / Kalshi BTC Case — Evidence Archive"
+      ],
+      "page_keys": [
+        "polymarket"
+      ]
+    },
+    {
+      "id": "su-campbell-1979-evaluation-and-program-planning",
+      "title": "Campbell 1979 (Evaluation and Program Planning)",
+      "url": "https://doi.org/10.1016/0149-7189(79)90048-X",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "aba-cecl",
+      "title": "CECL's True Costs Come Into Focus, ABA Banking Journal",
+      "url": "https://bankingjournal.aba.com/2026/04/cecls-true-costs-come-into-focus/",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "su-census-acs-2020-2024-5-year-table-b01003-total-population",
+      "title": "Census ACS 2020–2024 5-year, table B01003 total population",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-census-acs-2024-1-year-table-b08201-household-size-by-vehicl",
+      "title": "Census ACS 2024 1-year, table B08201: household size by vehicles available",
+      "url": "https://data.census.gov/table?q=B08201",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-census-gazetteer-files-land-area",
+      "title": "Census Gazetteer files (land area)",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-census-vintage-2025-city-and-town-estimates",
+      "title": "Census Vintage 2025 city and town estimates",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-census-vintage-2025-metro-estimates",
+      "title": "Census Vintage 2025 metro estimates",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-charness-gneezy-2009-econometrica",
+      "title": "Charness & Gneezy 2009 (Econometrica)",
+      "url": "https://doi.org/10.3982/ECTA7416",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-cia-world-factbook-data-json-mirror",
+      "title": "CIA World Factbook data (JSON mirror)",
+      "url": "https://github.com/factbook/factbook.json",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "concept-graph-clean",
+      "title": "Cleaned concept graph (concept-graph/graph_clean.json)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Concept Impact (earlier Page)"
+      ],
+      "page_keys": [
+        "concept-impact"
+      ]
+    },
+    {
+      "id": "codata-planck",
+      "title": "CODATA 2018/2022 Planck constants (NIST)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "concept-graph-parse-report",
+      "title": "Concept graph parse report (concept-graph/parse_report.md)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Concept Impact (earlier Page)"
+      ],
+      "page_keys": [
+        "concept-impact"
+      ]
+    },
+    {
+      "id": "sec-reg-g",
+      "title": "Conditions for Use of Non-GAAP Financial Measures (Regulation G), U.S. SEC",
+      "url": "https://www.sec.gov/rules-regulations/2003/03/conditions-use-non-gaap-financial-measures",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "su-continents-population-and-area-worldometer",
+      "title": "Continents: population and area (Worldometer)",
+      "url": "https://www.worldometers.info/geography/7-continents/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-cornell-pad-new-york-county-projections-2022-2050",
+      "title": "Cornell PAD, New York county projections 2022–2050",
+      "url": "https://pad.human.cornell.edu/counties/proj26pages/dataexplorer.cfm",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-cornell-pad-new-york-state-projections-2022-2050",
+      "title": "Cornell PAD, New York State projections 2022–2050",
+      "url": "https://pad.human.cornell.edu/state_projections/datatools.cfm",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-deci-koestner-ryan-1999-psychological-bulletin",
+      "title": "Deci, Koestner & Ryan 1999 (Psychological Bulletin)",
+      "url": "https://doi.org/10.1037/0033-2909.125.6.627",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "pm-distance-pdf",
+      "title": "Distance correlations page (case file, PDF)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Polymarket / Kalshi BTC Case — Evidence Archive"
+      ],
+      "page_keys": [
+        "polymarket"
+      ]
+    },
+    {
+      "id": "su-ecb-reference-rates-2000-2026-frankfurter-api",
+      "title": "ECB reference rates, 2000–2026 (Frankfurter API)",
+      "url": "https://api.frankfurter.app/2000-11-01..2026-11-20?from=USD",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "pwc-fasb-dates",
+      "title": "Effective dates of FASB standards, PwC",
+      "url": "https://www.pwc.com/us/en/cfodirect/issues/accounting-reporting/effective-dates-new-fasb-guidance.jhtml",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "versions-md",
+      "title": "Engine order and version registry (precision/VERSIONS.md)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Amendment Impact spec"
+      ],
+      "page_keys": [
+        "amendment-impact"
+      ]
+    },
+    {
+      "id": "su-ethiopian-statistical-service-population-projection-2026",
+      "title": "Ethiopian Statistical Service: Population Projection 2026",
+      "url": "https://ess.gov.et/download/population-projection-by-sex-area-and-density-2026/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "fasb-asu-2025-05",
+      "title": "FASB ASU 2025-05: Credit losses practical expedient for private companies",
+      "url": "https://storage.fasb.org/ASU%202025-05.pdf",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "fasb-pir-842",
+      "title": "FASB post-implementation review, Topic 842 leases (private company survey)",
+      "url": "https://storage.fasb.org/PCC%20Topic%204%20Leases%20Appendix%20C%20FASB%20PIR%20Nonpublic%20Entity%20Preparer%20Cost%20Survey%20Questions.pdf",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "pm-final-findings",
+      "title": "Final Findings — Polymarket / Kalshi BTC (case file)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Polymarket / Kalshi BTC Case — Evidence Archive"
+      ],
+      "page_keys": [
+        "polymarket"
+      ]
+    },
+    {
+      "id": "gics",
+      "title": "GICS: Global Industry Classification Standard, S&P Dow Jones Indices",
+      "url": "https://www.spglobal.com/spdji/en/landing/topic/gics/",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "su-gneezy-rustichini-2000-journal-of-legal-studies",
+      "title": "Gneezy & Rustichini 2000 (Journal of Legal Studies)",
+      "url": "https://doi.org/10.1086/468061",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "compendium",
+      "title": "God's Compendium {t}: Universal 'One' Metric (draft, Dec 12, 2026)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "google-trends",
+      "title": "Google Trends (interest over time and Trending now)",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "count": 1,
+      "pages": [
+        "Act - React"
+      ],
+      "page_keys": [
+        "act-react"
+      ]
+    },
+    {
+      "id": "google-trends-help",
+      "title": "Google Trends Help: FAQ about Google Trends data",
+      "url": "https://support.google.com/trends/answer/4365533",
+      "count": 1,
+      "pages": [
+        "Act - React"
+      ],
+      "page_keys": [
+        "act-react"
+      ]
+    },
+    {
+      "id": "su-halpern-et-al-2015-nejm",
+      "title": "Halpern et al. 2015 (NEJM)",
+      "url": "https://doi.org/10.1056/NEJMoa1414293",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-haushofer-shapiro-2016-qje",
+      "title": "Haushofer & Shapiro 2016 (QJE)",
+      "url": "https://doi.org/10.1093/qje/qjw025",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "healthcheck-24h",
+      "title": "Healthcheck 24h data (healthcheck-24h.json)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "LPT + APRT"
+      ],
+      "page_keys": [
+        "lpt-aprt"
+      ]
+    },
+    {
+      "id": "su-household-food-security-in-the-united-states-in-2024-usda-er",
+      "title": "Household Food Security in the United States in 2024 (USDA ERS, ERR-358)",
+      "url": "http://www.ers.usda.gov/publications/113622",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-how-much-money-is-in-the-world-money2069-org",
+      "title": "How much money is in the world (money2069.org)",
+      "url": "https://money2069.org/how-much-money-is-in-the-world",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-hrsa-health-workforce-projections-dec-2026",
+      "title": "HRSA health workforce projections (Dec 2026)",
+      "url": "https://bhw.hrsa.gov/data-research/projecting-health-workforce-supply-demand",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-iif-global-debt-monitor",
+      "title": "IIF Global Debt Monitor",
+      "url": "https://www.iif.com/publications/publications-filter?c=Global+Debt+Monitor",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-imf-weo-2026-gdp-table-statisticstimes",
+      "title": "IMF WEO 2026 GDP table (StatisticsTimes)",
+      "url": "https://statisticstimes.com/economy/gdp-indicators-2026.php",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-imf-weo-population-ethiopia-via-ceic",
+      "title": "IMF WEO population, Ethiopia (via CEIC)",
+      "url": "https://www.ceicdata.com/en/indicator/ethiopia/forecast-population",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-imf-world-economic-outlook-october-2026",
+      "title": "IMF World Economic Outlook, October 2026",
+      "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-jones-marinescu-2022-aej-economic-policy",
+      "title": "Jones & Marinescu 2022 (AEJ: Economic Policy)",
+      "url": "https://doi.org/10.1257/pol.20190299",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-kostka-2019-new-media-society",
+      "title": "Kostka 2019 (New Media & Society)",
+      "url": "https://doi.org/10.1177/1461444819826402",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "lpt-research-paper",
+      "title": "Landscape-Pattern Theory research paper (LPT §2.1, §2.2)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Amendment Impact spec"
+      ],
+      "page_keys": [
+        "amendment-impact"
+      ]
+    },
+    {
+      "id": "su-low-performing-students-fall-farther-behind-the-pack-educati",
+      "title": "Low-Performing Students Fall Farther Behind the Pack (Education Next)",
+      "url": "https://www.educationnext.org/low-performing-students-fall-farther-behind-the-pack-naep-reading-achievement-levels/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "pm-memory",
+      "title": "MEMORY.md (case file)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Polymarket / Kalshi BTC Case — Evidence Archive"
+      ],
+      "page_keys": [
+        "polymarket"
+      ]
+    },
+    {
+      "id": "su-naep-2024-reading-results-grades-4-and-8",
+      "title": "NAEP 2024 Reading results, grades 4 and 8",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "nasa-power",
+      "title": "NASA POWER hourly point API",
+      "url": "https://power.larc.nasa.gov/",
+      "count": 1,
+      "pages": [
+        "Act - React"
+      ],
+      "page_keys": [
+        "act-react"
+      ]
+    },
+    {
+      "id": "nasdaq-10k",
+      "title": "Nasdaq, Inc. 2025 Form 10-K (listing counts)",
+      "url": "https://www.stocktitan.net/sec-filings/NDAQ/10-k.html",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "nws-alerts",
+      "title": "NWS alerts API (api.weather.gov)",
+      "url": "https://api.weather.gov/alerts",
+      "count": 1,
+      "pages": [
+        "Act - React"
+      ],
+      "page_keys": [
+        "act-react"
+      ]
+    },
+    {
+      "id": "su-nyc-planning-new-york-city-s-population-estimates-and-trends",
+      "title": "NYC Planning, New York City's Population Estimates and Trends, July 2026",
+      "url": "https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/population/population-estimates/new-york-city-population-estimates-and-trends-july-2026.pdf",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "pm-dispute-letter",
+      "title": "Oct 3 1H settlement dispute letter (case file)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Polymarket / Kalshi BTC Case — Evidence Archive"
+      ],
+      "page_keys": [
+        "polymarket"
+      ]
+    },
+    {
+      "id": "open-meteo",
+      "title": "Open-Meteo forecast API",
+      "url": "https://open-meteo.com/",
+      "count": 1,
+      "pages": [
+        "Act - React"
+      ],
+      "page_keys": [
+        "act-react"
+      ]
+    },
+    {
+      "id": "nyu-margins",
+      "title": "Operating and Net Margins by Industry (U.S., EBITDA/Sales), NYU Stern — Aswath Damodaran",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "su-population-by-continent-2026-world-population-review",
+      "title": "Population by continent 2026 (World Population Review)",
+      "url": "https://worldpopulationreview.com/continents",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-population-by-country-2026-worldometer",
+      "title": "Population by country 2026 (Worldometer)",
+      "url": "https://www.worldometers.info/world-population/population-by-country/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-poverty-in-states-and-metropolitan-areas-2024-census-acsbr-0",
+      "title": "Poverty in States and Metropolitan Areas: 2024 (Census ACSBR-026)",
+      "url": "https://www.census.gov/library/publications/2025/acs/acsbr-026.html",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-prb-2026-world-population-data-sheet",
+      "title": "PRB 2026 World Population Data Sheet",
+      "url": "https://wpds.prb.org/2026",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "pm-solution",
+      "title": "Proposed solution statement (case file)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Polymarket / Kalshi BTC Case — Evidence Archive"
+      ],
+      "page_keys": [
+        "polymarket"
+      ]
+    },
+    {
+      "id": "concept-graph-concepts",
+      "title": "Purée's concept graph (concept-graph/concepts.json)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Concept Impact (earlier Page)"
+      ],
+      "page_keys": [
+        "concept-impact"
+      ]
+    },
+    {
+      "id": "pm-regulator-draft",
+      "title": "Regulator submission draft two (case file)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Polymarket / Kalshi BTC Case — Evidence Archive"
+      ],
+      "page_keys": [
+        "polymarket"
+      ]
+    },
+    {
+      "id": "ftse-russell",
+      "title": "Russell U.S. Indexes construction and methodology, FTSE Russell / LSEG",
+      "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-russell-us-indexes-methodology-overview-cut-sheet.pdf",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "pm-soul",
+      "title": "SOUL.md (case file)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Polymarket / Kalshi BTC Case — Evidence Archive"
+      ],
+      "page_keys": [
+        "polymarket"
+      ]
+    },
+    {
+      "id": "hu-cecl-ssrn",
+      "title": "The Real Effects of CECL on Banks' Small Business Lending (Xiaoyu Hu), SSRN",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4934238",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "csbs-compliance",
+      "title": "Too Small to Scale: community bank compliance costs, CSBS",
+      "url": "https://www.csbs.org/too-small-scale-what-10-years-data-say-about-community-bank-compliance-costs",
+      "count": 1,
+      "pages": [
+        "Universal ONE Metric (private)"
+      ],
+      "page_keys": [
+        "universal"
+      ]
+    },
+    {
+      "id": "su-ubs-global-wealth-report-2026",
+      "title": "UBS Global Wealth Report 2026",
+      "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "uci-german-credit",
+      "title": "UCI Statlog German Credit dataset",
+      "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/statlog/german/",
+      "count": 1,
+      "pages": [
+        "LPT + APRT"
+      ],
+      "page_keys": [
+        "lpt-aprt"
+      ]
+    },
+    {
+      "id": "su-un-statistics-division-m49-country-codes",
+      "title": "UN Statistics Division M49 country codes",
+      "url": "https://unstats.un.org/unsd/methodology/m49/overview/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-un-wpp-2024-population-with-projections-via-our-world-in-dat",
+      "title": "UN WPP 2024 population with projections (via Our World in Data)",
+      "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-us-and-global-m2-streetstats",
+      "title": "US and global M2 (StreetStats)",
+      "url": "https://streetstats.finance/liquidity/money",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "census-2020-metro",
+      "title": "US Census Bureau 2020 metropolitan statistical area populations",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Act - React"
+      ],
+      "page_keys": [
+        "act-react"
+      ]
+    },
+    {
+      "id": "su-us-census-bureau-international-database-november-2026-releas",
+      "title": "US Census Bureau International Database, November 2026 release",
+      "url": "https://www.census.gov/data-tools/demo/data/idb/dataset/idbzip.zip",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-us-youth-sports-participation-project-play-may-2026",
+      "title": "US youth sports participation (Project Play, May 2026)",
+      "url": "https://projectplay.org/news/us-youth-sports-participation-increased-to-58-in-pursuit-of-63-by-2030",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-volpp-et-al-2009-nejm",
+      "title": "Volpp et al. 2009 (NEJM)",
+      "url": "https://doi.org/10.1056/NEJMsa0806819",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-world-bank-population-projections-world-2026-api",
+      "title": "World Bank population projections, world 2026 (API)",
+      "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?source=40&date=2026&format=json",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-world-bank-land-area",
+      "title": "World Bank: land area",
+      "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-world-bank-population-total-wdi",
+      "title": "World Bank: population, total (WDI)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    },
+    {
+      "id": "su-world-broad-money-159-economies-m2-index",
+      "title": "World broad money, 159 economies (M2 Index)",
+      "url": "https://m2index.com/",
+      "count": 1,
+      "pages": [
+        "Spark: Unity E (1.1)"
+      ],
+      "page_keys": [
+        "spark-unity"
+      ]
+    }
+  ]
+}
