@@ -137,3 +137,7 @@ Added One metric (Universal 'One' Metric) to Concept Impact at /beta/ as an assu
 ## 2026-12-31 — Concept Impact document review
 
 Reviewed the remaining assumed items at /beta/ against Blake Idle's documents and Grok builds. Confirmed Relative time and Scale-invariant pattern as concepts, and confirmed three links: good-intent measurement with the rule of one, APRT v0.1 with LPT, and Scale-invariant pattern with LPT. Closed 13 links as display routing, superseded placeholders, or illustrative analogies, retaining their evidence. The map now shows 63 concepts (59 confirmed, 4 assumed) and 74 links (56 confirmed, 5 assumed, 13 closed). Gaps in the theory stay deliberate. Credit is equal.
+
+## 2027-01-01 — Discoveries timeline
+
+Added /discoveries/, a vertical timeline of the signed record "The discoveries — from the record, in date order", in Blake Douglas Idle's own words. The page keeps the notes on work that is not his and on the accounts behind the list, and links to related hub pages. The hub home Apps section links to /discoveries/ beside the Blake Idle wiki. Sources: Shared by Blake Douglas Idle, 1 Jan 2027 (from his Muse.ai records). Credit is equal.
