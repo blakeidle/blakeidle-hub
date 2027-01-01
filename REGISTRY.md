@@ -141,3 +141,7 @@ Reviewed the remaining assumed items at /beta/ against Blake Idle's documents an
 ## 2027-01-01 — Discoveries timeline
 
 Added /discoveries/, a vertical timeline of the signed record "The discoveries — from the record, in date order", in Blake Douglas Idle's own words. The page keeps the notes on work that is not his and on the accounts behind the list, and links to related hub pages. The hub home Apps section links to /discoveries/ beside the Blake Idle wiki. Sources: Shared by Blake Douglas Idle, 1 Jan 2027 (from his Muse.ai records). Credit is equal.
+
+## 2027-01-01 — Global GDP architecture
+
+Added /gdp/, a static page titled Global GDP architecture. About $128.0 trillion of world output split by supply, demand, region, sector and age cohort. Figures are as written in the attached baseline and were not rechecked against IMF or World Bank data. The hub home top navigation, Apps section, and footer link to the page. Credit is equal.
