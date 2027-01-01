@@ -90,7 +90,7 @@
             id: "impact-spark",
             name: "Impact and spark",
             entries: [
-              e("Concept Impact beta", "/beta/", "62 concepts and 77 links, with confirmed or assumed labels."),
+              e("Concept Impact beta", "/beta/", "63 concepts and 74 links, with confirmed, assumed, or closed labels."),
               e("One spark, every name", "/levels/#spark", "A name, date, and time stay in the browser and make the same spark."),
               e("Spark share", "/beta/spark-share/", "One spark splits by closeness. A thought, not a measured result."),
               e("TechJelly theory in practice", "/techjelly/#strain", "Landscape-Pattern Theory and the sparks economy on this hub.")
