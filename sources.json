@@ -1,6 +1,6 @@
 {
   "generated_by": "build_sources.py",
-  "count_means": "Number of counted Pages that cite the source.",
+  "count_means": "Number of counted pages that cite the source: the 14 public Pages listed on hub.blakeidle.com, the Universal ONE Metric Page, and the hub sub-pages.",
   "counted_pages": [
     {
       "key": "open-gaps",
@@ -214,6 +214,230 @@
         "pwc-fasb-dates",
         "fasb-pir-842"
       ]
+    },
+    {
+      "key": "hub-about",
+      "title": "About",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/about/",
+      "sources": []
+    },
+    {
+      "key": "hub-act-react",
+      "title": "Act–React (hub)",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/act-react/",
+      "sources": []
+    },
+    {
+      "key": "hub-beta",
+      "title": "Concept Impact beta",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/beta/",
+      "sources": [
+        "concept-impact-page",
+        "spark-card",
+        "aprt-v0-1",
+        "lpt-card",
+        "cycle-link-card",
+        "distance-page",
+        "actions-page",
+        "lpt-research-paper",
+        "compendium",
+        "google-trends",
+        "aligned-hourly"
+      ]
+    },
+    {
+      "key": "hub-spark-share",
+      "title": "Spark share",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/beta/spark-share/",
+      "sources": []
+    },
+    {
+      "key": "hub-collabs",
+      "title": "Collabs",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/collabs/",
+      "sources": []
+    },
+    {
+      "key": "hub-converters",
+      "title": "Converters",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/converters/",
+      "sources": []
+    },
+    {
+      "key": "hub-discoveries",
+      "title": "Discoveries",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/discoveries/",
+      "sources": [
+        "discoveries-record"
+      ]
+    },
+    {
+      "key": "hub-files",
+      "title": "Files by subject",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/files/",
+      "sources": []
+    },
+    {
+      "key": "hub-flow",
+      "title": "Cross share (flow)",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/flow/",
+      "sources": []
+    },
+    {
+      "key": "hub-gdp",
+      "title": "Global GDP architecture",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/gdp/",
+      "sources": [
+        "su-imf-world-economic-outlook-october-2026",
+        "world-bank-national-accounts"
+      ]
+    },
+    {
+      "key": "hub-gods-kingdom",
+      "title": "God's Kingdom",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/gods-kingdom/",
+      "sources": [
+        "gk-kjv",
+        "gk-web",
+        "gk-jps",
+        "gk-pickthall",
+        "gk-arnold",
+        "gk-muller",
+        "gk-legge"
+      ]
+    },
+    {
+      "key": "hub-lego",
+      "title": "Lego",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/lego/",
+      "sources": []
+    },
+    {
+      "key": "hub-levels",
+      "title": "Levels (One spark, every name)",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/levels/",
+      "sources": []
+    },
+    {
+      "key": "hub-music",
+      "title": "Music (Song correlation)",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/music/",
+      "sources": [
+        "musiclm-arxiv",
+        "illiac-suite",
+        "jukebox-openai",
+        "cope-emi",
+        "suno-axios",
+        "daddys-car",
+        "udio-prnewswire",
+        "riaa-lawsuits-reuters"
+      ]
+    },
+    {
+      "key": "hub-open-gaps",
+      "title": "Open gaps (hub)",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/open-gaps/",
+      "sources": []
+    },
+    {
+      "key": "hub-pe",
+      "title": "Potential energy course",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/pe/",
+      "sources": []
+    },
+    {
+      "key": "hub-techjelly",
+      "title": "TechJelly — theory in practice",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/techjelly/",
+      "sources": [
+        "tj-gift-economy",
+        "tj-pattern-recognition",
+        "tj-mdn-now",
+        "tj-mdn-raf",
+        "tj-w3c-hrtime",
+        "tj-w3c-navtiming",
+        "tj-fa-license"
+      ]
+    },
+    {
+      "key": "hub-tree",
+      "title": "Subject tree",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/tree/",
+      "sources": []
+    },
+    {
+      "key": "hub-weakest-link",
+      "title": "Weakest link",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/weakest-link/",
+      "sources": []
+    },
+    {
+      "key": "hub-wiki",
+      "title": "Blake Idle wiki",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/wiki/",
+      "sources": []
+    },
+    {
+      "key": "hub-wire",
+      "title": "The Wire",
+      "canvas_id": null,
+      "url": "https://hub.blakeidle.com/wire/",
+      "sources": [
+        "wire-00",
+        "wire-01",
+        "wire-02",
+        "wire-03",
+        "wire-04",
+        "wire-05",
+        "wire-06",
+        "wire-07",
+        "wire-08",
+        "wire-09",
+        "wire-10",
+        "wire-11",
+        "wire-12",
+        "wire-13",
+        "wire-14",
+        "wire-15",
+        "wire-16",
+        "wire-17",
+        "wire-18",
+        "wire-19",
+        "wire-20",
+        "wire-21",
+        "wire-22",
+        "wire-23",
+        "wire-24",
+        "wire-25",
+        "wire-26",
+        "wire-27",
+        "wire-28",
+        "wire-29",
+        "wire-30",
+        "wire-31",
+        "wire-32",
+        "wire-33"
+      ]
     }
   ],
   "sources": [
@@ -221,34 +445,54 @@
       "id": "aprt-v0-1",
       "title": "APRT v0.1 frozen specification and engine (spec_v0.1.json)",
       "url": null,
-      "count": 4,
+      "count": 5,
       "pages": [
         "APRT (bi)",
         "Amendment Impact spec",
         "LPT + APRT",
-        "Spark: Unity E (1.1)"
+        "Spark: Unity E (1.1)",
+        "Concept Impact beta"
       ],
       "page_keys": [
         "aprt-bi",
         "amendment-impact",
         "lpt-aprt",
-        "spark-unity"
+        "spark-unity",
+        "hub-beta"
       ]
     },
     {
       "id": "spark-card",
       "title": "Spark card (spark-pre-v0.1)",
       "url": null,
-      "count": 3,
+      "count": 4,
       "pages": [
         "Amendment Impact spec",
         "Spark: Unity E (1.1)",
-        "Spark: two branches, one difference, one invariant"
+        "Spark: two branches, one difference, one invariant",
+        "Concept Impact beta"
       ],
       "page_keys": [
         "amendment-impact",
         "spark-unity",
-        "spark-two-branches"
+        "spark-two-branches",
+        "hub-beta"
+      ]
+    },
+    {
+      "id": "lpt-card",
+      "title": "LPT card (Landscape-Pattern Theory)",
+      "url": null,
+      "count": 3,
+      "pages": [
+        "Amendment Impact spec",
+        "Spark: Unity E (1.1)",
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "amendment-impact",
+        "spark-unity",
+        "hub-beta"
       ]
     },
     {
@@ -266,6 +510,62 @@
       ]
     },
     {
+      "id": "compendium",
+      "title": "God's Compendium {t}: Universal 'One' Metric (draft, Dec 12, 2026)",
+      "url": null,
+      "count": 2,
+      "pages": [
+        "Universal ONE Metric (private)",
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "universal",
+        "hub-beta"
+      ]
+    },
+    {
+      "id": "google-trends",
+      "title": "Google Trends (interest over time and Trending now)",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "count": 2,
+      "pages": [
+        "Act - React",
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "act-react",
+        "hub-beta"
+      ]
+    },
+    {
+      "id": "su-imf-world-economic-outlook-october-2026",
+      "title": "IMF World Economic Outlook, October 2026",
+      "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026",
+      "count": 2,
+      "pages": [
+        "Spark: Unity E (1.1)",
+        "Global GDP architecture"
+      ],
+      "page_keys": [
+        "spark-unity",
+        "hub-gdp"
+      ]
+    },
+    {
+      "id": "lpt-research-paper",
+      "title": "Landscape-Pattern Theory research paper (LPT §2.1, §2.2)",
+      "url": null,
+      "count": 2,
+      "pages": [
+        "Amendment Impact spec",
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "amendment-impact",
+        "hub-beta"
+      ]
+    },
+    {
       "id": "concepts-report",
       "title": "LPT + APRT concepts report (concepts/REPORT.md)",
       "url": null,
@@ -277,20 +577,6 @@
       "page_keys": [
         "amendment-impact",
         "lpt-aprt"
-      ]
-    },
-    {
-      "id": "lpt-card",
-      "title": "LPT card (Landscape-Pattern Theory)",
-      "url": null,
-      "count": 2,
-      "pages": [
-        "Amendment Impact spec",
-        "Spark: Unity E (1.1)"
-      ],
-      "page_keys": [
-        "amendment-impact",
-        "spark-unity"
       ]
     },
     {
@@ -315,6 +601,30 @@
       ],
       "page_keys": [
         "spark-unity"
+      ]
+    },
+    {
+      "id": "actions-page",
+      "title": "Actions (Act - React) Page",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "hub-beta"
+      ]
+    },
+    {
+      "id": "aligned-hourly",
+      "title": "Aligned hourly Trends and satellite data (aligned_hourly_utc_20261115.csv)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "hub-beta"
       ]
     },
     {
@@ -534,6 +844,18 @@
       ]
     },
     {
+      "id": "concept-impact-page",
+      "title": "Concept Impact page (Cursor canvas 'Impact', Purée's graph)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "hub-beta"
+      ]
+    },
+    {
       "id": "sec-reg-g",
       "title": "Conditions for Use of Non-GAAP Financial Measures (Regulation G), U.S. SEC",
       "url": "https://www.sec.gov/rules-regulations/2003/03/conditions-use-non-gaap-financial-measures",
@@ -582,6 +904,42 @@
       ]
     },
     {
+      "id": "cycle-link-card",
+      "title": "Cycle-Link card",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "hub-beta"
+      ]
+    },
+    {
+      "id": "daddys-car",
+      "title": "Daddy's Car, François Pachet / Sony CSL Flow Machines",
+      "url": "https://www.francoispachet.fr/daddys-car/",
+      "count": 1,
+      "pages": [
+        "Music (Song correlation)"
+      ],
+      "page_keys": [
+        "hub-music"
+      ]
+    },
+    {
+      "id": "cope-emi",
+      "title": "David Cope's account, Experiments in Musical Intelligence (archived)",
+      "url": "https://web.archive.org/web/20140802071849/http://artsites.ucsc.edu/faculty/cope/experiments.htm",
+      "count": 1,
+      "pages": [
+        "Music (Song correlation)"
+      ],
+      "page_keys": [
+        "hub-music"
+      ]
+    },
+    {
       "id": "su-deci-koestner-ryan-1999-psychological-bulletin",
       "title": "Deci, Koestner & Ryan 1999 (Psychological Bulletin)",
       "url": "https://doi.org/10.1037/0033-2909.125.6.627",
@@ -591,6 +949,18 @@
       ],
       "page_keys": [
         "spark-unity"
+      ]
+    },
+    {
+      "id": "distance-page",
+      "title": "Distance (What still holds at any distance) Page",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Concept Impact beta"
+      ],
+      "page_keys": [
+        "hub-beta"
       ]
     },
     {
@@ -615,6 +985,18 @@
       ],
       "page_keys": [
         "spark-unity"
+      ]
+    },
+    {
+      "id": "gk-arnold",
+      "title": "Edwin Arnold, The Song Celestial (1885), Project Gutenberg #2388",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "God's Kingdom"
+      ],
+      "page_keys": [
+        "hub-gods-kingdom"
       ]
     },
     {
@@ -654,6 +1036,18 @@
       ]
     },
     {
+      "id": "gk-muller",
+      "title": "F. Max Müller, The Dhammapada (1881)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "God's Kingdom"
+      ],
+      "page_keys": [
+        "hub-gods-kingdom"
+      ]
+    },
+    {
       "id": "fasb-asu-2025-05",
       "title": "FASB ASU 2025-05: Credit losses practical expedient for private companies",
       "url": "https://storage.fasb.org/ASU%202025-05.pdf",
@@ -690,6 +1084,18 @@
       ]
     },
     {
+      "id": "tj-fa-license",
+      "title": "Font Awesome Free License",
+      "url": "https://fontawesome.com/license/free",
+      "count": 1,
+      "pages": [
+        "TechJelly — theory in practice"
+      ],
+      "page_keys": [
+        "hub-techjelly"
+      ]
+    },
+    {
       "id": "gics",
       "title": "GICS: Global Industry Classification Standard, S&P Dow Jones Indices",
       "url": "https://www.spglobal.com/spdji/en/landing/topic/gics/",
@@ -702,6 +1108,42 @@
       ]
     },
     {
+      "id": "tj-gift-economy",
+      "title": "Gift economy, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gift_economy",
+      "count": 1,
+      "pages": [
+        "TechJelly — theory in practice"
+      ],
+      "page_keys": [
+        "hub-techjelly"
+      ]
+    },
+    {
+      "id": "wire-32",
+      "title": "Global news · Anthropic valuation",
+      "url": "https://www.businesstoday.in/markets/story/anthropic-tops-2-trillion-valuation-ahead-of-nasdaq-100-debut-overtakes-meta-tsmc-574486-2026-12-19",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-33",
+      "title": "Global news · Tariffs",
+      "url": "https://international.astroawani.com/business-news/trumps-new-tariffs-aim-prise-global-trade-chinas-grip",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
       "id": "su-gneezy-rustichini-2000-journal-of-legal-studies",
       "title": "Gneezy & Rustichini 2000 (Journal of Legal Studies)",
       "url": "https://doi.org/10.1086/468061",
@@ -711,30 +1153,6 @@
       ],
       "page_keys": [
         "spark-unity"
-      ]
-    },
-    {
-      "id": "compendium",
-      "title": "God's Compendium {t}: Universal 'One' Metric (draft, Dec 12, 2026)",
-      "url": null,
-      "count": 1,
-      "pages": [
-        "Universal ONE Metric (private)"
-      ],
-      "page_keys": [
-        "universal"
-      ]
-    },
-    {
-      "id": "google-trends",
-      "title": "Google Trends (interest over time and Trending now)",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "count": 1,
-      "pages": [
-        "Act - React"
-      ],
-      "page_keys": [
-        "act-react"
       ]
     },
     {
@@ -786,6 +1204,18 @@
       ]
     },
     {
+      "id": "tj-w3c-hrtime",
+      "title": "High Resolution Time, W3C",
+      "url": "https://www.w3.org/TR/hr-time-3/",
+      "count": 1,
+      "pages": [
+        "TechJelly — theory in practice"
+      ],
+      "page_keys": [
+        "hub-techjelly"
+      ]
+    },
+    {
       "id": "su-household-food-security-in-the-united-states-in-2024-usda-er",
       "title": "Household Food Security in the United States in 2024 (USDA ERS, ERR-358)",
       "url": "http://www.ers.usda.gov/publications/113622",
@@ -834,6 +1264,18 @@
       ]
     },
     {
+      "id": "illiac-suite",
+      "title": "Illiac Suite, Illinois Distributed Museum",
+      "url": "https://distributedmuseum.illinois.edu/exhibit/illiac-suite/",
+      "count": 1,
+      "pages": [
+        "Music (Song correlation)"
+      ],
+      "page_keys": [
+        "hub-music"
+      ]
+    },
+    {
       "id": "su-imf-weo-2026-gdp-table-statisticstimes",
       "title": "IMF WEO 2026 GDP table (StatisticsTimes)",
       "url": "https://statisticstimes.com/economy/gdp-indicators-2026.php",
@@ -858,15 +1300,15 @@
       ]
     },
     {
-      "id": "su-imf-world-economic-outlook-october-2026",
-      "title": "IMF World Economic Outlook, October 2026",
-      "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026",
+      "id": "gk-legge",
+      "title": "James Legge, The Tao Teh King, Project Gutenberg #216",
+      "url": null,
       "count": 1,
       "pages": [
-        "Spark: Unity E (1.1)"
+        "God's Kingdom"
       ],
       "page_keys": [
-        "spark-unity"
+        "hub-gods-kingdom"
       ]
     },
     {
@@ -882,6 +1324,42 @@
       ]
     },
     {
+      "id": "gk-jps",
+      "title": "JPS Tanakh 1917, Sefaria",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "God's Kingdom"
+      ],
+      "page_keys": [
+        "hub-gods-kingdom"
+      ]
+    },
+    {
+      "id": "jukebox-openai",
+      "title": "Jukebox, OpenAI",
+      "url": "https://openai.com/index/jukebox/",
+      "count": 1,
+      "pages": [
+        "Music (Song correlation)"
+      ],
+      "page_keys": [
+        "hub-music"
+      ]
+    },
+    {
+      "id": "gk-kjv",
+      "title": "King James Version (KJV), eBible.org",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "God's Kingdom"
+      ],
+      "page_keys": [
+        "hub-gods-kingdom"
+      ]
+    },
+    {
       "id": "su-kostka-2019-new-media-society",
       "title": "Kostka 2019 (New Media & Society)",
       "url": "https://doi.org/10.1177/1461444819826402",
@@ -891,18 +1369,6 @@
       ],
       "page_keys": [
         "spark-unity"
-      ]
-    },
-    {
-      "id": "lpt-research-paper",
-      "title": "Landscape-Pattern Theory research paper (LPT §2.1, §2.2)",
-      "url": null,
-      "count": 1,
-      "pages": [
-        "Amendment Impact spec"
-      ],
-      "page_keys": [
-        "amendment-impact"
       ]
     },
     {
@@ -927,6 +1393,30 @@
       ],
       "page_keys": [
         "polymarket"
+      ]
+    },
+    {
+      "id": "riaa-lawsuits-reuters",
+      "title": "Music labels sue Suno and Udio, Reuters (June 24, 2024)",
+      "url": "https://www.reuters.com/technology/artificial-intelligence/music-labels-sue-ai-companies-suno-udio-us-copyright-infringement-2024-06-24/",
+      "count": 1,
+      "pages": [
+        "Music (Song correlation)"
+      ],
+      "page_keys": [
+        "hub-music"
+      ]
+    },
+    {
+      "id": "musiclm-arxiv",
+      "title": "MusicLM (Google researchers, 2023), arXiv",
+      "url": "https://arxiv.org/abs/2301.11325",
+      "count": 1,
+      "pages": [
+        "Music (Song correlation)"
+      ],
+      "page_keys": [
+        "hub-music"
       ]
     },
     {
@@ -963,6 +1453,18 @@
       ],
       "page_keys": [
         "universal"
+      ]
+    },
+    {
+      "id": "tj-w3c-navtiming",
+      "title": "Navigation Timing Level 2, W3C",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "count": 1,
+      "pages": [
+        "TechJelly — theory in practice"
+      ],
+      "page_keys": [
+        "hub-techjelly"
       ]
     },
     {
@@ -1023,6 +1525,42 @@
       ],
       "page_keys": [
         "universal"
+      ]
+    },
+    {
+      "id": "tj-pattern-recognition",
+      "title": "Pattern recognition, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pattern_recognition",
+      "count": 1,
+      "pages": [
+        "TechJelly — theory in practice"
+      ],
+      "page_keys": [
+        "hub-techjelly"
+      ]
+    },
+    {
+      "id": "tj-mdn-now",
+      "title": "performance.now(), MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance/now",
+      "count": 1,
+      "pages": [
+        "TechJelly — theory in practice"
+      ],
+      "page_keys": [
+        "hub-techjelly"
+      ]
+    },
+    {
+      "id": "gk-pickthall",
+      "title": "Pickthall, The Meaning of the Glorious Koran (1930), Quran.com",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "God's Kingdom"
+      ],
+      "page_keys": [
+        "hub-gods-kingdom"
       ]
     },
     {
@@ -1110,6 +1648,18 @@
       ]
     },
     {
+      "id": "tj-mdn-raf",
+      "title": "requestAnimationFrame(), MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "count": 1,
+      "pages": [
+        "TechJelly — theory in practice"
+      ],
+      "page_keys": [
+        "hub-techjelly"
+      ]
+    },
+    {
       "id": "ftse-russell",
       "title": "Russell U.S. Indexes construction and methodology, FTSE Russell / LSEG",
       "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-russell-us-indexes-methodology-overview-cut-sheet.pdf",
@@ -1131,6 +1681,30 @@
       ],
       "page_keys": [
         "polymarket"
+      ]
+    },
+    {
+      "id": "suno-axios",
+      "title": "Suno comes out of stealth, Axios (Dec 20, 2023)",
+      "url": "https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft",
+      "count": 1,
+      "pages": [
+        "Music (Song correlation)"
+      ],
+      "page_keys": [
+        "hub-music"
+      ]
+    },
+    {
+      "id": "discoveries-record",
+      "title": "The discoveries record, shared by Blake Douglas Idle, 1 Jan 2027 (from his Muse.ai records)",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Discoveries"
+      ],
+      "page_keys": [
+        "hub-discoveries"
       ]
     },
     {
@@ -1158,6 +1732,78 @@
       ]
     },
     {
+      "id": "wire-30",
+      "title": "Trend source · Agent frameworks: Microsoft Agent Framework python-1.29.0 adds token, cost and time budgets",
+      "url": "https://quidproquo.cc/posts/daily/2026-12-19-ai-agent-daily-en/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-31",
+      "title": "Trend source · AI chip and market rally: semiconductors up more than 15% over three sessions",
+      "url": "https://theedgemalaysia.com/node/830395",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-27",
+      "title": "Trend source · Claude Code v2.1.353 and Claude updates",
+      "url": "https://www.syntorak.com/ai-news/2026-12-19",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-28",
+      "title": "Trend source · Coding agents: stablyai/orca runs a fleet of bots on your own subscription",
+      "url": "https://github.com/stablyai/orca",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-26",
+      "title": "Trend source · DeepSeek V4.1 Flash: multimodal open-weights MoE, 552B backbone, up to 1M-token context",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-29",
+      "title": "Trend source · RAG / vector search: one year of pgvector in production, as a checklist",
+      "url": "https://thecontext.dev/en/briefing/2026-12-19/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
       "id": "su-ubs-global-wealth-report-2026",
       "title": "UBS Global Wealth Report 2026",
       "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
@@ -1179,6 +1825,18 @@
       ],
       "page_keys": [
         "lpt-aprt"
+      ]
+    },
+    {
+      "id": "udio-prnewswire",
+      "title": "Udio launch, PR Newswire (2024)",
+      "url": "https://www.prnewswire.com/news-releases/former-google-deepmind-researchers-assemble-luminaries-across-music-and-tech-to-launch-udio-a-new-ai-powered-app-that-allows-anyone-to-create-extraordinary-music-in-an-instant-302113166.html",
+      "count": 1,
+      "pages": [
+        "Music (Song correlation)"
+      ],
+      "page_keys": [
+        "hub-music"
       ]
     },
     {
@@ -1266,6 +1924,330 @@
       ]
     },
     {
+      "id": "wire-00",
+      "title": "W02 · Bones to Books (reading to therapy dogs)",
+      "url": "https://bbflpl.libcal.com/event/17587415",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-01",
+      "title": "W03 · Oceanfront Bark",
+      "url": "https://www.boynton-beach.org/Calendar.aspx?EID=2773&month=12&year=2026&day=19&calType=0",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-02",
+      "title": "W04 · Good Day Market (downtown makers market)",
+      "url": "https://www.boynton-beach.org/Calendar.aspx?EID=2797&month=12&year=2026&day=20&calType=0",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-03",
+      "title": "W05 · Introduction to 3D Printing",
+      "url": "https://bbflpl.libcal.com/event/17431167",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-04",
+      "title": "W06 · Game Day for Teens",
+      "url": "https://bbflpl.libcal.com/event/13963762",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-05",
+      "title": "W07 · Christmas Eve candlelight services at BBCC",
+      "url": "https://bbcc.church/event/christmas-eve-at-bbcc",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-06",
+      "title": "W09 · Saturday Writers Studio",
+      "url": "https://www.delraylibrary.org/classes-programs/saturday-writers-studio/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-07",
+      "title": "W10 · Open Fabric Studio",
+      "url": "https://www.delraylibrary.org/classes-programs/open-fabric-studio/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-08",
+      "title": "W11 · Artist Market at the Creative Arts School",
+      "url": "https://www.delraybeachfl.gov/Home/Components/Calendar/Event/3756/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-09",
+      "title": "W12 · Walk through the 100 Ft. Christmas Tree",
+      "url": "https://www.delraybeachfl.gov/our-city/things-to-do/100-ft-christmas-tree/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-10",
+      "title": "W13 · FYAR Holiday Concert",
+      "url": "https://www.zeffy.com/en-US/ticketing/fyar-holiday-concert--2026",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-11",
+      "title": "W14 · Holiday STEM with the Gingerbread Man",
+      "url": "https://pbclibrary.bibliocommons.com/v2/events/6a52772c88e9bf28003025b5",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-12",
+      "title": "W15 · FREE Weekend Science monthly demos",
+      "url": "https://www.myboca.us/2532/FREE-Weekend-Science",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-13",
+      "title": "W16 · Technology & Innovation Center open hours",
+      "url": "https://mandel-fl.whofi.com/calendar",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-14",
+      "title": "W17 · Just for Me: Snowy Holiday (sensory-friendly)",
+      "url": "https://www.frostscience.org/event/just-for-me-snowy-holiday/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-15",
+      "title": "W18 · PSLinLights and Noche Buena at The Port",
+      "url": "https://www.cityofpsl.com/Government/Your-City-Government/Departments/Communications/Community-Engagement/PSLinLights/PSLinLights-at-The-Port-District",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-16",
+      "title": "W19 · Free Holiday Community Family Festival",
+      "url": "https://leescoop.com/holiday-community-family-festival-fort-myers-2026/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-17",
+      "title": "W20 · Orlando Public Library winter break improv show",
+      "url": "https://centralfloridawave.com/news/orlando-public-library-winter-break-improv-flight-simulator-sewing-december-2026/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-18",
+      "title": "W22 · Freeside Atlanta makerspace Open House",
+      "url": "https://www.meetup.com/freeside-atlanta/events/bqtrbvyjcqbdc/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-19",
+      "title": "W23 · AI Kickback: cowork and build with AI",
+      "url": "https://www.hackathonmaxxing.com/event/new-york-dec19-ai-kickback",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-20",
+      "title": "W24 · Audubon Christmas Bird Count",
+      "url": "https://www.audubon.org/community-science/christmas-bird-count",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-21",
+      "title": "W26 · Google Summer of Code 2027 (org applications open Jan 18)",
+      "url": "https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-22",
+      "title": "W27 · NASA Citizen Science projects (49 open projects)",
+      "url": "https://science.nasa.gov/citizen-science/",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-23",
+      "title": "W28 · Hour of AI activities",
+      "url": "https://code.org/en-US/hour-of-ai",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-24",
+      "title": "W29 · Winter Solstice Family Festival",
+      "url": "https://www.rmg.co.uk/whats-on/national-maritime-museum/winter-solstice-festival",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "wire-25",
+      "title": "W30 · African Christmas at Union (community meal)",
+      "url": "https://union.kk.dk/en/events/african-christmas",
+      "count": 1,
+      "pages": [
+        "The Wire"
+      ],
+      "page_keys": [
+        "hub-wire"
+      ]
+    },
+    {
+      "id": "world-bank-national-accounts",
+      "title": "World Bank national accounts",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "Global GDP architecture"
+      ],
+      "page_keys": [
+        "hub-gdp"
+      ]
+    },
+    {
       "id": "su-world-bank-population-projections-world-2026-api",
       "title": "World Bank population projections, world 2026 (API)",
       "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?source=40&date=2026&format=json",
@@ -1311,6 +2293,18 @@
       ],
       "page_keys": [
         "spark-unity"
+      ]
+    },
+    {
+      "id": "gk-web",
+      "title": "World English Bible (WEB), eBible.org",
+      "url": null,
+      "count": 1,
+      "pages": [
+        "God's Kingdom"
+      ],
+      "page_keys": [
+        "hub-gods-kingdom"
       ]
     }
   ]

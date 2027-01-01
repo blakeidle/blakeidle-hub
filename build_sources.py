@@ -204,23 +204,156 @@ CITES = {
     ],
 }
 
+
+# ---------------------------------------------------------------------------
+# Hub sub-pages served on hub.blakeidle.com (added Jan 1, 2027).
+# Each entry: (source id, evidence string that must appear in the page file).
+# ---------------------------------------------------------------------------
+HUB_PAGES = [
+    ("hub-about", "About", "about/index.html"),
+    ("hub-act-react", "Act–React (hub)", "act-react/index.html"),
+    ("hub-beta", "Concept Impact beta", "beta/index.html"),
+    ("hub-spark-share", "Spark share", "beta/spark-share/index.html"),
+    ("hub-collabs", "Collabs", "collabs/index.html"),
+    ("hub-converters", "Converters", "converters/index.html"),
+    ("hub-discoveries", "Discoveries", "discoveries/index.html"),
+    ("hub-files", "Files by subject", "files/index.html"),
+    ("hub-flow", "Cross share (flow)", "flow/index.html"),
+    ("hub-gdp", "Global GDP architecture", "gdp/index.html"),
+    ("hub-gods-kingdom", "God's Kingdom", "gods-kingdom/index.html"),
+    ("hub-lego", "Lego", "lego/index.html"),
+    ("hub-levels", "Levels (One spark, every name)", "levels/index.html"),
+    ("hub-music", "Music (Song correlation)", "music/index.html"),
+    ("hub-open-gaps", "Open gaps (hub)", "open-gaps/index.html"),
+    ("hub-pe", "Potential energy course", "pe/index.html"),
+    ("hub-techjelly", "TechJelly — theory in practice", "techjelly/index.html"),
+    ("hub-tree", "Subject tree", "tree/index.html"),
+    ("hub-weakest-link", "Weakest link", "weakest-link/index.html"),
+    ("hub-wiki", "Blake Idle wiki", "wiki/index.html"),
+    ("hub-wire", "The Wire", "wire/index.html"),
+]
+
+HUB_CATALOG = {
+    "discoveries-record": ("The discoveries record, shared by Blake Douglas Idle, 1 Jan 2027 (from his Muse.ai records)", None),
+    "world-bank-national-accounts": ("World Bank national accounts", None),
+    "musiclm-arxiv": ("MusicLM (Google researchers, 2023), arXiv", "https://arxiv.org/abs/2301.11325"),
+    "illiac-suite": ("Illiac Suite, Illinois Distributed Museum", "https://distributedmuseum.illinois.edu/exhibit/illiac-suite/"),
+    "jukebox-openai": ("Jukebox, OpenAI", "https://openai.com/index/jukebox/"),
+    "cope-emi": ("David Cope's account, Experiments in Musical Intelligence (archived)", "https://web.archive.org/web/20140802071849/http://artsites.ucsc.edu/faculty/cope/experiments.htm"),
+    "suno-axios": ("Suno comes out of stealth, Axios (Dec 20, 2023)", "https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft"),
+    "daddys-car": ("Daddy's Car, François Pachet / Sony CSL Flow Machines", "https://www.francoispachet.fr/daddys-car/"),
+    "udio-prnewswire": ("Udio launch, PR Newswire (2024)", "https://www.prnewswire.com/news-releases/former-google-deepmind-researchers-assemble-luminaries-across-music-and-tech-to-launch-udio-a-new-ai-powered-app-that-allows-anyone-to-create-extraordinary-music-in-an-instant-302113166.html"),
+    "riaa-lawsuits-reuters": ("Music labels sue Suno and Udio, Reuters (June 24, 2024)", "https://www.reuters.com/technology/artificial-intelligence/music-labels-sue-ai-companies-suno-udio-us-copyright-infringement-2024-06-24/"),
+    "gk-kjv": ("King James Version (KJV), eBible.org", None),
+    "gk-web": ("World English Bible (WEB), eBible.org", None),
+    "gk-jps": ("JPS Tanakh 1917, Sefaria", None),
+    "gk-pickthall": ("Pickthall, The Meaning of the Glorious Koran (1930), Quran.com", None),
+    "gk-arnold": ("Edwin Arnold, The Song Celestial (1885), Project Gutenberg #2388", None),
+    "gk-muller": ("F. Max Müller, The Dhammapada (1881)", None),
+    "gk-legge": ("James Legge, The Tao Teh King, Project Gutenberg #216", None),
+    "tj-gift-economy": ("Gift economy, Wikipedia", "https://en.wikipedia.org/wiki/Gift_economy"),
+    "tj-pattern-recognition": ("Pattern recognition, Wikipedia", "https://en.wikipedia.org/wiki/Pattern_recognition"),
+    "tj-mdn-now": ("performance.now(), MDN Web Docs", "https://developer.mozilla.org/en-US/docs/Web/API/Performance/now"),
+    "tj-mdn-raf": ("requestAnimationFrame(), MDN Web Docs", "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"),
+    "tj-w3c-hrtime": ("High Resolution Time, W3C", "https://www.w3.org/TR/hr-time-3/"),
+    "tj-w3c-navtiming": ("Navigation Timing Level 2, W3C", "https://www.w3.org/TR/navigation-timing-2/"),
+    "tj-fa-license": ("Font Awesome Free License", "https://fontawesome.com/license/free"),
+    "concept-impact-page": ("Concept Impact page (Cursor canvas 'Impact', Purée's graph)", None),
+    "distance-page": ("Distance (What still holds at any distance) Page", None),
+    "actions-page": ("Actions (Act - React) Page", None),
+    "cycle-link-card": ("Cycle-Link card", None),
+    "google-trends-weather-export": ("Google Trends hourly 'weather' export (Nov 15, 2026)", None),
+    "aligned-hourly": ("Aligned hourly Trends and satellite data (aligned_hourly_utc_20261115.csv)", None),
+}
+WIRE_SRCS = [["W02 · Bones to Books (reading to therapy dogs)","https://bbflpl.libcal.com/event/17587415"],["W03 · Oceanfront Bark","https://www.boynton-beach.org/Calendar.aspx?EID=2773&month=12&year=2026&day=19&calType=0"],["W04 · Good Day Market (downtown makers market)","https://www.boynton-beach.org/Calendar.aspx?EID=2797&month=12&year=2026&day=20&calType=0"],["W05 · Introduction to 3D Printing","https://bbflpl.libcal.com/event/17431167"],["W06 · Game Day for Teens","https://bbflpl.libcal.com/event/13963762"],["W07 · Christmas Eve candlelight services at BBCC","https://bbcc.church/event/christmas-eve-at-bbcc"],["W09 · Saturday Writers Studio","https://www.delraylibrary.org/classes-programs/saturday-writers-studio/"],["W10 · Open Fabric Studio","https://www.delraylibrary.org/classes-programs/open-fabric-studio/"],["W11 · Artist Market at the Creative Arts School","https://www.delraybeachfl.gov/Home/Components/Calendar/Event/3756/"],["W12 · Walk through the 100 Ft. Christmas Tree","https://www.delraybeachfl.gov/our-city/things-to-do/100-ft-christmas-tree/"],["W13 · FYAR Holiday Concert","https://www.zeffy.com/en-US/ticketing/fyar-holiday-concert--2026"],["W14 · Holiday STEM with the Gingerbread Man","https://pbclibrary.bibliocommons.com/v2/events/6a52772c88e9bf28003025b5"],["W15 · FREE Weekend Science monthly demos","https://www.myboca.us/2532/FREE-Weekend-Science"],["W16 · Technology & Innovation Center open hours","https://mandel-fl.whofi.com/calendar"],["W17 · Just for Me: Snowy Holiday (sensory-friendly)","https://www.frostscience.org/event/just-for-me-snowy-holiday/"],["W18 · PSLinLights and Noche Buena at The Port","https://www.cityofpsl.com/Government/Your-City-Government/Departments/Communications/Community-Engagement/PSLinLights/PSLinLights-at-The-Port-District"],["W19 · Free Holiday Community Family Festival","https://leescoop.com/holiday-community-family-festival-fort-myers-2026/"],["W20 · Orlando Public Library winter break improv show","https://centralfloridawave.com/news/orlando-public-library-winter-break-improv-flight-simulator-sewing-december-2026/"],["W22 · Freeside Atlanta makerspace Open House","https://www.meetup.com/freeside-atlanta/events/bqtrbvyjcqbdc/"],["W23 · AI Kickback: cowork and build with AI","https://www.hackathonmaxxing.com/event/new-york-dec19-ai-kickback"],["W24 · Audubon Christmas Bird Count","https://www.audubon.org/community-science/christmas-bird-count"],["W26 · Google Summer of Code 2027 (org applications open Jan 18)","https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html"],["W27 · NASA Citizen Science projects (49 open projects)","https://science.nasa.gov/citizen-science/"],["W28 · Hour of AI activities","https://code.org/en-US/hour-of-ai"],["W29 · Winter Solstice Family Festival","https://www.rmg.co.uk/whats-on/national-maritime-museum/winter-solstice-festival"],["W30 · African Christmas at Union (community meal)","https://union.kk.dk/en/events/african-christmas"],["Trend source · DeepSeek V4.1 Flash: multimodal open-weights MoE, 552B backbone, up to 1M-token context","https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"],["Trend source · Claude Code v2.1.353 and Claude updates","https://www.syntorak.com/ai-news/2026-12-19"],["Trend source · Coding agents: stablyai/orca runs a fleet of bots on your own subscription","https://github.com/stablyai/orca"],["Trend source · RAG / vector search: one year of pgvector in production, as a checklist","https://thecontext.dev/en/briefing/2026-12-19/"],["Trend source · Agent frameworks: Microsoft Agent Framework python-1.29.0 adds token, cost and time budgets","https://quidproquo.cc/posts/daily/2026-12-19-ai-agent-daily-en/"],["Trend source · AI chip and market rally: semiconductors up more than 15% over three sessions","https://theedgemalaysia.com/node/830395"],["Global news · Anthropic valuation","https://www.businesstoday.in/markets/story/anthropic-tops-2-trillion-valuation-ahead-of-nasdaq-100-debut-overtakes-meta-tsmc-574486-2026-12-19"],["Global news · Tariffs","https://international.astroawani.com/business-news/trumps-new-tariffs-aim-prise-global-trade-chinas-grip"]]
+for i, (t, u) in enumerate(WIRE_SRCS):
+    HUB_CATALOG["wire-%02d" % i] = (t, u)
+
+HUB_CITES = {
+    "hub-discoveries": [("discoveries-record", "Sources: Shared by Blake Douglas Idle, 1 Jan 2027 (from his Muse.ai records)")],
+    "hub-gdp": [("su-imf-world-economic-outlook-october-2026", "IMF World Economic Outlook, October 2026"), ("world-bank-national-accounts", "World Bank national accounts")],
+    "hub-music": [
+        ("musiclm-arxiv", "https://arxiv.org/abs/2301.11325"),
+        ("illiac-suite", "illiac-suite/"),
+        ("jukebox-openai", "https://openai.com/index/jukebox/"),
+        ("cope-emi", "artsites.ucsc.edu/faculty/cope/experiments.htm"),
+        ("suno-axios", "https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft"),
+        ("daddys-car", "https://www.francoispachet.fr/daddys-car/"),
+        ("udio-prnewswire", "launch-udio-a-new-ai-powered-app"),
+        ("riaa-lawsuits-reuters", "music-labels-sue-ai-companies-suno-udio"),
+    ],
+    "hub-gods-kingdom": [
+        ("gk-kjv", "King James Version (KJV)"),
+        ("gk-web", "World English Bible (WEB)"),
+        ("gk-jps", "JPS Tanakh 1917"),
+        ("gk-pickthall", "Pickthall, The Meaning of the Glorious Koran"),
+        ("gk-arnold", "Edwin Arnold, The Song Celestial"),
+        ("gk-muller", "Max Müller, The Dhammapada"),
+        ("gk-legge", "James Legge, The Tao Teh King"),
+    ],
+    "hub-techjelly": [
+        ("tj-gift-economy", "https://en.wikipedia.org/wiki/Gift_economy"),
+        ("tj-pattern-recognition", "https://en.wikipedia.org/wiki/Pattern_recognition"),
+        ("tj-mdn-now", "https://developer.mozilla.org/en-US/docs/Web/API/Performance/now"),
+        ("tj-mdn-raf", "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"),
+        ("tj-w3c-hrtime", "https://www.w3.org/TR/hr-time-3/"),
+        ("tj-w3c-navtiming", "https://www.w3.org/TR/navigation-timing-2/"),
+        ("tj-fa-license", "https://fontawesome.com/license/free"),
+    ],
+    "hub-wire": [("wire-%02d" % i, u) for i, (t, u) in enumerate(WIRE_SRCS)],
+    "hub-beta": [
+        ("concept-impact-page", "Parsed from Purée's graph"),
+        ("spark-card", "Spark card"),
+        ("aprt-v0-1", "APRT v0.1 engine, spec, benchmark, and results"),
+        ("lpt-card", "LPT card"),
+        ("cycle-link-card", "Cycle-Link card"),
+        ("distance-page", "What still holds at any distance"),
+        ("actions-page", "Cursor canvas 'Actions'"),
+        ("lpt-research-paper", "Landscape-Pattern Theory: Open-Spiral Residual Extraction and Scale-Invariant Pattern Recognition"),
+        ("compendium", "God's Compendium"),
+        ("google-trends", "Google Trends hourly"),
+        ("aligned-hourly", "aligned_hourly_utc_20261115.csv"),
+    ],
+}
+
 SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 def superscript(n):
     return str(n).translate(SUP)
 
-def build(sources_dir):
-    titles = {k: t for k, t, _, _ in PAGES}
+def build(sources_dir, hub_dir=None):
+    all_catalog = dict(CATALOG)
+    all_catalog.update(HUB_CATALOG)
+    pages = [(k, t, c, u, None) for k, t, c, u in PAGES]
+    if hub_dir:
+        pages += [(k, t, None, "https://hub.blakeidle.com/" + f.replace("index.html", ""), f) for k, t, f in HUB_PAGES]
+    titles = {p[0]: p[1] for p in pages}
     texts = {}
-    for k, *_ in PAGES:
-        p = os.path.join(sources_dir, k + ".canvas.tsx")
-        texts[k] = open(p, encoding="utf-8").read() if os.path.exists(p) else None
-    used = {sid: [] for sid in CATALOG}
+    for k, t, c, u, f in pages:
+        if f is None:
+            p = os.path.join(sources_dir, k + ".canvas.tsx")
+        else:
+            p = os.path.join(hub_dir, f)
+        txt = open(p, encoding="utf-8").read() if os.path.exists(p) else None
+        if txt is not None and k == "hub-gods-kingdom":
+            # The translations are loaded from the page's data files.
+            for extra in ("gods-kingdom/data/traditions.json", "gods-kingdom/js/data.js"):
+                ep = os.path.join(hub_dir, extra)
+                if os.path.exists(ep):
+                    txt += "\n" + open(ep, encoding="utf-8").read()
+        if txt is not None and k == "hub-beta":
+            bp = os.path.join(hub_dir, "beta/concepts.json")
+            if os.path.exists(bp):
+                txt += "\n" + open(bp, encoding="utf-8").read()
+        texts[k] = txt
+    cites = dict(CITES)
+    cites.update(HUB_CITES)
+    used = {sid: [] for sid in all_catalog}
     page_sources = {}
     missing = []
-    for k, *_ in PAGES:
+    for k, *_ in pages:
         ids = []
-        for sid, ev in CITES.get(k, []):
+        for sid, ev in cites.get(k, []):
             if texts[k] is None:
                 missing.append((k, sid, "page source not saved"))
                 continue
@@ -231,27 +364,27 @@ def build(sources_dir):
                 ids.append(sid)
                 used[sid].append(k)
         page_sources[k] = ids
-    order = [k for k, *_ in PAGES]
+    order = [p[0] for p in pages]
     sources = []
-    for sid, pages in used.items():
-        if not pages:
+    for sid, ps in used.items():
+        if not ps:
             continue
-        title, url = CATALOG[sid]
+        title, url = all_catalog[sid]
         sources.append({
             "id": sid,
             "title": title,
             "url": url,
-            "count": len(pages),
-            "pages": [titles[p] for p in sorted(pages, key=order.index)],
-            "page_keys": sorted(pages, key=order.index),
+            "count": len(ps),
+            "pages": [titles[p] for p in sorted(ps, key=order.index)],
+            "page_keys": sorted(ps, key=order.index),
         })
     sources.sort(key=lambda s: (-s["count"], s["title"].lower()))
     reg = {
         "generated_by": "build_sources.py",
-        "count_means": "Number of counted Pages that cite the source.",
+        "count_means": "Number of counted pages that cite the source: the 14 public Pages listed on hub.blakeidle.com, the Universal ONE Metric Page, and the hub sub-pages.",
         "counted_pages": [
             {"key": k, "title": t, "canvas_id": c, "url": u, "sources": page_sources[k]}
-            for k, t, c, u in PAGES
+            for k, t, c, u, f in pages
         ],
         "sources": sources,
     }
@@ -261,8 +394,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources-dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources-pages"))
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json"))
+    ap.add_argument("--hub-dir", default=None, help="Hub repo root; adds the hub sub-pages to the count.")
     a = ap.parse_args()
-    reg, missing = build(a.sources_dir)
+    reg, missing = build(a.sources_dir, a.hub_dir)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(reg, f, ensure_ascii=False, indent=2)
         f.write("\n")
