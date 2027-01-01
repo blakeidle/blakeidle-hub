@@ -53,8 +53,9 @@ footer a{color:var(--teal)}
 a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visible, .navbar-toggler:focus-visible, .navbar-brand:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 @media (min-width: 992px) { .navbar .nav-link.active { box-shadow: none !important; border-bottom: 2px solid var(--teal); } }
 </style>
+<link rel="stylesheet" href="/assets/hub-shell.css">
 </head>
-<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0" class="hub-shell">
 
 <nav class="navbar navbar-expand-lg fixed-top" id="spy">
  <div class="container">
@@ -208,5 +209,6 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  });
 })();
 </script>
+<script src="/assets/hub-shell.js" defer></script>
 </body>
 </html>

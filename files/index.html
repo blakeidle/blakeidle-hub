@@ -46,8 +46,9 @@ details[open] > summary .chev::before{transform:rotate(45deg)}
 .err{color:#9b2c2c}
 @media (max-width:560px){.row,summary{flex-wrap:wrap}.meta{width:100%;justify-content:flex-end}}
 </style>
+<link rel="stylesheet" href="/assets/hub-shell.css">
 </head>
-<body>
+<body class="hub-shell">
 <nav class="navbar navbar-expand-lg fixed-top" id="spy">
  <div class="container">
   <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
@@ -905,5 +906,6 @@ q.addEventListener("input",render);
 document.getElementById("expand").addEventListener("click",()=>setAll(true));
 document.getElementById("collapse").addEventListener("click",()=>setAll(false));
 </script>
+<script src="/assets/hub-shell.js" defer></script>
 </body>
 </html>

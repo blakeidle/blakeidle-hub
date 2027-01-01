@@ -51,8 +51,9 @@ pre.spec{white-space:pre-wrap;background:var(--card);border:1px solid var(--rule
 [data-theme="contrast"] h1,[data-theme="contrast"] h2,[data-theme="contrast"] h3{color:#000}
 [data-theme="contrast"] .band,[data-theme="contrast"] .band h1{color:#fff;background:#000}
 </style>
+<link rel="stylesheet" href="/assets/hub-shell.css">
 </head>
-<body>
+<body class="hub-shell">
 <nav class="navbar navbar-expand-lg fixed-top" id="spy">
  <div class="container">
   <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
@@ -559,5 +560,6 @@ $("srcList").innerHTML=srcs.map(function(s){return "<li>"+link(s[1],s[0])+"</li>
  }
 })();
 </script>
+<script src="/assets/hub-shell.js" defer></script>
 </body>
 </html>

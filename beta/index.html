@@ -78,8 +78,9 @@ footer{border-top:2px solid var(--teal)}
 @media (min-width: 768px) { .navbar .nav-link.active { box-shadow: none !important; border-bottom: 2px solid var(--teal); } }
 </style>
 <link rel="stylesheet" href="/share/hub.css">
+<link rel="stylesheet" href="/assets/hub-shell.css">
 </head>
-<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -80%" data-bs-threshold="0,0.02,0.05,0.1" data-bs-smooth-scroll="true" tabindex="0">
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -80%" data-bs-threshold="0,0.02,0.05,0.1" data-bs-smooth-scroll="true" tabindex="0" class="hub-shell">
 
 <nav class="navbar navbar-expand-md fixed-top" id="spy">
  <div class="container">
@@ -721,5 +722,6 @@ window.__ci={exportObj:function(){return exportObj()}};
 boot();
 })();
 </script>
+<script src="/assets/hub-shell.js" defer></script>
 </body>
 </html>

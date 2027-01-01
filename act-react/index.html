@@ -41,8 +41,9 @@ th{color:var(--teal);font-size:.72rem;letter-spacing:.06em;text-transform:upperc
 .note{color:var(--slate);font-size:.92rem}
 @media (min-width:800px){.nodes{flex-direction:row}.hist{grid-template-columns:1fr 1fr}}
 </style>
+<link rel="stylesheet" href="/assets/hub-shell.css">
 </head>
-<body>
+<body class="hub-shell">
 <nav class="navbar navbar-expand-lg fixed-top" id="spy">
  <div class="container">
   <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
@@ -385,5 +386,6 @@ document.getElementById("speeds").addEventListener("click", function(e){
 });
 render();
 </script>
+<script src="/assets/hub-shell.js" defer></script>
 </body>
 </html>

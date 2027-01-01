@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="A concept illustration of one spark splitting by closeness and spiraling outward. The shares always add up to 1. A thought, not an established fact.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; script-src 'unsafe-inline' 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>How one spark is shared · Concept Impact</title>
 <link rel="icon" href="/favicon.ico">
 <style>
@@ -167,8 +167,9 @@ footer li{margin:.25rem 0}
 <style id="rules-fix">
 /* Regular weight, no text shadows, flat fills, matching the other hub pages. */
 </style>
+<link rel="stylesheet" href="/assets/hub-shell.css">
 </head>
-<body>
+<body class="hub-shell">
 <div class="wrap">
 <nav class="topbar" aria-label="Hub">
  <a href="/">Hub</a>
@@ -802,5 +803,6 @@ footer li{margin:.25rem 0}
   };
 })();
 </script>
+<script src="/assets/hub-shell.js" defer></script>
 </body>
 </html>

@@ -20,8 +20,9 @@ section{scroll-margin-top:88px;padding:2rem 0}
 .mark.open{background:#fff;color:var(--ink);border:1px dashed #5B6778}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/assets/hub-shell.css">
 </head>
-<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0">
+<body data-bs-spy="scroll" data-bs-target="#spy" data-bs-root-margin="0px 0px -70%" data-bs-smooth-scroll="true" tabindex="0" class="hub-shell">
 
 <nav class="navbar navbar-expand-lg fixed-top" id="spy">
  <div class="container">
@@ -124,5 +125,6 @@ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matc
  });
 })();
 </script>
+<script src="/assets/hub-shell.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; script-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; frame-src https://techjelly.com https://hub.blakeidle.com https://en.wikipedia.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; script-src 'unsafe-inline' 'self' https://cdn.jsdelivr.net; img-src 'self' data:; frame-src https://techjelly.com https://hub.blakeidle.com https://en.wikipedia.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>TechJelly — theory in practice</title>
 <meta name="description" content="TechJelly, one page: Landscape-Pattern Theory and the sparks economy, shown with live measured data. Forever free, no tracking.">
@@ -113,8 +113,9 @@ nav.sections{padding-bottom:var(--pad)}
 .band h1,.band p,.band .lbl{color:#fff}
 .band .lbl{color:#7fd6d4}
 @media(max-width:991.98px){body{padding-top:7.5rem}.bar{top:7.5rem}section{scroll-margin-top:10rem}}
-</style></head>
-<body>
+</style><link rel="stylesheet" href="/assets/hub-shell.css">
+</head>
+<body class="hub-shell">
 <nav class="navbar navbar-expand-lg fixed-top" id="spy">
  <div class="container">
   <a class="navbar-brand" href="/"><i class="fa-solid fa-house"></i> Hub</a>
@@ -291,4 +292,5 @@ document.querySelectorAll("[data-ref]").forEach(function(btn){btn.addEventListen
 $("done").addEventListener("click",function(){frameEl.hidden=true;frameEl.removeAttribute("src");$("readerTitle").textContent="Reader";$("readerMsg").textContent="Press Open on any reference to read it here.";});
 })();
 </script>
+<script src="/assets/hub-shell.js" defer></script>
 </body></html>
