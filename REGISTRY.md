@@ -118,14 +118,10 @@ Added /weakest-link/, a teaching guide and live scorer. Six scores, Plan A versu
 
 Added /tree/, an interactive subject tree page. One tab maps verified hub pages, apps, and connected sites. The other tab maps verified Grok work already linked from this hub. Category pills and subtopic bars open a detail panel of live links. A filter and an SVG download sit above the drawing. A Checked / Not yet imported box lists what was verified and which chat exports are still outside the tree. The hub home, the Open gaps have-list, and the cross-share diagram link to /tree/. Credit is equal. Nothing under /beta/ changed. CNAME is unchanged.
 
-## 2026-12-31 — Concept Impact sources
+## 2026-12-31 — Muse.ai applications
 
-Concept Impact at /beta/ now marks the link between the state-array fork timeline and Landscape-Pattern Theory (LPT) as confirmed, based on Blake Idle's own earlier message. Four assumed battery charge-stress to human productive-stress analogy links were merged into one assumed link, keeping all four facets. Other items without a clear source remain assumed. The map now shows 62 concepts (57 confirmed, 5 assumed) and 74 links (53 confirmed, 21 assumed). Gaps in the theory stay deliberate. Credit is equal.
+Added seven publicly shared Muse.ai pages to the Muse.ai Applications section on the hub home, in preview.html, and in /tree/: (LPT) Landscape Pattern Theory, A/C altruistic currency, Amendment Measuring Tape, Concept Visualization Learning Guide, Contest Statement, Less Strain, More Possibility, Masterpiece of Concepts. The list now has 32 entries, up from 25. Each new title is the title shown on its Muse.ai page, and all 32 links returned HTTP 200 on 31 Dec 2026. Existing entries are unchanged.
 
-## 2026-12-31 — One metric proposal
+## 2026-12-31 — Muse.ai Amendment Plate 07
 
-Added One metric (Universal 'One' Metric) to Concept Impact at /beta/ as an assumed concept with no links. Source: God's Compendium {t}: Universal 'One' Metric, draft of 12 Dec 2026, a private draft shared by Blake Idle. Credits: everyone, @canva, @dropbox, @X. The map now shows 63 concepts (57 confirmed, 6 assumed) and 74 links (53 confirmed, 21 assumed). Credit is equal.
-
-## 2026-12-31 — Concept Impact document review
-
-Reviewed the remaining assumed items at /beta/ against Blake Idle's documents and Grok builds. Confirmed Relative time and Scale-invariant pattern as concepts, and confirmed three links: good-intent measurement with the rule of one, APRT v0.1 with LPT, and Scale-invariant pattern with LPT. Closed 13 links as display routing, superseded placeholders, or illustrative analogies, retaining their evidence. The map now shows 63 concepts (59 confirmed, 4 assumed) and 74 links (56 confirmed, 5 assumed, 13 closed). Gaps in the theory stay deliberate. Credit is equal.
+Added Amendment Plate 07 (https://muse.ai/s/amendment-plate-07-xgr79xg9xp4oxkg/Bzc41PmtT2d0LPn0cHAQqMyJIcVw3GYz3wdXJxsuKj0) to the Muse.ai Applications section on the hub home, in preview.html, and in /tree/. The list now has 33 entries, up from 32. The title is the one shown on its Muse.ai page, which returned HTTP 200 on 31 Dec 2026. Existing entries are unchanged.
